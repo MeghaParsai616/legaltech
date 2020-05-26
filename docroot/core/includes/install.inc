@@ -80,9 +80,13 @@ const FILE_NOT_EXECUTABLE = 128;
  * Loads .install files for installed modules to initialize the update system.
  */
 function drupal_load_updates() {
+  /** @var \Drupal\Core\Extension\ModuleExtensionList $extension_list_module */
+  $extension_list_module = \Drupal::service('extension.list.module');
   foreach (drupal_get_installed_schema_version(NULL, FALSE, TRUE) as $module => $schema_version) {
-    if ($schema_version > -1) {
-      module_load_install($module);
+    if ($extension_list_module->exists($module) && !$extension_list_module->checkIncompatibility($module)) {
+      if ($schema_version > -1) {
+        module_load_install($module);
+      }
     }
   }
 }
@@ -166,7 +170,7 @@ function drupal_get_database_types() {
   $drivers = [];
 
   // The internal database driver name is any valid PHP identifier.
-  $mask = '/^' . DRUPAL_PHP_FUNCTION_PATTERN . '$/';
+  $mask = ExtensionDiscovery::PHP_FUNCTION_PATTERN;
   /** @var \Drupal\Core\File\FileSystemInterface $file_system */
   $file_system = \Drupal::service('file_system');
   $files = $file_system->scanDirectory(DRUPAL_ROOT . '/core/lib/Drupal/Core/Database/Driver', $mask, ['recurse' => FALSE]);
@@ -572,6 +576,7 @@ function install_ensure_config_directory($type) {
  *   The list of modules to install.
  */
 function drupal_verify_profile($install_state) {
+  $profile = $install_state['parameters']['profile'];
   $info = $install_state['profile_info'];
 
   // Get the list of available modules for the selected installation profile.
@@ -580,11 +585,10 @@ function drupal_verify_profile($install_state) {
   foreach ($listing->scan('module') as $present_module) {
     $present_modules[] = $present_module->getName();
   }
-  // Get the list of available profiles, which may be used as base profiles or
-  // ancestors of the selected installation profile.
-  foreach ($listing->scan('profile') as $present_profile) {
-    $present_modules[] = $present_profile->getName();
-  }
+
+  // The installation profile is also a module, which needs to be installed
+  // after all the other dependencies have been installed.
+  $present_modules[] = $profile;
 
   // Verify that all of the profile's required modules are present.
   $missing_modules = array_diff($info['install'], $present_modules);
@@ -1092,9 +1096,6 @@ function drupal_check_module($module) {
  *       Drupal's default installer theme.
  *     - finish_url: A destination to visit after the installation of the
  *       distribution is finished
- * - base profile: The shortname of the base installation profile. Existence of
- *   this key denotes that the installation profile depends on a parent
- *   installation profile.
  *
  * Note that this function does an expensive file system scan to get info file
  * information for dependencies. If you only need information from the info
@@ -1122,8 +1123,20 @@ function install_profile_info($profile, $langcode = 'en') {
   static $cache = [];
 
   if (!isset($cache[$profile][$langcode])) {
+    // Set defaults for module info.
+    $defaults = [
+      'dependencies' => [],
+      'install' => [],
+      'themes' => ['stark'],
+      'description' => '',
+      'version' => NULL,
+      'hidden' => FALSE,
+      'php' => DRUPAL_MINIMUM_PHP,
+      'config_install_path' => NULL,
+    ];
     $profile_path = drupal_get_path('profile', $profile);
-    $info = \Drupal::service('extension.list.profile')->getExtensionInfo($profile);
+    $info = \Drupal::service('info_parser')->parse("$profile_path/$profile.info.yml");
+    $info += $defaults;
 
     $dependency_name_function = function ($dependency) {
       return Dependency::createFromString($dependency)->getName();
