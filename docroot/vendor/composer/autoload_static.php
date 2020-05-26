@@ -4,16 +4,13 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInitf58dd9d2e64a825de7df7497c1354a33
+class ComposerStaticInit1f954fec0108074a6129e1d5142eef9c
 {
     public static $files = array (
-        '320cde22f66dd4f5d3fd621d3e88b98f' => __DIR__ . '/..' . '/symfony/polyfill-ctype/bootstrap.php',
         '0e6d7bf4a5811bfa5cf40c5ccd6fae6a' => __DIR__ . '/..' . '/symfony/polyfill-mbstring/bootstrap.php',
         '023d27dca8066ef29e6739335ea73bad' => __DIR__ . '/..' . '/symfony/polyfill-php70/bootstrap.php',
+        '320cde22f66dd4f5d3fd621d3e88b98f' => __DIR__ . '/..' . '/symfony/polyfill-ctype/bootstrap.php',
         'bd9634f2d41831496de0d3dfe4c94881' => __DIR__ . '/..' . '/symfony/polyfill-php56/bootstrap.php',
-        '7b11c4dc42b3b3023073cb14e519683c' => __DIR__ . '/..' . '/ralouphie/getallheaders/src/getallheaders.php',
-        'a0edc8309cc5e1d60e3047b5df6b7052' => __DIR__ . '/..' . '/guzzlehttp/psr7/src/functions_include.php',
-        'c964ee0ededf28c96ebd9db5099ef910' => __DIR__ . '/..' . '/guzzlehttp/promises/src/functions_include.php',
         'cf97c57bfe0f23854afd2f3818abb7a0' => __DIR__ . '/..' . '/zendframework/zend-diactoros/src/functions/create_uploaded_file.php',
         '9bf37a3d0dad93e29cb4e1b1bfab04e9' => __DIR__ . '/..' . '/zendframework/zend-diactoros/src/functions/marshal_headers_from_sapi.php',
         'ce70dccb4bcc2efc6e94d2ee526e6972' => __DIR__ . '/..' . '/zendframework/zend-diactoros/src/functions/marshal_method_from_sapi.php',
@@ -22,17 +19,35 @@ class ComposerStaticInitf58dd9d2e64a825de7df7497c1354a33
         '0b0974a5566a1077e4f2e111341112c1' => __DIR__ . '/..' . '/zendframework/zend-diactoros/src/functions/normalize_server.php',
         '1ca3bc274755662169f9629d5412a1da' => __DIR__ . '/..' . '/zendframework/zend-diactoros/src/functions/normalize_uploaded_files.php',
         '40360c0b9b437e69bcbb7f1349ce029e' => __DIR__ . '/..' . '/zendframework/zend-diactoros/src/functions/parse_cookie_header.php',
-        'def43f6c87e4f8dfd0c9e1b1bab14fe8' => __DIR__ . '/..' . '/symfony/polyfill-iconv/bootstrap.php',
+        '7b11c4dc42b3b3023073cb14e519683c' => __DIR__ . '/..' . '/ralouphie/getallheaders/src/getallheaders.php',
+        'c964ee0ededf28c96ebd9db5099ef910' => __DIR__ . '/..' . '/guzzlehttp/promises/src/functions_include.php',
+        'a0edc8309cc5e1d60e3047b5df6b7052' => __DIR__ . '/..' . '/guzzlehttp/psr7/src/functions_include.php',
         '37a3dc5111fe8f707ab4c132ef1dbc62' => __DIR__ . '/..' . '/guzzlehttp/guzzle/src/functions_include.php',
+        'def43f6c87e4f8dfd0c9e1b1bab14fe8' => __DIR__ . '/..' . '/symfony/polyfill-iconv/bootstrap.php',
+        '2cffec82183ee1cea088009cef9a6fc3' => __DIR__ . '/..' . '/ezyang/htmlpurifier/library/HTMLPurifier.composer.php',
+        'fbeead2280a8f3911a1fe6dd034f7d5e' => __DIR__ . '/..' . '/mkalkbrenner/php-htmldiff-advanced/src/HtmlDiffAdvancedInterface.php',
+        '96f8d8288528d52059397cad6ec61f17' => __DIR__ . '/..' . '/mkalkbrenner/php-htmldiff-advanced/src/HtmlDiffAdvanced.php',
     );
 
     public static $prefixLengthsPsr4 = array (
+        'p' => 
+        array (
+            'phpDocumentor\\Reflection\\' => 25,
+        ),
+        'c' => 
+        array (
+            'cweagans\\Composer\\' => 18,
+        ),
         'Z' => 
         array (
             'Zend\\Stdlib\\' => 12,
             'Zend\\Feed\\' => 10,
             'Zend\\Escaper\\' => 13,
             'Zend\\Diactoros\\' => 15,
+        ),
+        'W' => 
+        array (
+            'Webmozart\\Assert\\' => 17,
         ),
         'T' => 
         array (
@@ -69,9 +84,19 @@ class ComposerStaticInitf58dd9d2e64a825de7df7497c1354a33
             'Psr\\Http\\Message\\' => 17,
             'Psr\\Container\\' => 14,
         ),
+        'O' => 
+        array (
+            'OomphInc\\ComposerInstallersExtender\\' => 36,
+        ),
         'M' => 
         array (
             'Masterminds\\' => 12,
+        ),
+        'L' => 
+        array (
+            'League\\OAuth2\\Server\\' => 21,
+            'League\\Event\\' => 13,
+            'Lcobucci\\JWT\\' => 13,
         ),
         'G' => 
         array (
@@ -85,6 +110,11 @@ class ComposerStaticInitf58dd9d2e64a825de7df7497c1354a33
         ),
         'D' => 
         array (
+            'Drupal\\Tests\\lightning_workflow\\' => 32,
+            'Drupal\\Tests\\lightning_media\\' => 29,
+            'Drupal\\Tests\\lightning_layout\\' => 30,
+            'Drupal\\Tests\\lightning_core\\' => 28,
+            'Drupal\\Tests\\lightning_api\\' => 27,
             'Drupal\\Driver\\' => 14,
             'Drupal\\Core\\' => 12,
             'Drupal\\Composer\\Plugin\\VendorHardening\\' => 39,
@@ -96,6 +126,7 @@ class ComposerStaticInitf58dd9d2e64a825de7df7497c1354a33
             'Doctrine\\Common\\Cache\\' => 22,
             'Doctrine\\Common\\Annotations\\' => 28,
             'Doctrine\\Common\\' => 16,
+            'Defuse\\Crypto\\' => 14,
         ),
         'C' => 
         array (
@@ -109,6 +140,16 @@ class ComposerStaticInitf58dd9d2e64a825de7df7497c1354a33
     );
 
     public static $prefixDirsPsr4 = array (
+        'phpDocumentor\\Reflection\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/phpdocumentor/reflection-common/src',
+            1 => __DIR__ . '/..' . '/phpdocumentor/reflection-docblock/src',
+            2 => __DIR__ . '/..' . '/phpdocumentor/type-resolver/src',
+        ),
+        'cweagans\\Composer\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/cweagans/composer-patches/src',
+        ),
         'Zend\\Stdlib\\' => 
         array (
             0 => __DIR__ . '/..' . '/zendframework/zend-stdlib/src',
@@ -124,6 +165,10 @@ class ComposerStaticInitf58dd9d2e64a825de7df7497c1354a33
         'Zend\\Diactoros\\' => 
         array (
             0 => __DIR__ . '/..' . '/zendframework/zend-diactoros/src',
+        ),
+        'Webmozart\\Assert\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/webmozart/assert/src',
         ),
         'Twig\\' => 
         array (
@@ -229,9 +274,25 @@ class ComposerStaticInitf58dd9d2e64a825de7df7497c1354a33
         array (
             0 => __DIR__ . '/..' . '/psr/container/src',
         ),
+        'OomphInc\\ComposerInstallersExtender\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/oomphinc/composer-installers-extender/src',
+        ),
         'Masterminds\\' => 
         array (
             0 => __DIR__ . '/..' . '/masterminds/html5/src',
+        ),
+        'League\\OAuth2\\Server\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/league/oauth2-server/src',
+        ),
+        'League\\Event\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/league/event/src',
+        ),
+        'Lcobucci\\JWT\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/lcobucci/jwt/src',
         ),
         'GuzzleHttp\\Psr7\\' => 
         array (
@@ -248,6 +309,26 @@ class ComposerStaticInitf58dd9d2e64a825de7df7497c1354a33
         'Egulias\\EmailValidator\\' => 
         array (
             0 => __DIR__ . '/..' . '/egulias/email-validator/EmailValidator',
+        ),
+        'Drupal\\Tests\\lightning_workflow\\' => 
+        array (
+            0 => __DIR__ . '/../..' . '/modules/contrib/lightning_workflow/tests/src',
+        ),
+        'Drupal\\Tests\\lightning_media\\' => 
+        array (
+            0 => __DIR__ . '/../..' . '/modules/contrib/lightning_media/tests/src',
+        ),
+        'Drupal\\Tests\\lightning_layout\\' => 
+        array (
+            0 => __DIR__ . '/../..' . '/modules/contrib/lightning_layout/tests/src',
+        ),
+        'Drupal\\Tests\\lightning_core\\' => 
+        array (
+            0 => __DIR__ . '/../..' . '/modules/contrib/lightning_core/tests/src',
+        ),
+        'Drupal\\Tests\\lightning_api\\' => 
+        array (
+            0 => __DIR__ . '/../..' . '/modules/contrib/lightning_api/tests/src',
         ),
         'Drupal\\Driver\\' => 
         array (
@@ -293,6 +374,10 @@ class ComposerStaticInitf58dd9d2e64a825de7df7497c1354a33
         array (
             0 => __DIR__ . '/..' . '/doctrine/common/lib/Doctrine/Common',
         ),
+        'Defuse\\Crypto\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/defuse/php-encryption/src',
+        ),
         'Composer\\Semver\\' => 
         array (
             0 => __DIR__ . '/..' . '/composer/semver/src',
@@ -329,6 +414,20 @@ class ComposerStaticInitf58dd9d2e64a825de7df7497c1354a33
                 0 => __DIR__ . '/..' . '/pear/pear_exception',
             ),
         ),
+        'K' => 
+        array (
+            'KubAT\\PhpSimple\\HtmlDomParser' => 
+            array (
+                0 => __DIR__ . '/..' . '/kub-at/php-simple-html-dom-parser/src',
+            ),
+        ),
+        'H' => 
+        array (
+            'HTMLPurifier' => 
+            array (
+                0 => __DIR__ . '/..' . '/ezyang/htmlpurifier/library',
+            ),
+        ),
         'E' => 
         array (
             'EasyRdf_' => 
@@ -349,6 +448,10 @@ class ComposerStaticInitf58dd9d2e64a825de7df7497c1354a33
             array (
                 0 => __DIR__ . '/..' . '/pear/console_getopt',
             ),
+            'Caxy\\HtmlDiff' => 
+            array (
+                0 => __DIR__ . '/..' . '/caxy/php-htmldiff/lib',
+            ),
         ),
         'A' => 
         array (
@@ -364,6 +467,20 @@ class ComposerStaticInitf58dd9d2e64a825de7df7497c1354a33
     );
 
     public static $classMap = array (
+        'Acquia\\LightningExtension\\Context\\AwaitTrait' => __DIR__ . '/../..' . '/modules/contrib/lightning_core/tests/contexts/AwaitTrait.inc',
+        'Acquia\\LightningExtension\\Context\\CkEditorContext' => __DIR__ . '/../..' . '/modules/contrib/lightning_core/tests/contexts/CkEditorContext.behat.inc',
+        'Acquia\\LightningExtension\\Context\\DebugContext' => __DIR__ . '/../..' . '/modules/contrib/lightning_core/tests/contexts/DebugContext.behat.inc',
+        'Acquia\\LightningExtension\\Context\\DropzoneContext' => __DIR__ . '/../..' . '/modules/contrib/lightning_media/tests/contexts/DropzoneContext.behat.inc',
+        'Acquia\\LightningExtension\\Context\\ElementContext' => __DIR__ . '/../..' . '/modules/contrib/lightning_core/tests/contexts/ElementContext.behat.inc',
+        'Acquia\\LightningExtension\\Context\\EntityBrowserContext' => __DIR__ . '/../..' . '/modules/contrib/lightning_media/tests/contexts/EntityBrowserContext.behat.inc',
+        'Acquia\\LightningExtension\\Context\\EntityContext' => __DIR__ . '/../..' . '/modules/contrib/lightning_core/tests/contexts/EntityContext.behat.inc',
+        'Acquia\\LightningExtension\\Context\\ImageBrowserContext' => __DIR__ . '/../..' . '/modules/contrib/lightning_media/tests/contexts/ImageBrowserContext.behat.inc',
+        'Acquia\\LightningExtension\\Context\\MediaBrowserContext' => __DIR__ . '/../..' . '/modules/contrib/lightning_media/tests/contexts/MediaBrowserContext.behat.inc',
+        'Acquia\\LightningExtension\\Context\\MediaEntityContext' => __DIR__ . '/../..' . '/modules/contrib/lightning_media/tests/contexts/MediaEntityContext.behat.inc',
+        'Acquia\\LightningExtension\\Context\\MediaLibraryContext' => __DIR__ . '/../..' . '/modules/contrib/lightning_media/tests/contexts/MediaLibraryContext.behat.inc',
+        'Acquia\\LightningExtension\\Context\\ModerationContext' => __DIR__ . '/../..' . '/modules/contrib/lightning_workflow/tests/contexts/ModerationContext.behat.inc',
+        'Acquia\\LightningExtension\\Context\\TestModuleContext' => __DIR__ . '/../..' . '/modules/contrib/lightning_core/tests/contexts/TestModuleContext.behat.inc',
+        'Acquia\\LightningExtension\\Context\\ViewsContext' => __DIR__ . '/../..' . '/modules/contrib/lightning_core/tests/contexts/ViewsContext.behat.inc',
         'ArithmeticError' => __DIR__ . '/..' . '/symfony/polyfill-php70/Resources/stubs/ArithmeticError.php',
         'AssertionError' => __DIR__ . '/..' . '/symfony/polyfill-php70/Resources/stubs/AssertionError.php',
         'DivisionByZeroError' => __DIR__ . '/..' . '/symfony/polyfill-php70/Resources/stubs/DivisionByZeroError.php',
@@ -374,20 +491,23 @@ class ComposerStaticInitf58dd9d2e64a825de7df7497c1354a33
         'Drupal\\Core\\DrupalKernel' => __DIR__ . '/../..' . '/core/lib/Drupal/Core/DrupalKernel.php',
         'Drupal\\Core\\DrupalKernelInterface' => __DIR__ . '/../..' . '/core/lib/Drupal/Core/DrupalKernelInterface.php',
         'Drupal\\Core\\Site\\Settings' => __DIR__ . '/../..' . '/core/lib/Drupal/Core/Site/Settings.php',
+        'Drupal\\lightning_api\\LightningApiServiceProvider' => __DIR__ . '/../..' . '/modules/contrib/lightning_api/src/LightningApiServiceProvider.php',
         'Error' => __DIR__ . '/..' . '/symfony/polyfill-php70/Resources/stubs/Error.php',
         'ParseError' => __DIR__ . '/..' . '/symfony/polyfill-php70/Resources/stubs/ParseError.php',
         'SessionUpdateTimestampHandlerInterface' => __DIR__ . '/..' . '/symfony/polyfill-php70/Resources/stubs/SessionUpdateTimestampHandlerInterface.php',
+        'TwitterAPIExchange' => __DIR__ . '/..' . '/j7mbo/twitter-api-php/TwitterAPIExchange.php',
         'TypeError' => __DIR__ . '/..' . '/symfony/polyfill-php70/Resources/stubs/TypeError.php',
+        'WatchdogContext' => __DIR__ . '/../..' . '/modules/contrib/lightning_core/tests/contexts/WatchdogContext.behat.inc',
     );
 
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInitf58dd9d2e64a825de7df7497c1354a33::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInitf58dd9d2e64a825de7df7497c1354a33::$prefixDirsPsr4;
-            $loader->prefixesPsr0 = ComposerStaticInitf58dd9d2e64a825de7df7497c1354a33::$prefixesPsr0;
-            $loader->fallbackDirsPsr0 = ComposerStaticInitf58dd9d2e64a825de7df7497c1354a33::$fallbackDirsPsr0;
-            $loader->classMap = ComposerStaticInitf58dd9d2e64a825de7df7497c1354a33::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit1f954fec0108074a6129e1d5142eef9c::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit1f954fec0108074a6129e1d5142eef9c::$prefixDirsPsr4;
+            $loader->prefixesPsr0 = ComposerStaticInit1f954fec0108074a6129e1d5142eef9c::$prefixesPsr0;
+            $loader->fallbackDirsPsr0 = ComposerStaticInit1f954fec0108074a6129e1d5142eef9c::$fallbackDirsPsr0;
+            $loader->classMap = ComposerStaticInit1f954fec0108074a6129e1d5142eef9c::$classMap;
 
         }, null, ClassLoader::class);
     }
