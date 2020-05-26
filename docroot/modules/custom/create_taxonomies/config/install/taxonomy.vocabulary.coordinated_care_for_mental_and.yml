@@ -1,0 +1,11 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+name: Coordinated Care for Mental and Physical Health
+vid: coordinated_care_for_mental_and
+description: 'Coordinated Care for Mental and Physical Health vocabulary'
+hierarchy: 0
+weight: 0

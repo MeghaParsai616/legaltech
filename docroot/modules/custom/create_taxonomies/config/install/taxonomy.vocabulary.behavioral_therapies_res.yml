@@ -1,0 +1,11 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+name: Behavioral therapies_RES
+vid: behavioral_therapies_res
+description: 'Behavioral therapies_RES vocabulary'
+hierarchy: 0
+weight: 0

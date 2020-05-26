@@ -1,0 +1,11 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+name: Medications for Opioid Use Disorder
+vid: medications_for_opioid_use_disor
+description: 'Medications for Opioid Use Disorder vocabulary'
+hierarchy: 0
+weight: 0

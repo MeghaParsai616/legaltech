@@ -1,0 +1,12 @@
+name: 'excel_data'
+type: module
+description: 'facility data migration via excel spreadsheet'
+version: 8.x
+core: 8.x
+package: 'Custom'
+
+dependencies:
+  - drupal:migrate
+  - migrate_plus:migrate_plus
+  - migrate_tools:migrate_tools
+  - migrate_spreadsheet:migrate_spreadsheet

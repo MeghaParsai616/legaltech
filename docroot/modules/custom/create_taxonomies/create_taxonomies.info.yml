@@ -1,0 +1,9 @@
+name: Create taxonomies
+type: module
+description: 'Create taxonomies via generated code for Atlas website'
+package: Custom
+version: 8.x
+core: 8.x
+
+dependencies:
+  - drupal:taxonomy

@@ -1,0 +1,11 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+name: Other Languages Spoken
+vid: other_languages_spoken
+description: 'Other Languages Spoken vocabulary'
+hierarchy: 0
+weight: 0

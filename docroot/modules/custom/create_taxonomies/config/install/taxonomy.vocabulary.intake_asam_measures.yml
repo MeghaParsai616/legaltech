@@ -1,0 +1,11 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+name: Intake ASAM measures
+vid: intake_asam_measures
+description: 'Intake ASAM measures vocabulary'
+hierarchy: 0
+weight: 0

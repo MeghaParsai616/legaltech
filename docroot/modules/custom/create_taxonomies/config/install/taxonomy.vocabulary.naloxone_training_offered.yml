@@ -1,0 +1,11 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+name: Naloxone training offered
+vid: naloxone_training_offered
+description: 'Naloxone training offered vocabulary'
+hierarchy: 0
+weight: 0

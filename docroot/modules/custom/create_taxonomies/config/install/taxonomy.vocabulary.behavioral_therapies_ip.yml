@@ -1,0 +1,11 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+name: Behavioral therapies_IP
+vid: behavioral_therapies_ip
+description: 'Behavioral therapies_IP vocabulary'
+hierarchy: 0
+weight: 0

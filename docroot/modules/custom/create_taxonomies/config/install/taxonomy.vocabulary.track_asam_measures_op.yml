@@ -1,0 +1,11 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+name: Track ASAM measures_OP
+vid: track_asam_measures_op
+description: 'Track ASAM measures_OP vocabulary'
+hierarchy: 0
+weight: 0

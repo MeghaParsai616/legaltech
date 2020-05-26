@@ -1,0 +1,11 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+name: Substance Focus
+vid: substance_focus
+description: 'Substance Focus vocabulary'
+hierarchy: 0
+weight: 0

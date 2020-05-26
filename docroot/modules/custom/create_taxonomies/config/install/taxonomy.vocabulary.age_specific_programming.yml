@@ -1,0 +1,11 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+name: Age Specific Programming
+vid: age_specific_programming
+description: 'Age Specific Programming vocabulary'
+hierarchy: 0
+weight: 0

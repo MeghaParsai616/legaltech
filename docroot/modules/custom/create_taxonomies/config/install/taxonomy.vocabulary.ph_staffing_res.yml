@@ -1,0 +1,11 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+name: PH staffing_RES
+vid: ph_staffing_res
+description: 'PH staffing_RES vocabulary'
+hierarchy: 0
+weight: 0

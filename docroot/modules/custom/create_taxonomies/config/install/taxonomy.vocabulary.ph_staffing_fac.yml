@@ -1,0 +1,11 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+name: PH staffing_fac
+vid: ph_staffing_fac
+description: 'PH staffing_fac vocabulary'
+hierarchy: 0
+weight: 0

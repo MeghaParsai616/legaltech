@@ -1,0 +1,11 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+name: Accreditation_fac
+vid: accreditation_fac
+description: 'Accreditation_fac vocabulary'
+hierarchy: 0
+weight: 0

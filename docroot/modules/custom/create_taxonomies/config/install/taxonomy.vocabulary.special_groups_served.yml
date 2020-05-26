@@ -1,0 +1,11 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+name: Special Groups Served
+vid: special_groups_served
+description: 'Special Groups Served vocabulary'
+hierarchy: 0
+weight: 0

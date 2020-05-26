@@ -1,0 +1,11 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+name: Track ASAM measures_IP
+vid: track_asam_measures_ip
+description: 'Track ASAM measures_IP vocabulary'
+hierarchy: 0
+weight: 0

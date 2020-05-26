@@ -1,0 +1,11 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+name: PH staffing_OP
+vid: ph_staffing_op
+description: 'PH staffing_OP vocabulary'
+hierarchy: 0
+weight: 0

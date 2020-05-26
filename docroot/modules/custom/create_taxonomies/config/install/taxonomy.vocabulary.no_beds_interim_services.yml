@@ -1,0 +1,11 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+name: No beds interim services
+vid: no_beds_interim_services
+description: 'No beds interim services vocabulary'
+hierarchy: 0
+weight: 0

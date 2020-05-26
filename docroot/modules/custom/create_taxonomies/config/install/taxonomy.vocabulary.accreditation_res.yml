@@ -1,0 +1,11 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+name: Accreditation_RES
+vid: accreditation_res
+description: 'Accreditation_RES vocabulary'
+hierarchy: 0
+weight: 0

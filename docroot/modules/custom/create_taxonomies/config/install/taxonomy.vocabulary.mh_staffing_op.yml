@@ -1,0 +1,11 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+name: MH staffing_OP
+vid: mh_staffing_op
+description: 'MH staffing_OP vocabulary'
+hierarchy: 0
+weight: 0

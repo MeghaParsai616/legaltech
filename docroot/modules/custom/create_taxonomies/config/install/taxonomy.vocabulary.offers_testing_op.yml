@@ -1,0 +1,11 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+name: Offers testing_OP
+vid: offers_testing_op
+description: 'Offers testing_OP vocabulary'
+hierarchy: 0
+weight: 0

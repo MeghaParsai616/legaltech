@@ -1,0 +1,11 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+name: Support services
+vid: support_services
+description: 'Support services vocabulary'
+hierarchy: 0
+weight: 0

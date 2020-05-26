@@ -1,0 +1,13 @@
+type: module
+name: 'Migrate Spreadsheet'
+description: 'Provides a migrate source plugin for importing data from spreadsheet files.'
+php: '5.6'
+core: '8.x'
+package: Migration
+dependencies:
+  - drupal:migrate
+
+# Information added by Drupal.org packaging script on 2019-12-05
+version: '8.x-1.1'
+project: 'migrate_spreadsheet'
+datestamp: 1575542128

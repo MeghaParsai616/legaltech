@@ -1,0 +1,11 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+name: Accreditation_IP
+vid: accreditation_ip
+description: 'Accreditation_IP vocabulary'
+hierarchy: 0
+weight: 0

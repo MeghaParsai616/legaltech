@@ -1,0 +1,11 @@
+name: 'embedded_data'
+type: module
+description: 'facility data migration via embedded data'
+version: 8.x
+core: 8.x
+package: 'Custom'
+
+dependencies:
+  - drupal:migrate
+  - migrate_plus:migrate_plus
+  - migrate_tools:migrate_tools

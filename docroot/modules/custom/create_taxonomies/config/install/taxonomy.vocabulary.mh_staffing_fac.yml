@@ -1,0 +1,11 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+name: MH staffing_fac
+vid: mh_staffing_fac
+description: 'MH staffing_fac vocabulary'
+hierarchy: 0
+weight: 0

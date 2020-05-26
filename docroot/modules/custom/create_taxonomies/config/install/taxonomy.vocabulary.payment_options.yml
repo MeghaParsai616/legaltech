@@ -1,0 +1,11 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+name: Payment Options
+vid: payment_options
+description: 'Payment Options vocabulary'
+hierarchy: 0
+weight: 0

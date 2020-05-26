@@ -1,0 +1,11 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+name: MH staffing_RES
+vid: mh_staffing_res
+description: 'MH staffing_RES vocabulary'
+hierarchy: 0
+weight: 0

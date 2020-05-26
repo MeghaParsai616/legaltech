@@ -1,0 +1,11 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+name: Facility Features
+vid: facility_features
+description: 'Facility Features vocabulary'
+hierarchy: 0
+weight: 0

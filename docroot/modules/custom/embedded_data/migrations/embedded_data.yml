@@ -1,0 +1,93 @@
+id: embedded_data
+label: 'Embedded data migration'
+source:
+  plugin: embedded_data
+  data_rows:
+    -
+      unique_id: 1
+      authored_by: 1
+      facility_name: 'Gateway Foundation'
+      mission_statement: 'Gateway Foundation is a national, non-profit organization committed to reducing substance abuse and co-occuring mental health problems through effective and efficient treatment programs.'
+      caseid: 10001
+      survey_date: '2020-01-01'
+      is_attested: 1
+      facility_email: 'jdewitt@aquilaofde.com'
+      facility_phone_number: '302-653-3923'
+      webpage: 'https://www.connectionscsp.org'
+      address_1: '100 Sunnyside Rd'
+      address_2: 'Prickett Building 1st Fl'
+      city: 'Smyrna'
+      state: 'DE'
+      zip: '19977'
+      country: 'US'
+      treat_setting: 'Residential'
+      sub_focus: 'Marijuana/hashish, PCP/hallucinogens'
+    -
+      unique_id: 2
+      authored_by: 1
+      facility_name: 'AIDS Delaware Counseling Services (ADCS)'
+      mission_statement: ''
+      caseid: 10002
+      survey_date: '2020-01-01'
+      is_attested: 0
+      facility_email: 'wellnesshub@connectionscsp.org'
+      facility_phone_number: '302-664-7664'
+      webpage: 'https://www.gaudenzia.org'
+      address_1: '100 W 10th St'
+      address_2: 'Ste 315'
+      city: 'Wilmington'
+      state: 'DE'
+      zip: '19801'
+      country: 'US'
+      treat_setting: ''
+      sub_focus: 'Inhalants, Opioids (prescription or heroin)'
+  ids:
+    unique_id:
+      type: integer
+process:
+  user_id: authored_by
+  name: facility_name
+  facility_mission: mission_statement
+  case_id: caseid
+  survey_date:
+    plugin: format_date
+    source: survey_date
+    from_format: 'Y-m-d'
+    to_format: 'Y-m-d'
+  attested: is_attested
+  facility_email: facility_email
+  facility_phone: facility_phone_number
+  facility_webpage: webpage
+  facility_address/address_line1: address_1
+  facility_address/address_line2: address_2
+  facility_address/locality: city
+  facility_address/postal_code: zip
+  facility_address/administrative_area: state
+  facility_address/country_code: country
+  facility_treatment_setting: 
+    - plugin: skip_on_empty
+      source: treat_setting
+      method: process
+    - plugin: entity_lookup
+      source: treat_setting
+      entity_type: taxonomy_term
+      value_key: name
+      bundle_key: vid
+      bundle: treatment_setting
+      ignore_case: true
+  facility_substance_focus:
+    - plugin: skip_on_empty
+      source: sub_focus
+      method: process
+    - plugin: explode
+      delimiter: ','
+    - plugin: callback
+      callable: trim
+    - plugin: entity_lookup
+      entity_type: taxonomy_term
+      value_key: name
+      bundle_key: vid
+      bundle: substance_focus
+      ignore_case: true
+destination:
+  plugin: 'entity:facility_entity'

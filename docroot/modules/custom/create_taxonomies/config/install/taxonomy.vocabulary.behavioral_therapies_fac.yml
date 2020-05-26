@@ -1,0 +1,11 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+name: Behavioral therapies_fac
+vid: behavioral_therapies_fac
+description: 'Behavioral therapies_fac vocabulary'
+hierarchy: 0
+weight: 0

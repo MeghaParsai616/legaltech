@@ -1,0 +1,871 @@
+<?php
+use Drupal\taxonomy\Entity\Term;
+
+/**
+ * Add vocabulary terms.
+ */
+function create_taxonomies_install() {
+  $vocab = 'accreditation_fac';
+
+  $items = [
+    'The Joint Commission Hospital Accredited Program',
+    'The Joint Commission Behavioral Health Care Program',
+    'Commission on Accreditation of Rehabilitation Facilities Behavioral Health Program',
+    'Council on Accreditation Private Organization',
+    'Council on Accreditation Public Agency Program',
+    'Healthcare Facilities Accreditation Program',
+    'Accreditation Association for Hospital and Health Systems'
+  ];
+
+  foreach ($items as $item) {
+    $term = Term::create(array(
+      'parent' => array(),
+      'name' => $item,
+      'vid' => $vocab,
+    ))->save();
+  }
+
+  $vocab = 'accreditation_ip';
+
+  $items = [
+    'The Joint Commission Hospital Accredited Program',
+    'The Joint Commission Behavioral Health Care Program',
+    'Commission on Accreditation of Rehabilitation Facilities Behavioral Health Program',
+    'Council on Accreditation Private Organization',
+    'Council on Accreditation Public Agency Program',
+    'Healthcare Facilities Accreditation Program',
+    'Accreditation Association for Hospital and Health Systems'
+  ];
+
+  foreach ($items as $item) {
+    $term = Term::create(array(
+      'parent' => array(),
+      'name' => $item,
+      'vid' => $vocab,
+    ))->save();
+  }
+
+  $vocab = 'accreditation_res';
+
+  $items = [
+    'The Joint Commission Hospital Accredited Program',
+    'The Joint Commission Behavioral Health Care Program',
+    'Commission on Accreditation of Rehabilitation Facilities Behavioral Health Program',
+    'Council on Accreditation Private Organization',
+    'Council on Accreditation Public Agency Program',
+    'Healthcare Facilities Accreditation Program',
+    'Accreditation Association for Hospital and Health Systems'
+  ];
+
+  foreach ($items as $item) {
+    $term = Term::create(array(
+      'parent' => array(),
+      'name' => $item,
+      'vid' => $vocab,
+    ))->save();
+  }
+
+  $vocab = 'accreditation_op';
+
+  $items = [
+    'The Joint Commission Hospital Accredited Program',
+    'The Joint Commission Behavioral Health Care Program',
+    'Commission on Accreditation of Rehabilitation Facilities Behavioral Health Program',
+    'Council on Accreditation Private Organization',
+    'Council on Accreditation Public Agency Program',
+    'Healthcare Facilities Accreditation Program',
+    'Accreditation Association for Hospital and Health Systems'
+  ];
+
+  foreach ($items as $item) {
+    $term = Term::create(array(
+      'parent' => array(),
+      'name' => $item,
+      'vid' => $vocab,
+    ))->save();
+  }
+
+  $vocab = 'treatment_setting';
+
+  $items = [
+    'Outpatient Services',
+    'Intensive Outpatient',
+    'Hospital Inpatient',
+    'Residential Treatment',
+    'SAMHSA-Certified Opioid Treatment Program (OTP)'
+  ];
+
+  foreach ($items as $item) {
+    $term = Term::create(array(
+      'parent' => array(),
+      'name' => $item,
+      'vid' => $vocab,
+    ))->save();
+  }
+
+  $vocab = 'substance_focus';
+
+  $items = [
+    'Alcohol',
+    'Cocaine/crack',
+    'Marijuana/hashish',
+    'Opioids (prescription or heroin)',
+    'PCP/hallucinogens',
+    'Methamphetamines and other amphetamines/stimulants',
+    'Benzodiazepines and other tranquilizers',
+    'Barbiturates and other sedatives/hypnotics',
+    'Inhalants',
+    'OTC Medications (e.g., cough syrup)'
+  ];
+
+  foreach ($items as $item) {
+    $term = Term::create(array(
+      'parent' => array(),
+      'name' => $item,
+      'vid' => $vocab,
+    ))->save();
+  }
+
+  $vocab = 'age_specific_programming';
+
+  $items = [
+    'Adolescents (ages 12-18)',
+    'Young adults (ages 16-25)',
+    'Adult women (age 18+)',
+    'Adult men (age 18+)',
+    'Seniors or older adults (age 65+)'
+  ];
+
+  foreach ($items as $item) {
+    $term = Term::create(array(
+      'parent' => array(),
+      'name' => $item,
+      'vid' => $vocab,
+    ))->save();
+  }
+
+  $vocab = 'special_groups_served';
+
+  $items = [
+    'Pregnant/postpartum',
+    'LGBTQ',
+    'Veterans, active duty military, or military family',
+    'Involved in criminal justice system',
+    'Managing co-occurring mental and substance use disorders',
+    'Living with HIV/AIDS',
+    'Survivors of sexual abuse, domestic violence, or other trauma',
+    'Physically disabled',
+    'Charged with DUI/DWI',
+    'Sex offenders',
+    'Homeless',
+    'Parents',
+    'Working professionals (e.g., lawyers, doctors)'
+  ];
+
+  foreach ($items as $item) {
+    $term = Term::create(array(
+      'parent' => array(),
+      'name' => $item,
+      'vid' => $vocab,
+    ))->save();
+  }
+
+  $vocab = 'lgbtq_welcoming';
+
+  $items = [
+    'All-gender bathroom(s) available on site',
+    'All-gender or gender inclusive living quarters',
+    'Staff are trained on LGBTQ-specific needs in treatment'
+  ];
+
+  foreach ($items as $item) {
+    $term = Term::create(array(
+      'parent' => array(),
+      'name' => $item,
+      'vid' => $vocab,
+    ))->save();
+  }
+
+  $vocab = 'other_languages_spoken';
+
+  $items = [
+    'Arabic',
+    'Any Chinese Language',
+    'Creole',
+    'Farsi',
+    'French',
+    'German',
+    'Greek',
+    'Hebrew',
+    'Hindi',
+    'Hmong',
+    'Hopi',
+    'Italian',
+    'Japanese',
+    'Korean',
+    'Lakota',
+    'Navajo',
+    'Ojibwa',
+    'Polish',
+    'Portuguese',
+    'Russian',
+    'Spanish',
+    'Tagalong',
+    'Vietnamese',
+    'Yupik'
+  ];
+
+  foreach ($items as $item) {
+    $term = Term::create(array(
+      'parent' => array(),
+      'name' => $item,
+      'vid' => $vocab,
+    ))->save();
+  }
+
+  $vocab = 'payment_options_full';
+
+  $items = [
+    'No payment accepted',
+    'Cash or self-payment',
+    'Medicaid',
+    'Medicare',
+    'Private health insurance',
+    'State-financed health insurance (other than Medicaid)',
+    'Military insurance (e.g., TRICARE)',
+    'IHS/Tribal/Urban (ITU) funds'
+  ];
+
+  foreach ($items as $item) {
+    $term = Term::create(array(
+      'parent' => array(),
+      'name' => $item,
+      'vid' => $vocab,
+    ))->save();
+  }
+
+  $vocab = 'private_insurance_accepted';
+
+  $items = [
+    'Private Insurance Not Accepted',
+    'Aetna',
+    'Anthem',
+    'Baystate',
+    'BlueCross BlueShield of Massachusetts',
+    'BlueCross BlueShield of North Carolina',
+    'Boston Medical Center Health Plan, Inc.',
+    'Capital Blue Cross',
+    'Capital District Physician\'s Health Plan (CDPHP)',
+    'Catholic Special Needs Plan, LLC',
+    'Centene Corporation',
+    'Cigna',
+    'Crystal Run Health Group',
+    'Cuatro LLC',
+    'CVS Caremark',
+    'Elderplan, Inc.',
+    'Emblem Health',
+    'Envision Insurance Co.',
+    'Fallon Group',
+    'First Carolina Care Insurance Co.',
+    'Harvard Pilgrim Healthcare Group',
+    'HCSC Group',
+    'Health Plan Group',
+    'HealthFirst, Inc.',
+    'HealthNow NY, Inc.',
+    'Healthplex Group',
+    'Highmark',
+    'Humana',
+    'Independence Health Group, Inc.',
+    'Independent Health Association',
+    'Independent Health Benefits Corp',
+    'Lifetime Healthcare',
+    'Louisiana Health Services Group',
+    'Magellan Health Inc.',
+    'MCNA Group',
+    'Metropolitan Group',
+    'Minuteman Health, Inc.',
+    'Mulberry Health Group',
+    'MVP',
+    'Neighborhood Health Plan',
+    'North Shore LIJ Healthcare Group',
+    'Peoples Health Inc.',
+    'Pupil Benefits Plan, Inc.',
+    'QHP Group',
+    'Renaissance Health Services Corporation',
+    'Security Amer Financial Enterprises',
+    'Senior Whole Health of New York, Inc.',
+    'Solstice Health Insurance Co.',
+    'Symphonix Health Insurance, Inc.',
+    'Touchstone Health HMO, Inc.',
+    'Tufts Group',
+    'UnitedHealth Group',
+    'UPMC Health Systems',
+    'Vantage Health Group',
+    'Wellcare'
+  ];
+
+  foreach ($items as $item) {
+    $term = Term::create(array(
+      'parent' => array(),
+      'name' => $item,
+      'vid' => $vocab,
+    ))->save();
+  }
+
+  $vocab = 'no_beds_interim_services';
+
+  $items = [
+    'Offers outpatient services until residential treatment is available.',
+    'Calls another treatment facility within the same organization and assists the patient in setting up an appointment with them.',
+    'Refers the patient to one or more specific treatment facilities outside the organization.',
+    'Keeps a waiting list.'
+  ];
+
+  foreach ($items as $item) {
+    $term = Term::create(array(
+      'parent' => array(),
+      'name' => $item,
+      'vid' => $vocab,
+    ))->save();
+  }
+
+  $vocab = 'intake_asam_measures';
+
+  $items = [
+    'Intoxication and/or withdrawal potential',
+    'General health',
+    'Mental health',
+    'Readiness to change',
+    'Potential to relapse',
+    'Recovery and living environment'
+  ];
+
+  foreach ($items as $item) {
+    $term = Term::create(array(
+      'parent' => array(),
+      'name' => $item,
+      'vid' => $vocab,
+    ))->save();
+  }
+
+  $vocab = 'naloxone_training_offered';
+
+  $items = [
+    'For patients',
+    'For family/friends of patients'
+  ];
+
+  foreach ($items as $item) {
+    $term = Term::create(array(
+      'parent' => array(),
+      'name' => $item,
+      'vid' => $vocab,
+    ))->save();
+  }
+
+  $vocab = 'behavioral_therapies_fac';
+
+  $items = [
+    'Cognitive Behavioral Health Therapy (CBT)',
+    'Community Reinforcement Approach (CRA)',
+    'Contingency Management/Motivational Incentives',
+    'Family Behavior Therapy',
+    'Matrix Model',
+    'Mindfulness-based Relapse Prevention',
+    'Motivational Enhancement Therapy',
+    'Twelve-Step Facilitation Therapy (TSF)'
+  ];
+
+  foreach ($items as $item) {
+    $term = Term::create(array(
+      'parent' => array(),
+      'name' => $item,
+      'vid' => $vocab,
+    ))->save();
+  }
+
+  $vocab = 'behavioral_therapies_ip';
+
+  $items = [
+    'Cognitive Behavioral Health Therapy (CBT)',
+    'Community Reinforcement Approach (CRA)',
+    'Contingency Management/Motivational Incentives',
+    'Family Behavior Therapy',
+    'Matrix Model',
+    'Mindfulness-based Relapse Prevention',
+    'Motivational Enhancement Therapy',
+    'Twelve-Step Facilitation Therapy (TSF)'
+  ];
+
+  foreach ($items as $item) {
+    $term = Term::create(array(
+      'parent' => array(),
+      'name' => $item,
+      'vid' => $vocab,
+    ))->save();
+  }
+
+  $vocab = 'behavioral_therapies_res';
+
+  $items = [
+    'Cognitive Behavioral Health Therapy (CBT)',
+    'Community Reinforcement Approach (CRA)',
+    'Contingency Management/Motivational Incentives',
+    'Family Behavior Therapy',
+    'Matrix Model',
+    'Mindfulness-based Relapse Prevention',
+    'Motivational Enhancement Therapy',
+    'Twelve-Step Facilitation Therapy (TSF)'
+  ];
+
+  foreach ($items as $item) {
+    $term = Term::create(array(
+      'parent' => array(),
+      'name' => $item,
+      'vid' => $vocab,
+    ))->save();
+  }
+
+  $vocab = 'behavioral_therapies_op';
+
+  $items = [
+    'Cognitive Behavioral Health Therapy (CBT)',
+    'Community Reinforcement Approach (CRA)',
+    'Contingency Management/Motivational Incentives',
+    'Family Behavior Therapy',
+    'Matrix Model',
+    'Mindfulness-based Relapse Prevention',
+    'Motivational Enhancement Therapy',
+    'Twelve-Step Facilitation Therapy (TSF)'
+  ];
+
+  foreach ($items as $item) {
+    $term = Term::create(array(
+      'parent' => array(),
+      'name' => $item,
+      'vid' => $vocab,
+    ))->save();
+  }
+
+  $vocab = 'track_asam_measures_fac';
+
+  $items = [
+    'Intoxication and/or withdrawal potential',
+    'General health',
+    'Mental health',
+    'Readiness to change',
+    'Potential to relapse',
+    'Recovery and living environment'
+  ];
+
+  foreach ($items as $item) {
+    $term = Term::create(array(
+      'parent' => array(),
+      'name' => $item,
+      'vid' => $vocab,
+    ))->save();
+  }
+
+  $vocab = 'track_asam_measures_ip';
+
+  $items = [
+    'Intoxication and/or withdrawal potential',
+    'General health',
+    'Mental health',
+    'Readiness to change',
+    'Potential to relapse',
+    'Recovery and living environment'
+  ];
+
+  foreach ($items as $item) {
+    $term = Term::create(array(
+      'parent' => array(),
+      'name' => $item,
+      'vid' => $vocab,
+    ))->save();
+  }
+
+  $vocab = 'track_asam_measures_res';
+
+  $items = [
+    'Intoxication and/or withdrawal potential',
+    'General health',
+    'Mental health',
+    'Readiness to change',
+    'Potential to relapse',
+    'Recovery and living environment'
+  ];
+
+  foreach ($items as $item) {
+    $term = Term::create(array(
+      'parent' => array(),
+      'name' => $item,
+      'vid' => $vocab,
+    ))->save();
+  }
+
+  $vocab = 'track_asam_measures_op';
+
+  $items = [
+    'Intoxication and/or withdrawal potential',
+    'General health',
+    'Mental health',
+    'Readiness to change',
+    'Potential to relapse',
+    'Recovery and living environment'
+  ];
+
+  foreach ($items as $item) {
+    $term = Term::create(array(
+      'parent' => array(),
+      'name' => $item,
+      'vid' => $vocab,
+    ))->save();
+  }
+
+  $vocab = 'mh_staffing_fac';
+
+  $items = [
+    'Psychiatrist (MD, DO)',
+    'Physician other than psychiatrist (MD, DO)',
+    'Psychologist (PsD or PhD)',
+    'Physician Assistant (PA)',
+    'Nurse Practitioner (NP)',
+    'Registered Nurse (RN)',
+    'Social Worker (MSW/DSW)',
+    'Counselor (Licensed, Master\'s level)',
+    'Peer Recovery Counselor'
+  ];
+
+  foreach ($items as $item) {
+    $term = Term::create(array(
+      'parent' => array(),
+      'name' => $item,
+      'vid' => $vocab,
+    ))->save();
+  }
+
+  $vocab = 'mh_staffing_ip';
+
+  $items = [
+    'Psychiatrist (MD, DO)',
+    'Physician other than psychiatrist (MD, DO)',
+    'Psychologist (PsD or PhD)',
+    'Physician Assistant (PA)',
+    'Nurse Practitioner (NP)',
+    'Registered Nurse (RN)',
+    'Social Worker (MSW/DSW)',
+    'Counselor (Licensed, Master\'s level)',
+    'Peer Recovery Counselor'
+  ];
+
+  foreach ($items as $item) {
+    $term = Term::create(array(
+      'parent' => array(),
+      'name' => $item,
+      'vid' => $vocab,
+    ))->save();
+  }
+
+  $vocab = 'mh_staffing_res';
+
+  $items = [
+    'Psychiatrist (MD, DO)',
+    'Physician other than psychiatrist (MD, DO)',
+    'Psychologist (PsD or PhD)',
+    'Physician Assistant (PA)',
+    'Nurse Practitioner (NP)',
+    'Registered Nurse (RN)',
+    'Social Worker (MSW/DSW)',
+    'Counselor (Licensed, Master\'s level)',
+    'Peer Recovery Counselor'
+  ];
+
+  foreach ($items as $item) {
+    $term = Term::create(array(
+      'parent' => array(),
+      'name' => $item,
+      'vid' => $vocab,
+    ))->save();
+  }
+
+  $vocab = 'mh_staffing_op';
+
+  $items = [
+    'Psychiatrist (MD, DO)',
+    'Physician other than psychiatrist (MD, DO)',
+    'Psychologist (PsD or PhD)',
+    'Physician Assistant (PA)',
+    'Nurse Practitioner (NP)',
+    'Registered Nurse (RN)',
+    'Social Worker (MSW/DSW)',
+    'Counselor (Licensed, Master\'s level)',
+    'Peer Recovery Counselor'
+  ];
+
+  foreach ($items as $item) {
+    $term = Term::create(array(
+      'parent' => array(),
+      'name' => $item,
+      'vid' => $vocab,
+    ))->save();
+  }
+
+  $vocab = 'ph_staffing_fac';
+
+  $items = [
+    'Physician (MD, DO)',
+    'Physician Assistant (PA)',
+    'Nurse Practitioner (NP)',
+    'Registered Nurse (RN)',
+    'Licensed Practical Nurse (LPN)'
+  ];
+
+  foreach ($items as $item) {
+    $term = Term::create(array(
+      'parent' => array(),
+      'name' => $item,
+      'vid' => $vocab,
+    ))->save();
+  }
+
+  $vocab = 'offers_testing_fac';
+
+  $items = [
+    'Hepatitis B',
+    'Hepatitis C',
+    'HIV',
+    'Sexually Transmitted Infections (STIs)',
+    'Tuberculosis',
+    'Pregnancy'
+  ];
+
+  foreach ($items as $item) {
+    $term = Term::create(array(
+      'parent' => array(),
+      'name' => $item,
+      'vid' => $vocab,
+    ))->save();
+  }
+
+  $vocab = 'ph_staffing_ip';
+
+  $items = [
+    'Physician (MD, DO)',
+    'Physician Assistant (PA)',
+    'Nurse Practitioner (NP)',
+    'Registered Nurse (RN)',
+    'Licensed Practical Nurse (LPN)'
+  ];
+
+  foreach ($items as $item) {
+    $term = Term::create(array(
+      'parent' => array(),
+      'name' => $item,
+      'vid' => $vocab,
+    ))->save();
+  }
+
+  $vocab = 'offers_testing_ip';
+
+  $items = [
+    'Hepatitis B',
+    'Hepatitis C',
+    'HIV',
+    'Sexually Transmitted Infections (STIs)',
+    'Tuberculosis',
+    'Pregnancy'
+  ];
+
+  foreach ($items as $item) {
+    $term = Term::create(array(
+      'parent' => array(),
+      'name' => $item,
+      'vid' => $vocab,
+    ))->save();
+  }
+
+  $vocab = 'ph_staffing_res';
+
+  $items = [
+    'Physician (MD, DO)',
+    'Physician Assistant (PA)',
+    'Nurse Practitioner (NP)',
+    'Registered Nurse (RN)',
+    'Licensed Practical Nurse (LPN)'
+  ];
+
+  foreach ($items as $item) {
+    $term = Term::create(array(
+      'parent' => array(),
+      'name' => $item,
+      'vid' => $vocab,
+    ))->save();
+  }
+
+  $vocab = 'offers_testing_res';
+
+  $items = [
+    'Hepatitis B',
+    'Hepatitis C',
+    'HIV',
+    'Sexually Transmitted Infections (STIs)',
+    'Tuberculosis',
+    'Pregnancy'
+  ];
+
+  foreach ($items as $item) {
+    $term = Term::create(array(
+      'parent' => array(),
+      'name' => $item,
+      'vid' => $vocab,
+    ))->save();
+  }
+
+  $vocab = 'ph_staffing_op';
+
+  $items = [
+    'Physician (MD, DO)',
+    'Physician Assistant (PA)',
+    'Nurse Practitioner (NP)',
+    'Registered Nurse (RN)',
+    'Licensed Practical Nurse (LPN)'
+  ];
+
+  foreach ($items as $item) {
+    $term = Term::create(array(
+      'parent' => array(),
+      'name' => $item,
+      'vid' => $vocab,
+    ))->save();
+  }
+
+  $vocab = 'offers_testing_op';
+
+  $items = [
+    'Hepatitis B',
+    'Hepatitis C',
+    'HIV',
+    'Sexually Transmitted Infections (STIs)',
+    'Tuberculosis',
+    'Pregnancy'
+  ];
+
+  foreach ($items as $item) {
+    $term = Term::create(array(
+      'parent' => array(),
+      'name' => $item,
+      'vid' => $vocab,
+    ))->save();
+  }
+
+  $vocab = 'support_services';
+
+  $items = [
+    'Assistance with childcare',
+    'Assistance with obtaining social services (e.g., Medicaid, WIC, SSI, SSDI)',
+    'Assistance with transportation to/from treatment',
+    'Domestic violence (e.g., physical, sexual, and/or emotional abuse) services',
+    'Case management',
+    'Educational assistance (e.g., GED courses)',
+    'Employment counseling or training',
+    'Family services (e.g., marriage counseling, parenting training).',
+    'Housing support',
+    'Legal aid',
+    'Peer recovery support',
+    'Spiritual support',
+    'Wellness and health promotion (e.g., healthy eating, exercise)'
+  ];
+
+  foreach ($items as $item) {
+    $term = Term::create(array(
+      'parent' => array(),
+      'name' => $item,
+      'vid' => $vocab,
+    ))->save();
+  }
+
+  $vocab = 'payment_options';
+
+  $items = [
+    'Cash or self-payment',
+    'Sliding fee scale (fee based on income)',
+    'Medicaid',
+    'Medicare',
+    'Private health insurance'
+  ];
+
+  foreach ($items as $item) {
+    $term = Term::create(array(
+      'parent' => array(),
+      'name' => $item,
+      'vid' => $vocab,
+    ))->save();
+  }
+
+  $vocab = 'facility_features';
+
+  $items = [
+    'Physician on staff',
+    'Individual counseling offered',
+    'Same-day or walk-ins accepted'
+  ];
+
+  foreach ($items as $item) {
+    $term = Term::create(array(
+      'parent' => array(),
+      'name' => $item,
+      'vid' => $vocab,
+    ))->save();
+  }
+
+  $vocab = 'coordinated_care_for_mental_and';
+
+  $items = [
+    'Mental health care onsite',
+    'Primary health care onsite'
+  ];
+
+  foreach ($items as $item) {
+    $term = Term::create(array(
+      'parent' => array(),
+      'name' => $item,
+      'vid' => $vocab,
+    ))->save();
+  }
+
+  $vocab = 'medications_for_opioid_use_disor';
+
+  $items = [
+    'Methadone',
+    'Buprenorphine (e.g., Suboxone®, Subutex®)',
+    'Naltrexone (e.g., Vivitrol®, ReVia®)',
+    'Naloxone'
+  ];
+
+  foreach ($items as $item) {
+    $term = Term::create(array(
+      'parent' => array(),
+      'name' => $item,
+      'vid' => $vocab,
+    ))->save();
+  }
+
+  $vocab = 'medications_for_alcohol_use_diso';
+
+  $items = [
+    'Acamprosate (e.g., Campral®)',
+    'Oral naltrexone (e.g., Depade®, Revia®)',
+    'Injectable long-acting Naltrexone (e.g., Vivitrol®)',
+    'Disulfiram (e.g., Antabuse®)'
+  ];
+
+  foreach ($items as $item) {
+    $term = Term::create(array(
+      'parent' => array(),
+      'name' => $item,
+      'vid' => $vocab,
+    ))->save();
+  }
+}
+?>

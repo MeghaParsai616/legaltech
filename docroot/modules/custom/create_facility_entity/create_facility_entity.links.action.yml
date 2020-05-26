@@ -1,0 +1,5 @@
+entity.facility_entity.add_form:
+  route_name: entity.facility_entity.add_form
+  title: 'Add Facility entity'
+  appears_on:
+    - entity.facility_entity.collection

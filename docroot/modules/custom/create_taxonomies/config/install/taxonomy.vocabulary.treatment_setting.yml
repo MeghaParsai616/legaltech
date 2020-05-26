@@ -1,0 +1,11 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+name: Treatment Setting
+vid: treatment_setting
+description: 'Treatment Setting vocabulary'
+hierarchy: 0
+weight: 0

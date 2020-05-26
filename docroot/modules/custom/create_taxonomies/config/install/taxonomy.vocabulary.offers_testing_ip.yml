@@ -1,0 +1,11 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+name: Offers testing_IP
+vid: offers_testing_ip
+description: 'Offers testing_IP vocabulary'
+hierarchy: 0
+weight: 0

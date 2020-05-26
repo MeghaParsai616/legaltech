@@ -1,0 +1,11 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+name: Behavioral therapies_OP
+vid: behavioral_therapies_op
+description: 'Behavioral therapies_OP vocabulary'
+hierarchy: 0
+weight: 0

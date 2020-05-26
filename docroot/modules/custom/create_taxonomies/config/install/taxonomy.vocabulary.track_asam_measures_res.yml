@@ -1,0 +1,11 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+name: Track ASAM measures_RES
+vid: track_asam_measures_res
+description: 'Track ASAM measures_RES vocabulary'
+hierarchy: 0
+weight: 0

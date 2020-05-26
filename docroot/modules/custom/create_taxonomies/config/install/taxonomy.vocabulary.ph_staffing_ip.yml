@@ -1,0 +1,11 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+name: PH staffing_IP
+vid: ph_staffing_ip
+description: 'PH staffing_IP vocabulary'
+hierarchy: 0
+weight: 0

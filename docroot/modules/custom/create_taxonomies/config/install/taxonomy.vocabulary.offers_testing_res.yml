@@ -1,0 +1,11 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+name: Offers testing_RES
+vid: offers_testing_res
+description: 'Offers testing_RES vocabulary'
+hierarchy: 0
+weight: 0

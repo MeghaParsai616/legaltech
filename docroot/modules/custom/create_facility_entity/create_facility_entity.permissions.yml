@@ -1,0 +1,31 @@
+add facility entity entities:
+  title: 'Create new Facility entity entities'
+
+administer facility entity entities:
+  title: 'Administer Facility entity entities'
+  description: 'Allow to access the administration form to configure Facility entity entities.'
+  restrict access: true
+
+delete facility entity entities:
+  title: 'Delete Facility entity entities'
+
+edit facility entity entities:
+  title: 'Edit Facility entity entities'
+
+view published facility entity entities:
+  title: 'View published Facility entity entities'
+
+view unpublished facility entity entities:
+  title: 'View unpublished Facility entity entities'
+
+view all facility entity revisions:
+  title: 'View all Facility entity revisions'
+
+revert all facility entity revisions:
+  title: 'Revert all Facility entity revisions'
+  description: 'Role requires permission <em>view Facility entity revisions</em> and <em>edit rights</em> for facility entity entities in question or <em>administer facility entity entities</em>.'
+
+delete all facility entity revisions:
+  title: 'Delete all revisions'
+  description: 'Role requires permission to <em>view Facility entity revisions</em> and <em>delete rights</em> for facility entity entities in question or <em>administer facility entity entities</em>.'
+

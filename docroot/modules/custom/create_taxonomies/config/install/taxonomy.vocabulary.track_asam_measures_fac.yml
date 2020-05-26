@@ -1,0 +1,11 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+name: Track ASAM measures_fac
+vid: track_asam_measures_fac
+description: 'Track ASAM measures_fac vocabulary'
+hierarchy: 0
+weight: 0

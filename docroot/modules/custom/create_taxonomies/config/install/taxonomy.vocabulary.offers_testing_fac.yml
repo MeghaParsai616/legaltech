@@ -1,0 +1,11 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+name: Offers testing_fac
+vid: offers_testing_fac
+description: 'Offers testing_fac vocabulary'
+hierarchy: 0
+weight: 0

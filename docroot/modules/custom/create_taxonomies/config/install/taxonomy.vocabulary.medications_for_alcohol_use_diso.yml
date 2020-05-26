@@ -1,0 +1,11 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+name: Medications for Alcohol Use Disorder
+vid: medications_for_alcohol_use_diso
+description: 'Medications for Alcohol Use Disorder vocabulary'
+hierarchy: 0
+weight: 0

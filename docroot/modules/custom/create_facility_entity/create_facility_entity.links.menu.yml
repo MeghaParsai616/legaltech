@@ -1,0 +1,14 @@
+
+# Facility entity menu items definition
+entity.facility_entity.collection:
+  title: 'Facility entity list'
+  route_name: entity.facility_entity.collection
+  description: 'List Facility entity entities'
+  parent: system.admin_structure
+  weight: 100
+
+facility_entity.admin.structure.settings:
+  title: 'Facility entity settings'
+  description: 'Configure Facility entity entities'
+  route_name: facility_entity.settings
+  parent: system.admin_structure

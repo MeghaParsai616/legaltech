@@ -26,7 +26,8 @@
     "drupal/leaflet": "^1.36",
     "drupal/migrate_plus": "^5.0",
     "drupal/migrate_tools": "^4.5",
-    
+    "drupal/office_hours": "^1.2",
+    "drupal/migrate_spreadsheet": "^1.1",
     "drupal/admin_toolbar": "^1.0",
     "drupal/core-recommended": "^8.8",
     "drush/drush": "^8.1"

@@ -1,0 +1,11 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+name: Accreditation_OP
+vid: accreditation_op
+description: 'Accreditation_OP vocabulary'
+hierarchy: 0
+weight: 0
