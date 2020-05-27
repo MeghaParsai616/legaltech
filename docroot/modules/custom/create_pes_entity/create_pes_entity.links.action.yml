@@ -1,0 +1,5 @@
+entity.pes.add_form:
+  route_name: entity.pes.add_form
+  title: 'Add PES entity'
+  appears_on:
+    - entity.pes.collection

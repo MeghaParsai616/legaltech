@@ -1,0 +1,31 @@
+add pes entity entities:
+  title: 'Create new PES entity entities'
+
+administer pes entity entities:
+  title: 'Administer PES entity entities'
+  description: 'Allow to access the administration form to configure PES entity entities.'
+  restrict access: true
+
+delete pes entity entities:
+  title: 'Delete PES entity entities'
+
+edit pes entity entities:
+  title: 'Edit PES entity entities'
+
+view published pes entity entities:
+  title: 'View published PES entity entities'
+
+view unpublished pes entity entities:
+  title: 'View unpublished PES entity entities'
+
+view all pes entity revisions:
+  title: 'View all PES entity revisions'
+
+revert all pes entity revisions:
+  title: 'Revert all PES entity revisions'
+  description: 'Role requires permission <em>view PES entity revisions</em> and <em>edit rights</em> for pes entity entities in question or <em>administer pes entity entities</em>.'
+
+delete all pes entity revisions:
+  title: 'Delete all revisions'
+  description: 'Role requires permission to <em>view PES entity revisions</em> and <em>delete rights</em> for pes entity entities in question or <em>administer pes entity entities</em>.'
+

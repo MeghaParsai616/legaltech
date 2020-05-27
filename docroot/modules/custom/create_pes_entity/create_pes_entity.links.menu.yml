@@ -1,0 +1,14 @@
+
+# PES entity menu items definition
+entity.pes.collection:
+  title: 'PES entity list'
+  route_name: entity.pes.collection
+  description: 'List PES entity entities'
+  parent: system.admin_structure
+  weight: 100
+
+pes.admin.structure.settings:
+  title: 'PES entity settings'
+  description: 'Configure PES entity entities'
+  route_name: pes.settings
+  parent: system.admin_structure

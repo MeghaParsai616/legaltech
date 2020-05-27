@@ -1,0 +1,12 @@
+name: Create pes entity
+type: module
+description: 'Create pes custom entity for the Atlas website'
+package: Custom
+version: 8.x
+core: 8.x
+
+dependencies:
+  - drupal:link
+  - drupal:text
+  - drupal:datetime
+  - create_taxonomies

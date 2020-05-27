@@ -1,0 +1,26 @@
+# PES entity routing definition
+pes.settings_tab:
+  route_name: pes.settings
+  title: 'Settings'
+  base_route: pes.settings
+
+entity.pes.canonical:
+  route_name: entity.pes.canonical
+  base_route: entity.pes.canonical
+  title: 'View'
+
+entity.pes.edit_form:
+  route_name: entity.pes.edit_form
+  base_route: entity.pes.canonical
+  title: 'Edit'
+
+entity.pes.version_history:
+  route_name: entity.pes.version_history
+  base_route: entity.pes.canonical
+  title: 'Revisions'
+
+entity.pes.delete_form:
+  route_name:  entity.pes.delete_form
+  base_route:  entity.pes.canonical
+  title: Delete
+  weight: 10
