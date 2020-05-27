@@ -5,6 +5,7 @@ namespace Drupal\create_facility_entity;
 use Drupal\Core\Entity\Sql\SqlContentEntityStorage;
 use Drupal\Core\Session\AccountInterface;
 use Drupal\create_facility_entity\Entity\FacilityEntityInterface;
+use Drupal\Core\Entity\ContentEntityStorageInterface;
 
 /**
  * Defines the storage handler class for Facility entity entities.
