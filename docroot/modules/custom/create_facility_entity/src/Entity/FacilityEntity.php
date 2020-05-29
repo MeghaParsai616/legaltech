@@ -65,7 +65,7 @@ use Drupal\user\UserInterface;
  *   field_ui_base_route = "facility_entity.settings"
  * )
  */
-class facilityEntity extends EditorialContentEntityBase implements facilityEntityInterface {
+class facilityEntity extends EditorialContentEntityBase implements FacilityEntityInterface {
 
   use EntityChangedTrait;
   use EntityPublishedTrait;
@@ -427,7 +427,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setLabel(t('Accreditation Fac'))
     ->setSetting('target_type', 'taxonomy_term')
     ->setSetting('handler', 'default:taxonomy_term')
-    ->setSetting('handler_settings', 
+    ->setSetting('handler_settings',
         array(
       'target_bundles' => array(
        'accreditation_fac' => 'accreditation_fac'
@@ -453,7 +453,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setLabel(t('Accreditation IP'))
     ->setSetting('target_type', 'taxonomy_term')
     ->setSetting('handler', 'default:taxonomy_term')
-    ->setSetting('handler_settings', 
+    ->setSetting('handler_settings',
         array(
       'target_bundles' => array(
        'accreditation_ip' => 'accreditation_ip'
@@ -479,7 +479,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setLabel(t('Accreditation Res'))
     ->setSetting('target_type', 'taxonomy_term')
     ->setSetting('handler', 'default:taxonomy_term')
-    ->setSetting('handler_settings', 
+    ->setSetting('handler_settings',
         array(
       'target_bundles' => array(
        'accreditation_res' => 'accreditation_res'
@@ -505,7 +505,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setLabel(t('Accreditation OP'))
     ->setSetting('target_type', 'taxonomy_term')
     ->setSetting('handler', 'default:taxonomy_term')
-    ->setSetting('handler_settings', 
+    ->setSetting('handler_settings',
         array(
       'target_bundles' => array(
        'accreditation_op' => 'accreditation_op'
@@ -531,7 +531,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setLabel(t('Substance Focus'))
     ->setSetting('target_type', 'taxonomy_term')
     ->setSetting('handler', 'default:taxonomy_term')
-    ->setSetting('handler_settings', 
+    ->setSetting('handler_settings',
         array(
       'target_bundles' => array(
        'substance_focus' => 'substance_focus'
@@ -558,7 +558,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setDescription(t('Tobacco Policy'))
     ->setSettings(array(
       'allowed_values' => array(
-        1 => 'Not permitted',  2 => 'Permitted in designated area(s)',  3 => 'Permitted without restriction',  
+        1 => 'Not permitted',  2 => 'Permitted in designated area(s)',  3 => 'Permitted without restriction',
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
@@ -580,7 +580,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setLabel(t('Treatment Setting'))
     ->setSetting('target_type', 'taxonomy_term')
     ->setSetting('handler', 'default:taxonomy_term')
-    ->setSetting('handler_settings', 
+    ->setSetting('handler_settings',
         array(
       'target_bundles' => array(
        'treatment_setting' => 'treatment_setting'
@@ -606,7 +606,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setLabel(t('Age-Specific Programming'))
     ->setSetting('target_type', 'taxonomy_term')
     ->setSetting('handler', 'default:taxonomy_term')
-    ->setSetting('handler_settings', 
+    ->setSetting('handler_settings',
         array(
       'target_bundles' => array(
        'age_specific_programming' => 'age_specific_programming'
@@ -632,7 +632,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setLabel(t('Special Groups Served'))
     ->setSetting('target_type', 'taxonomy_term')
     ->setSetting('handler', 'default:taxonomy_term')
-    ->setSetting('handler_settings', 
+    ->setSetting('handler_settings',
         array(
       'target_bundles' => array(
        'special_groups_served' => 'special_groups_served'
@@ -658,7 +658,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setLabel(t('LGBTQ Welcoming'))
     ->setSetting('target_type', 'taxonomy_term')
     ->setSetting('handler', 'default:taxonomy_term')
-    ->setSetting('handler_settings', 
+    ->setSetting('handler_settings',
         array(
       'target_bundles' => array(
        'lgbtq_welcoming' => 'lgbtq_welcoming'
@@ -684,7 +684,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setLabel(t('Other Languages Spoken'))
     ->setSetting('target_type', 'taxonomy_term')
     ->setSetting('handler', 'default:taxonomy_term')
-    ->setSetting('handler_settings', 
+    ->setSetting('handler_settings',
         array(
       'target_bundles' => array(
        'other_languages_spoken' => 'other_languages_spoken'
@@ -710,7 +710,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setLabel(t('Payment Options Full'))
     ->setSetting('target_type', 'taxonomy_term')
     ->setSetting('handler', 'default:taxonomy_term')
-    ->setSetting('handler_settings', 
+    ->setSetting('handler_settings',
         array(
       'target_bundles' => array(
        'payment_options_full' => 'payment_options_full'
@@ -736,7 +736,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setLabel(t('Private Insurance Accepted'))
     ->setSetting('target_type', 'taxonomy_term')
     ->setSetting('handler', 'default:taxonomy_term')
-    ->setSetting('handler_settings', 
+    ->setSetting('handler_settings',
         array(
       'target_bundles' => array(
        'private_insurance_accepted' => 'private_insurance_accepted'
@@ -763,7 +763,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setDescription(t('Offers Sliding Fee Scale'))
     ->setSettings(array(
       'allowed_values' => array(
-        0 => 'No',  1 => 'Yes',  -7 => 'Data Not Available',  
+        0 => 'No',  1 => 'Yes',  -7 => 'Data Not Available',
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
@@ -786,7 +786,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setDescription(t('Offers same-day or walk-in appointments'))
     ->setSettings(array(
       'allowed_values' => array(
-        0 => 'No',  1 => 'Yes',  -7 => 'Data Not Available',  
+        0 => 'No',  1 => 'Yes',  -7 => 'Data Not Available',
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
@@ -809,7 +809,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setDescription(t('Helps patients in other ways if residential beds are not available'))
     ->setSettings(array(
       'allowed_values' => array(
-        0 => 'No',  1 => 'Yes',  -7 => 'Data Not Available',  
+        0 => 'No',  1 => 'Yes',  -7 => 'Data Not Available',
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
@@ -831,7 +831,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setLabel(t('No beds interim services'))
     ->setSetting('target_type', 'taxonomy_term')
     ->setSetting('handler', 'default:taxonomy_term')
-    ->setSetting('handler_settings', 
+    ->setSetting('handler_settings',
         array(
       'target_bundles' => array(
        'no_beds_interim_services' => 'no_beds_interim_services'
@@ -858,7 +858,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setDescription(t('Examines all of the 6 critical factors during the intake process to develop the patient’s treatment plan'))
     ->setSettings(array(
       'allowed_values' => array(
-        0 => 'No',  1 => 'Yes',  -7 => 'Data Not Available',  
+        0 => 'No',  1 => 'Yes',  -7 => 'Data Not Available',
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
@@ -880,7 +880,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setLabel(t('Intake ASAM measures'))
     ->setSetting('target_type', 'taxonomy_term')
     ->setSetting('handler', 'default:taxonomy_term')
-    ->setSetting('handler_settings', 
+    ->setSetting('handler_settings',
         array(
       'target_bundles' => array(
        'intake_asam_measures' => 'intake_asam_measures'
@@ -907,7 +907,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setDescription(t('Meds for OUD'))
     ->setSettings(array(
       'allowed_values' => array(
-        0 => 'Not Offered',  1 => 'Onsite',  2 => 'Different Location',  -7 => 'Data Not Available',  
+        0 => 'Not Offered',  1 => 'Onsite',  2 => 'Different Location',  -7 => 'Data Not Available',
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
@@ -930,7 +930,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setDescription(t('Methadone'))
     ->setSettings(array(
       'allowed_values' => array(
-        0 => 'Not Offered',  1 => 'Onsite',  2 => 'Different Location',  -7 => 'Data Not Available',  
+        0 => 'Not Offered',  1 => 'Onsite',  2 => 'Different Location',  -7 => 'Data Not Available',
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
@@ -953,7 +953,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setDescription(t('Buprenorphine w naloxone'))
     ->setSettings(array(
       'allowed_values' => array(
-        0 => 'Not Offered',  1 => 'Onsite',  2 => 'Different Location',  
+        0 => 'Not Offered',  1 => 'Onsite',  2 => 'Different Location',
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
@@ -976,7 +976,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setDescription(t('Buprenorphine w/out naloxone'))
     ->setSettings(array(
       'allowed_values' => array(
-        0 => 'Not Offered',  1 => 'Onsite',  2 => 'Different Location',  
+        0 => 'Not Offered',  1 => 'Onsite',  2 => 'Different Location',
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
@@ -999,7 +999,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setDescription(t('Buprenorphine injection'))
     ->setSettings(array(
       'allowed_values' => array(
-        0 => 'Not Offered',  1 => 'Onsite',  2 => 'Different Location',  
+        0 => 'Not Offered',  1 => 'Onsite',  2 => 'Different Location',
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
@@ -1022,7 +1022,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setDescription(t('Buprenorphine implant'))
     ->setSettings(array(
       'allowed_values' => array(
-        0 => 'Not Offered',  1 => 'Onsite',  2 => 'Different Location',  
+        0 => 'Not Offered',  1 => 'Onsite',  2 => 'Different Location',
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
@@ -1045,7 +1045,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setDescription(t('Buprenorphine any form'))
     ->setSettings(array(
       'allowed_values' => array(
-        0 => 'Not Offered',  1 => 'Onsite',  2 => 'Different Location',  -7 => 'Data Not Available',  
+        0 => 'Not Offered',  1 => 'Onsite',  2 => 'Different Location',  -7 => 'Data Not Available',
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
@@ -1068,7 +1068,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setDescription(t('Oral Naltrexone'))
     ->setSettings(array(
       'allowed_values' => array(
-        0 => 'Not Offered',  1 => 'Onsite',  2 => 'Different Location',  
+        0 => 'Not Offered',  1 => 'Onsite',  2 => 'Different Location',
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
@@ -1091,7 +1091,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setDescription(t('Injectable Naltrexone'))
     ->setSettings(array(
       'allowed_values' => array(
-        0 => 'Not Offered',  1 => 'Onsite',  2 => 'Different Location',  
+        0 => 'Not Offered',  1 => 'Onsite',  2 => 'Different Location',
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
@@ -1114,7 +1114,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setDescription(t('Naltrexone any form'))
     ->setSettings(array(
       'allowed_values' => array(
-        0 => 'Not Offered',  1 => 'Onsite',  2 => 'Different Location',  -7 => 'Data Not Available',  
+        0 => 'Not Offered',  1 => 'Onsite',  2 => 'Different Location',  -7 => 'Data Not Available',
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
@@ -1137,7 +1137,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setDescription(t('Naloxone available onsite'))
     ->setSettings(array(
       'allowed_values' => array(
-        0 => 'No',  1 => 'Yes',  -7 => 'Data Not Available',  
+        0 => 'No',  1 => 'Yes',  -7 => 'Data Not Available',
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
@@ -1159,7 +1159,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setLabel(t('Naloxone training offered'))
     ->setSetting('target_type', 'taxonomy_term')
     ->setSetting('handler', 'default:taxonomy_term')
-    ->setSetting('handler_settings', 
+    ->setSetting('handler_settings',
         array(
       'target_bundles' => array(
        'naloxone_training_offered' => 'naloxone_training_offered'
@@ -1186,7 +1186,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setDescription(t('Meds for AUD'))
     ->setSettings(array(
       'allowed_values' => array(
-        0 => 'Not Offered',  1 => 'Onsite',  2 => 'Different Location',  -7 => 'Data Not Available',  
+        0 => 'Not Offered',  1 => 'Onsite',  2 => 'Different Location',  -7 => 'Data Not Available',
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
@@ -1209,7 +1209,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setDescription(t('Acamprosate'))
     ->setSettings(array(
       'allowed_values' => array(
-        0 => 'Not Offered',  1 => 'Onsite',  2 => 'Different Location',  -7 => 'Data Not Available',  
+        0 => 'Not Offered',  1 => 'Onsite',  2 => 'Different Location',  -7 => 'Data Not Available',
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
@@ -1232,7 +1232,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setDescription(t('Oral Naltrexone'))
     ->setSettings(array(
       'allowed_values' => array(
-        0 => 'Not Offered',  1 => 'Onsite',  2 => 'Different Location',  -7 => 'Data Not Available',  
+        0 => 'Not Offered',  1 => 'Onsite',  2 => 'Different Location',  -7 => 'Data Not Available',
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
@@ -1255,7 +1255,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setDescription(t('Injectable Naltrexone'))
     ->setSettings(array(
       'allowed_values' => array(
-        0 => 'Not Offered',  1 => 'Onsite',  2 => 'Different Location',  -7 => 'Data Not Available',  
+        0 => 'Not Offered',  1 => 'Onsite',  2 => 'Different Location',  -7 => 'Data Not Available',
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
@@ -1278,7 +1278,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setDescription(t('Disulfiram'))
     ->setSettings(array(
       'allowed_values' => array(
-        0 => 'Not Offered',  1 => 'Onsite',  2 => 'Different Location',  -7 => 'Data Not Available',  
+        0 => 'Not Offered',  1 => 'Onsite',  2 => 'Different Location',  -7 => 'Data Not Available',
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
@@ -1301,7 +1301,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setDescription(t('Offers behavioral therapy that has been shown to help people with addiction'))
     ->setSettings(array(
       'allowed_values' => array(
-        0 => 'No',  1 => 'Yes',  -7 => 'Data Not Available',  
+        0 => 'No',  1 => 'Yes',  -7 => 'Data Not Available',
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
@@ -1323,7 +1323,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setLabel(t('Behavioral therapies_fac'))
     ->setSetting('target_type', 'taxonomy_term')
     ->setSetting('handler', 'default:taxonomy_term')
-    ->setSetting('handler_settings', 
+    ->setSetting('handler_settings',
         array(
       'target_bundles' => array(
        'behavioral_therapies_fac' => 'behavioral_therapies_fac'
@@ -1349,7 +1349,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setLabel(t('Behavioral therapies_IP'))
     ->setSetting('target_type', 'taxonomy_term')
     ->setSetting('handler', 'default:taxonomy_term')
-    ->setSetting('handler_settings', 
+    ->setSetting('handler_settings',
         array(
       'target_bundles' => array(
        'behavioral_therapies_ip' => 'behavioral_therapies_ip'
@@ -1375,7 +1375,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setLabel(t('Behavioral therapies_RES'))
     ->setSetting('target_type', 'taxonomy_term')
     ->setSetting('handler', 'default:taxonomy_term')
-    ->setSetting('handler_settings', 
+    ->setSetting('handler_settings',
         array(
       'target_bundles' => array(
        'behavioral_therapies_res' => 'behavioral_therapies_res'
@@ -1401,7 +1401,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setLabel(t('Behavioral therapies_OP'))
     ->setSetting('target_type', 'taxonomy_term')
     ->setSetting('handler', 'default:taxonomy_term')
-    ->setSetting('handler_settings', 
+    ->setSetting('handler_settings',
         array(
       'target_bundles' => array(
        'behavioral_therapies_op' => 'behavioral_therapies_op'
@@ -1427,7 +1427,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setLabel(t('Track ASAM measures_fac'))
     ->setSetting('target_type', 'taxonomy_term')
     ->setSetting('handler', 'default:taxonomy_term')
-    ->setSetting('handler_settings', 
+    ->setSetting('handler_settings',
         array(
       'target_bundles' => array(
        'track_asam_measures_fac' => 'track_asam_measures_fac'
@@ -1453,7 +1453,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setLabel(t('Track ASAM measures_IP'))
     ->setSetting('target_type', 'taxonomy_term')
     ->setSetting('handler', 'default:taxonomy_term')
-    ->setSetting('handler_settings', 
+    ->setSetting('handler_settings',
         array(
       'target_bundles' => array(
        'track_asam_measures_ip' => 'track_asam_measures_ip'
@@ -1479,7 +1479,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setLabel(t('Track ASAM measures_RES'))
     ->setSetting('target_type', 'taxonomy_term')
     ->setSetting('handler', 'default:taxonomy_term')
-    ->setSetting('handler_settings', 
+    ->setSetting('handler_settings',
         array(
       'target_bundles' => array(
        'track_asam_measures_res' => 'track_asam_measures_res'
@@ -1505,7 +1505,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setLabel(t('Track ASAM measures_OP'))
     ->setSetting('target_type', 'taxonomy_term')
     ->setSetting('handler', 'default:taxonomy_term')
-    ->setSetting('handler_settings', 
+    ->setSetting('handler_settings',
         array(
       'target_bundles' => array(
        'track_asam_measures_op' => 'track_asam_measures_op'
@@ -1531,7 +1531,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setLabel(t('MH staffing_fac'))
     ->setSetting('target_type', 'taxonomy_term')
     ->setSetting('handler', 'default:taxonomy_term')
-    ->setSetting('handler_settings', 
+    ->setSetting('handler_settings',
         array(
       'target_bundles' => array(
        'mh_staffing_fac' => 'mh_staffing_fac'
@@ -1557,7 +1557,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setLabel(t('MH staffing_IP'))
     ->setSetting('target_type', 'taxonomy_term')
     ->setSetting('handler', 'default:taxonomy_term')
-    ->setSetting('handler_settings', 
+    ->setSetting('handler_settings',
         array(
       'target_bundles' => array(
        'mh_staffing_ip' => 'mh_staffing_ip'
@@ -1583,7 +1583,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setLabel(t('MH staffing_RES'))
     ->setSetting('target_type', 'taxonomy_term')
     ->setSetting('handler', 'default:taxonomy_term')
-    ->setSetting('handler_settings', 
+    ->setSetting('handler_settings',
         array(
       'target_bundles' => array(
        'mh_staffing_res' => 'mh_staffing_res'
@@ -1609,7 +1609,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setLabel(t('MH staffing_OP'))
     ->setSetting('target_type', 'taxonomy_term')
     ->setSetting('handler', 'default:taxonomy_term')
-    ->setSetting('handler_settings', 
+    ->setSetting('handler_settings',
         array(
       'target_bundles' => array(
        'mh_staffing_op' => 'mh_staffing_op'
@@ -1659,7 +1659,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setDescription(t('Offers individual counseling_fac'))
     ->setSettings(array(
       'allowed_values' => array(
-        0 => 'No',  1 => 'Yes',  -7 => 'Data Not Available',  
+        0 => 'No',  1 => 'Yes',  -7 => 'Data Not Available',
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
@@ -1682,7 +1682,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setDescription(t('Offers individual counseling_IP'))
     ->setSettings(array(
       'allowed_values' => array(
-        0 => 'No',  1 => 'Yes',  -7 => 'Data Not Available',  
+        0 => 'No',  1 => 'Yes',  -7 => 'Data Not Available',
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
@@ -1705,7 +1705,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setDescription(t('Offers individual counseling_RES'))
     ->setSettings(array(
       'allowed_values' => array(
-        0 => 'No',  1 => 'Yes',  -7 => 'Data Not Available',  
+        0 => 'No',  1 => 'Yes',  -7 => 'Data Not Available',
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
@@ -1728,7 +1728,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setDescription(t('Offers individual counseling_OP'))
     ->setSettings(array(
       'allowed_values' => array(
-        0 => 'No',  1 => 'Yes',  -7 => 'Data Not Available',  
+        0 => 'No',  1 => 'Yes',  -7 => 'Data Not Available',
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
@@ -1774,7 +1774,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setDescription(t('Tracks patient progress over time on all 6 critical factors_fac'))
     ->setSettings(array(
       'allowed_values' => array(
-        0 => 'No',  1 => 'Yes',  -7 => 'Data Not Available',  
+        0 => 'No',  1 => 'Yes',  -7 => 'Data Not Available',
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
@@ -1797,7 +1797,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setDescription(t('Uses lab tests to track patient progress_fac'))
     ->setSettings(array(
       'allowed_values' => array(
-        0 => 'No',  1 => 'Yes',  -7 => 'Data Not Available',  
+        0 => 'No',  1 => 'Yes',  -7 => 'Data Not Available',
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
@@ -1820,7 +1820,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setDescription(t('Tracks patient progress over time on all 6 critical factors_IP'))
     ->setSettings(array(
       'allowed_values' => array(
-        0 => 'No',  1 => 'Yes',  -7 => 'Data Not Available',  
+        0 => 'No',  1 => 'Yes',  -7 => 'Data Not Available',
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
@@ -1843,7 +1843,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setDescription(t('Uses lab tests to track patient progress_IP'))
     ->setSettings(array(
       'allowed_values' => array(
-        0 => 'No',  1 => 'Yes',  -7 => 'Data Not Available',  
+        0 => 'No',  1 => 'Yes',  -7 => 'Data Not Available',
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
@@ -1866,7 +1866,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setDescription(t('Tracks patient progress over time on all 6 critical factors_RES'))
     ->setSettings(array(
       'allowed_values' => array(
-        0 => 'No',  1 => 'Yes',  -7 => 'Data Not Available',  
+        0 => 'No',  1 => 'Yes',  -7 => 'Data Not Available',
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
@@ -1889,7 +1889,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setDescription(t('Uses lab tests to track patient progress_RES'))
     ->setSettings(array(
       'allowed_values' => array(
-        0 => 'No',  1 => 'Yes',  -7 => 'Data Not Available',  
+        0 => 'No',  1 => 'Yes',  -7 => 'Data Not Available',
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
@@ -1912,7 +1912,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setDescription(t('Tracks patient progress over time on all 6 critical factors_OP'))
     ->setSettings(array(
       'allowed_values' => array(
-        0 => 'No',  1 => 'Yes',  -7 => 'Data Not Available',  
+        0 => 'No',  1 => 'Yes',  -7 => 'Data Not Available',
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
@@ -1935,7 +1935,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setDescription(t('Uses lab tests to track patient progress_OP'))
     ->setSettings(array(
       'allowed_values' => array(
-        0 => 'No',  1 => 'Yes',  -7 => 'Data Not Available',  
+        0 => 'No',  1 => 'Yes',  -7 => 'Data Not Available',
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
@@ -1958,7 +1958,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setDescription(t('Uses an Electronic Health Record (EHR)'))
     ->setSettings(array(
       'allowed_values' => array(
-        0 => 'No',  1 => 'Yes',  -7 => 'Data Not Available',  
+        0 => 'No',  1 => 'Yes',  -7 => 'Data Not Available',
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
@@ -2004,7 +2004,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setDescription(t('Offers MH care_fac'))
     ->setSettings(array(
       'allowed_values' => array(
-        1 => 'Onsite',  2 => 'Different Location',  3 => 'Will Connect Patient with Care',  4 => 'Not Offered',  -7 => 'Data Not Available',  
+        1 => 'Onsite',  2 => 'Different Location',  3 => 'Will Connect Patient with Care',  4 => 'Not Offered',  -7 => 'Data Not Available',
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
@@ -2027,7 +2027,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setDescription(t('Meds offered for MH_fac'))
     ->setSettings(array(
       'allowed_values' => array(
-        0 => 'No',  1 => 'Yes',  -7 => 'Data Not Available',  
+        0 => 'No',  1 => 'Yes',  -7 => 'Data Not Available',
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
@@ -2050,7 +2050,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setDescription(t('Offers MH care_IP'))
     ->setSettings(array(
       'allowed_values' => array(
-        1 => 'Onsite',  2 => 'Different Location',  3 => 'Will Connect Patient with Care',  4 => 'Not Offered',  -7 => 'Data Not Available',  
+        1 => 'Onsite',  2 => 'Different Location',  3 => 'Will Connect Patient with Care',  4 => 'Not Offered',  -7 => 'Data Not Available',
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
@@ -2073,7 +2073,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setDescription(t('Meds offered for MH_IP'))
     ->setSettings(array(
       'allowed_values' => array(
-        0 => 'No',  1 => 'Yes',  -7 => 'Data Not Available',  
+        0 => 'No',  1 => 'Yes',  -7 => 'Data Not Available',
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
@@ -2096,7 +2096,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setDescription(t('Offers MH care_RES'))
     ->setSettings(array(
       'allowed_values' => array(
-        1 => 'Onsite',  2 => 'Different Location',  3 => 'Will Connect Patient with Care',  4 => 'Not Offered',  -7 => 'Data Not Available',  
+        1 => 'Onsite',  2 => 'Different Location',  3 => 'Will Connect Patient with Care',  4 => 'Not Offered',  -7 => 'Data Not Available',
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
@@ -2119,7 +2119,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setDescription(t('Meds offered for MH_RES'))
     ->setSettings(array(
       'allowed_values' => array(
-        0 => 'No',  1 => 'Yes',  -7 => 'Data Not Available',  
+        0 => 'No',  1 => 'Yes',  -7 => 'Data Not Available',
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
@@ -2142,7 +2142,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setDescription(t('Offers MH care_OP'))
     ->setSettings(array(
       'allowed_values' => array(
-        1 => 'Onsite',  2 => 'Different Location',  3 => 'Will Connect Patient with Care',  4 => 'Not Offered',  -7 => 'Data Not Available',  
+        1 => 'Onsite',  2 => 'Different Location',  3 => 'Will Connect Patient with Care',  4 => 'Not Offered',  -7 => 'Data Not Available',
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
@@ -2165,7 +2165,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setDescription(t('Meds offered for MH_OP'))
     ->setSettings(array(
       'allowed_values' => array(
-        0 => 'No',  1 => 'Yes',  -7 => 'Data Not Available',  
+        0 => 'No',  1 => 'Yes',  -7 => 'Data Not Available',
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
@@ -2211,7 +2211,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setDescription(t('Offers PH care_fac'))
     ->setSettings(array(
       'allowed_values' => array(
-        1 => 'Onsite',  2 => 'Different Location',  3 => 'Will Connect Patient with Care',  4 => 'Not Offered',  -7 => 'Data Not Available',  
+        1 => 'Onsite',  2 => 'Different Location',  3 => 'Will Connect Patient with Care',  4 => 'Not Offered',  -7 => 'Data Not Available',
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
@@ -2234,7 +2234,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setDescription(t('Offers PH care_IP'))
     ->setSettings(array(
       'allowed_values' => array(
-        1 => 'Onsite',  2 => 'Different Location',  3 => 'Will Connect Patient with Care',  4 => 'Not Offered',  -7 => 'Data Not Available',  
+        1 => 'Onsite',  2 => 'Different Location',  3 => 'Will Connect Patient with Care',  4 => 'Not Offered',  -7 => 'Data Not Available',
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
@@ -2257,7 +2257,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setDescription(t('Offers PH care_RES'))
     ->setSettings(array(
       'allowed_values' => array(
-        1 => 'Onsite',  2 => 'Different Location',  3 => 'Will Connect Patient with Care',  4 => 'Not Offered',  -7 => 'Data Not Available',  
+        1 => 'Onsite',  2 => 'Different Location',  3 => 'Will Connect Patient with Care',  4 => 'Not Offered',  -7 => 'Data Not Available',
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
@@ -2280,7 +2280,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setDescription(t('Offers PH care_OP'))
     ->setSettings(array(
       'allowed_values' => array(
-        1 => 'Onsite',  2 => 'Different Location',  3 => 'Will Connect Patient with Care',  4 => 'Not Offered',  -7 => 'Data Not Available',  
+        1 => 'Onsite',  2 => 'Different Location',  3 => 'Will Connect Patient with Care',  4 => 'Not Offered',  -7 => 'Data Not Available',
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
@@ -2303,7 +2303,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setDescription(t('Offers recovery support services'))
     ->setSettings(array(
       'allowed_values' => array(
-        0 => 'No',  1 => 'Yes',  -7 => 'Data Not Available',  
+        0 => 'No',  1 => 'Yes',  -7 => 'Data Not Available',
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
@@ -2325,7 +2325,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setLabel(t('PH staffing_fac'))
     ->setSetting('target_type', 'taxonomy_term')
     ->setSetting('handler', 'default:taxonomy_term')
-    ->setSetting('handler_settings', 
+    ->setSetting('handler_settings',
         array(
       'target_bundles' => array(
        'ph_staffing_fac' => 'ph_staffing_fac'
@@ -2351,7 +2351,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setLabel(t('Offers testing_fac'))
     ->setSetting('target_type', 'taxonomy_term')
     ->setSetting('handler', 'default:taxonomy_term')
-    ->setSetting('handler_settings', 
+    ->setSetting('handler_settings',
         array(
       'target_bundles' => array(
        'offers_testing_fac' => 'offers_testing_fac'
@@ -2377,7 +2377,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setLabel(t('PH staffing_IP'))
     ->setSetting('target_type', 'taxonomy_term')
     ->setSetting('handler', 'default:taxonomy_term')
-    ->setSetting('handler_settings', 
+    ->setSetting('handler_settings',
         array(
       'target_bundles' => array(
        'ph_staffing_ip' => 'ph_staffing_ip'
@@ -2403,7 +2403,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setLabel(t('Offers testing_IP'))
     ->setSetting('target_type', 'taxonomy_term')
     ->setSetting('handler', 'default:taxonomy_term')
-    ->setSetting('handler_settings', 
+    ->setSetting('handler_settings',
         array(
       'target_bundles' => array(
        'offers_testing_ip' => 'offers_testing_ip'
@@ -2429,7 +2429,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setLabel(t('PH staffing_RES'))
     ->setSetting('target_type', 'taxonomy_term')
     ->setSetting('handler', 'default:taxonomy_term')
-    ->setSetting('handler_settings', 
+    ->setSetting('handler_settings',
         array(
       'target_bundles' => array(
        'ph_staffing_res' => 'ph_staffing_res'
@@ -2455,7 +2455,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setLabel(t('Offers testing_RES'))
     ->setSetting('target_type', 'taxonomy_term')
     ->setSetting('handler', 'default:taxonomy_term')
-    ->setSetting('handler_settings', 
+    ->setSetting('handler_settings',
         array(
       'target_bundles' => array(
        'offers_testing_res' => 'offers_testing_res'
@@ -2481,7 +2481,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setLabel(t('PH staffing_OP'))
     ->setSetting('target_type', 'taxonomy_term')
     ->setSetting('handler', 'default:taxonomy_term')
-    ->setSetting('handler_settings', 
+    ->setSetting('handler_settings',
         array(
       'target_bundles' => array(
        'ph_staffing_op' => 'ph_staffing_op'
@@ -2507,7 +2507,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setLabel(t('Offers testing_OP'))
     ->setSetting('target_type', 'taxonomy_term')
     ->setSetting('handler', 'default:taxonomy_term')
-    ->setSetting('handler_settings', 
+    ->setSetting('handler_settings',
         array(
       'target_bundles' => array(
        'offers_testing_op' => 'offers_testing_op'
@@ -2533,7 +2533,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setLabel(t('Support services'))
     ->setSetting('target_type', 'taxonomy_term')
     ->setSetting('handler', 'default:taxonomy_term')
-    ->setSetting('handler_settings', 
+    ->setSetting('handler_settings',
         array(
       'target_bundles' => array(
        'support_services' => 'support_services'
@@ -2559,7 +2559,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setLabel(t('Payment Options'))
     ->setSetting('target_type', 'taxonomy_term')
     ->setSetting('handler', 'default:taxonomy_term')
-    ->setSetting('handler_settings', 
+    ->setSetting('handler_settings',
         array(
       'target_bundles' => array(
        'payment_options' => 'payment_options'
@@ -2585,7 +2585,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setLabel(t('Facility Features'))
     ->setSetting('target_type', 'taxonomy_term')
     ->setSetting('handler', 'default:taxonomy_term')
-    ->setSetting('handler_settings', 
+    ->setSetting('handler_settings',
         array(
       'target_bundles' => array(
        'facility_features' => 'facility_features'
@@ -2611,7 +2611,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setLabel(t('Coordinated Care for Mental and Physical Health'))
     ->setSetting('target_type', 'taxonomy_term')
     ->setSetting('handler', 'default:taxonomy_term')
-    ->setSetting('handler_settings', 
+    ->setSetting('handler_settings',
         array(
       'target_bundles' => array(
        'coordinated_care_for_mental_and' => 'coordinated_care_for_mental_and'
@@ -2637,7 +2637,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setLabel(t('Medications for Opioid Use Disorder'))
     ->setSetting('target_type', 'taxonomy_term')
     ->setSetting('handler', 'default:taxonomy_term')
-    ->setSetting('handler_settings', 
+    ->setSetting('handler_settings',
         array(
       'target_bundles' => array(
        'medications_for_opioid_use_disor' => 'medications_for_opioid_use_disor'
@@ -2663,7 +2663,7 @@ class facilityEntity extends EditorialContentEntityBase implements facilityEntit
     ->setLabel(t('Medications for Alcohol Use Disorder'))
     ->setSetting('target_type', 'taxonomy_term')
     ->setSetting('handler', 'default:taxonomy_term')
-    ->setSetting('handler_settings', 
+    ->setSetting('handler_settings',
         array(
       'target_bundles' => array(
        'medications_for_alcohol_use_diso' => 'medications_for_alcohol_use_diso'
