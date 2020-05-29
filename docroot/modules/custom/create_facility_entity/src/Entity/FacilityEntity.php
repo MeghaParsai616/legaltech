@@ -23,7 +23,7 @@ use Drupal\user\UserInterface;
  *   handlers = {
  *     "storage" = "Drupal\create_facility_entity\FacilityEntityStorage",
  *     "view_builder" = "Drupal\Core\Entity\EntityViewBuilder",
- *     "list_builder" = "Drupal\create_facility_entity\facilityEntityListBuilder",
+ *     "list_builder" = "Drupal\create_facility_entity\FacilityEntityListBuilder",
  *     "views_data" = "Drupal\create_facility_entity\Entity\facilityEntityViewsData",
  *
  *     "form" = {
