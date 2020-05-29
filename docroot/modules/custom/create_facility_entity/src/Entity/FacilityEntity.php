@@ -33,9 +33,9 @@ use Drupal\user\UserInterface;
  *       "delete" = "Drupal\create_facility_entity\Form\FacilityEntityDeleteForm",
  *     },
  *     "route_provider" = {
- *       "html" = "Drupal\create_facility_entity\facilityEntityHtmlRouteProvider",
+ *       "html" = "Drupal\create_facility_entity\FacilityEntityHtmlRouteProvider",
  *     },
- *     "access" = "Drupal\create_facility_entity\facilityEntityAccessControlHandler",
+ *     "access" = "Drupal\create_facility_entity\FacilityEntityAccessControlHandler",
  *   },
  *   base_table = "facility_entity",
  *   revision_table = "facility_entity_revision",
