@@ -21,7 +21,7 @@ use Drupal\user\UserInterface;
  *   id = "facility_entity",
  *   label = @Translation("Facility entity"),
  *   handlers = {
- *     "storage" = "Drupal\create_facility_entity\facilityEntityStorage",
+ *     "storage" = "Drupal\create_facility_entity\FacilityEntityStorage",
  *     "view_builder" = "Drupal\Core\Entity\EntityViewBuilder",
  *     "list_builder" = "Drupal\create_facility_entity\facilityEntityListBuilder",
  *     "views_data" = "Drupal\create_facility_entity\Entity\facilityEntityViewsData",
