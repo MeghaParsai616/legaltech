@@ -65,7 +65,7 @@ use Drupal\user\UserInterface;
  *   field_ui_base_route = "facility_entity.settings"
  * )
  */
-class facilityEntity extends EditorialContentEntityBase implements FacilityEntityInterface {
+class FacilityEntity extends EditorialContentEntityBase implements FacilityEntityInterface {
 
   use EntityChangedTrait;
   use EntityPublishedTrait;
