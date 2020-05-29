@@ -24,13 +24,13 @@ use Drupal\user\UserInterface;
  *     "storage" = "Drupal\create_facility_entity\FacilityEntityStorage",
  *     "view_builder" = "Drupal\Core\Entity\EntityViewBuilder",
  *     "list_builder" = "Drupal\create_facility_entity\FacilityEntityListBuilder",
- *     "views_data" = "Drupal\create_facility_entity\Entity\facilityEntityViewsData",
+ *     "views_data" = "Drupal\create_facility_entity\Entity\FacilityEntityViewsData",
  *
  *     "form" = {
- *       "default" = "Drupal\create_facility_entity\Form\facilityEntityForm",
- *       "add" = "Drupal\create_facility_entity\Form\facilityEntityForm",
- *       "edit" = "Drupal\create_facility_entity\Form\facilityEntityForm",
- *       "delete" = "Drupal\create_facility_entity\Form\facilityEntityDeleteForm",
+ *       "default" = "Drupal\create_facility_entity\Form\FacilityEntityForm",
+ *       "add" = "Drupal\create_facility_entity\Form\FacilityEntityForm",
+ *       "edit" = "Drupal\create_facility_entity\Form\FacilityEntityForm",
+ *       "delete" = "Drupal\create_facility_entity\Form\FacilityEntityDeleteForm",
  *     },
  *     "route_provider" = {
  *       "html" = "Drupal\create_facility_entity\facilityEntityHtmlRouteProvider",
