@@ -1,0 +1,36 @@
+global-styling:
+  version: 1.x
+  css:
+    theme:
+      css/all-global.css: {}
+      fonts/fontawesome.min.css: {}
+      //use.typekit.net/unm2lor.css: {}
+      css/components/tabs.css: {}
+  js:
+    js/global.js: {}
+  dependencies:
+    - core/jquery
+    - core/jquery.cookie
+    - core/drupal
+bootstrap:
+  js:
+    /libraries/bootstrap/js/bootstrap.bundle.min.js: {}
+  css:
+    component:
+      /libraries/bootstrap/css/bootstrap.min.css: {}
+  dependencies:
+    - core/jquery
+home-only:
+  css:
+    theme:
+      css/components/home-only.css: {}
+facility-only:
+  css:
+    theme:
+      css/components/bar-rating.css: {}
+      css/components/quality-table.css: {}
+      css/components/patient-experience.css: {}
+      css/components/reviews.css: {}
+      css/components/facility-only.css: {}
+  js:
+    js/components/facility-only.js: {}

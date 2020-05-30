@@ -1,0 +1,265 @@
+<?php
+
+use Drupal\Core\Render\Element;
+
+/**
+ *
+ * Provides a theme definition for custom content entity
+ * {@inheritdoc}
+ */
+function create_facility_entity_theme($existing, $type, $theme, $path) {
+  $theme = [
+     'facility_entity' => [
+      'path' => $path . '/templates',
+      'template'  => 'facility_entity',
+      'render element' => 'elements',
+    ],
+  ];
+  return $theme;
+}
+
+/**
+ * Prepares variables for templates.
+ * implements hook_preprocess_HOOK()
+ */
+function template_preprocess_facility_entity(&$variables) {
+  // Helpful $content variable for templates.
+  $variables['content'] = [];
+  foreach (Element::children($variables['elements']) as $key) {
+    $variables['content'][$key] = $variables['elements'][$key];
+  }
+  $entity = $variables['elements']['#facility_entity'];
+  //provide the label
+  $variables['label'] = $entity->label();
+  //provide the alias
+  $variables['url'] = $entity->toUrl()->toString();
+
+  //check if it's attested
+  if($variables['content']['attested'][0]['#markup'] == 'On'){
+    $variables['attested'] = 'true';
+  }else if($variables['content']['attested'][0]['#markup'] == 'Off'){
+    $variables['attested'] = 'false';
+  }
+
+  /* Determine if tabs are needed */
+  //set up some variables
+  $tabs = array();
+  
+  //binaries:
+  $btq = $variables['content']['behavioral_therapy_at_loc'][0]['#markup'];
+  $tq = $variables['content']['tracking_questions_at_loc'][0]['#markup'];
+  $mhq = $variables['content']['mental_health_questions_at_loc'][0]['#markup'];
+  $phq = $variables['content']['ph_questions_at_loc'][0]['#markup'];
+  
+  //accreditation special handling (no binary):
+  $accop = array_key_exists(0,$variables['content']['accreditation_op']);
+  $accip = array_key_exists(0,$variables['content']['accreditation_ip']);
+  $accres = array_key_exists(0,$variables['content']['accreditation_res']);
+  if($accop || $accip || $accres){
+    $accloc = 'On';
+  }else{
+    $accloc = 'Off';
+  }
+  
+  if($variables['attested'] == 'true'){
+    //check booleans
+    if($btq == 'On' || $tq == 'On' || $mhq == 'On' || $phq == 'On' || $accloc == 'On'){
+      //tabs needed
+      $tempts = array();
+      //they've chosen different loc answers; set up the tabs
+      $locs = $variables['content']['treatment_setting'];
+      //get their locs
+      for ($i = 0; $i < count($locs); $i++) {
+        if(isset($locs[$i])){
+          array_push($tempts, $locs[$i]['#title']);
+        }
+      }
+      $variables['tempts'] = $tempts;
+      //make the tabs array
+      $outpatientExists = 0;
+      foreach($tempts as $setting){
+        if(stripos($setting, 'residential') !== false){
+          //it has residential: #1
+          //array_push($tabs, '1');
+          $tabs['res'] = '1';
+        }elseif(stripos($setting, 'inpatient') !== false){
+          //it has inpatient: #2
+          //array_push($tabs, '2');
+          $tabs['ip'] = '2';
+        }elseif(stripos($setting, 'outpatient') !== false){
+          //it has outpatient. Check to see if we've already added it.
+          if($outpatientExists === 0){
+            //marker is still 0; add it: #0
+            //array_push($tabs, '0');
+            $tabs['op'] = '0';
+            //now mark it
+            $outpatientExists = 1;
+          }
+        }//end check for substrings
+      }//end iterate tempts array
+      //put 'em in order
+      asort($tabs);
+      //replace with tab titles
+      $tabs = str_replace('0','Outpatient Program',$tabs);
+      $tabs = str_replace('1','Residential Program',$tabs);
+      $tabs = str_replace('2','Inpatient Program',$tabs);
+      $variables['tabs'] = $tabs;
+
+
+      $variables['formattedASAMTrack_ip'] = buildFormattedTaxonomy('track_asam_measures_ip', $variables);
+      $variables['formattedASAMTrack_op'] = buildFormattedTaxonomy('track_asam_measures_op', $variables);
+      $variables['formattedASAMTrack_res'] = buildFormattedTaxonomy('track_asam_measures_res', $variables);
+    }//end tabs needed
+
+    /* Handle the top-level icons */
+    //set up icons
+    $check = 'fas fa-check-circle';
+    $eks = 'fas fa-times-circle';
+    $dash = 'fas fa-minus-circle';
+    $nota = 'fas fa-question-circle';
+    //make a list of top-level items needing big icons
+    $bigIcons = array();
+    $bigIcons['offers_same_day_appointments'] = '';
+    $bigIcons['helps_if_no_beds'] = '';
+    $bigIcons['examines_six_factors_intake'] = '';
+    $bigIcons['meds_for_oud'] = '';
+    $bigIcons['naloxone_available_onsite'] = '';
+    $bigIcons['naloxone_training_offered'] = '';
+    $bigIcons['meds_for_aud'] = '';
+    $bigIcons['meds_offered_for_mh_fac'] = '';
+    $bigIcons['meds_offered_for_mh_ip'] = '';
+    $bigIcons['meds_offered_for_mh_op'] = '';
+    $bigIcons['meds_offered_for_mh_res'] = '';
+    $bigIcons['offers_behavioral_therapy'] = '';
+    $bigIcons['individual_counseling_fac'] = '';
+    $bigIcons['individual_counseling_ip'] = '';
+    $bigIcons['individual_counseling_op'] = '';
+    $bigIcons['individual_counseling_res'] = '';
+    $bigIcons['tracks_six_factors_fac'] = '';
+    $bigIcons['tracks_six_factors_ip'] = '';
+    $bigIcons['tracks_six_factors_op'] = '';
+    $bigIcons['tracks_six_factors_res'] = '';
+    $bigIcons['lab_tests_track_progress_fac'] = '';
+    $bigIcons['lab_tests_track_progress_ip'] = '';
+    $bigIcons['lab_tests_track_progress_op'] = '';
+    $bigIcons['lab_tests_track_progress_res'] = '';
+    $bigIcons['offers_mh_care_fac'] = '';
+    $bigIcons['offers_mh_care_ip'] = '';
+    $bigIcons['offers_mh_care_op'] = '';
+    $bigIcons['offers_mh_care_res'] = '';
+    $bigIcons['offers_ph_care_fac'] = '';
+    $bigIcons['offers_ph_care_ip'] = '';
+    $bigIcons['offers_ph_care_op'] = '';
+    $bigIcons['offers_ph_care_res'] = '';
+    $bigIcons['recovery_support_services'] = '';
+
+    //go through the list and assign the appropriate icon classes
+    foreach($bigIcons as $key => $value){
+      if($key == 'naloxone_training_offered'){
+        //special handling for this one field
+        if(isset($variables['content'][$key][0])){
+          //there's at least one value
+          $bigIcons[$key] = $check;
+        }else{
+          $bigIcons[$key] = $eks;
+        }//end check if value in field
+      }else{
+        if(isset($variables['content'][$key][0]['#markup'])){
+          $currField = $variables['content'][$key][0]['#markup'];
+          if($currField == 'Yes' || $currField == 'Onsite'){
+            $bigIcons[$key] = $check;
+          }else if($currField == 'No' || $currField == 'Not Offered'){
+            $bigIcons[$key] = $eks;
+          }else if($currField == 'Different Location' || $currField == 'Will Connect Patient with Care'){
+            $bigIcons[$key] = $dash;
+          }else{
+            $bigIcons[$key] = $nota;
+          }
+        }//end if field exists in $variables
+      }//end check for training field
+    }//end foreach bigIcons field
+    $variables['bigIcons'] = $bigIcons;
+
+    /* Handle Positive/Negative Vocabularies */
+    $variables['formattedASAMIntake'] = buildFormattedTaxonomy('intake_asam_measures', $variables);
+    $variables['formattedASAMTrack'] = buildFormattedTaxonomy('track_asam_measures_fac', $variables);
+
+  }//end if attested
+
+
+  //ksm(array_keys($variables['content']['accreditation_fac'][0]));
+
+  //kint($variables['content']['offers_same_day_appointments']);
+  //ksm($variables['content']['attested']);
+
+}//end preprocess facility entity
+
+function buildFormattedTaxonomy($vid, $variables){
+  //get all the terms in the vocabulary
+  $terms =\Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadTree($vid);
+  $allTerms = array();
+  foreach ($terms as $term) {
+   array_push($allTerms, $term->name);
+  }
+  //get the terms for this instance
+  $positiveTerms = array();
+  for ($i = 0; $i < count($allTerms); $i++) {
+    if(isset($variables['content'][$vid][$i]['#plain_text'])){
+      array_push($positiveTerms, $variables['content'][$vid][$i]['#plain_text']);
+    }
+  }
+  //find the difference between the two
+  $negativeTerms = array_diff($allTerms,$positiveTerms);
+  $variables['negativeTerms'] = $negativeTerms;
+  //make a new array with all the info for each term
+  $formattedVocabulary = array();
+  foreach($positiveTerms as $term){
+    $tempArray = array();
+    $tempArray['class'] = '';
+    $tempArray['icon'] = 'fas fa-check';
+    $tempArray['label'] = $term;
+    $tempArray['tooltip'] = addTooltips($term);
+    array_push($formattedVocabulary, $tempArray);
+  }//end each positiveTerms
+  foreach($negativeTerms as $term){
+    $tempArray = array();
+    $tempArray['class'] = 'negative';
+    $tempArray['icon'] = 'fas fa-times';
+    $tempArray['label'] = $term;
+    $tempArray['tooltip'] = addTooltips($term);
+    array_push($formattedVocabulary, $tempArray);
+  }//end each negativeTerms
+  return $formattedVocabulary;
+}//end buildFormattedTaxonomy
+
+function addTooltips($term){
+  if(stripos($term, 'Intoxication') !== false){
+    return 'The examination of an individual’s past and current experience of substance use and withdrawal.';
+  }else if(stripos($term, 'General') !== false){
+    return 'The examination of an individual’s health history and current physical condition.';
+  }else if(stripos($term, 'Mental') !== false){
+    return 'The examination of an individual’s thoughts, emotions, and mental health.';
+  }else if(stripos($term, 'Readiness') !== false){
+    return 'The examination of an individual’s readiness and interest in changing their behaviors.';
+  }else if(stripos($term, 'Potential') !== false){
+    return 'The examination of an individual’s unique relationship with relapse, continued substance use, or substance use problems. Relapse is the return to substance use after an attempt to stop. Relapse is the return to substance use after an attempt to stop. Relapse is a common occurrence in many chronic health disorders, including addiction, that requires frequent adjustments to a person’s care plan in order to be treated effectively.';
+  }else if(stripos($term, 'Recovery') !== false){
+    return 'The examination of an individual’s recovery or living situation, and the surrounding people, places, and things. Recovery is a process of change through which an individual with a substance use disorder improves their health and wellness, lives a self-directed life, and strives to reach their full potential.';
+  }//end check which intake term
+}//end addTooltips
+
+/**
+ * Implements hook_theme_suggestions_HOOK().
+ *
+ */
+function create_facility_entity_theme_suggestions_facility_entity(array $variables) {
+  $suggestions = [];
+ 
+  $facility_entity = $variables['elements']['#facility_entity'];
+  $sanitized_view_mode = strtr($variables['elements']['#view_mode'], '.', '_');
+
+  $suggestions[] = 'facility_entity__' . $facility_entity->bundle() . '__' . $sanitized_view_mode;
+  $suggestions[] = 'facility_entity__' . $facility_entity->id() . '__' . $sanitized_view_mode;
+ 
+  return $suggestions;
+}

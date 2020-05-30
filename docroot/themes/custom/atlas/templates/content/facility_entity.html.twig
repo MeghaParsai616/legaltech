@@ -1,0 +1,1380 @@
+{#
+/**
+ * @file
+ * Theme override to display a node.
+ *
+ * Available variables:
+ * - node: The node entity with limited access to object properties and methods.
+ *   Only method names starting with "get", "has", or "is" and a few common
+ *   methods such as "id", "label", and "bundle" are available. For example:
+ *   - node.getCreatedTime() will return the node creation timestamp.
+ *   - node.hasField('field_example') returns TRUE if the node bundle includes
+ *     field_example. (This does not indicate the presence of a value in this
+ *     field.)
+ *   - node.isPublished() will return whether the node is published or not.
+ *   Calling other methods, such as node.delete(), will result in an exception.
+ *   See \Drupal\node\Entity\Node for a full list of public properties and
+ *   methods for the node object.
+ * - label: The title of the node.
+ * - content: All node items. Use {{ content }} to print them all,
+ *   or print a subset such as {{ content.field_example }}. Use
+ *   {{ content|without('field_example') }} to temporarily suppress the printing
+ *   of a given child element.
+ * - author_picture: The node author user entity, rendered using the "compact"
+ *   view mode.
+ * - metadata: Metadata for this node.
+ * - date: Themed creation date field.
+ * - author_name: Themed author name field.
+ * - url: Direct URL of the current node.
+ * - display_submitted: Whether submission information should be displayed.
+ * - attributes: HTML attributes for the containing element.
+ *   The attributes.class element may contain one or more of the following
+ *   classes:
+ *   - node: The current template type (also known as a "theming hook").
+ *   - node--type-[type]: The current node type. For example, if the node is an
+ *     "Article" it would result in "node--type-article". Note that the machine
+ *     name will often be in a short form of the human readable label.
+ *   - node--view-mode-[view_mode]: The View Mode of the node; for example, a
+ *     teaser would result in: "node--view-mode-teaser", and
+ *     full: "node--view-mode-full".
+ *   The following are controlled through the node publishing options.
+ *   - node--promoted: Appears on nodes promoted to the front page.
+ *   - node--sticky: Appears on nodes ordered above other non-sticky nodes in
+ *     teaser listings.
+ *   - node--unpublished: Appears on unpublished nodes visible only to site
+ *     admins.
+ * - title_attributes: Same as attributes, except applied to the main title
+ *   tag that appears in the template.
+ * - content_attributes: Same as attributes, except applied to the main
+ *   content tag that appears in the template.
+ * - author_attributes: Same as attributes, except applied to the author of
+ *   the node tag that appears in the template.
+ * - title_prefix: Additional output populated by modules, intended to be
+ *   displayed in front of the main title tag that appears in the template.
+ * - title_suffix: Additional output populated by modules, intended to be
+ *   displayed after the main title tag that appears in the template.
+ * - view_mode: View mode; for example, "teaser" or "full".
+ * - teaser: Flag for the teaser state. Will be true if view_mode is 'teaser'.
+ * - page: Flag for the full page state. Will be true if view_mode is 'full'.
+ * - readmore: Flag for more state. Will be true if the teaser content of the
+ *   node cannot hold the main body content.
+ * - logged_in: Flag for authenticated user status. Will be true when the
+ *   current user is a logged-in member.
+ * - is_admin: Flag for admin user status. Will be true when the current user
+ *   is an administrator.
+ *
+ * @see template_preprocess_node()
+ *
+ * @todo Remove the id attribute (or make it a class), because if that gets
+ *   rendered twice on a page this is invalid CSS for example: two lists
+ *   in different view modes.
+ */
+#}
+{{ attach_library('atlas/facility-only') }}
+{# if content.attested[0]['#markup'] == 'On' %}
+    {% set attested = 'true' %}
+{% else %}
+  {% set attested = 'false' %}
+{% endif #}
+{% set dna = '<span class="nodata">Data Not Available</span>' %}
+<article{{ attributes }}>
+  {# content.facility_treatment_setting[0]['#title'] #}
+  {# content.facility_treatment_setting.0 #}
+  {#
+  {% if content.attested[0]['#markup'] == 'On' %}
+    {% include '@atlas/includes/attested.html.twig' %}
+  {% else %}
+    {% include '@atlas/includes/not_attested.html.twig' %}
+  {% endif %}
+  #}
+  <div class="row linearGradTop pt-md-4">
+    <div class="container my-4 text-light">
+      <div class="row mb-3">
+        <div class="col-12 col-md-8 col-lg-8">
+          <div class="row">
+            <div class="col-12 col-md-12 col-lg-8">
+              <h2 class="facilitytitle">{{ label }}</h2>
+              <p class="m-0">
+                <a href="{{ content.facility_webpage[0]['#title'] }}" class="text-light">{{ content.facility_webpage[0]['#title'] }}</a>
+              </p>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-12 col-md-12 col-lg-8">
+              {% if attested == 'true' %}
+                <p>{{ content.facility_mission }}</p>
+              {% else %}
+                <p><i class="fas fa-question-circle"></i> Quality {{ dna|raw }}</p>
+              {% endif %}
+              <div class="row">
+                  <div class="col col-md-12 d-flex justify-content-start mb-3 mb-md-0">
+                    <button class="small btn btn-warning" type="button" id="addToCompare">
+                        <div class="text-center small align-self-center">
+                            <i class="fas fa-plus"></i> Add to Compare
+                        </div>
+                    </button>
+                  </div>
+              </div>
+              <!--end row-->
+            </div>
+            <!--end col-8-->
+
+            <div class="col-lg-4 d-flex">
+              <span>
+                  <p>{{ content.facility_address }}</p>
+                <p class="text-light" style="font-weight:bold;font-size:1.3em;">
+                  {{ content.facility_phone.0 }}
+                </p>
+
+              </span>
+            </div>
+            <!--end col-4 -->
+          </div>
+          <!--end row-->
+        </div>
+        <!--end col-lg-8 -->
+
+        <div class="col-12 col-md-4 col-lg-4" style="position: relative">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3231.674070845683!2d-78.86596278414633!3d35.90599742521843!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89acef93d0a7cbfd%3A0xf1433fdc893ee74e!2sRTI+International!5e0!3m2!1sen!2sus!4v1564165785355!5m2!1sen!2sus" width="100%" height="100%" frameborder="0" style="border:0; position: absolute; right:0; margin-right:15px" allowfullscreen id="map"></iframe>
+        </div>
+        <!--end map div -->
+
+      </div>
+      <!--end  internal row-->
+    </div>
+    <!--end container-->
+  </div>
+  <!--end row linearGrad-->
+
+  {% if attested == 'true' %}
+    {% if tabs is empty %}
+      {% include '@atlas/includes/no_tabs.html.twig' %}
+    {% else %}
+      {% include '@atlas/includes/tabs.html.twig' %}
+    {% endif %}
+  {% else %}
+    <div class="row linearGradBottom">
+      <div class="container">
+        <div class="row mt-4 facility_geninfo">
+          <div class="col-12 col-md-12 col-lg-5 mb-3">
+            <div>
+              <p class="facility_header">Facility Information and Features:</p>
+              <p>{{ dna|raw }}</p>
+            </div>
+          </div>
+          <div class="col-12 col-md-12 col-lg-5 mb-3">
+            <p class="facility_header">Insurance and Payment Options:</p>
+            <p>{{ dna|raw }}</p>
+          </div>
+          <div class="col-12 col-md-12 col-lg-2 mb-3">
+            <p id="facilityhrs" class="facility_header">Facility Hours:</p>
+            <p>{{ dna|raw }}</p>
+          </div>
+        </div>
+        <!--end internal row-->
+      </div>
+      <!--end container-->
+    </div>
+
+    <div class="row bg-white">
+      <div class="container">
+          <div class="row contentblock justify-content-center">
+
+              <div class="col-12 col-md-12">
+                  <div class="row mb-3">
+                      <h2 class="col-12 col-md-6">Signs of High-Quality Care</h2>
+                      <div class="col-12 col-md-6">
+                          <div class="mt-2 text-left text-lg-right font-italic lastupdate">Data last updated {{ content.survey_date }}</div>
+                      </div>
+                  </div>
+                  <!--end row-->
+
+                  <div class="row">
+                      <div class="col-12 col-md-12 px-0 px-md-3" id="qualityCare">
+
+                          <!--begin cards-->
+                          <!--card: fast access-->
+                          <div class="card fast">
+                            <div class="col-12 card-header">
+                              <div class="row">
+                                <h4 class="col-12 col-md-4 pl-4 pl-md-5 pt-3 pb-1">
+                                  Fast Access to Treatment
+                                </h4>
+                                <div class="col-12 col-md-8">
+                                  <div class="card-body pl-4 pl-md-5 pl-md-0">
+                                    <ul>
+                                      <li class="pl-lg-4">
+                                        <div class="row tier1">
+                                          <div class="col-6 col-md-7 col-lg-7 quest">
+                                            <span>Offers same day or walk-in appointments</span>
+                                          </div>
+                                          <div class="col-2 col-md-1 answ">
+                                            <span><i class="fas fa-question-circle"></i></span>
+                                          </div>
+                                          <div class="col-4 pt-3 pb-2 pt-lg-0 pb-lg-0 answ">{{ dna|raw }}</div>
+                                        </div>
+                                      </li>
+                                      <li class="pl-lg-4">
+                                        <div class="row tier1">
+                                          <div class="col-6 col-md-7 col-lg-7 quest">
+                                            <span>Helps patients in other ways if residential beds are not available</span>
+                                          </div>
+                                          <div class="col-2 col-md-1 answ">
+                                            <span><i class="fas fa-question-circle"></i></span>
+                                          </div>
+                                          <div class="col-4 pt-3 pb-2 pt-lg-0 pb-lg-0 answ">{{ dna|raw }}</div>
+                                        </div>
+                                      </li>
+                                    </ul>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <!--end card: fast access-->
+                          <!--begin card: personalized evaluation-->
+                          <div class="card personal">
+                            <div class="col-12 card-header">
+                              <div class="row">
+                                <h4 class="col-12 col-md-4 pl-4 pl-md-5 pt-3 pb-1">
+                                  Personalized Evaluation and Treatment Plan
+                                </h4>
+                                <div class="col-12 col-md-8">
+                                  <div class="card-body pl-4 pl-md-5 pl-md-0">
+                                    <ul>
+                                      <li class="pl-lg-4">
+                                        <div class="row tier1">
+                                          <div class="col-6 col-md-7 col-lg-7 quest">
+                                            <span>Examines all of the 6 critical factors during the intake process to develop the patient's treatment plan</span> <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>Intake is a process that occurs when a person begins treatment and the care team collects information from them to help develop a treatment plan.<br>The American Society of Addiction Medicine (ASAM) has identified 6 factors to assess an individual and develop an addiction treatment plan that meets their needs. A facility must address all 6 factors in order to receive a checkmark. It is critical for facilities to ask not just about substance use, but also mental health, physical health, social supports, and other factors that should make it easier to help with recovery." aria-describedby="tooltip458143"><i class="fa fa-info-circle" aria-hidden="true"></i></a>
+                                          </div>
+                                          <div class="col-2 col-md-1 answ">
+                                            <span><i class="fas fa-question-circle"></i></span>
+                                          </div>
+                                          <div class="col-4 pt-3 pb-2 pt-lg-0 pb-lg-0 answ">
+                                            <span>{{ dna|raw }}</span>
+                                          </div>
+                                        </div>
+                                        <!--end row-->
+                                      </li>
+                                    </ul>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <!--end card: personalized evaluation-->
+                          <!--begin card: access to-->
+                          <div class="card access">
+                            <div class="col-12 card-header">
+                              <div class="row">
+                                <h4 class="col-12 col-md-4 pl-4 pl-md-5 pt-3 pb-1">
+                                  Access to Medications for Opioid or Alcohol Use Disorder
+                                </h4>
+                                <div class="col-12 col-md-8">
+                                  <div class="card-body pl-4 pl-md-5 pl-md-0">
+                                    <ul>
+                                      <li class="pl-lg-4">
+                                        <div class="row tier1">
+                                          <div class="col-6 col-md-7 col-lg-7 quest">
+                                            <span>Offers FDA-approved medication for <strong>opioid use disorder</strong></span> <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>Methadone and buprenorphine are only considered to be offered if they are available for maintenance and detox, or only maintenance. Facilities that only provide these medications for detox are not included."><i class="fa fa-info-circle" aria-hidden="true"></i></a>
+                                          </div>
+                                          <div class="col-2 col-md-1 answ">
+                                            <span><i class="fas fa-question-circle"></i></span>
+                                          </div>
+                                          <div class="col-4 pt-3 pb-2 pt-lg-0 pb-lg-0 answ">
+                                            <span>{{ dna|raw }}</span>
+                                          </div>
+                                        </div>
+                                        <!--end row-->
+                                      </li>
+                                      <li class="pl-lg-4">
+                                        <div class="row tier1">
+                                          <div class="col-6 col-md-7 col-lg-7 quest">
+                                            <span>Provides Naloxone (e.g., Narcan, Evzio) access to patients at risk for overdose</span> <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>A safe, FDA-approved medication proven to reverse an opioid overdose in minutes. It comes in a nasal spray or as an injection. Naloxone is an opioid antagonist. That means it binds to the same receptors as the opioid, displacing the opioid in the process and temporarily undoing its harmful effects. For example, it can help someone start breathing again. Naloxone must be introduced to the body relatively quickly, and its effects wear off in 20 to 90 minutes."><i class="fa fa-info-circle" aria-hidden="true"></i></a>
+                                          </div>
+                                          <div class="col-2 col-md-1 answ">
+                                            <span><i class="fas fa-question-circle"></i></span>
+                                          </div>
+                                          <div class="col-4 pt-3 pb-2 pt-lg-0 pb-lg-0 answ">
+                                            <span>{{ dna|raw }}</span>
+                                          </div>
+                                        </div>
+                                        <!--end row-->
+                                      </li>
+                                      <li class="pl-lg-4">
+                                        <div class="row tier1">
+                                          <div class="col-6 col-md-7 col-lg-7 quest">
+                                            <span>Offers FDA-approved medication for <strong>alcohol use disorder</strong></span> <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>Link to Shatterproof PDF on medications"><i class="fa fa-info-circle" aria-hidden="true"></i></a>
+                                          </div>
+                                          <div class="col-2 col-md-1 answ">
+                                            <span><i class="fas fa-question-circle"></i></span>
+                                          </div>
+                                          <div class="col-4 pt-3 pb-2 pt-lg-0 pb-lg-0 answ">
+                                            <span>{{ dna|raw }}</span>
+                                          </div>
+                                        </div>
+                                        <!--end row-->
+                                      </li>
+                                      <li class="pl-lg-4">
+                                        <div class="row tier1">
+                                          <div class="col-6 col-md-7 col-lg-7 quest">
+                                            <span>Offers medication for mental health</span>
+                                          </div>
+                                          <div class="col-2 col-md-1 answ">
+                                            <span><i class="fas fa-question-circle"></i></span>
+                                          </div>
+                                          <div class="col-4 pt-3 pb-2 pt-lg-0 pb-lg-0 answ">
+                                            <span>{{ dna|raw }}</span>
+                                          </div>
+                                        </div>
+                                        <!--end row-->
+                                      </li>
+                                    </ul>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <!--end card: access to-->
+                          <!--card: effective behavioral-->
+                          <div class="card evidence">
+                            <div class="col-12 card-header">
+                              <div class="row">
+                                <h4 class="col-12 col-md-4 pl-4 pl-md-5 pt-3 pb-1">
+                                  Effective Behavioral Therapies for Addiction
+                                </h4>
+                                <div class="col-12 col-md-8">
+                                  <div class="card-body pl-4 pl-md-5 pl-md-0">
+                                    <ul>
+                                      <li class="pl-lg-4">
+                                        <div class="row tier1">
+                                          <div class="col-6 col-md-7 col-lg-7 quest">
+                                            <span>Offers behavioral therapy that has been shown to help people with addiction</span> <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>Behavioral therapies are therapies that treat mental health disorders and substance use disorders. They also are used to treat other health conditions. These types of therapies are focused on helping an individual identify and change their behaviors to improve how they’re feeling."><i class="fa fa-info-circle" aria-hidden="true"></i></a>
+                                          </div>
+                                          <div class="col-2 col-md-1 answ">
+                                            <span><i class="fas fa-question-circle"></i></span>
+                                          </div>
+                                          <div class="col-4 pt-3 pb-2 pt-lg-0 pb-lg-0 answ">{{ dna|raw }}</div>
+                                        </div>
+                                      </li>
+                                      <li class="pl-lg-4">
+                                        <div class="row tier1">
+                                          <div class="col-6 col-md-7 col-lg-7 quest">
+                                            <span>Offers individual counseling</span>
+                                          </div>
+                                          <div class="col-2 col-md-1 answ">
+                                            <span><i class="fas fa-question-circle"></i></span>
+                                          </div>
+                                          <div class="col-4 pt-3 pb-2 pt-lg-0 pb-lg-0 answ">{{ dna|raw }}</div>
+                                        </div>
+                                      </li>
+                                    </ul>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <!--end card: effective behavioral-->
+                          <!--card: long-term-->
+                          <div class="card monitor">
+                            <div class="col-12 card-header">
+                              <div class="row">
+                                <h4 class="col-12 col-md-4 pl-4 pl-md-5 pt-3 pb-1">
+                                  Long-term Treatment and Follow-up
+                                </h4>
+                                <div class="col-12 col-md-8">
+                                  <div class="card-body pl-4 pl-md-5 pl-md-0">
+                                    <ul>
+                                      <li class="pl-lg-4">
+                                        <div class="row tier1">
+                                          <div class="col-6 col-md-7 col-lg-7 quest">
+                                            <span>Tracks patient progress over time on all 6 critical factors</span> <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>The continued outpatient treatment an individual receives after leaving an addiction treatment program. This may include medication; ongoing therapy and counseling; follow-up meetings with a healthcare professional; peer support; and/or additional education, such as anger management or job skills training. The American Society of Addiction Medicine (ASAM) has identified six factors on which to assess an individual and track their progress."><i class="fa fa-info-circle" aria-hidden="true"></i></a>
+                                          </div>
+                                          <div class="col-2 col-md-1 answ">
+                                            <span><i class="fas fa-question-circle"></i></span>
+                                          </div>
+                                          <div class="col-4 pt-3 pb-2 pt-lg-0 pb-lg-0 answ">{{ dna|raw }}</div>
+                                        </div>
+                                      </li>
+                                      <li class="pl-lg-4">
+                                        <div class="row tier1">
+                                          <div class="col-6 col-md-7 col-lg-7 quest">
+                                            <span>Uses lab tests to track patient progress</span> <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>Lab (or drug) tests are designed to measure whether a substance has been used within a particular window of time. Drug testing should be used to monitor recent substance use in all addiction treatment settings. Evidence suggests that drug testing assists with monitoring adherence and abstinence in treatment and can improve patient outcomes. Drug tests should not be used to remove or eject people from treatment programs."><i class="fa fa-info-circle" aria-hidden="true"></i></a>
+                                          </div>
+                                          <div class="col-2 col-md-1 answ">
+                                            <span><i class="fas fa-question-circle"></i></span>
+                                          </div>
+                                          <div class="col-4 pt-3 pb-2 pt-lg-0 pb-lg-0 answ">{{ dna|raw }}</div>
+                                        </div>
+                                      </li>
+                                    </ul>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <!--end card: long-term-->
+                          <!--card: coordinated care-->
+                          <div class="card carecoord">
+                            <div class="col-12 card-header">
+                              <div class="row">
+                                <h4 class="col-12 col-md-4 pl-4 pl-md-5 pt-3 pb-1">
+                                  Coordinated Care for Mental and Physical Health
+                                </h4>
+                                <div class="col-12 col-md-8">
+                                  <div class="card-body pl-4 pl-md-5 pl-md-0">
+                                    <ul>
+                                      <li class="pl-lg-4">
+                                        <div class="row tier1">
+                                          <div class="col-6 col-md-7 col-lg-7 quest">
+                                            <span>Offers <strong>mental health</strong> care</span> <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>Health services that cover diagnosis and treatment of mental health conditions (also called illness or mental disorders) to improve emotional, psychological, and social well-being."><i class="fa fa-info-circle" aria-hidden="true"></i></a>
+                                          </div>
+                                          <div class="col-2 col-md-1 answ">
+                                            <span><i class="fas fa-question-circle"></i></span>
+                                          </div>
+                                          <div class="col-4 pt-3 pb-2 pt-lg-0 pb-lg-0 answ">{{ dna|raw }}</div>
+                                        </div>
+                                      </li>
+                                      <li class="pl-lg-4">
+                                        <div class="row tier1">
+                                          <div class="col-6 col-md-7 col-lg-7 quest">
+                                            <span>Offers <strong>primary health</strong> care</span> <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>Health services that help people prevent and treat common illnesses and promote general well-being. "><i class="fa fa-info-circle" aria-hidden="true"></i></a>
+                                          </div>
+                                          <div class="col-2 col-md-1 answ">
+                                            <span><i class="fas fa-question-circle"></i></span>
+                                          </div>
+                                          <div class="col-4 pt-3 pb-2 pt-lg-0 pb-lg-0 answ">{{ dna|raw }}</div>
+                                        </div>
+                                      </li>
+                                    </ul>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <!--end card: coordinated care-->
+                          <!--card: additional services-->
+                          <div class="card recovery">
+                            <div class="col-12 card-header">
+                              <div class="row">
+                                <h4 class="col-12 col-md-4 pl-4 pl-md-5 pt-3 pb-1">
+                                  Additional Services to Support Recovery
+                                </h4>
+                                <div class="col-12 col-md-8">
+                                  <div class="card-body pl-4 pl-md-5 pl-md-0">
+                                    <ul>
+                                      <li class="pl-lg-4">
+                                        <div class="row tier1">
+                                          <div class="col-6 col-md-7 col-lg-7 quest">
+                                            <span>Offers recovery support services</span> <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>Recovery support services help people with mental health and substance use disorders manage these conditions and maintain a healthy and fulfilling life. These services may include peer recovery support (such as mutual aid groups) and community services (such as housing, childcare assistance, transportation assistance, and more) that can provide continuing emotional and practical support for recovery."><i class="fa fa-info-circle" aria-hidden="true"></i></a>
+                                          </div>
+                                          <div class="col-2 col-md-1 answ">
+                                            <span><i class="fas fa-question-circle"></i></span>
+                                          </div>
+                                          <div class="col-4 pt-3 pb-2 pt-lg-0 pb-lg-0 answ">{{ dna|raw }}</div>
+                                        </div>
+                                      </li>
+                                    </ul>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <!--end card: additional services-->
+                      </div>
+                      <!--end #qualityCare -->
+                  </div>
+                  <!--end row-->
+              </div>
+              <!--end col-12 -->
+          </div>
+          <!--end row-->
+      </div>
+      <!--end container-->
+  </div>
+
+
+
+
+  {% endif %}
+
+  
+
+
+
+
+  <div class="row bg-white contentblock">
+    <div class="container">
+      <div class="row mb-lg-3">
+        <h2 class="col-6">
+          Patient Feedback
+        </h2>
+        <div class="col-6 text-right">
+          <p class="mt-2 text-left text-lg-right font-italic lastupdate">Data last updated 01/31/2020</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-12 col-md-12 col-lg-6">
+          <div class="row">
+            <div class="col-lg-11">
+              <div class="row d-flex flex-row align-items-end">
+                <h3 class="col-12 col-md-6 col-lg-6 mt-3 mt-lg-0 mb-0">
+                  Patient Experience
+                </h3>
+                <div class="col-12 col-md-6 col-lg-6 mt-auto d-none d-lg-block ">
+                  <!--this hidden button is to keep both column's h3's aligned with bottom of the right side button-->
+                  <button style="visibility: hidden" class="mt-auto mb-0 float-right btn btn-success my-1 px-5">
+                  Leave a review
+                  </button>
+                </div>
+                <div class="col-12 col-md-12">
+                  <p class="mt-2 small">
+                    Patient experience data are published once 20 responses have been received.<a href="#0" class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>This requirement helps protect the privacy of patients and increase measure reliability."><i class="fa fa-info-circle" aria-hidden="true"></i></a>
+                  </p>
+                </div>
+              </div>
+              <div class="accordion evalaccordion" id="patientexp">
+                <div class="card">
+                  <div class="card-header pb-1 true" id="headingEight">
+                    <h4 class="mb-0">
+                      <button class="btn" disabled="">
+                        <div class="row d-flex flex-row">
+                          <div class="col-6 mt-auto ">
+                            <span class="surveyanswer">Number of survey responses</span> 
+                          </div>
+                          <!--end col-6-->
+                          <div class="col-3 facility mt-3">
+                            <div class="row">
+                              <div class="col-12 mb-2 toplabel">
+                                Facility:
+                              </div>
+                            </div>
+                            <span class="surveypct">100</span>
+                          </div>
+                          <!--end col-3 -->
+                          <div class="col-3 stateavg mt-3">
+                            <div class="row">
+                              <div class="col-12 mb-2 toplabel">
+                                NY:
+                              </div>
+                            </div>
+                            <span class="surveypct">235</span>
+                          </div>
+                          <!--end col-3-->
+                        </div>
+                        <!--end row -->
+                      </button>
+                      <!--end button collapse-->
+                    </h4>
+                  </div>
+                  <!--end card-header-->
+                </div>
+                <!--end card-->
+                <div class="row small">
+                  <div class="col-12 col-md-6 clickExpand">
+                    click sections to expand
+                  </div>
+                </div>
+                <!--end row-->
+                <div class="card">
+                  <div class="card-header pb-1" id="headingOne">
+                    <h4 class="mb-0">
+                      <button class="btn" type="button" data-toggle="collapse" data-target="#collapseOnepatientexp" aria-expanded="false" aria-controls="collapseOne">
+                        <div class="row">
+                          <div class="col-12  ">
+                            <span>How much have you been helped by the treatment you got here? </span>
+                          </div>
+                          <div class="col-12">
+                            <div class="row pt-3">
+                              <div class="col-6">
+                                <div class="row">
+                                  <div class="col-12 mb-2 toplabel">
+                                    Respondents were helped...
+                                  </div>
+                                </div>
+                                <div class="row">
+                                  <div class="col-12 surveyanswer">
+                                    “A lot”
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="col-3 mt-auto facility">
+                                <div class="row">
+                                  <div class="col mb-2 toplabel">
+                                    Facility:
+                                  </div>
+                                </div>
+                                <span class="surveypct">28<sup>%</sup></span>
+                              </div>
+                              <div class="col-3 mt-auto stateavg">
+                                <div class="row">
+                                  <div class="col mb-2 toplabel">
+                                    NY Average:
+                                  </div>
+                                </div>
+                                <span class="surveypct">34<sup>%</sup></span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <!--end row -->
+                      </button>
+                    </h4>
+                  </div>
+                  <!--end card header-->
+                  <div id="collapseOnepatientexp" class="collapse" aria-labelledby="headingOne">
+                    <div class="card-body mb-3">
+                      <div class="row internalrow d-flex align-items-baseline py-1">
+                        <div class="col-6">
+                          <div class="row">
+                            <div class="col-12 surveyanswer">“Somewhat”</div>
+                          </div>
+                        </div>
+                        <div class="col-3 facility">
+                          <span class="surveypct">32<sup>%</sup></span>
+                        </div>
+                        <div class="col-3 stateavg">
+                          <span class="surveypct">39<sup>%</sup> </span>
+                        </div>
+                      </div>
+                      <div class="row internalrow d-flex align-items-baseline py-1">
+                        <div class="col-6">
+                          <span class="surveyanswer">“A little”</span>
+                        </div>
+                        <div class="col-3 facility">
+                          <span class="surveypct">32<sup>%</sup></span>
+                        </div>
+                        <div class="col-3 stateavg">
+                          <span class="surveypct">39<sup>%</sup></span>
+                        </div>
+                      </div>
+                      <div class="row internalrow d-flex align-items-baseline py-1">
+                        <div class="col-6">
+                          <span class="surveyanswer">“Not at all”</span>
+                        </div>
+                        <div class="col-3 facility">
+                          <span class="surveypct">32<sup>%</sup></span>
+                        </div>
+                        <div class="col-3 stateavg">
+                          <span class="surveypct">39<sup>%</sup></span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <!--end collapse-->
+                </div>
+                <!--end card-->
+                <div class="card">
+                  <div class="card-header pb-1" id="headingTwo">
+                    <h4 class="mb-0">
+                      <button class="btn" type="button" data-toggle="collapse" data-target="#collapseTwopatientexp" aria-expanded="false" aria-controls="collapseTwo">
+                        <div class="row">
+                          <div class="col-12  ">
+                            <span> Using any number from 0 to 10, where 0 is the worst treatment program possible and 10 is the best treatment program possible, what number would you use to rate this treatment program? </span>
+                          </div>
+                          <div class="col-12">
+                            <div class="row d-flex flex-row pt-3">
+                              <div class="col-6 mt-auto">
+                              </div>
+                              <div class="col-3 mt-auto facility">
+                                <div class="row">
+                                  <div class="col mb-2 toplabel">
+                                    <br>
+                                    Facility:
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="col-3 mt-auto stateavg">
+                                <div class="row">
+                                  <div class="col mb-2 toplabel">
+                                    NY Average:
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="row d-flex flex-row">
+                              <div class="col-6 mt-auto">
+                                <div class="row">
+                                  <div class="col-12 surveyanswer">
+                                    <!--this one is unique in not getting bottom margin-->
+                                    Average rating:
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="col-3 mt-auto facility">
+                                <span class="surveypct">5</span>
+                              </div>
+                              <div class="col-3 mt-auto stateavg">
+                                <span class="surveypct">6</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <!--end row -->
+                      </button>
+                    </h4>
+                  </div>
+                  <!--end card header-->
+                  <div id="collapseTwopatientexp" class="collapse" aria-labelledby="headingTwo">
+                    <div class="card-body mb-3">
+                      <div class="row internalrow d-flex flex-row pt-2">
+                        <!-- different top padding here-->
+                        <div class="col-6 mt-auto">
+                          <div class="row">
+                            <div class="col-12  mb-2 toplabel">
+                              Respondents gave ratings of...
+                            </div>
+                          </div>
+                        </div>
+                        <div class="col-3 mt-auto facility">
+                          <!--<div class="row"><div class="col mb-2 toplabel">Facility:</div></div>-->
+                        </div>
+                        <div class="col-3 mt-auto stateavg">
+                          <!--<div class="row"><div class="col mb-2 toplabel" >NY Average:</div></div>-->
+                        </div>
+                      </div>
+                      <div class="row internalrow d-flex align-items-baseline py-1">
+                        <div class="col-6">
+                          <div class="row">
+                            <div class="col-12 surveyanswer">9-10</div>
+                          </div>
+                        </div>
+                        <div class="col-3 facility">
+                          <span class="surveypct">39<sup>%</sup> </span>
+                        </div>
+                        <div class="col-3 stateavg">
+                          <span class="surveypct">39<sup>%</sup> </span>
+                        </div>
+                      </div>
+                      <div class="row internalrow d-flex align-items-baseline py-1">
+                        <div class="col-6">
+                          <div class="row">
+                            <div class="col-12 surveyanswer">7-8</div>
+                          </div>
+                        </div>
+                        <div class="col-3 facility">
+                          <span class="surveypct">32<sup>%</sup></span>
+                        </div>
+                        <div class="col-3 stateavg">
+                          <span class="surveypct">39<sup>%</sup> </span>
+                        </div>
+                      </div>
+                      <div class="row internalrow d-flex align-items-baseline py-1">
+                        <div class="col-6">
+                          <span class="surveyanswer">6 or lower</span>
+                        </div>
+                        <div class="col-3 facility">
+                          <span class="surveypct">39<sup>%</sup> </span>
+                        </div>
+                        <div class="col-3 stateavg">
+                          <span class="surveypct">39<sup>%</sup> </span>
+                        </div>
+                      </div>
+                    </div>
+                    <!-- end card-body -->
+                  </div>
+                  <!--end collapse-->
+                </div>
+                <!--end card-->
+                <div class="card">
+                  <div class="card-header pb-1" id="headingThree">
+                    <h4 class="mb-0">
+                      <button class="btn" type="button" data-toggle="collapse" data-target="#collapseThreepatientexp" aria-expanded="false" aria-controls="collapseThree">
+                        <div class="row">
+                          <div class="col-12  ">
+                            <span>Compared to when you entered this treatment program, how would you rate your ability to deal with daily problems now? </span>
+                          </div>
+                          <div class="col-12">
+                            <div class="row d-flex flex-row pt-3">
+                              <div class="col-6 mt-auto">
+                                <div class="row">
+                                  <div class="col-12  mb-2 toplabel">
+                                    Respondents rated their ability...
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="col-3 mt-auto facility">
+                                <div class="row">
+                                  <div class="col mb-2 toplabel">
+                                    <br>
+                                    Facility:
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="col-3 mt-auto stateavg">
+                                <div class="row">
+                                  <div class="col mb-2 toplabel">
+                                    NY Average:
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="row">
+                              <div class="col-6">
+                                <div class="row">
+                                  <div class="col-12 surveyanswer">
+                                    Much better
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="col-3 facility">
+                                <span class="surveypct">39<sup>%</sup> </span>
+                              </div>
+                              <div class="col-3 stateavg">
+                                <span class="surveypct">39<sup>%</sup> </span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <!--end row -->
+                      </button>
+                    </h4>
+                  </div>
+                  <!--end card header-->
+                  <div id="collapseThreepatientexp" class="collapse" aria-labelledby="headingThree">
+                    <div class="card-body mb-3">
+                      <div class="row internalrow d-flex align-items-baseline py-1">
+                        <div class="col-6">
+                          <div class="row">
+                            <div class="col-12 surveyanswer">A little better</div>
+                          </div>
+                        </div>
+                        <div class="col-3 facility">
+                          <span class="surveypct">32<sup>%</sup></span>
+                        </div>
+                        <div class="col-3 stateavg">
+                          <span class="surveypct">39<sup>%</sup> </span>
+                        </div>
+                      </div>
+                      <div class="row internalrow d-flex align-items-baseline py-1">
+                        <div class="col-6">
+                          <div class="row">
+                            <div class="col-12 surveyanswer">About the same</div>
+                          </div>
+                        </div>
+                        <div class="col-3 facility">
+                          <span class="surveypct">32<sup>%</sup></span>
+                        </div>
+                        <div class="col-3 stateavg">
+                          <span class="surveypct">39<sup>%</sup> </span>
+                        </div>
+                      </div>
+                      <div class="row internalrow d-flex align-items-baseline py-1">
+                        <div class="col-6">
+                          <div class="row">
+                            <div class="col-12 surveyanswer">A little worse</div>
+                          </div>
+                        </div>
+                        <div class="col-3 facility">
+                          <span class="surveypct">32<sup>%</sup></span>
+                        </div>
+                        <div class="col-3 stateavg">
+                          <span class="surveypct">39<sup>%</sup> </span>
+                        </div>
+                      </div>
+                      <div class="row internalrow d-flex align-items-baseline py-1">
+                        <div class="col-6">
+                          <div class="row">
+                            <div class="col-12 surveyanswer">Much worse</div>
+                          </div>
+                        </div>
+                        <div class="col-3 facility">
+                          <span class="surveypct">32<sup>%</sup></span>
+                        </div>
+                        <div class="col-3 stateavg">
+                          <span class="surveypct">39<sup>%</sup> </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <!--end collapse-->
+                </div>
+                <!--end card-->
+                <div class="card">
+                  <div class="card-header pb-1" id="headingFour">
+                    <h4 class="mb-0">
+                      <button class="btn" type="button" data-toggle="collapse" data-target="#collapseFourpatientexp" aria-expanded="false" aria-controls="collapseOne">
+                        <div class="row">
+                          <div class="col-12  ">
+                            <span>Have staff in this treatment program talked with you about including your family or friends in your counseling or treatment?</span>
+                          </div>
+                          <div class="col-12">
+                            <div class="row pt-3">
+                              <div class="col-6">
+                                <div class="row">
+                                  <div class="col-12  mb-2 toplabel">
+                                    Respondents said...
+                                  </div>
+                                </div>
+                                <div class="row">
+                                  <div class="col-12 surveyanswer">
+                                    "Yes"
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="col-3 facility">
+                                <div class="row">
+                                  <div class="col mb-2 toplabel">
+                                    <br>
+                                    Facility:
+                                  </div>
+                                </div>
+                                <span class="surveypct">28<sup>%</sup></span>
+                              </div>
+                              <div class="col-3 stateavg">
+                                <div class="row">
+                                  <div class="col mb-2 toplabel">
+                                    NY Average:
+                                  </div>
+                                </div>
+                                <span class="surveypct">28<sup>%</sup></span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <!--end row -->
+                      </button>
+                    </h4>
+                  </div>
+                  <!--end card header-->
+                  <div id="collapseFourpatientexp" class="collapse" aria-labelledby="headingFour">
+                    <div class="card-body mb-3">
+                      <div class="row internalrow d-flex align-items-baseline py-1">
+                        <div class="col-6">
+                          <div class="row">
+                            <div class="col-12 surveyanswer">"No"</div>
+                          </div>
+                        </div>
+                        <div class="col-3 facility">
+                          <span class="surveypct">32<sup>%</sup></span>
+                        </div>
+                        <div class="col-3 stateavg">
+                          <span class="surveypct">39<sup>%</sup> </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <!--end collapse-->
+                </div>
+                <!--end card-->
+                <div class="card">
+                  <div class="card-header pb-1" id="headingFive">
+                    <h4 class="mb-0">
+                      <button class="btn" type="button" data-toggle="collapse" data-target="#collapseFivepatientexp" aria-expanded="false" aria-controls="collapseFive">
+                        <div class="row">
+                          <div class="col-12  ">
+                            <span>When you needed treatment right away, how often did you see someone from this treatment program as soon as you wanted? </span>
+                          </div>
+                          <div class="col-12">
+                            <div class="row d-flex flex-row pt-3">
+                              <div class="col-6 mt-auto">
+                                <div class="row">
+                                  <div class="col-12  mb-2 toplabel">
+                                    Respondents said they were able to get immediate treatment...
+                                    <!--Respondents said they were able to <span class="textblank"></span> see someone for treatment right away.-->
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="col-3  mt-auto facility ">
+                                <div class="row">
+                                  <div class="col mb-2 toplabel">
+                                    <br>
+                                    Facility:
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="col-3  mt-auto stateavg">
+                                <div class="row">
+                                  <div class="col mb-2 toplabel">
+                                    NY Average:
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="row">
+                              <div class="col-6">
+                                <div class="row">
+                                  <div class="col-12 surveyanswer">"Always"</div>
+                                </div>
+                              </div>
+                              <div class="col-3 facility">
+                                <span class="surveypct">28<sup>%</sup></span>
+                              </div>
+                              <div class="col-3 stateavg">
+                                <span class="surveypct">28<sup>%</sup></span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <!--end row -->
+                      </button>
+                    </h4>
+                  </div>
+                  <!--end card header-->
+                  <div id="collapseFivepatientexp" class="collapse" aria-labelledby="headingFive">
+                    <div class="card-body mb-3">
+                      <div class="row internalrow d-flex align-items-baseline py-1">
+                        <div class="col-6">
+                          <div class="row">
+                            <div class="col-12 surveyanswer">"Usually"</div>
+                          </div>
+                        </div>
+                        <div class="col-3 facility">
+                          <span class="surveypct">32<sup>%</sup></span>
+                        </div>
+                        <div class="col-3 stateavg">
+                          <span class="surveypct">39<sup>%</sup> </span>
+                        </div>
+                      </div>
+                      <div class="row internalrow d-flex align-items-baseline py-1">
+                        <div class="col-6">
+                          <span class="surveyanswer">"Sometimes"</span>
+                        </div>
+                        <div class="col-3 facility">
+                          <span class="surveypct">39<sup>%</sup></span>
+                        </div>
+                        <div class="col-3 stateavg">
+                          <span class="surveypct">39<sup>%</sup></span>
+                        </div>
+                      </div>
+                      <div class="row internalrow d-flex align-items-baseline py-1">
+                        <div class="col-6">
+                          <span class="surveyanswer">"Never"</span>
+                        </div>
+                        <div class="col-3 facility">
+                          <span class="surveypct">39<sup>%</sup></span>
+                        </div>
+                        <div class="col-3 stateavg">
+                          <span class="surveypct">39<sup>%</sup></span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <!--end collapse-->
+                </div>
+                <!--end card-->
+                <div class="card">
+                  <div class="card-header pb-1" id="headingSix">
+                    <h4 class="mb-0">
+                      <button class="btn" type="button" data-toggle="collapse" data-target="#collapseSixpatientexp" aria-expanded="false" aria-controls="collapseSix">
+                        <div class="row">
+                          <div class="col-12  ">
+                            <span>During your treatment, how often did treatment staff show respect for what you had to say?</span>
+                          </div>
+                          <div class="col-12">
+                            <div class="row d-flex flex-row pt-3">
+                              <div class="col-6 mt-auto">
+                                <div class="row">
+                                  <div class="col-12  mb-2 toplabel">
+                                    Respondents said staff showed respect...
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="col-3 mt-auto facility">
+                                <div class="row">
+                                  <div class="col mb-2 toplabel">
+                                    <br>
+                                    Facility:
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="col-3 mt-auto stateavg">
+                                <div class="row">
+                                  <div class="col mb-2 toplabel">
+                                    NY Average:
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="row">
+                              <div class="col-6">
+                                <div class="row">
+                                  <div class="col-12 surveyanswer">"Always"</div>
+                                </div>
+                              </div>
+                              <div class="col-3 facility">
+                                <span class="surveypct">28<sup>%</sup></span>
+                              </div>
+                              <div class="col-3 stateavg">
+                                <span class="surveypct">28<sup>%</sup></span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <!--end row -->
+                      </button>
+                    </h4>
+                  </div>
+                  <!--end card header-->
+                  <div id="collapseSixpatientexp" class="collapse" aria-labelledby="headingSix">
+                    <div class="card-body mb-3">
+                      <div class="row internalrow d-flex align-items-baseline py-1">
+                        <div class="col-6">
+                          <div class="row">
+                            <div class="col-12 surveyanswer">"Usually"</div>
+                          </div>
+                        </div>
+                        <div class="col-3 facility">
+                          <span class="surveypct">32<sup>%</sup></span>
+                        </div>
+                        <div class="col-3 stateavg">
+                          <span class="surveypct">39<sup>%</sup> </span>
+                        </div>
+                      </div>
+                      <div class="row internalrow d-flex align-items-baseline py-1">
+                        <div class="col-6">
+                          <span class="surveyanswer">"Sometimes"</span>
+                        </div>
+                        <div class="col-3 facility">
+                          <span class="surveypct">39<sup>%</sup></span>
+                        </div>
+                        <div class="col-3 stateavg">
+                          <span class="surveypct">39<sup>%</sup></span>
+                        </div>
+                      </div>
+                      <div class="row internalrow d-flex align-items-baseline py-1">
+                        <div class="col-6">
+                          <span class="surveyanswer">"Never"</span>
+                        </div>
+                        <div class="col-3 facility">
+                          <span class="surveypct">39<sup>%</sup></span>
+                        </div>
+                        <div class="col-3 stateavg">
+                          <span class="surveypct">39<sup>%</sup></span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <!--end collapse-->
+                </div>
+                <!--end card-->
+                <div class="card">
+                  <div class="card-header pb-1" id="headingSeven">
+                    <h4 class="mb-0">
+                      <button class="btn" type="button" data-toggle="collapse" data-target="#collapseSevenpatientexp" aria-expanded="false" aria-controls="collapseSeven">
+                        <div class="row">
+                          <div class="col-12  ">
+                            <span>During your treatment, were you given information about different kinds of treatment services and programs that are available?</span>
+                          </div>
+                          <div class="col-12">
+                            <div class="row d-flex flex-row pt-3">
+                              <div class="col-6 mt-auto">
+                                <div class="row">
+                                  <div class="col-12  mb-2 toplabel">
+                                    Respondents said...
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="col-3 mt-auto facility">
+                                <div class="row">
+                                  <div class="col mb-2 toplabel">
+                                    <br>
+                                    Facility:
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="col-3 mt-auto stateavg">
+                                <div class="row">
+                                  <div class="col mb-2 toplabel">
+                                    NY Average:
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="row d-flex flex-row">
+                              <div class="col-6 mt-auto">
+                                <div class="row">
+                                  <div class="col-12 surveyanswer">"Yes"</div>
+                                </div>
+                              </div>
+                              <div class="col-3 mt-auto facility">
+                                <span class="surveypct">28<sup>%</sup></span>
+                              </div>
+                              <div class="col-3 mt-auto stateavg">
+                                <span class="surveypct">28<sup>%</sup></span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <!--end row -->
+                      </button>
+                    </h4>
+                  </div>
+                  <!--end card header-->
+                  <div id="collapseSevenpatientexp" class="collapse" aria-labelledby="headingSeven">
+                    <div class="card-body mb-3">
+                      <div class="row internalrow d-flex align-items-baseline py-1">
+                        <div class="col-6">
+                          <div class="row">
+                            <div class="col-12 surveyanswer">"No"</div>
+                          </div>
+                        </div>
+                        <div class="col-3 facility">
+                          <span class="surveypct">32<sup>%</sup></span>
+                        </div>
+                        <div class="col-3 stateavg">
+                          <span class="surveypct">39<sup>%</sup> </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <!--end collapse-->
+                </div>
+                <!--end card-->
+              </div>
+              <!--end #patientexp accordion-->
+            </div>
+          </div>
+        </div>
+        <!--end col-6 -->
+        <div class="col-12 col-lg-6 mt-lg-0">
+          <div class="row">
+            <div class="col-lg-11 offset-lg-1">
+              <div class="row d-flex align-items-end">
+                <h3 class="col-12 col-lg-6 mt-3 mt-lg-0 mb-md-0">
+                  Patient Reviews
+                </h3>
+                <div class="col-12 col-md-6 col-lg-6 mt-auto">
+                  <a href="#">
+                  <button class="mt-auto mb-0 float-right btn btn-success my-1 px-5">
+                  Leave a review
+                  </button>
+                  </a>
+                </div>
+                <div class="col-12 col-md-12 d-none d-lg-block">
+                  <p class="mt-2 small">
+                    &nbsp;
+                    <!--                                        placeholder-->
+                  </p>
+                </div>
+              </div>
+              <div class="row mt-3 mt-lg-0">
+                <div class="mb-5 col-12 col-md-12 col-lg-12" id="reviews">
+                  <div class="card">
+                    <p class="col-12">
+                      Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat.
+                    </p>
+                    <div class="col-12 text-right">
+                      <span class="toplabel">rated facility as: <span class="reviewpct"><b>6</b>/10</span></span>
+                    </div>
+                    <div class="col-12 text-right">
+                      <div class="br-wrapper br-theme-bars-1to10 float-right mb-2">
+                        <div class="br-widget mb-4">
+                          <span data-rating-value="1" data-rating-text="1" class="br-selected"></span>
+                          <span data-rating-value="2" data-rating-text="2" class="br-selected"></span>
+                          <span data-rating-value="3" data-rating-text="3" class="br-selected"></span>
+                          <span data-rating-value="4" data-rating-text="4" class="br-selected"></span>
+                          <span data-rating-value="5" data-rating-text="5" class="br-selected"></span>
+                          <span data-rating-value="6" data-rating-text="6" class="br-selected br-current"></span>
+                          <span data-rating-value="7" data-rating-text="7" class="br-selected"></span>
+                          <span data-rating-value="8" data-rating-text="8"></span>
+                          <span data-rating-value="9" data-rating-text="9"></span>
+                          <span data-rating-value="10" data-rating-text="10"></span>
+                        </div>
+                        <span class="text-right text-dark">
+                        January 12, 2019
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                  <!--end card-->
+                  <div class="card">
+                    <p class="col-12">
+                      Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat.
+                    </p>
+                    <div class="col-12 text-right">
+                      <span class="toplabel">rated facility as: <span class="reviewpct"><b>8</b>/10</span></span>
+                    </div>
+                    <div class="col-12 text-right">
+                      <div class="br-wrapper br-theme-bars-1to10 float-right mb-2">
+                        <div class="br-widget mb-4">
+                          <span data-rating-value="1" data-rating-text="1" class="br-selected"></span>
+                          <span data-rating-value="2" data-rating-text="2" class="br-selected"></span>
+                          <span data-rating-value="3" data-rating-text="3" class="br-selected"></span>
+                          <span data-rating-value="4" data-rating-text="4" class="br-selected"></span>
+                          <span data-rating-value="5" data-rating-text="5" class="br-selected"></span>
+                          <span data-rating-value="6" data-rating-text="6" class="br-selected"></span>
+                          <span data-rating-value="7" data-rating-text="7" class="br-selected"></span>
+                          <span data-rating-value="8" data-rating-text="8" class="br-selected br-current"></span>
+                          <span data-rating-value="9" data-rating-text="9"></span>
+                          <span data-rating-value="10" data-rating-text="10"></span>
+                        </div>
+                        <span class="text-right text-dark">
+                        February 3, 2019
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                  <!--end card-->
+                  <div class="card">
+                    <p class="col-12">
+                      Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat.
+                    </p>
+                    <div class="col-12 text-right">
+                      <span class="toplabel">rated facility as: <span class="reviewpct"><b>3</b>/10</span></span>
+                    </div>
+                    <div class="col-12 text-right">
+                      <div class="br-wrapper br-theme-bars-1to10 float-right mb-2">
+                        <div class="br-widget mb-4">
+                          <span data-rating-value="1" data-rating-text="1" class="br-selected"></span>
+                          <span data-rating-value="2" data-rating-text="2" class="br-selected"></span>
+                          <span data-rating-value="3" data-rating-text="3" class="br-selected br-current"></span>
+                          <span data-rating-value="4" data-rating-text="4"></span>
+                          <span data-rating-value="5" data-rating-text="5"></span>
+                          <span data-rating-value="6" data-rating-text="6"></span>
+                          <span data-rating-value="7" data-rating-text="7"></span>
+                          <span data-rating-value="8" data-rating-text="8"></span>
+                          <span data-rating-value="9" data-rating-text="9"></span>
+                          <span data-rating-value="10" data-rating-text="10"></span>
+                        </div>
+                        <span class="text-right text-dark">
+                        May 16, 2019
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                  <!--end card-->
+                  <div class="card">
+                    <p class="col-12">
+                      Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat.
+                    </p>
+                    <div class="col-12 text-right">
+                      <span class="toplabel">rated facility as: <span class="reviewpct"><b>9</b>/10</span></span>
+                    </div>
+                    <div class="col-12 text-right">
+                      <div class="br-wrapper br-theme-bars-1to10 float-right mb-2">
+                        <div class="br-widget mb-4">
+                          <span data-rating-value="1" data-rating-text="1" class="br-selected"></span>
+                          <span data-rating-value="2" data-rating-text="2" class="br-selected"></span>
+                          <span data-rating-value="3" data-rating-text="3" class="br-selected"></span>
+                          <span data-rating-value="4" data-rating-text="4" class="br-selected"></span>
+                          <span data-rating-value="5" data-rating-text="5" class="br-selected"></span>
+                          <span data-rating-value="6" data-rating-text="6" class="br-selected"></span>
+                          <span data-rating-value="7" data-rating-text="7" class="br-selected"></span>
+                          <span data-rating-value="8" data-rating-text="8" class="br-selected"></span>
+                          <span data-rating-value="9" data-rating-text="9" class="br-selected br-current"></span>
+                          <span data-rating-value="10" data-rating-text="10"></span>
+                        </div>
+                        <span class="text-right text-dark">
+                        January 12, 2019
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!--end col-12-->
+              </div>
+            </div>
+          </div>
+        </div>
+        <!--end col-6 -->
+      </div>
+      <!--end row -->
+    </div>
+    <!--end container-->
+  </div>
+
+</article>
+{% if tabs is not empty %}
+  {% include '@atlas/includes/loc_modal.html.twig' %}
+{% endif %}

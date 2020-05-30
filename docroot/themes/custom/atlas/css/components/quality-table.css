@@ -1,0 +1,464 @@
+i.fa.fa-info-circle {
+  color: #a4a4a4;
+  transition: 400ms all;
+}
+
+i.fa.fa-info-circle:hover {
+  color: #3F63AC;
+}
+
+i.fa.fa-info-circle.ondark {
+  color: #a2dcd4;
+}
+
+i.fa.fa-info-circle.ondark:hover {
+  color: #fff;
+}
+
+.fa-check-circle {
+  color: #0C867D;
+}
+
+.fa-times-circle {
+  color: #F26722;
+}
+
+.fa-minus-circle {
+  color: #dba500;
+}
+
+a.small {
+  font-size: .88rem;
+  white-space: nowrap;
+}
+
+.answ > a.small::after {
+  content: "+ see more";
+  color: #3F63AC !important;
+  font-weight: 600;
+  transition: 300ms all;
+}
+
+.answ > a.small:hover::after {
+  color: #60C5B7 !important;
+}
+
+.answ > a.small[aria-expanded=false]::after {
+  content: "+ see more";
+}
+
+.answ > a.small[aria-expanded=true]::after {
+  content: "- see less";
+}
+
+[id^=qualityCare] .surveypct {
+  font-size: 1.25rem;
+}
+
+[id^=qualityCare] li ul li .fas {
+  font-size: .95rem;
+  padding-top: .5rem;
+}
+
+[id^=qualityCare] li ul {
+  list-style: none;
+  font-size: .95rem;
+}
+
+[id^=qualityCare] .card-header .btn {
+  font-size: .73rem;
+}
+
+[id^=qualityCare] .card-header .btn p {
+  font-size: .83rem;
+}
+
+[id^=qualityCare] .card-body {
+  padding: 0;
+}
+
+[id^=qualityCare] .card ul {
+  padding-left: 0;
+}
+
+[id^=qualityCare] .card li:first-of-type {
+  padding-top: 1rem;
+}
+
+[id^=qualityCare] .card li {
+  margin-bottom: 0;
+}
+
+[id^=qualityCare] .card li .row.tier1 {
+  padding-bottom: .3rem;
+}
+
+[id^=qualityCare] .card li:last-of-type {
+  border-bottom: none;
+}
+
+[id^=qualityCare] .card li ul li:first-of-type {
+  padding: 0 2rem .4rem 0;
+}
+
+[id^=qualityCare] .card li ul li {
+  border-bottom: none;
+  padding: 0 2rem .2rem 0;
+}
+
+[id^=qualityCare] .card li ul li:last-of-type {
+  padding: .2rem 2rem 0 0;
+}
+
+[id^=qualityCare] .card-header {
+  padding: 0rem 15px;
+  margin-bottom: 0;
+  border-bottom: none;
+  background-color: #fff !important;
+}
+
+[id^=qualityCare] .card ul {
+  margin-bottom: 0;
+}
+
+[id^=qualityCare] .card li {
+  margin-bottom: 1rem;
+}
+
+[id^=qualityCare] .card li a.small {
+  color: #60C5B7;
+}
+
+[id^=qualityCare] .card li:last-of-type {
+  margin-bottom: 0;
+}
+
+[id^=qualityCare] .card {
+  flex-direction: column;
+  margin-bottom: .6rem;
+  border-radius: 0;
+  border: 0;
+  border-top-style: solid;
+  border-top-width: 2px;
+}
+
+[id^=qualityCare] .card .card-header {
+  background-color: #fff !important;
+  border-bottom: none;
+}
+
+[id^=qualityCare] .card .card-header h4 {
+  font-family: 'museo-sans';
+  color: inherit !important;
+  font-size: 1.1rem;
+  line-height: 1.2rem;
+  font-weight: 600;
+}
+
+[id^=qualityCare] .card .card-header::before {
+  width: 18px !important;
+  color: inherit !important;
+  content: " ";
+  float: left;
+  position: absolute;
+  z-index: 50;
+  left: 0;
+  border-radius: 0;
+  height: 100%;
+  top: 0;
+  margin-left: 0;
+}
+
+[id^=qualityCare] .card .card-header::after {
+  content: "";
+  left: .5rem;
+}
+
+[id^=qualityCare] .card .card-body ul li {
+  list-style: none;
+}
+
+[id^=qualityCare] .card .card-body::after {
+  content: "";
+  left: .5rem;
+}
+
+[id^=qualityCare] .card .tier1 {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.125);
+  transition: 300ms all;
+  font-size: 1rem;
+  line-height: 1.25rem;
+}
+
+[id^=qualityCare] .card li:last-child .tier1 {
+  border-bottom: none;
+}
+
+.comparecolhead {
+  font-size: .85rem;
+  letter-spacing: .03rem;
+  margin-top: -1.2rem;
+  color: #0C867D;
+  z-index: 5;
+  line-height: 1.3rem;
+}
+
+.comparecolhead .comparecol {
+  background: linear-gradient(to top, #ffffff, #d6e5e6);
+  padding-left: 3.4rem;
+  padding-top: .6rem;
+  padding-bottom: .35rem;
+}
+
+.comparecolhead .comparecol:before {
+  content: " ";
+  position: absolute;
+  z-index: 500;
+  right: 0;
+  width: 8px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  height: 100%;
+  border-radius: 0;
+  height: 100%;
+  top: 0;
+  margin-left: 0;
+  background: #fff;
+}
+
+.comparecol.col .nodata {
+  color: #949598;
+  text-transform: uppercase;
+  font-size: .8rem;
+}
+
+.answ .fas {
+  font-size: 1.3rem;
+  text-align: right;
+  float: right;
+}
+
+[id^=qualityCare] .details-wrapper {
+  font-size: .90rem;
+  padding-bottom: .3rem;
+  padding-top: .3rem;
+  border-bottom: 1px solid #bce3de;
+  position: relative;
+}
+
+[id^=qualityCare] .details-wrapper .fas {
+  text-align: right;
+  float: right;
+}
+
+[id^=qualityCare] .details-wrapper .quest {
+  padding-left: 3rem;
+  display: block;
+  font-size: .865rem;
+  line-height: 1.35rem;
+}
+
+[id^=qualityCare] .details-wrapper .answ {
+  display: block;
+  line-height: 1.1rem;
+  word-break: break-word;
+  font-size: .865rem;
+}
+
+[id^=qualityCare] .details-wrapper .answ.long {
+  display: flex !important;
+  align-items: center;
+}
+
+[id^=qualityCare] .details-wrapper .answ .fas {
+  font-size: .95rem !important;
+  padding: .3rem 0;
+}
+
+[id^=qualityCare] .details-wrapper .answ .fa-check {
+  color: #0C867D;
+}
+
+[id^=qualityCare] .details-wrapper .answ .fa-minus {
+  color: #dba500;
+}
+
+[id^=qualityCare] .details-wrapper .answ .fa-times {
+  color: #F26722;
+}
+
+[id^=qualityCare] .details-wrapper .answ.nodata, [id^=qualityCare] .answ .nodata {
+  color: #949598;
+  text-transform: uppercase;
+  font-size: .8rem;
+}
+
+[id^=qualityCare] .details-wrapper::before {
+  content: '';
+  display: block;
+  position: absolute;
+  width: 2.5rem;
+  left: 0px;
+  bottom: -1px;
+  border: 1px solid #fff;
+}
+
+[id^=qualityCare] .details-wrapper.nodata .quest {
+  font-weight: 300;
+  opacity: .8;
+}
+
+[id^=qualityCare] .details-wrapper.nodata .answ {
+  color: #949598;
+  text-transform: uppercase;
+  font-size: .8rem;
+}
+
+[id^=qualityCare] .details-wrapper.nodata .answ span .fas {
+  color: #bcbcbc;
+}
+
+[id^=qualityCare] .details-wrapper.negative .quest {
+  font-weight: 300;
+  opacity: .8;
+}
+
+[id^=qualityCare] .details-wrapper.negative .answ .fa-times {
+  color: #F26722;
+}
+
+[id^=qualityCare] .details-wrapper.negative .answ .fa-minus {
+  color: #dba500;
+}
+
+@media screen and (min-width: 768px) {
+  .moreless {
+    margin-top: -1rem !important;
+  }
+}
+
+[id^=qualityCare] .fast.card {
+  border-top-color: #804099;
+}
+
+[id^=qualityCare] .fast.card .card-header {
+  border-top: none;
+}
+
+[id^=qualityCare] .fast.card .card-header::before {
+  background: #804099;
+  color: #804099;
+}
+
+[id^=qualityCare] .personal.card {
+  border-top-color: #3F63AC;
+}
+
+[id^=qualityCare] .personal.card .card-header {
+  border-top: none;
+}
+
+[id^=qualityCare] .personal.card .card-header::before {
+  background: #3F63AC;
+  color: #3F63AC;
+}
+
+[id^=qualityCare] .monitor.card {
+  border-top-color: #8FC640;
+}
+
+[id^=qualityCare] .monitor.card .card-header {
+  border-top: none;
+}
+
+[id^=qualityCare] .monitor.card .card-header::before {
+  background: #8FC640;
+  color: #8FC640;
+}
+
+[id^=qualityCare] .carecoord.card {
+  border-top-color: #9E2064;
+}
+
+[id^=qualityCare] .carecoord.card .card-header {
+  border-top: none;
+}
+
+[id^=qualityCare] .carecoord.card .card-header::before {
+  background: #9E2064;
+  color: #9E2064;
+}
+
+[id^=qualityCare] .evidence.card {
+  border-top-color: #9C905C;
+}
+
+[id^=qualityCare] .evidence.card .card-header {
+  border-top: none;
+}
+
+[id^=qualityCare] .evidence.card .card-header::before {
+  background: #9C905C;
+  color: #9C905C;
+}
+
+[id^=qualityCare] .access.card {
+  border-top-color: #299284;
+}
+
+[id^=qualityCare] .access.card .card-header {
+  border-top: none;
+}
+
+[id^=qualityCare] .access.card .card-header::before {
+  background: #299284;
+  color: #299284;
+}
+
+[id^=qualityCare] .recovery.card {
+  border-top-color: #292562;
+}
+
+[id^=qualityCare] .recovery.card .card-header {
+  border-top: none;
+}
+
+[id^=qualityCare] .recovery.card .card-header::before {
+  background: #292562;
+  color: #292562;
+}
+
+@media screen and (min-width: 768px) {
+  [id^=qualityCare] .card {
+    flex-direction: row;
+    margin-bottom: .6rem;
+    border-radius: 0;
+    border: 0;
+    border-top-style: solid;
+    border-top-width: 2px;
+  }
+
+  [id^=qualityCare] .card .card-header {
+    border-bottom: 1px solid #fff;
+  }
+
+  [id^=qualityCare] .card .card-body::before {
+    display: none;
+  }
+
+  [id^=qualityCare] .card .card-body::after {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  [id^=qualityCare] .card .card-header::before {
+    width: 10px !important;
+  }
+}
+
+/* Couple of tweaks */
+[id^=mhcare] .details-wrapper .quest > div > div,
+[id^=phcare] .details-wrapper .quest > div > div {
+  display: inline;
+}

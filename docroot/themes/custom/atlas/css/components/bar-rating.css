@@ -1,0 +1,53 @@
+.bar-label {
+  text-transform: uppercase;
+  color: #5C5D5F !important;
+  font-size: .85em;
+  margin: 0 1rem 0 0;
+  padding: 0.5rem 0 0 0;
+}
+
+.br-current-rating {
+  float: left;
+  padding: 0 0 0 1rem;
+  font-size: 1.3em;
+  color: #0C867D;
+  font-weight: 800;
+}
+
+.br-current-rating .text-gray {
+  color: #959595;
+  font-weight: 400;
+  font-size: 1.1rem;
+}
+
+.br-theme-bars-1to10 .br-widget {
+  height: auto;
+  white-space: nowrap;
+}
+
+.br-theme-bars-1to10 .br-widget span {
+  display: block;
+  width: 15.7px;
+  padding: 5px 0;
+  height: 8px;
+  float: left;
+  background-color: #d2d2d2;
+  margin: 1px;
+  text-align: center;
+}
+
+.br-theme-bars-1to10 .br-widget span.br-active, .br-theme-bars-1to10 .br-widget span.br-selected {
+  background-color: #0C867D;
+}
+
+.br-theme-bars-1to10 .br-readonly a {
+  cursor: default;
+}
+
+.br-theme-bars-1to10 .br-readonly a.br-active, .br-theme-bars-1to10 .br-readonly a.br-selected {
+  background-color: #949598;
+}
+
+.br-theme-bars-1to10 .br-readonly .br-current-rating {
+  color: #10b5a9;
+}

@@ -1,0 +1,34 @@
+(function ($) {
+	//watch for add to compare
+	$('#addToCompare').on('click', function(){
+      	//get the fid
+      	var fid = $('#block-atlas-content > article').data('quickedit-entity-id').split('/').pop();
+      	if($('#facility_multilevel').length){
+      		//there are tabs so do the modal choice
+      		$('#locModal').modal('show');
+      	}
+      	//make the cookie
+      	$.cookie('facility', fid);
+      	console.log($.cookie('facility'));
+	})
+}(jQuery));
+
+/* Handle cookies for Compare View */
+(($, Drupal) => {
+  Drupal.behaviors.compareView = {
+    attach: () => {
+      // Set a cookie.
+      $.cookie('cutest', 'red panda');
+      // Retrieve a cookie.
+      const myCookieValue = $.cookie('cutest');
+      // Remove a cookie.
+      $.removeCookie('cutest');
+      // Store and retrieve as a JSON object.
+      $.cookie.json = true;
+      $.cookie('cutest', { animal: 'red panda' });
+      const fluffiness = $.cookie('cutest');
+
+    },
+  };
+})(jQuery, Drupal);
+

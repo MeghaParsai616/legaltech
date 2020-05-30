@@ -1,0 +1,253 @@
+h3 {
+  font-weight: 400;
+  color: #949598;
+  letter-spacing: .015rem;
+  font-size: 1.5rem;
+}
+
+.toplabel {
+  text-transform: uppercase;
+  font-size: .8rem;
+}
+
+p.text-dark.small.offset-md-1 {
+  margin-bottom: 0;
+  display: none;
+  margin-top: .5rem;
+  line-height: 1.3rem;
+}
+
+.not-provided {
+  line-height: 1.2rem;
+  color: #949598;
+  text-transform: uppercase;
+  font-size: .8rem;
+}
+
+.textblank {
+  width: 4rem;
+  display: inline-block;
+  border-bottom: 1px solid;
+  margin: 0 .3rem;
+}
+
+.facility .toplabel {
+  color: #0C867D;
+}
+
+.facility-top-table .nodata {
+  color: #949598;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+.facility-top-table td {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.facility-top-table td, #facilityinfocomparetable .row.d-flex > div {
+  vertical-align: text-bottom;
+  border-bottom: 1px solid #ededed;
+  font-weight: 700;
+  color: #5C5D5F;
+  font-size: 0.9rem;
+  padding-top: .27rem;
+  padding-bottom: .27rem;
+}
+
+.facility_header {
+  color: #0C867D;
+  letter-spacing: .03rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  display: block;
+}
+
+#facilityaddress {
+  line-height: 1.2rem;
+}
+
+.facilitytitle {
+  font-family: 'museo-sans';
+  font-size: 2.3rem;
+  line-height: 2.6rem;
+  font-weight: 400;
+  color: #fff;
+  letter-spacing: .02rem;
+  text-transform: none;
+}
+
+.facilityphone {
+  font-weight: bold;
+  text-decoration: none;
+  font-size: 1.3rem;
+}
+
+.facility-top-table td:first-of-type, #facilityinfocomparetable .tablelabel {
+  font-weight: 300 !important;
+  min-width: 2.35rem;
+}
+
+.facility-top-table td:first-of-type {
+  display: table-cell;
+}
+
+[id^=facilityinfotable] td:first-of-type {
+  min-width: 160px !important;
+}
+
+[id^=facilitypaytable] td:first-of-type {
+  min-width: 210px !important;
+}
+
+#facilityinfocomparetable li {
+  line-height: 1.13rem;
+  padding-bottom: .27rem;
+}
+
+#facility_multilevel {
+  border-top: 1px solid #60C5B7;
+}
+
+#facility_multilevel a.careleveltab {
+  border-right: 1px solid #60C5B7;
+  font-family: "Tungsten";
+  text-transform: uppercase;
+  font-size: 1.6rem;
+  letter-spacing: .04rem;
+  /*changed by RW: line-height: 1.25rem;*/
+  line-height: 2rem;
+  color: white;
+  transition: 400ms all;
+}
+
+#facility_multilevel a.careleveltab:hover {
+  color: white !important;
+  background: #60C5B7;
+  text-decoration: none;
+}
+
+#facility_multilevel a.active {
+  background: #fff;
+  color: #0C867D;
+  background: linear-gradient(to top, #ffffff, #d6e5e6);
+  border-top: 3px solid #60C5B7;
+  box-shadow: 0px -7px 7px 1px rgba(12, 86, 81, 0.53);
+}
+
+#facility_multilevel a.active span {
+  border-bottom: 2px solid #F26722;
+  padding: 0 5px;
+  display: block;
+}
+
+#facility_multilevel a.active:hover {
+  color: #fff;
+}
+
+#facility_multilevel a.active:hover span {
+  border-bottom: 2px solid #60C5B7 !important;
+}
+
+#facility_multilevel .careleveltab .fa.fa-info-circle {
+  font-size: .55em;
+}
+
+#facility_multilevel .careleveltab .fa.fa-info-circle {
+  color: #a2dcd4;
+}
+
+#facility_multilevel .careleveltab.active .fa.fa-info-circle {
+  color: #a4a4a4;
+}
+
+#facility_multilevel .careleveltab .fa.fa-info-circle:before {
+  top: -1em;
+  position: relative;
+  padding-left: .5rem;
+}
+
+@media (max-width: 576px) {
+  .facInfoheader {
+    border-left: 15px solid #196c66;
+    border-right: 15px solid #196c66;
+  }
+}
+
+.facInfo {
+  border-left: 15px solid #196c66;
+  border-right: 15px solid #196c66;
+}
+
+.facInfoheader .row.list-group {
+  flex-direction: row;
+}
+
+.surveyanswer {
+  font-weight: 400;
+  font-style: italic;
+  font-size: 15px !important;
+  /* letter-spacing: .03em; */;
+}
+
+.surveypct {
+  font-weight: bold;
+  font-size: 1.28em;
+}
+
+.facility .surveypct, .facility.surveypct {
+  color: #0C867D;
+}
+
+.stateavg .surveypct {
+  color: #5C5D5F;
+}
+
+.tooltip-inner {
+  max-width: 400px;
+  padding: 0.25rem 0.5rem;
+  color: inherit;
+  text-align: center;
+  background-color: white;
+  border-radius: 0.25rem;
+  /* opacity: 1; */
+  -webkit-box-shadow: 5px 5px 11px 1px rgba(0, 0, 0, 0.31);
+  box-shadow: 5px 5px 11px 1px rgba(0, 0, 0, 0.31);
+  opacity: 1 !important;
+  text-align: left;
+  font-size: .97rem;
+  line-height: 1.35rem;
+  font-weight: 500;
+  padding: 2rem;
+}
+
+.tooltip-inner ul {
+  padding-left: 1rem;
+  margin-bottom: 0;
+}
+
+.tooltip-inner ul li {
+  padding-bottom: .7rem;
+}
+
+.tooltip.show {
+  opacity: 1;
+}
+
+@media (min-width: 768px) {
+  [id^=facilityhrs] {
+    padding-right: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .row.contentblock {
+    padding-bottom: 0;
+  }
+
+  [id^=qualityCare] .card:last-of-type {
+    margin-bottom: 0;
+  }
+}

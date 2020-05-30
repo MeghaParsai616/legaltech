@@ -1,0 +1,22 @@
+name: ATLAS Theme
+type: theme
+base theme: stable
+description: Shatterproof ATLAS custom Drupal 8 theme.
+core: 8.x
+libraries:
+  - atlas/bootstrap
+  - atlas/global-styling
+regions:
+  header: Header
+  primary_menu: 'Primary menu'
+  secondary_menu: 'Secondary menu'
+  help: Help
+  highlighted: Highlighted
+  breadcrumb: Breadcrumb
+  content: Content
+  sidebar_first: 'Sidebar first'
+  sidebar_second: 'Sidebar second'
+  footer_first: 'Footer first'
+  footer_second: 'Footer second'
+  footer_third: 'Footer third'
+  footer_fourth: 'Footer fourth'

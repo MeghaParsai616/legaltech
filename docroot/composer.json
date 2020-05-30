@@ -16,7 +16,7 @@
   "require": {
     "composer/installers": "^1.0",
     "cweagans/composer-patches": "^1.6.0",
-    "drupal/core-composer-scaffold": "~8.8.1"
+    "drupal/core-composer-scaffold": "~8.8.1",
     "drupal/admin_toolbar": "^1.0",
     "drupal/core-recommended": "^8.8",
     "drush/drush": "^8.1"
