@@ -31,7 +31,10 @@
     "drupal/admin_toolbar": "^1.0",
     "drupal/core-recommended": "^8.8",
     "drush/drush": "^8.1",
-    "drupal/pathauto": "^1.8"
+    "drupal/pathauto": "^1.8",
+    "drupal/geocoder": "^3.7",
+    "drupal/acquia_connector": "^1.0",
+    "drupal/search_api": "1.16"
   },
   "require-dev": {
     "drupal/devel": "^1.0",
