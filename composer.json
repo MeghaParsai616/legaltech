@@ -34,7 +34,8 @@
     "drupal/pathauto": "^1.8",
     "drupal/geocoder": "^3.7",
     "drupal/acquia_connector": "^1.0",
-    "drupal/search_api": "1.16"
+    "drupal/search_api": "1.16",
+    "drupal/search_api_solr": "^1.0"
   },
   "require-dev": {
     "drupal/devel": "^1.0",

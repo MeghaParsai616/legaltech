@@ -565,6 +565,10 @@ class ComposerStaticInit1f954fec0108074a6129e1d5142eef9c
             array (
                 0 => __DIR__ . '/..' . '/stack/builder/src',
             ),
+            'Solarium\\' => 
+            array (
+                0 => __DIR__ . '/..' . '/solarium/solarium/library',
+            ),
         ),
         'P' => 
         array (
