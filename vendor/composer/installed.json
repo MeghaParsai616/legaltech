@@ -2494,6 +2494,65 @@
         }
     },
     {
+        "name": "drupal/facets",
+        "version": "1.4.0",
+        "version_normalized": "1.4.0.0",
+        "source": {
+            "type": "git",
+            "url": "https://git.drupalcode.org/project/facets.git",
+            "reference": "8.x-1.4"
+        },
+        "dist": {
+            "type": "zip",
+            "url": "https://ftp.drupal.org/files/projects/facets-8.x-1.4.zip",
+            "reference": "8.x-1.4",
+            "shasum": "ee2d584b8a225ab981e313f6050e13bc9c98e40b"
+        },
+        "require": {
+            "drupal/core": "~8.0"
+        },
+        "require-dev": {
+            "drupal/search_api": "~1.5"
+        },
+        "type": "drupal-module",
+        "extra": {
+            "drupal": {
+                "version": "8.x-1.4",
+                "datestamp": "1556645881",
+                "security-coverage": {
+                    "status": "covered",
+                    "message": "Covered by Drupal's security advisory policy"
+                }
+            }
+        },
+        "installation-source": "dist",
+        "notification-url": "https://packages.drupal.org/8/downloads",
+        "license": [
+            "GPL-2.0+"
+        ],
+        "authors": [
+            {
+                "name": "See all contributors",
+                "homepage": "https://www.drupal.org/node/2348769/committers"
+            },
+            {
+                "name": "StryKaizer",
+                "homepage": "https://www.drupal.org/user/462700"
+            },
+            {
+                "name": "borisson_",
+                "homepage": "https://www.drupal.org/user/2393360"
+            }
+        ],
+        "description": "The Facet module allows site builders to easily create and manage faceted search interfaces.",
+        "homepage": "https://www.drupal.org/project/facets",
+        "support": {
+            "source": "git://git.drupal.org/project/facets.git",
+            "issues": "https://www.drupal.org/project/issues/facets",
+            "irc": "irc://irc.freenode.org/drupal-search-api"
+        }
+    },
+    {
         "name": "drupal/geocoder",
         "version": "3.7.0",
         "version_normalized": "3.7.0.0",
@@ -2695,6 +2754,55 @@
             "source": "https://git.drupalcode.org/project/geofield",
             "issues": "https://www.drupal.org/project/issues/geofield",
             "irc": "irc://irc.freenode.org/drupal-contribute"
+        }
+    },
+    {
+        "name": "drupal/geofield_map",
+        "version": "2.65.0",
+        "version_normalized": "2.65.0.0",
+        "source": {
+            "type": "git",
+            "url": "https://git.drupalcode.org/project/geofield_map.git",
+            "reference": "8.x-2.65"
+        },
+        "dist": {
+            "type": "zip",
+            "url": "https://ftp.drupal.org/files/projects/geofield_map-8.x-2.65.zip",
+            "reference": "8.x-2.65",
+            "shasum": "3b3abc28352f53cb2e4718fea5805e90fa1d3233"
+        },
+        "require": {
+            "drupal/core": "^8.8 || ^9",
+            "drupal/geofield": "^1.0"
+        },
+        "type": "drupal-module",
+        "extra": {
+            "drupal": {
+                "version": "8.x-2.65",
+                "datestamp": "1591461613",
+                "security-coverage": {
+                    "status": "covered",
+                    "message": "Covered by Drupal's security advisory policy"
+                }
+            }
+        },
+        "installation-source": "dist",
+        "notification-url": "https://packages.drupal.org/8/downloads",
+        "license": [
+            "GPL-2.0+"
+        ],
+        "authors": [
+            {
+                "name": "Italo Mairo",
+                "homepage": "https://www.drupal.org/u/itamair",
+                "role": "Creator/Maintainer"
+            }
+        ],
+        "description": "Geofield Map is an advanced, complete and easy-to-use Geo Mapping solution for Drupal 8, based on and fully compatible with the Geofield module.",
+        "homepage": "https://www.drupal.org/project/geofield_map",
+        "support": {
+            "source": "https://git.drupalcode.org/project/geofield_map",
+            "issues": "https://www.drupal.org/project/issues/geofield_map"
         }
     },
     {
@@ -3227,6 +3335,77 @@
         "support": {
             "source": "https://git.drupalcode.org/project/search_api",
             "issues": "https://www.drupal.org/project/issues/search_api",
+            "irc": "irc://irc.freenode.org/drupal-search-api"
+        }
+    },
+    {
+        "name": "drupal/search_api_location",
+        "version": "1.0.0-alpha1",
+        "version_normalized": "1.0.0.0-alpha1",
+        "source": {
+            "type": "git",
+            "url": "https://git.drupalcode.org/project/search_api_location.git",
+            "reference": "8.x-1.0-alpha1"
+        },
+        "dist": {
+            "type": "zip",
+            "url": "https://ftp.drupal.org/files/projects/search_api_location-8.x-1.0-alpha1.zip",
+            "reference": "8.x-1.0-alpha1",
+            "shasum": "f2d0e9a4a8ba8a66d94045f67984182e82131b8e"
+        },
+        "require": {
+            "drupal/core": "~8.0",
+            "drupal/search_api": "*",
+            "phayes/geophp": "^1.2"
+        },
+        "require-dev": {
+            "drupal/facets": "*",
+            "drupal/geocoder": "*",
+            "drupal/search_api": "*"
+        },
+        "type": "drupal-module",
+        "extra": {
+            "drupal": {
+                "version": "8.x-1.0-alpha1",
+                "datestamp": "1528532584",
+                "security-coverage": {
+                    "status": "not-covered",
+                    "message": "Alpha releases are not covered by Drupal security advisories."
+                }
+            }
+        },
+        "installation-source": "dist",
+        "notification-url": "https://packages.drupal.org/8/downloads",
+        "license": [
+            "GPL-2.0+"
+        ],
+        "authors": [
+            {
+                "name": "Mattias Michaux",
+                "homepage": "https://www.drupal.org/u/mollux"
+            },
+            {
+                "name": "borisson_",
+                "homepage": "https://www.drupal.org/user/2393360"
+            },
+            {
+                "name": "drunken monkey",
+                "homepage": "https://www.drupal.org/user/205582"
+            },
+            {
+                "name": "mollux",
+                "homepage": "https://www.drupal.org/user/785804"
+            },
+            {
+                "name": "ygerasimov",
+                "homepage": "https://www.drupal.org/user/257311"
+            }
+        ],
+        "description": "Provides location based search for the Search API module.",
+        "homepage": "https://www.drupal.org/project/search_api_location",
+        "support": {
+            "source": "http://git.drupal.org/project/search_api_location.git",
+            "issues": "https://www.drupal.org/project/issues/search_api_location",
             "irc": "irc://irc.freenode.org/drupal-search-api"
         }
     },

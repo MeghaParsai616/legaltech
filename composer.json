@@ -35,7 +35,10 @@
     "drupal/geocoder": "^3.7",
     "drupal/acquia_connector": "^1.0",
     "drupal/search_api": "1.16",
-    "drupal/search_api_solr": "^1.0"
+    "drupal/search_api_solr": "^1.0",
+    "drupal/search_api_location": "^1.0@alpha",
+    "drupal/facets": "^1.4",
+    "drupal/geofield_map": "^2.65"
   },
   "require-dev": {
     "drupal/devel": "^1.0",
