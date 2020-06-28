@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_full_state_name
+    - taxonomy.vocabulary.state
+id: taxonomy_term.state.field_full_state_name
+field_name: field_full_state_name
+entity_type: taxonomy_term
+bundle: state
+label: 'Full State Name'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

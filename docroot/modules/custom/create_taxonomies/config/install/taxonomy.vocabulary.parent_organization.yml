@@ -1,0 +1,11 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+name: Parent Organization
+vid: parent_organization
+description: 'Parent Organization vocabulary'
+hierarchy: 0
+weight: 0

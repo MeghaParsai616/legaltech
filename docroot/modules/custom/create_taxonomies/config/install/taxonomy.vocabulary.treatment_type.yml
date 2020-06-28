@@ -4,8 +4,8 @@ dependencies:
   enforced:
     module:
       - create_taxonomies
-name: Treatment Setting
-vid: treatment_setting
-description: 'Treatment Setting vocabulary'
+name: Treatment Type
+vid: treatment_type
+description: 'Treatment Type vocabulary'
 hierarchy: 0
 weight: 0

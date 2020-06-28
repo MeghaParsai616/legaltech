@@ -4,8 +4,8 @@ dependencies:
   enforced:
     module:
       - create_taxonomies
-name: Medications for Opioid Use Disorder
+name: Medications for Opioid Use Disorder_search
 vid: medications_for_opioid_use_disor
-description: 'Medications for Opioid Use Disorder vocabulary'
+description: 'Medications for Opioid Use Disorder_search vocabulary'
 hierarchy: 0
 weight: 0

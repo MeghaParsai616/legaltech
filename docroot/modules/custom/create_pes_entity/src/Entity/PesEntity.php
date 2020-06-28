@@ -52,7 +52,7 @@ use Drupal\user\UserInterface;
  *     "published" = "status",
  *   },
  *   links = {
- *     "canonical" = "/facility/{facility_entity}",
+ *     "canonical" = "/pes/{pes}",
  *     "add-form" = "/admin/structure/pes/add",
  *     "edit-form" = "/admin/structure/pes/{pes}/edit",
  *     "delete-form" = "/admin/structure/pes/{pes}/delete",
@@ -334,7 +334,7 @@ class PesEntity extends EditorialContentEntityBase implements PesEntityInterface
     ->setDescription(t('Extent helped'))
     ->setSettings(array(
       'allowed_values' => array(
-        1 => "Helped a lot",  2 => "Helped somewhat",  3 => "Helped a little",  4 => "Helped not at all",  77 => "Don't know",  -7 => "Did not respond",  
+        1 => "Helped not at all",  2 => "Helped a little",  3 => "Helped somewhat",  4 => "Helped a lot",  77 => "Don't know",  -7 => "Did not respond",  
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
@@ -377,7 +377,7 @@ class PesEntity extends EditorialContentEntityBase implements PesEntityInterface
     ->setDescription(t('Ability to deal with problems'))
     ->setSettings(array(
       'allowed_values' => array(
-        1 => "Much better able to deal with problems",  2 => "A little better able to deal with problems",  3 => "About the same able to deal with problems",  4 => "A little worse able to deal with problems",  5 => "Much worse able to deal with problems",  77 => "Don't know",  -7 => "Did not respond",  
+        1 => "Much worse able to deal with problems",  2 => "A little worse able to deal with problems",  3 => "About the same able to deal with problems",  4 => "A little better able to deal with problems",  5 => "Much better able to deal with problems",  77 => "Don't know",  -7 => "Did not respond",  
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
@@ -423,7 +423,7 @@ class PesEntity extends EditorialContentEntityBase implements PesEntityInterface
     ->setDescription(t('Ability to get treatment right away'))
     ->setSettings(array(
       'allowed_values' => array(
-        1 => "Always able to get treatment right away",  2 => "Usually able to get treatment right away",  3 => "Sometimes able to get treatment right away",  4 => "Never able to get treatment right away",  77 => "Don't know",  -7 => "Did not respond",  
+        1 => "Never able to get treatment right away",  2 => "Sometimes able to get treatment right away",  3 => "Usually able to get treatment right away",  4 => "Always able to get treatment right away",  77 => "Don't know",  -7 => "Did not respond",  
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
@@ -446,7 +446,7 @@ class PesEntity extends EditorialContentEntityBase implements PesEntityInterface
     ->setDescription(t('Staff showed respect'))
     ->setSettings(array(
       'allowed_values' => array(
-        1 => "Staff always showed respect",  2 => "Staff usually showed respect",  3 => "Staff sometimes showed respect",  4 => "Staff never showed respect",  77 => "Don't know",  -7 => "Did not respond",  
+        1 => "Staff never showed respect",  2 => "Staff sometimes showed respect",  3 => "Staff usually showed respect",  4 => "Staff always showed respect",  77 => "Don't know",  -7 => "Did not respond",  
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
@@ -561,7 +561,7 @@ class PesEntity extends EditorialContentEntityBase implements PesEntityInterface
     ->setDescription(t('NLP or Human Review'))
     ->setSettings(array(
       'allowed_values' => array(
-        0 => "Processed and reviewed",  1 => "Not processed and reviewed",  -7 => "Not applicable/no response",  
+        0 => "Not processed and reviewed",  1 => "Processed and reviewed",  -7 => "Not applicable/no response",  
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
@@ -577,25 +577,51 @@ class PesEntity extends EditorialContentEntityBase implements PesEntityInterface
     ->setDisplayConfigurable('view', TRUE)
     ->setRequired(FALSE);
 
-    // code for state_number_id field
+    // code for pes_state field
 
-    $fields['state_number_id'] = BaseFieldDefinition::create('list_integer')
-    ->setLabel(t('State Number ID'))
-    ->setDescription(t('State Number ID'))
-    ->setSettings(array(
-      'allowed_values' => array(
-        1 => "Delaware",  2 => "Louisianna",  3 => "Massachusetts",  4 => "New York",  5 => "West Virginia",  6 => "North Carolina",  9 => "Unknown",  
+    $fields['pes_state'] = BaseFieldDefinition::create('entity_reference')
+    ->setLabel(t('State'))
+    ->setSetting('target_type', 'taxonomy_term')
+    ->setSetting('handler', 'default:taxonomy_term')
+    ->setSetting('handler_settings', 
+        array(
+      'target_bundles' => array(
+       'state' => 'state'
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
-      'type' => 'list_default',
+      'type' => 'string',
       'weight' => 2,
     ))
     ->setDisplayOptions('form', array(
       'label' => 'above',
-      'type' => 'options_select',
+      'type' => 'entity_reference_autocomplete',
       'weight' => 2,
     ))
+    ->setDisplayConfigurable('form', TRUE)
+    ->setDisplayConfigurable('view', TRUE)
+    ->setRequired(FALSE)
+    ->setCardinality(1);
+
+    // code for publish_review field
+
+    $fields['publish_review'] = BaseFieldDefinition::create('boolean')
+    ->setLabel(t('Publish narrative review'))
+    ->setDescription(t('Publish narrative review of facility'))
+    ->setRevisionable(TRUE)
+    ->setSettings([
+      'text_processing' => 0,
+    ])
+    ->setDefaultValue(0)
+    ->setDisplayOptions('view', [
+      'label' => 'hidden',
+      'type' => 'boolean',
+      'weight' => 1,
+    ])
+    ->setDisplayOptions('form', [
+      'type' => 'string_textfield',
+      'weight' => 1,
+    ])
     ->setDisplayConfigurable('form', TRUE)
     ->setDisplayConfigurable('view', TRUE)
     ->setRequired(FALSE);

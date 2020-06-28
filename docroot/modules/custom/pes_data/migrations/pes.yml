@@ -1,4 +1,4 @@
-id: pes
+id: pes6
 label: 'PES data import'
 source:
   plugin: spreadsheet
@@ -23,9 +23,11 @@ source:
     - q8
     - q9
     - q10
+    - staten
   constants:
     AUTHORED_BY: 1
     NAME: 'PES response'
+    C_PUBLISH_REVIEW: 1
   row_index_column: 'Document Row Index'
 process:
   user_id: constants/AUTHORED_BY
@@ -55,5 +57,18 @@ process:
   staff_showed_respect: q8
   info_on_services: q9
   length_of_treatment: q10
+  pes_state:
+    - plugin: skip_on_empty
+      source: staten
+      method: process
+    - plugin: callback
+      callable: trim
+    - plugin: entity_lookup
+      entity_type: taxonomy_term
+      value_key: name
+      bundle_key: vid
+      bundle: state
+      ignore_case: true
+  publish_review: constants/C_PUBLISH_REVIEW
 destination:
   plugin: 'entity:pes'

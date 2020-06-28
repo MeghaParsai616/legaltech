@@ -1,0 +1,31 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.taxonomy_term.parent_organization.field_parent_organization_name
+    - taxonomy.vocabulary.parent_organization
+  module:
+    - text
+id: taxonomy_term.parent_organization.default
+targetEntityType: taxonomy_term
+bundle: parent_organization
+mode: default
+content:
+  description:
+    label: hidden
+    type: text_default
+    weight: 0
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_parent_organization_name:
+    weight: 1
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    type: string
+    region: content
+hidden:
+  langcode: true
+  search_api_excerpt: true

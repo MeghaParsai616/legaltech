@@ -272,6 +272,32 @@ class FacilityEntity extends EditorialContentEntityBase implements FacilityEntit
     ->setDisplayConfigurable('view', TRUE)
     ->setRequired(FALSE);
 
+    // code for facility_state field
+
+    $fields['facility_state'] = BaseFieldDefinition::create('entity_reference')
+    ->setLabel(t('State'))
+    ->setSetting('target_type', 'taxonomy_term')
+    ->setSetting('handler', 'default:taxonomy_term')
+    ->setSetting('handler_settings',
+        array(
+      'target_bundles' => array(
+       'state' => 'state'
+      )))
+    ->setDisplayOptions('view', array(
+      'label' => 'hidden',
+      'type' => 'entity_reference_label',
+      'weight' => 2,
+    ))
+    ->setDisplayOptions('form', array(
+      'label' => 'above',
+      'type' => 'entity_reference_autocomplete',
+      'weight' => 2,
+    ))
+    ->setDisplayConfigurable('form', TRUE)
+    ->setDisplayConfigurable('view', TRUE)
+    ->setRequired(FALSE)
+    ->setCardinality(1);
+
     // code for attested field
 
     $fields['attested'] = BaseFieldDefinition::create('boolean')
@@ -314,6 +340,52 @@ class FacilityEntity extends EditorialContentEntityBase implements FacilityEntit
     ->setDisplayConfigurable('form', TRUE)
     ->setRequired(FALSE);
 
+    // code for facility_hours_op field
+
+    $fields['facility_hours_op'] = BaseFieldDefinition::create('string_long')
+    ->setLabel(t('Facility Hours Outpatient'))
+    ->setDescription(t('Facility Hours Outpatient'))
+    ->setRevisionable(TRUE)
+    ->setSettings([
+      'text_processing' => 0,
+    ])
+    ->setDefaultValue('')
+    ->setDisplayOptions('view', [
+      'label' => 'hidden',
+      'type' => 'string',
+      'weight' => 1,
+    ])
+    ->setDisplayOptions('form', [
+      'type' => 'string_textfield',
+      'weight' => 1,
+    ])
+    ->setDisplayConfigurable('form', TRUE)
+    ->setDisplayConfigurable('view', TRUE)
+    ->setRequired(FALSE);
+
+    // code for facility_hours_ip field
+
+    $fields['facility_hours_ip'] = BaseFieldDefinition::create('string_long')
+    ->setLabel(t('Facility Hours Inpatient/Residential'))
+    ->setDescription(t('Facility Hours Inpatient/Residential'))
+    ->setRevisionable(TRUE)
+    ->setSettings([
+      'text_processing' => 0,
+    ])
+    ->setDefaultValue('')
+    ->setDisplayOptions('view', [
+      'label' => 'hidden',
+      'type' => 'string',
+      'weight' => 1,
+    ])
+    ->setDisplayOptions('form', [
+      'type' => 'string_textfield',
+      'weight' => 1,
+    ])
+    ->setDisplayConfigurable('form', TRUE)
+    ->setDisplayConfigurable('view', TRUE)
+    ->setRequired(FALSE);
+
     // code for facility_mission field
 
     $fields['facility_mission'] = BaseFieldDefinition::create('string_long')
@@ -342,6 +414,26 @@ class FacilityEntity extends EditorialContentEntityBase implements FacilityEntit
     $fields['case_id'] = BaseFieldDefinition::create('integer')
     ->setLabel(t('Case ID'))
     ->setDescription(t('Case ID'))
+    ->setRevisionable(TRUE)
+    ->setDefaultValue(0)
+    ->setDisplayOptions('view', [
+      'label' => 'hidden',
+      'type' => 'integer',
+      'weight' => 1,
+    ])
+    ->setDisplayOptions('form', [
+      'type' => 'integer',
+      'weight' => 1,
+    ])
+    ->setDisplayConfigurable('form', TRUE)
+    ->setDisplayConfigurable('view', TRUE)
+    ->setRequired(FALSE);
+
+    // code for case_id_pes field
+
+    $fields['case_id_pes'] = BaseFieldDefinition::create('integer')
+    ->setLabel(t('PES Case ID'))
+    ->setDescription(t('PES Case ID'))
     ->setRevisionable(TRUE)
     ->setDefaultValue(0)
     ->setDisplayOptions('view', [
@@ -421,6 +513,32 @@ class FacilityEntity extends EditorialContentEntityBase implements FacilityEntit
     ->setDisplayConfigurable('form', TRUE)
     ->setRequired(FALSE);
 
+    // code for facility_parent_organization field
+
+    $fields['facility_parent_organization'] = BaseFieldDefinition::create('entity_reference')
+    ->setLabel(t('Parent Organization'))
+    ->setSetting('target_type', 'taxonomy_term')
+    ->setSetting('handler', 'default:taxonomy_term')
+    ->setSetting('handler_settings',
+        array(
+      'target_bundles' => array(
+       'parent_organization' => 'parent_organization'
+      )))
+    ->setDisplayOptions('view', array(
+      'label' => 'hidden',
+      'type' => 'entity_reference_label',
+      'weight' => 2,
+    ))
+    ->setDisplayOptions('form', array(
+      'label' => 'above',
+      'type' => 'entity_reference_autocomplete',
+      'weight' => 2,
+    ))
+    ->setDisplayConfigurable('form', TRUE)
+    ->setDisplayConfigurable('view', TRUE)
+    ->setRequired(FALSE)
+    ->setCardinality(1);
+
     // code for accreditation_fac field
 
     $fields['accreditation_fac'] = BaseFieldDefinition::create('entity_reference')
@@ -434,7 +552,7 @@ class FacilityEntity extends EditorialContentEntityBase implements FacilityEntit
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
-      'type' => 'string',
+      'type' => 'entity_reference_label',
       'weight' => 2,
     ))
     ->setDisplayOptions('form', array(
@@ -460,7 +578,7 @@ class FacilityEntity extends EditorialContentEntityBase implements FacilityEntit
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
-      'type' => 'string',
+      'type' => 'entity_reference_label',
       'weight' => 2,
     ))
     ->setDisplayOptions('form', array(
@@ -486,7 +604,7 @@ class FacilityEntity extends EditorialContentEntityBase implements FacilityEntit
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
-      'type' => 'string',
+      'type' => 'entity_reference_label',
       'weight' => 2,
     ))
     ->setDisplayOptions('form', array(
@@ -512,7 +630,7 @@ class FacilityEntity extends EditorialContentEntityBase implements FacilityEntit
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
-      'type' => 'string',
+      'type' => 'entity_reference_label',
       'weight' => 2,
     ))
     ->setDisplayOptions('form', array(
@@ -538,7 +656,7 @@ class FacilityEntity extends EditorialContentEntityBase implements FacilityEntit
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
-      'type' => 'string',
+      'type' => 'entity_reference_label',
       'weight' => 2,
     ))
     ->setDisplayOptions('form', array(
@@ -574,20 +692,20 @@ class FacilityEntity extends EditorialContentEntityBase implements FacilityEntit
     ->setDisplayConfigurable('view', TRUE)
     ->setRequired(FALSE);
 
-    // code for treatment_setting field
+    // code for treatment_type field
 
-    $fields['treatment_setting'] = BaseFieldDefinition::create('entity_reference')
-    ->setLabel(t('Treatment Setting'))
+    $fields['treatment_type'] = BaseFieldDefinition::create('entity_reference')
+    ->setLabel(t('Treatment Type'))
     ->setSetting('target_type', 'taxonomy_term')
     ->setSetting('handler', 'default:taxonomy_term')
     ->setSetting('handler_settings',
         array(
       'target_bundles' => array(
-       'treatment_setting' => 'treatment_setting'
+       'treatment_type' => 'treatment_type'
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
-      'type' => 'string',
+      'type' => 'entity_reference_label',
       'weight' => 2,
     ))
     ->setDisplayOptions('form', array(
@@ -613,7 +731,7 @@ class FacilityEntity extends EditorialContentEntityBase implements FacilityEntit
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
-      'type' => 'string',
+      'type' => 'entity_reference_label',
       'weight' => 2,
     ))
     ->setDisplayOptions('form', array(
@@ -639,7 +757,7 @@ class FacilityEntity extends EditorialContentEntityBase implements FacilityEntit
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
-      'type' => 'string',
+      'type' => 'entity_reference_label',
       'weight' => 2,
     ))
     ->setDisplayOptions('form', array(
@@ -665,7 +783,7 @@ class FacilityEntity extends EditorialContentEntityBase implements FacilityEntit
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
-      'type' => 'string',
+      'type' => 'entity_reference_label',
       'weight' => 2,
     ))
     ->setDisplayOptions('form', array(
@@ -691,7 +809,7 @@ class FacilityEntity extends EditorialContentEntityBase implements FacilityEntit
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
-      'type' => 'string',
+      'type' => 'entity_reference_label',
       'weight' => 2,
     ))
     ->setDisplayOptions('form', array(
@@ -717,7 +835,7 @@ class FacilityEntity extends EditorialContentEntityBase implements FacilityEntit
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
-      'type' => 'string',
+      'type' => 'entity_reference_label',
       'weight' => 2,
     ))
     ->setDisplayOptions('form', array(
@@ -743,7 +861,7 @@ class FacilityEntity extends EditorialContentEntityBase implements FacilityEntit
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
-      'type' => 'string',
+      'type' => 'entity_reference_label',
       'weight' => 2,
     ))
     ->setDisplayOptions('form', array(
@@ -838,7 +956,7 @@ class FacilityEntity extends EditorialContentEntityBase implements FacilityEntit
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
-      'type' => 'string',
+      'type' => 'entity_reference_label',
       'weight' => 2,
     ))
     ->setDisplayOptions('form', array(
@@ -887,7 +1005,7 @@ class FacilityEntity extends EditorialContentEntityBase implements FacilityEntit
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
-      'type' => 'string',
+      'type' => 'entity_reference_label',
       'weight' => 2,
     ))
     ->setDisplayOptions('form', array(
@@ -1061,11 +1179,11 @@ class FacilityEntity extends EditorialContentEntityBase implements FacilityEntit
     ->setDisplayConfigurable('view', TRUE)
     ->setRequired(FALSE);
 
-    // code for oral_naltrexone field
+    // code for oral_naltrexone_oud field
 
-    $fields['oral_naltrexone'] = BaseFieldDefinition::create('list_integer')
-    ->setLabel(t('Oral Naltrexone'))
-    ->setDescription(t('Oral Naltrexone'))
+    $fields['oral_naltrexone_oud'] = BaseFieldDefinition::create('list_integer')
+    ->setLabel(t('Oral Naltrexone for OUD'))
+    ->setDescription(t('Oral Naltrexone for OUD'))
     ->setSettings(array(
       'allowed_values' => array(
         0 => 'Not Offered',  1 => 'Onsite',  2 => 'Different Location',
@@ -1084,11 +1202,11 @@ class FacilityEntity extends EditorialContentEntityBase implements FacilityEntit
     ->setDisplayConfigurable('view', TRUE)
     ->setRequired(FALSE);
 
-    // code for injectable_naltrexone field
+    // code for injectable_naltrexone_oud field
 
-    $fields['injectable_naltrexone'] = BaseFieldDefinition::create('list_integer')
-    ->setLabel(t('Injectable Naltrexone'))
-    ->setDescription(t('Injectable Naltrexone'))
+    $fields['injectable_naltrexone_oud'] = BaseFieldDefinition::create('list_integer')
+    ->setLabel(t('Injectable Naltrexone for OUD'))
+    ->setDescription(t('Injectable Naltrexone for OUD'))
     ->setSettings(array(
       'allowed_values' => array(
         0 => 'Not Offered',  1 => 'Onsite',  2 => 'Different Location',
@@ -1166,7 +1284,7 @@ class FacilityEntity extends EditorialContentEntityBase implements FacilityEntit
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
-      'type' => 'string',
+      'type' => 'entity_reference_label',
       'weight' => 2,
     ))
     ->setDisplayOptions('form', array(
@@ -1225,14 +1343,14 @@ class FacilityEntity extends EditorialContentEntityBase implements FacilityEntit
     ->setDisplayConfigurable('view', TRUE)
     ->setRequired(FALSE);
 
-    // code for oral_naltrexone field
+    // code for oral_naltrexone_aud field
 
-    $fields['oral_naltrexone'] = BaseFieldDefinition::create('list_integer')
-    ->setLabel(t('Oral Naltrexone'))
-    ->setDescription(t('Oral Naltrexone'))
+    $fields['oral_naltrexone_aud'] = BaseFieldDefinition::create('list_integer')
+    ->setLabel(t('Oral Naltrexone for AUD'))
+    ->setDescription(t('Oral Naltrexone for AUD'))
     ->setSettings(array(
       'allowed_values' => array(
-        0 => 'Not Offered',  1 => 'Onsite',  2 => 'Different Location',  -7 => 'Data Not Available',
+        0 => 'Not Offered',  1 => 'Onsite',  2 => 'Different Location',
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
@@ -1248,14 +1366,14 @@ class FacilityEntity extends EditorialContentEntityBase implements FacilityEntit
     ->setDisplayConfigurable('view', TRUE)
     ->setRequired(FALSE);
 
-    // code for injectable_naltrexone field
+    // code for injectable_naltrexone_aud field
 
-    $fields['injectable_naltrexone'] = BaseFieldDefinition::create('list_integer')
-    ->setLabel(t('Injectable Naltrexone'))
-    ->setDescription(t('Injectable Naltrexone'))
+    $fields['injectable_naltrexone_aud'] = BaseFieldDefinition::create('list_integer')
+    ->setLabel(t('Injectable Naltrexone for AUD'))
+    ->setDescription(t('Injectable Naltrexone for AUD'))
     ->setSettings(array(
       'allowed_values' => array(
-        0 => 'Not Offered',  1 => 'Onsite',  2 => 'Different Location',  -7 => 'Data Not Available',
+        0 => 'Not Offered',  1 => 'Onsite',  2 => 'Different Location',
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
@@ -1330,7 +1448,7 @@ class FacilityEntity extends EditorialContentEntityBase implements FacilityEntit
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
-      'type' => 'string',
+      'type' => 'entity_reference_label',
       'weight' => 2,
     ))
     ->setDisplayOptions('form', array(
@@ -1356,7 +1474,7 @@ class FacilityEntity extends EditorialContentEntityBase implements FacilityEntit
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
-      'type' => 'string',
+      'type' => 'entity_reference_label',
       'weight' => 2,
     ))
     ->setDisplayOptions('form', array(
@@ -1382,7 +1500,7 @@ class FacilityEntity extends EditorialContentEntityBase implements FacilityEntit
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
-      'type' => 'string',
+      'type' => 'entity_reference_label',
       'weight' => 2,
     ))
     ->setDisplayOptions('form', array(
@@ -1408,7 +1526,7 @@ class FacilityEntity extends EditorialContentEntityBase implements FacilityEntit
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
-      'type' => 'string',
+      'type' => 'entity_reference_label',
       'weight' => 2,
     ))
     ->setDisplayOptions('form', array(
@@ -1434,7 +1552,7 @@ class FacilityEntity extends EditorialContentEntityBase implements FacilityEntit
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
-      'type' => 'string',
+      'type' => 'entity_reference_label',
       'weight' => 2,
     ))
     ->setDisplayOptions('form', array(
@@ -1460,7 +1578,7 @@ class FacilityEntity extends EditorialContentEntityBase implements FacilityEntit
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
-      'type' => 'string',
+      'type' => 'entity_reference_label',
       'weight' => 2,
     ))
     ->setDisplayOptions('form', array(
@@ -1486,7 +1604,7 @@ class FacilityEntity extends EditorialContentEntityBase implements FacilityEntit
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
-      'type' => 'string',
+      'type' => 'entity_reference_label',
       'weight' => 2,
     ))
     ->setDisplayOptions('form', array(
@@ -1512,7 +1630,7 @@ class FacilityEntity extends EditorialContentEntityBase implements FacilityEntit
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
-      'type' => 'string',
+      'type' => 'entity_reference_label',
       'weight' => 2,
     ))
     ->setDisplayOptions('form', array(
@@ -1538,7 +1656,7 @@ class FacilityEntity extends EditorialContentEntityBase implements FacilityEntit
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
-      'type' => 'string',
+      'type' => 'entity_reference_label',
       'weight' => 2,
     ))
     ->setDisplayOptions('form', array(
@@ -1564,7 +1682,7 @@ class FacilityEntity extends EditorialContentEntityBase implements FacilityEntit
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
-      'type' => 'string',
+      'type' => 'entity_reference_label',
       'weight' => 2,
     ))
     ->setDisplayOptions('form', array(
@@ -1590,7 +1708,7 @@ class FacilityEntity extends EditorialContentEntityBase implements FacilityEntit
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
-      'type' => 'string',
+      'type' => 'entity_reference_label',
       'weight' => 2,
     ))
     ->setDisplayOptions('form', array(
@@ -1616,7 +1734,7 @@ class FacilityEntity extends EditorialContentEntityBase implements FacilityEntit
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
-      'type' => 'string',
+      'type' => 'entity_reference_label',
       'weight' => 2,
     ))
     ->setDisplayOptions('form', array(
@@ -2332,7 +2450,7 @@ class FacilityEntity extends EditorialContentEntityBase implements FacilityEntit
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
-      'type' => 'string',
+      'type' => 'entity_reference_label',
       'weight' => 2,
     ))
     ->setDisplayOptions('form', array(
@@ -2358,7 +2476,7 @@ class FacilityEntity extends EditorialContentEntityBase implements FacilityEntit
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
-      'type' => 'string',
+      'type' => 'entity_reference_label',
       'weight' => 2,
     ))
     ->setDisplayOptions('form', array(
@@ -2384,7 +2502,7 @@ class FacilityEntity extends EditorialContentEntityBase implements FacilityEntit
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
-      'type' => 'string',
+      'type' => 'entity_reference_label',
       'weight' => 2,
     ))
     ->setDisplayOptions('form', array(
@@ -2410,7 +2528,7 @@ class FacilityEntity extends EditorialContentEntityBase implements FacilityEntit
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
-      'type' => 'string',
+      'type' => 'entity_reference_label',
       'weight' => 2,
     ))
     ->setDisplayOptions('form', array(
@@ -2436,7 +2554,7 @@ class FacilityEntity extends EditorialContentEntityBase implements FacilityEntit
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
-      'type' => 'string',
+      'type' => 'entity_reference_label',
       'weight' => 2,
     ))
     ->setDisplayOptions('form', array(
@@ -2462,7 +2580,7 @@ class FacilityEntity extends EditorialContentEntityBase implements FacilityEntit
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
-      'type' => 'string',
+      'type' => 'entity_reference_label',
       'weight' => 2,
     ))
     ->setDisplayOptions('form', array(
@@ -2488,7 +2606,7 @@ class FacilityEntity extends EditorialContentEntityBase implements FacilityEntit
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
-      'type' => 'string',
+      'type' => 'entity_reference_label',
       'weight' => 2,
     ))
     ->setDisplayOptions('form', array(
@@ -2514,7 +2632,7 @@ class FacilityEntity extends EditorialContentEntityBase implements FacilityEntit
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
-      'type' => 'string',
+      'type' => 'entity_reference_label',
       'weight' => 2,
     ))
     ->setDisplayOptions('form', array(
@@ -2540,7 +2658,7 @@ class FacilityEntity extends EditorialContentEntityBase implements FacilityEntit
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
-      'type' => 'string',
+      'type' => 'entity_reference_label',
       'weight' => 2,
     ))
     ->setDisplayOptions('form', array(
@@ -2566,7 +2684,7 @@ class FacilityEntity extends EditorialContentEntityBase implements FacilityEntit
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
-      'type' => 'string',
+      'type' => 'entity_reference_label',
       'weight' => 2,
     ))
     ->setDisplayOptions('form', array(
@@ -2592,7 +2710,7 @@ class FacilityEntity extends EditorialContentEntityBase implements FacilityEntit
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
-      'type' => 'string',
+      'type' => 'entity_reference_label',
       'weight' => 2,
     ))
     ->setDisplayOptions('form', array(
@@ -2618,7 +2736,7 @@ class FacilityEntity extends EditorialContentEntityBase implements FacilityEntit
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
-      'type' => 'string',
+      'type' => 'entity_reference_label',
       'weight' => 2,
     ))
     ->setDisplayOptions('form', array(
@@ -2644,7 +2762,7 @@ class FacilityEntity extends EditorialContentEntityBase implements FacilityEntit
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
-      'type' => 'string',
+      'type' => 'entity_reference_label',
       'weight' => 2,
     ))
     ->setDisplayOptions('form', array(
@@ -2670,7 +2788,7 @@ class FacilityEntity extends EditorialContentEntityBase implements FacilityEntit
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
-      'type' => 'string',
+      'type' => 'entity_reference_label',
       'weight' => 2,
     ))
     ->setDisplayOptions('form', array(

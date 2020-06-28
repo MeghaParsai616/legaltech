@@ -11,10 +11,12 @@ source:
     - v2_1
     - v2_14
     - CaseID
-    - SampleStatus
+    - CaseID_PES
+    - v0_1
     - v2_8
     - v2_7
     - v2_9
+    - v2_10
     - v2_2
     - v2_3
     - v2_4
@@ -26,7 +28,7 @@ source:
     - accreditation_op
     - substance_focus
     - v2_165
-    - treatment_setting
+    - treatment_type
     - age_specific_programming
     - special_groups_served
     - lgbtq_welcoming
@@ -34,6 +36,8 @@ source:
     - payment_options_full
     - private_insurance_accepted
     - v2_94
+    - v2_12
+    - v2_13
     - v3_1
     - v3_7
     - no_beds_interim_services
@@ -46,8 +50,8 @@ source:
     - v8_32
     - v8_33
     - v8_24
-    - v8_34
-    - v8_35
+    - v8_5
+    - v8_6
     - v8_25
     - v8_29
     - naloxone_training_offered
@@ -111,8 +115,8 @@ source:
     - payment_options
     - facility_features
     - coordinated_care_for_mental_and_physical_health
-    - medications_for_opioid_use_disorder
-    - medications_for_alcohol_use_disorder
+    - medications_for_opioid_use_disorder_search
+    - medications_for_alcohol_use_disorder_search
   constants:
     AUTHORED_BY: 1
     SURVEY_DATE: '2020-01-31'
@@ -124,9 +128,22 @@ source:
 process:
   user_id: constants/AUTHORED_BY
   name: v2_1
+  facility_state:
+    - plugin: skip_on_empty
+      source: v2_5
+      method: process
+    - plugin: callback
+      callable: trim
+    - plugin: entity_lookup
+      entity_type: taxonomy_term
+      value_key: name
+      bundle_key: vid
+      bundle: state
+      ignore_case: true
   facility_mission: v2_14
   case_id: CaseID
-  attested: SampleStatus
+  case_id_pes: CaseID_PES
+  attested: v0_1
   survey_date:
     plugin: format_date
     source: constants/SURVEY_DATE
@@ -135,6 +152,18 @@ process:
   facility_email: v2_8
   facility_phone: v2_7
   facility_webpage: v2_9
+  facility_parent_organization:
+    - plugin: skip_on_empty
+      source: v2_10
+      method: process
+    - plugin: callback
+      callable: trim
+    - plugin: entity_lookup
+      entity_type: taxonomy_term
+      value_key: name
+      bundle_key: vid
+      bundle: parent_organization
+      ignore_case: true
   facility_address/address_line1: v2_2
   facility_address/address_line2: v2_3
   facility_address/locality: v2_4
@@ -212,9 +241,9 @@ process:
       bundle: substance_focus
       ignore_case: true
   tobacco_policy: v2_165
-  treatment_setting:
+  treatment_type:
     - plugin: skip_on_empty
-      source: treatment_setting
+      source: treatment_type
       method: process
     - plugin: explode
       delimiter: '|'
@@ -224,7 +253,7 @@ process:
       entity_type: taxonomy_term
       value_key: name
       bundle_key: vid
-      bundle: treatment_setting
+      bundle: treatment_type
       ignore_case: true
   age_specific_programming:
     - plugin: skip_on_empty
@@ -311,6 +340,8 @@ process:
       bundle: private_insurance_accepted
       ignore_case: true
   offers_sliding_fee_scale: v2_94
+  facility_hours_op: v2_12
+  facility_hours_ip: v2_13
   offers_same_day_appointments: v3_1
   helps_if_no_beds: v3_7
   no_beds_interim_services:
@@ -349,8 +380,8 @@ process:
   buprenorphine_injection: v8_32
   buprenorphine_implant: v8_33
   buprenorphine_any_form: v8_24
-  oral_naltrexone: v8_34
-  injectable_naltrexone: v8_35
+  oral_naltrexone_oud: v8_5
+  injectable_naltrexone_oud: v8_6
   naltrexone_any_form: v8_25
   naloxone_available_onsite: v8_29
   naloxone_training_offered:
@@ -369,8 +400,8 @@ process:
       ignore_case: true
   meds_for_aud: v8_17
   acamprosate: v8_42
-  oral_naltrexone: v8_43
-  injectable_naltrexone: v8_44
+  oral_naltrexone_aud: v8_43
+  injectable_naltrexone_aud: v8_44
   disulfiram: v8_45
   offers_behavioral_therapy: v7_165
   behavioral_therapies_fac:
@@ -741,7 +772,7 @@ process:
       ignore_case: true
   medications_for_opioid_use_disor:
     - plugin: skip_on_empty
-      source: medications_for_opioid_use_disorder
+      source: medications_for_opioid_use_disorder_search
       method: process
     - plugin: explode
       delimiter: '|'
@@ -755,7 +786,7 @@ process:
       ignore_case: true
   medications_for_alcohol_use_diso:
     - plugin: skip_on_empty
-      source: medications_for_alcohol_use_disorder
+      source: medications_for_alcohol_use_disorder_search
       method: process
     - plugin: explode
       delimiter: '|'
