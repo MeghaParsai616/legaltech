@@ -178,7 +178,7 @@
                               </table>
                             </div>
                             <div class="col-6 col-lg-12">
-                              <table class="facility-top-table timetable float-lg-right w-100">
+                              <table class="facility-top-table timetable float-lg-right w-100 mb-5">
                                 <tbody>
                                   <tr>
                                     <td>Fri: </td>
@@ -196,7 +196,8 @@
                               </table>
                             </div>
                           {% endif %}
-                        {% elseif tsop == true %}
+                        {% endif %}
+                        {% if tsop == true %}
                           {% if hours_op['none'] is defined %}
                             <div class="col-12">
                               {{ hours_op['none'] }}
@@ -228,7 +229,7 @@
                               </table>
                             </div>
                             <div class="col-6 col-lg-12">
-                              <table class="facility-top-table timetable float-lg-right w-100">
+                              <table class="facility-top-table timetable float-lg-right w-100 mb-5">
                                 <tbody>
                                   <tr>
                                     <td>Fri: </td>
@@ -248,7 +249,7 @@
                           {% endif %}
                         {% endif %}
                       </div>
-                      <div class="mt-5">
+                      <div>
                         <a href="" class="small btn btn-warning share-via">
                           <i class="fas fa-share"></i> Share via email
                         </a>
