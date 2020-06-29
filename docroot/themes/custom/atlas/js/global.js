@@ -13,7 +13,7 @@
 	});*/
 
   //add compare badge (fake for now)
-  $('.secondarynav > li:first-child').append('<span class="badge badge-pill">3</span>')
+  //$('.secondarynav > li:first-child').append('<span class="badge badge-pill">3</span>')
 }(jQuery));
 
 /* Handle cookies for Compare View
