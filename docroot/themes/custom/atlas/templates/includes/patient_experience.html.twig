@@ -1,0 +1,688 @@
+<div class="accordion evalaccordion" id="patientexp">
+                <div class="card">
+                  <div class="card-header pb-1 true" id="headingEight">
+                    <h4 class="mb-0">
+                      <button class="btn" disabled>
+                        <div class="row d-flex flex-row">
+                          <div class="col-6 mt-auto ">
+                            <span class="surveyanswer">Number of survey responses</span>
+                          </div>
+                          <!--end col-6-->
+                          <div class="col-3 facility mt-3">
+                            <div class="row">
+                              <div class="col-12 mb-2 toplabel">
+                                Facility:
+                              </div>
+                            </div>
+                            <span class="surveypct">{{ pes_count }}</span>
+                          </div>
+                          <!--end col-3 -->
+                          <div class="col-3 stateavg mt-3">
+                            <div class="row">
+                              <div class="col-12 mb-2 toplabel">
+                                {{ state_abbrev }}:
+                              </div>
+                            </div>
+                            <span class="surveypct">{{ state_pes_count }}</span>
+                          </div>
+                          <!--end col-3-->
+                        </div>
+                        <!--end row -->
+                      </button>
+                      <!--end button collapse-->
+                    </h4>
+                  </div>
+                  <!--end card-header-->
+                </div>
+                <!--end card-->
+                <div class="row small">
+                  <div class="col-12 col-md-6 clickExpand">
+                    click sections to expand
+                  </div>
+                </div>
+                <!--end row-->
+                <div class="card">
+                  <div class="card-header pb-1" id="headingOne">
+                    <h4 class="mb-0">
+                      <button class="btn" type="button" data-toggle="collapse" data-target="#collapseOnepatientexp" aria-expanded="false" aria-controls="collapseOne">
+                        <div class="row">
+                          <div class="col-12  ">
+                            <span>How much have you been helped by the treatment you got here? </span>
+                          </div>
+                          <div class="col-12">
+                            <div class="row pt-3">
+                              <div class="col-6">
+                                <div class="row">
+                                  <div class="col-12 mb-2 toplabel">
+                                    Respondents were helped...
+                                  </div>
+                                </div>
+                                <div class="row">
+                                  <div class="col-12 surveyanswer">
+                                    “A lot”
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="col-3 mt-auto facility">
+                                <div class="row">
+                                  <div class="col mb-2 toplabel">
+                                    Facility:
+                                  </div>
+                                </div>
+                                <span class="surveypct">{{ extent_helped[4] }}<sup>%</sup></span>
+                              </div>
+                              <div class="col-3 mt-auto stateavg">
+                                <div class="row">
+                                  <div class="col mb-2 toplabel">
+                                    {{ state_abbrev }} Average:
+                                  </div>
+                                </div>
+                                <span class="surveypct">{{ state_extent_helped[4] }}<sup>%</sup></span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <!--end row -->
+                      </button>
+                    </h4>
+                  </div>
+                  <!--end card header-->
+                  <div id="collapseOnepatientexp" class="collapse" aria-labelledby="headingOne">
+                    <div class="card-body mb-3">
+                      <div class="row internalrow d-flex align-items-baseline py-1">
+                        <div class="col-6">
+                          <div class="row">
+                            <div class="col-12 surveyanswer">“Somewhat”</div>
+                          </div>
+                        </div>
+                        <div class="col-3 facility">
+                          <span class="surveypct">{{ extent_helped[3] }}<sup>%</sup></span>
+                        </div>
+                        <div class="col-3 stateavg">
+                          <span class="surveypct">{{ state_extent_helped[3] }}<sup>%</sup> </span>
+                        </div>
+                      </div>
+                      <div class="row internalrow d-flex align-items-baseline py-1">
+                        <div class="col-6">
+                          <span class="surveyanswer">“A little”</span>
+                        </div>
+                        <div class="col-3 facility">
+                          <span class="surveypct">{{ extent_helped[2] }}<sup>%</sup></span>
+                        </div>
+                        <div class="col-3 stateavg">
+                          <span class="surveypct">{{ state_extent_helped[2] }}<sup>%</sup></span>
+                        </div>
+                      </div>
+                      <div class="row internalrow d-flex align-items-baseline py-1">
+                        <div class="col-6">
+                          <span class="surveyanswer">“Not at all”</span>
+                        </div>
+                        <div class="col-3 facility">
+                          <span class="surveypct">{{ extent_helped[1] }}<sup>%</sup></span>
+                        </div>
+                        <div class="col-3 stateavg">
+                          <span class="surveypct">{{ state_extent_helped[1] }}<sup>%</sup></span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <!--end collapse-->
+                </div>
+                <!--end card-->
+                <div class="card">
+                  <div class="card-header pb-1" id="headingTwo">
+                    <h4 class="mb-0">
+                      <button class="btn" type="button" data-toggle="collapse" data-target="#collapseTwopatientexp" aria-expanded="false" aria-controls="collapseTwo">
+                        <div class="row">
+                          <div class="col-12  ">
+                            <span> Using any number from 0 to 10, where 0 is the worst treatment program possible and 10 is the best treatment program possible, what number would you use to rate this treatment program? </span>
+                          </div>
+                          <div class="col-12">
+                            <div class="row d-flex flex-row pt-3">
+                              <div class="col-6 mt-auto">
+                              </div>
+                              <div class="col-3 mt-auto facility">
+                                <div class="row">
+                                  <div class="col mb-2 toplabel">
+                                    <br />
+                                    Facility:
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="col-3 mt-auto stateavg">
+                                <div class="row">
+                                  <div class="col mb-2 toplabel">
+                                    {{ state_abbrev }} Average:
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="row d-flex flex-row">
+                              <div class="col-6 mt-auto">
+                                <div class="row">
+                                  <div class="col-12 surveyanswer">
+                                    <!--this one is unique in not getting bottom margin-->
+                                    Average rating:
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="col-3 mt-auto facility">
+                                <span class="surveypct">{{ rating_cats['avg'] }}</span>
+                              </div>
+                              <div class="col-3 mt-auto stateavg">
+                                <span class="surveypct">{{ state_rating_cats['avg'] }}</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <!--end row -->
+                      </button>
+                    </h4>
+                  </div>
+                  <!--end card header-->
+                  <div id="collapseTwopatientexp" class="collapse" aria-labelledby="headingTwo">
+                    <div class="card-body mb-3">
+                      <div class="row internalrow d-flex flex-row pt-2">
+                        <!-- different top padding here-->
+                        <div class="col-6 mt-auto">
+                          <div class="row">
+                            <div class="col-12  mb-2 toplabel">
+                              Respondents gave ratings of...
+                            </div>
+                          </div>
+                        </div>
+                        <div class="col-3 mt-auto facility">
+                          <!--<div class="row"><div class="col mb-2 toplabel">Facility:</div></div>-->
+                        </div>
+                        <div class="col-3 mt-auto stateavg">
+                          <!--<div class="row"><div class="col mb-2 toplabel" >{{ state_abbrev }} Average:</div></div>-->
+                        </div>
+                      </div>
+                      <div class="row internalrow d-flex align-items-baseline py-1">
+                        <div class="col-6">
+                          <div class="row">
+                            <div class="col-12 surveyanswer">9-10</div>
+                          </div>
+                        </div>
+                        <div class="col-3 facility">
+                          <span class="surveypct">{{ rating_cats['high'] }}<sup>%</sup> </span>
+                        </div>
+                        <div class="col-3 stateavg">
+                          <span class="surveypct">{{ state_rating_cats['high'] }}<sup>%</sup> </span>
+                        </div>
+                      </div>
+                      <div class="row internalrow d-flex align-items-baseline py-1">
+                        <div class="col-6">
+                          <div class="row">
+                            <div class="col-12 surveyanswer">7-8</div>
+                          </div>
+                        </div>
+                        <div class="col-3 facility">
+                          <span class="surveypct">{{ rating_cats['med'] }}<sup>%</sup></span>
+                        </div>
+                        <div class="col-3 stateavg">
+                          <span class="surveypct">{{ state_rating_cats['med'] }}<sup>%</sup> </span>
+                        </div>
+                      </div>
+                      <div class="row internalrow d-flex align-items-baseline py-1">
+                        <div class="col-6">
+                          <span class="surveyanswer">6 or lower</span>
+                        </div>
+                        <div class="col-3 facility">
+                          <span class="surveypct">{{ rating_cats['low'] }}<sup>%</sup> </span>
+                        </div>
+                        <div class="col-3 stateavg">
+                          <span class="surveypct">{{ state_rating_cats['low'] }}<sup>%</sup> </span>
+                        </div>
+                      </div>
+                    </div>
+                    <!-- end card-body -->
+                  </div>
+                  <!--end collapse-->
+                </div>
+                <!--end card-->
+                <div class="card">
+                  <div class="card-header pb-1" id="headingThree">
+                    <h4 class="mb-0">
+                      <button class="btn" type="button" data-toggle="collapse" data-target="#collapseThreepatientexp" aria-expanded="false" aria-controls="collapseThree">
+                        <div class="row">
+                          <div class="col-12  ">
+                            <span>Compared to when you entered this treatment program, how would you rate your ability to deal with daily problems now? </span>
+                          </div>
+                          <div class="col-12">
+                            <div class="row d-flex flex-row pt-3">
+                              <div class="col-6 mt-auto">
+                                <div class="row">
+                                  <div class="col-12  mb-2 toplabel">
+                                    Respondents rated their ability...
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="col-3 mt-auto facility">
+                                <div class="row">
+                                  <div class="col mb-2 toplabel">
+                                    <br />
+                                    Facility:
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="col-3 mt-auto stateavg">
+                                <div class="row">
+                                  <div class="col mb-2 toplabel">
+                                    {{ state_abbrev }} Average:
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="row">
+                              <div class="col-6">
+                                <div class="row">
+                                  <div class="col-12 surveyanswer">
+                                    Much better
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="col-3 facility">
+                                <span class="surveypct">{{ ability_to_deal[5] }}<sup>%</sup> </span>
+                              </div>
+                              <div class="col-3 stateavg">
+                                <span class="surveypct">{{ state_ability_to_deal[5] }}<sup>%</sup> </span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <!--end row -->
+                      </button>
+                    </h4>
+                  </div>
+                  <!--end card header-->
+                  <div id="collapseThreepatientexp" class="collapse" aria-labelledby="headingThree">
+                    <div class="card-body mb-3">
+                      <div class="row internalrow d-flex align-items-baseline py-1">
+                        <div class="col-6">
+                          <div class="row">
+                            <div class="col-12 surveyanswer">A little better</div>
+                          </div>
+                        </div>
+                        <div class="col-3 facility">
+                          <span class="surveypct">{{ ability_to_deal[4] }}<sup>%</sup></span>
+                        </div>
+                        <div class="col-3 stateavg">
+                          <span class="surveypct">{{ state_ability_to_deal[4] }}<sup>%</sup> </span>
+                        </div>
+                      </div>
+                      <div class="row internalrow d-flex align-items-baseline py-1">
+                        <div class="col-6">
+                          <div class="row">
+                            <div class="col-12 surveyanswer">About the same</div>
+                          </div>
+                        </div>
+                        <div class="col-3 facility">
+                          <span class="surveypct">{{ ability_to_deal[3] }}<sup>%</sup></span>
+                        </div>
+                        <div class="col-3 stateavg">
+                          <span class="surveypct">{{ state_ability_to_deal[3] }}<sup>%</sup> </span>
+                        </div>
+                      </div>
+                      <div class="row internalrow d-flex align-items-baseline py-1">
+                        <div class="col-6">
+                          <div class="row">
+                            <div class="col-12 surveyanswer">A little worse</div>
+                          </div>
+                        </div>
+                        <div class="col-3 facility">
+                          <span class="surveypct">{{ ability_to_deal[2] }}<sup>%</sup></span>
+                        </div>
+                        <div class="col-3 stateavg">
+                          <span class="surveypct">{{ state_ability_to_deal[2] }}<sup>%</sup> </span>
+                        </div>
+                      </div>
+                      <div class="row internalrow d-flex align-items-baseline py-1">
+                        <div class="col-6">
+                          <div class="row">
+                            <div class="col-12 surveyanswer">Much worse</div>
+                          </div>
+                        </div>
+                        <div class="col-3 facility">
+                          <span class="surveypct">{{ ability_to_deal[1] }}<sup>%</sup></span>
+                        </div>
+                        <div class="col-3 stateavg">
+                          <span class="surveypct">{{ state_ability_to_deal[1] }}<sup>%</sup> </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <!--end collapse-->
+                </div>
+                <!--end card-->
+                <div class="card">
+                  <div class="card-header pb-1" id="headingFour">
+                    <h4 class="mb-0">
+                      <button class="btn" type="button" data-toggle="collapse" data-target="#collapseFourpatientexp" aria-expanded="false" aria-controls="collapseOne">
+                        <div class="row">
+                          <div class="col-12  ">
+                            <span>Have staff in this treatment program talked with you about including your family or friends in your counseling or treatment?</span>
+                          </div>
+                          <div class="col-12">
+                            <div class="row pt-3">
+                              <div class="col-6">
+                                <div class="row">
+                                  <div class="col-12  mb-2 toplabel">
+                                    Respondents said...
+                                  </div>
+                                </div>
+                                <div class="row">
+                                  <div class="col-12 surveyanswer">
+                                    "Yes"
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="col-3 facility">
+                                <div class="row">
+                                  <div class="col mb-2 toplabel">
+                                    <br />
+                                    Facility:
+                                  </div>
+                                </div>
+                                <span class="surveypct">{{ talked_including_family[1] }}<sup>%</sup></span>
+                              </div>
+                              <div class="col-3 stateavg">
+                                <div class="row">
+                                  <div class="col mb-2 toplabel">
+                                    {{ state_abbrev }} Average:
+                                  </div>
+                                </div>
+                                <span class="surveypct">{{ state_talked_including_family[1] }}<sup>%</sup></span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <!--end row -->
+                      </button>
+                    </h4>
+                  </div>
+                  <!--end card header-->
+                  <div id="collapseFourpatientexp" class="collapse" aria-labelledby="headingFour">
+                    <div class="card-body mb-3">
+                      <div class="row internalrow d-flex align-items-baseline py-1">
+                        <div class="col-6">
+                          <div class="row">
+                            <div class="col-12 surveyanswer">"No"</div>
+                          </div>
+                        </div>
+                        <div class="col-3 facility">
+                          <span class="surveypct">{{ talked_including_family[2] }}<sup>%</sup></span>
+                        </div>
+                        <div class="col-3 stateavg">
+                          <span class="surveypct">{{ state_talked_including_family[2] }}<sup>%</sup> </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <!--end collapse-->
+                </div>
+                <!--end card-->
+                <div class="card">
+                  <div class="card-header pb-1" id="headingFive">
+                    <h4 class="mb-0">
+                      <button class="btn" type="button" data-toggle="collapse" data-target="#collapseFivepatientexp" aria-expanded="false" aria-controls="collapseFive">
+                        <div class="row">
+                          <div class="col-12  ">
+                            <span>When you needed treatment right away, how often did you see someone from this treatment program as soon as you wanted? </span>
+                          </div>
+                          <div class="col-12">
+                            <div class="row d-flex flex-row pt-3">
+                              <div class="col-6 mt-auto">
+                                <div class="row">
+                                  <div class="col-12  mb-2 toplabel">
+                                    Respondents said they were able to get immediate treatment...
+                                    <!--Respondents said they were able to <span class="textblank"></span> see someone for treatment right away.-->
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="col-3  mt-auto facility ">
+                                <div class="row">
+                                  <div class="col mb-2 toplabel">
+                                    <br />
+                                    Facility:
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="col-3  mt-auto stateavg">
+                                <div class="row">
+                                  <div class="col mb-2 toplabel">
+                                    {{ state_abbrev }} Average:
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="row">
+                              <div class="col-6">
+                                <div class="row">
+                                  <div class="col-12 surveyanswer">"Always"</div>
+                                </div>
+                              </div>
+                              <div class="col-3 facility">
+                                <span class="surveypct">{{ immediate_treatment[4] }}<sup>%</sup></span>
+                              </div>
+                              <div class="col-3 stateavg">
+                                <span class="surveypct">{{ state_immediate_treatment[4] }}<sup>%</sup></span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <!--end row -->
+                      </button>
+                    </h4>
+                  </div>
+                  <!--end card header-->
+                  <div id="collapseFivepatientexp" class="collapse" aria-labelledby="headingFive">
+                    <div class="card-body mb-3">
+                      <div class="row internalrow d-flex align-items-baseline py-1">
+                        <div class="col-6">
+                          <div class="row">
+                            <div class="col-12 surveyanswer">"Usually"</div>
+                          </div>
+                        </div>
+                        <div class="col-3 facility">
+                          <span class="surveypct">{{ immediate_treatment[3] }}<sup>%</sup></span>
+                        </div>
+                        <div class="col-3 stateavg">
+                          <span class="surveypct">{{ state_immediate_treatment[3] }}<sup>%</sup> </span>
+                        </div>
+                      </div>
+                      <div class="row internalrow d-flex align-items-baseline py-1">
+                        <div class="col-6">
+                          <span class="surveyanswer">"Sometimes"</span>
+                        </div>
+                        <div class="col-3 facility">
+                          <span class="surveypct">{{ immediate_treatment[2] }}<sup>%</sup></span>
+                        </div>
+                        <div class="col-3 stateavg">
+                          <span class="surveypct">{{ state_immediate_treatment[2] }}<sup>%</sup></span>
+                        </div>
+                      </div>
+                      <div class="row internalrow d-flex align-items-baseline py-1">
+                        <div class="col-6">
+                          <span class="surveyanswer">"Never"</span>
+                        </div>
+                        <div class="col-3 facility">
+                          <span class="surveypct">{{ immediate_treatment[1] }}<sup>%</sup></span>
+                        </div>
+                        <div class="col-3 stateavg">
+                          <span class="surveypct">{{ state_immediate_treatment[1] }}<sup>%</sup></span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <!--end collapse-->
+                </div>
+                <!--end card-->
+                <div class="card">
+                  <div class="card-header pb-1" id="headingSix">
+                    <h4 class="mb-0">
+                      <button class="btn" type="button" data-toggle="collapse" data-target="#collapseSixpatientexp" aria-expanded="false" aria-controls="collapseSix">
+                        <div class="row">
+                          <div class="col-12  ">
+                            <span>During your treatment, how often did treatment staff show respect for what you had to say?</span>
+                          </div>
+                          <div class="col-12">
+                            <div class="row d-flex flex-row pt-3">
+                              <div class="col-6 mt-auto">
+                                <div class="row">
+                                  <div class="col-12  mb-2 toplabel">
+                                    Respondents said staff showed respect...
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="col-3 mt-auto facility">
+                                <div class="row">
+                                  <div class="col mb-2 toplabel">
+                                    <br />
+                                    Facility:
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="col-3 mt-auto stateavg">
+                                <div class="row">
+                                  <div class="col mb-2 toplabel">
+                                    {{ state_abbrev }} Average:
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="row">
+                              <div class="col-6">
+                                <div class="row">
+                                  <div class="col-12 surveyanswer">"Always"</div>
+                                </div>
+                              </div>
+                              <div class="col-3 facility">
+                                <span class="surveypct">{{ showed_respect[4] }}<sup>%</sup></span>
+                              </div>
+                              <div class="col-3 stateavg">
+                                <span class="surveypct">{{ state_showed_respect[4] }}<sup>%</sup></span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <!--end row -->
+                      </button>
+                    </h4>
+                  </div>
+                  <!--end card header-->
+                  <div id="collapseSixpatientexp" class="collapse" aria-labelledby="headingSix">
+                    <div class="card-body mb-3">
+                      <div class="row internalrow d-flex align-items-baseline py-1">
+                        <div class="col-6">
+                          <div class="row">
+                            <div class="col-12 surveyanswer">"Usually"</div>
+                          </div>
+                        </div>
+                        <div class="col-3 facility">
+                          <span class="surveypct">{{ showed_respect[3] }}<sup>%</sup></span>
+                        </div>
+                        <div class="col-3 stateavg">
+                          <span class="surveypct">{{ state_showed_respect[3] }}<sup>%</sup> </span>
+                        </div>
+                      </div>
+                      <div class="row internalrow d-flex align-items-baseline py-1">
+                        <div class="col-6">
+                          <span class="surveyanswer">"Sometimes"</span>
+                        </div>
+                        <div class="col-3 facility">
+                          <span class="surveypct">{{ showed_respect[2] }}<sup>%</sup></span>
+                        </div>
+                        <div class="col-3 stateavg">
+                          <span class="surveypct">{{ state_showed_respect[2] }}<sup>%</sup></span>
+                        </div>
+                      </div>
+                      <div class="row internalrow d-flex align-items-baseline py-1">
+                        <div class="col-6">
+                          <span class="surveyanswer">"Never"</span>
+                        </div>
+                        <div class="col-3 facility">
+                          <span class="surveypct">{{ showed_respect[1] }}<sup>%</sup></span>
+                        </div>
+                        <div class="col-3 stateavg">
+                          <span class="surveypct">{{ state_showed_respect[1] }}<sup>%</sup></span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <!--end collapse-->
+                </div>
+                <!--end card-->
+                <div class="card">
+                  <div class="card-header pb-1" id="headingSeven">
+                    <h4 class="mb-0">
+                      <button class="btn" type="button" data-toggle="collapse" data-target="#collapseSevenpatientexp" aria-expanded="false" aria-controls="collapseSeven">
+                        <div class="row">
+                          <div class="col-12  ">
+                            <span>During your treatment, were you given information about different kinds of treatment services and programs that are available?</span>
+                          </div>
+                          <div class="col-12">
+                            <div class="row d-flex flex-row pt-3">
+                              <div class="col-6 mt-auto">
+                                <div class="row">
+                                  <div class="col-12  mb-2 toplabel">
+                                    Respondents said...
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="col-3 mt-auto facility">
+                                <div class="row">
+                                  <div class="col mb-2 toplabel">
+                                    <br />
+                                    Facility:
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="col-3 mt-auto stateavg">
+                                <div class="row">
+                                  <div class="col mb-2 toplabel">
+                                    {{ state_abbrev }} Average:
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="row d-flex flex-row">
+                              <div class="col-6 mt-auto">
+                                <div class="row">
+                                  <div class="col-12 surveyanswer">"Yes"</div>
+                                </div>
+                              </div>
+                              <div class="col-3 mt-auto facility">
+                                <span class="surveypct">{{ info_on_services[1] }}<sup>%</sup></span>
+                              </div>
+                              <div class="col-3 mt-auto stateavg">
+                                <span class="surveypct">{{ state_info_on_services[1] }}<sup>%</sup></span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <!--end row -->
+                      </button>
+                    </h4>
+                  </div>
+                  <!--end card header-->
+                  <div id="collapseSevenpatientexp" class="collapse" aria-labelledby="headingSeven">
+                    <div class="card-body mb-3">
+                      <div class="row internalrow d-flex align-items-baseline py-1">
+                        <div class="col-6">
+                          <div class="row">
+                            <div class="col-12 surveyanswer">"No"</div>
+                          </div>
+                        </div>
+                        <div class="col-3 facility">
+                          <span class="surveypct">{{ info_on_services[2] }}<sup>%</sup></span>
+                        </div>
+                        <div class="col-3 stateavg">
+                          <span class="surveypct">{{ state_info_on_services[2] }}<sup>%</sup> </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <!--end collapse-->
+                </div>
+              </div><!-- #patientexp -->

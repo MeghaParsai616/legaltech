@@ -1,0 +1,135 @@
+.compareTitle {
+  line-height: 2.5rem;
+}
+
+.details-wrapper .quest {
+  line-height: 1.18rem;
+}
+
+#facilitytop #compareremoval .comparecol .fas.fa-times-circle {
+  color: #a2dcd4;
+  transition: 250ms all;
+  text-align: right;
+  float: right;
+  line-height: 0;
+  width: 1rem;
+  height: 1rem;
+}
+
+#facilitytop #compareremoval .comparecol .fas.fa-times-circle:hover {
+  color: #EBF6F5;
+  transition: 250ms all;
+  text-align: right;
+  float: right;
+  line-height: 0;
+}
+
+#facilitytop h4 .multilevel {
+  display: block;
+  font-size: .765rem;
+  letter-spacing: 0.03rem;
+  line-height: 0.88rem;
+  padding-top: 0.275rem;
+}
+
+h4.facilitycomparetitle {
+  line-height: 1.1rem;
+  border-bottom: 1px solid #60C5B7;
+  padding-top: .6rem;
+}
+
+#facilitytop p a {
+  word-break: break-all;
+}
+
+.groupsserved {
+  word-break: break-word;
+}
+
+@media (max-width: 768px) {
+  h4.facilitycomparetitle {
+    font-size: 1rem;
+  }
+
+  .facilityaddress,
+  .facilitydist,
+  .facilityphone,
+  .facilitylink {
+    font-size: .88rem;
+    line-height: 1.1rem;
+  }
+
+  .groupsserved {
+    padding-left: 0;
+  }
+
+  .mobiletostick.stuck {
+    position: relative;
+    top: 0;
+  }
+}
+
+.facility .surveypct {
+  color: #5C5D5F;
+}
+
+@media (max-width: 768px) {
+  #comparefacilfeatures.linearGradBottom {
+    background: #fff;
+  }
+
+  .facilityfeaturescolhead {
+    background: linear-gradient(to top, #ffffff, #d6e5e6);
+  }
+
+  #facilityinfocomparetable .row .col.flex-grow-1 {
+    background: linear-gradient(to top, #ffffff, #e6f2f3);
+  }
+
+  .facilityfeaturescolhead {
+    display: none;
+  }
+
+  .facilityfeaturescolhead {
+    font-size: .85rem;
+    letter-spacing: .03rem;
+    margin-top: -1.2rem;
+    color: #0C867D;
+  }
+
+  .facilityfeaturescolhead .comparecol {
+    padding-top: .7rem;
+    padding-bottom: .4rem;
+  }
+}
+
+@media (min-width: 768px) {
+  #facilityhrs {
+    float: right;
+    padding-right: 0;
+  }
+
+  .comparecol #facilityhrs {
+    float: left;
+  }
+
+  #insurancecol {
+    padding-left: 4%;
+  }
+
+  h4.facilitycomparetitle {
+    line-height: 1.88rem;
+  }
+
+  #facilitytop h4 .multilevel {
+    line-height: 0.64rem;
+  }
+
+  #facilityinfocomparetable .row .col.flex-grow-1 {
+    background: none;
+  }
+
+  #patientexp .col.answ {
+    padding-top: .4rem;
+  }
+}

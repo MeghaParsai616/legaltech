@@ -1,0 +1,244 @@
+.comparecol {
+  border-left: 1px solid #60C5B7;
+}
+
+.comparecol .flex-grow-1.align-self-center {
+  font-size: 0.88rem;
+  line-height: 1.1rem;
+}
+
+.multilevel {
+  text-transform: uppercase;
+  font-size: .765rem;
+  letter-spacing: .03rem;
+  transition: 400ms all;
+}
+
+.multilevel span,
+span.multilevel {
+  border-top: 1px solid #F26722;
+}
+
+.answ .indicator {
+  width: 30px;
+}
+
+#qualityCare .details-wrapper:hover,
+#qualityCare .tier1:hover {
+  background: #196b660d;
+}
+
+.toStick .tier1:hover {
+  background: none;
+}
+
+.row.tier1 > div {
+  padding-top: .2rem;
+  padding-bottom: .3rem;
+}
+
+.tier1 .quest {
+  padding-top: .4rem;
+  padding-bottom: .4rem;
+  padding-left: 3rem;
+  font-size: 0.93rem;
+}
+
+.tier1 .answ .fa,
+.tier1 .answ .fas {
+  float: none;
+  font-size: 1.3rem;
+  text-align: center;
+  width: 30px;
+}
+
+@media (min-width: 768px) {
+  #qualityCare .details-wrapper .quest {
+    padding-left: 6rem;
+    line-height: 1.1rem;
+  }
+}
+
+.details-wrapper:before {
+  content: " ";
+  position: absolute;
+  z-index: 500;
+  left: 0;
+  width: 5.5rem;
+  background-size: contain;
+  background-repeat: no-repeat;
+  height: 100%;
+  border-radius: 0;
+  height: 3px;
+  bottom: -2;
+  margin-left: 0;
+  background: #fff;
+}
+
+.details-wrapper .answ .fa,
+.details-wrapper .answ .fas {
+  text-align: center;
+  width: 30px;
+}
+
+.details-wrapper .small.toplabel {
+  color: #0C867D;
+  text-transform: none;
+  font-weight: 600;
+}
+
+.stuck {
+  position: fixed;
+  top: 108px;
+  z-index: 200;
+}
+
+@media (max-width: 768px) {
+  .desktoptostick .comparecolhead {
+    display: none;
+  }
+
+  .comparecol {
+    border-left: 1px solid #bce3de;
+  }
+
+  .comparecol:first-of-type {
+    border-left: none;
+  }
+
+  .details-wrapper {
+    border-bottom: none;
+  }
+
+  .details-wrapper .quest,
+  .details-wrapper .answ {
+    font-size: .85rem;
+    line-height: 1rem;
+  }
+
+  #qualityCare .card .card-header h4 {
+    font-size: 1.13rem;
+  }
+
+  .details-wrapper .quest {
+    border-bottom: none;
+    font-weight: 600;
+    padding-left: 15px;
+    padding-bottom: .4rem;
+    padding-top: .4rem;
+  }
+
+  .details-wrapper:after {
+    width: 0;
+  }
+
+  .details-wrapper:before {
+    width: 0;
+  }
+
+  .tier1 .quest {
+    padding-left: 1rem;
+  }
+
+  .tier1 .quest,
+  .tier1 .small {
+    padding-bottom: .7rem;
+  }
+
+  .tier1 .flex-grow-1 {
+    padding-bottom: .5rem;
+  }
+
+  .tier1 .answ .fa,
+  .tier1 .answ .fas {
+    float: none;
+    font-size: 1.2rem;
+    text-align: center;
+    width: 30px;
+  }
+
+  #qualityCare {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .comparecolhead .comparecol {
+    padding-left: 15px;
+  }
+
+  #qualityCare .card-header {
+    padding: 0 15px 0 30px;
+  }
+
+  .mobiletostick.stuck {
+    top: 65px;
+    background: #0C867D;
+    padding-right: 15px;
+    margin-left: -15px;
+    padding-left: 15px;
+  }
+
+  .stuck .comparecolhead {
+    margin-top: 0;
+    border-bottom: 3px solid #60C5B7;
+  }
+
+  #qualityCare .tostick .tier1:hover {
+    background: none;
+  }
+
+  #facilityinfocomparetable li {
+    margin-left: 15px;
+  }
+
+  #patientexp .surveyanswer {
+    padding-bottom: .6rem;
+  }
+
+  r
+#patientexp .facility:first-of-type,
+  #patientexp .stateavg:first-of-type {
+    border-left: none;
+  }
+
+  #patientExp .btn .surveyanswer {
+    padding-bottom: .5rem;
+  }
+
+  #qualityCare .surveypct {
+    font-size: .93rem;
+    text-align: center;
+  }
+
+  .flex-grow-1 .col-3 {
+    border-right: 3px solid #60C5B7;
+  }
+
+  .col.pr-1.mt-1.d-flex.align-content-end.flex-wrap:first-of-type {
+    border-left: none;
+  }
+
+  .collapse.show {
+    margin-top: 1.6rem;
+  }
+  #patientexp .collapse.show {
+    margin-top: 0;
+  }
+}
+
+.patExpColhead {
+  border-bottom: 2px solid #fff;
+}
+
+.patExpColhead .facility {
+  color: #0C867D;
+  text-transform: none;
+  font-weight: 600;
+  font-size: 0.85rem !important;
+  line-height: 0.94rem !important;
+}
+
+.surveypct {
+  font-weight: bold;
+  font-size: 1.2rem;
+}

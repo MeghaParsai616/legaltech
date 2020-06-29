@@ -41,3 +41,47 @@ function atlas_page_attachments_alter(&$page) {
   ];
   $page['#attached']['html_head'][] = [$viewport, 'viewport'];
 }
+
+function atlas_preprocess_views_view_fields(&$variables){
+  $view = $variables['view'];
+  $viewid = $view->storage->id();
+
+  if($viewid == 'patient_experience'){
+    $variables['helpedf'] = randomPercentages(4);
+    $variables['helpeds'] = randomPercentages(4);
+    $variables['worstbestf'] = randomPercentages(3);
+    $variables['worstbests'] = randomPercentages(3);
+    $variables['wbavgf'] = mt_rand(0,10);
+    $variables['wbavgs'] = mt_rand(0,10);
+    $variables['dealf'] = randomPercentages(5);
+    $variables['deals'] = randomPercentages(5);
+    $variables['includef'] = randomPercentages(2);
+    $variables['includes'] = randomPercentages(2);
+    $variables['soonf'] = randomPercentages(4);
+    $variables['soons'] = randomPercentages(4);
+    $variables['respectf'] = randomPercentages(4);
+    $variables['respects'] = randomPercentages(4);
+    $variables['kindsf'] = randomPercentages(2);
+    $variables['kindss'] = randomPercentages(2);
+  }
+}
+
+function randomPercentages($x) {
+  $temp[] = 0;
+    for($i=1; $i<$x; $i++) {
+        $new = mt_rand(1, 99);
+        if($i<98) {
+            while(in_array($new,$temp)) {
+                $new = mt_rand(1, 99);
+            }
+        }
+        $temp[] = $new;
+    }
+    $temp[] = 100;
+    sort($temp);
+    $percentages = [];
+    for($i=1; $i<count($temp); $i++) {
+        $percentages[] = $temp[$i] - $temp[$i-1];
+    }
+    return $percentages;
+}

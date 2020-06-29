@@ -45,13 +45,13 @@ function template_preprocess_facility_entity(&$variables) {
   //set up some variables
   $tabs = array();
   
-  //binaries:
+  //booleans:
   $btq = $variables['content']['behavioral_therapy_at_loc'][0]['#markup'];
   $tq = $variables['content']['tracking_questions_at_loc'][0]['#markup'];
   $mhq = $variables['content']['mental_health_questions_at_loc'][0]['#markup'];
   $phq = $variables['content']['ph_questions_at_loc'][0]['#markup'];
   
-  //accreditation special handling (no binary):
+  //accreditation special handling (no boolean):
   $accop = array_key_exists(0,$variables['content']['accreditation_op']);
   $accip = array_key_exists(0,$variables['content']['accreditation_ip']);
   $accres = array_key_exists(0,$variables['content']['accreditation_res']);
@@ -67,7 +67,7 @@ function template_preprocess_facility_entity(&$variables) {
       //tabs needed
       $tempts = array();
       //they've chosen different loc answers; set up the tabs
-      $locs = $variables['content']['treatment_setting'];
+      $locs = $variables['content']['treatment_type'];
       //get their locs
       for ($i = 0; $i < count($locs); $i++) {
         if(isset($locs[$i])){
@@ -109,6 +109,10 @@ function template_preprocess_facility_entity(&$variables) {
       $variables['formattedASAMTrack_ip'] = buildFormattedTaxonomy('track_asam_measures_ip', $variables);
       $variables['formattedASAMTrack_op'] = buildFormattedTaxonomy('track_asam_measures_op', $variables);
       $variables['formattedASAMTrack_res'] = buildFormattedTaxonomy('track_asam_measures_res', $variables);
+
+      $variables['azBehavioralTherapies_ip'] = alphabetizeVocab('behavioral_therapies_ip', $variables);
+      $variables['azBehavioralTherapies_op'] = alphabetizeVocab('behavioral_therapies_op', $variables);
+      $variables['azBehavioralTherapies_res'] = alphabetizeVocab('behavioral_therapies_res', $variables);
     }//end tabs needed
 
     /* Handle the top-level icons */
@@ -184,8 +188,100 @@ function template_preprocess_facility_entity(&$variables) {
     $variables['formattedASAMIntake'] = buildFormattedTaxonomy('intake_asam_measures', $variables);
     $variables['formattedASAMTrack'] = buildFormattedTaxonomy('track_asam_measures_fac', $variables);
 
+    /* Handle vocabularies that should be alphabetical */
+    $variables['azServices'] = alphabetizeVocab('support_services', $variables);
+    $variables['azBehavioralTherapies'] = alphabetizeVocab('behavioral_therapies_fac', $variables);
+
+    /* Handle Office Hours */
+    if(array_key_exists(0,$variables['content']['facility_hours_ip'])){
+      $variables['hours_ip'] = formatOfficeHours('facility_hours_ip', $variables);
+    }
+    if(array_key_exists(0,$variables['content']['facility_hours_op'])){
+      $variables['hours_op'] = formatOfficeHours('facility_hours_op', $variables);
+    }
+
+
   }//end if attested
 
+  //get the case id
+  $caseid = $variables['content']['case_id'][0]['#markup'];
+  //get the pes entities
+  $storage = \Drupal::entityTypeManager()->getStorage('pes');
+  //get the count of matching pes
+  $count_query = \Drupal::entityQuery('pes')
+    ->condition('status', '1')
+    ->condition('facility_id', $caseid)
+    ->condition('facility_rating', 0, '>=');
+  $valid_pes = $count_query->count()->execute();
+  $variables['pes_count'] = $valid_pes;
+  //check for threshold
+  if($valid_pes > 0){
+    //there is at least one; get them
+    $query = \Drupal::entityQuery('pes')
+      ->condition('status', '1')
+      ->condition('facility_id', $caseid)
+      ->condition('facility_rating', 0, '>=')
+      ->sort('date_submitted', 'DESC');
+    $related_pes = $query->execute();
+    $load_pes = $storage->loadMultiple($related_pes);
+    $pes_build = \Drupal::entityTypeManager()->getViewBuilder('pes')->viewMultiple($load_pes);
+    $variables['related_pes'] = $pes_build;
+
+    //last updated date
+    $updatedQuery = \Drupal::entityQuery('pes')
+      ->condition('status', '1')
+      ->condition('facility_id', $caseid)
+      ->condition('facility_rating', 0, '>=')
+      ->sort('date_submitted', 'DESC')
+      ->execute();
+    reset($updatedQuery);
+    $updatedLoad = $storage->load(key($updatedQuery));
+    $latestDate = $updatedLoad->get('date_submitted')->value;
+    $variables['date_submitted'] = date('m/d/Y', strtotime($latestDate));
+    
+    //gather variables for facility patient experience
+    $variables['showed_respect'] = findAverage($load_pes, 'staff_showed_respect', 4);
+    $variables['immediate_treatment'] = findAverage($load_pes, 'treatment_right_away', 4);
+    $variables['ability_to_deal'] = findAverage($load_pes, 'ability_to_deal', 5);
+    $variables['extent_helped'] = findAverage($load_pes, 'extent_helped', 4);
+    $variables['info_on_services'] = findAverage($load_pes, 'info_on_services', 2);
+    $variables['talked_including_family'] = findAverage($load_pes, 'talked_including_family', 2);
+    $variables['rating_cats'] = facilityRatings($load_pes, $valid_pes);
+
+    //get the state PES info
+    $stateID = $updatedLoad->get('pes_state')->target_id;
+    $stateCountQuery = \Drupal::entityQuery('pes')
+      ->condition('status', '1')
+      ->condition('pes_state', $stateID)
+      ->condition('facility_rating', 0, '>=');
+    $stateCount = $stateCountQuery->count()->execute();
+    $variables['state_pes_count'] = $stateCount;
+    //todo: get the real state abbrev
+    $stateAbbrev = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->load($stateID)->getName();
+    $variables['state_abbrev'] = $stateAbbrev;
+    //gather variables for state patient experience
+    $stateQuery = \Drupal::entityQuery('pes')
+      ->condition('status', '1')
+      ->condition('pes_state', $stateID)
+      ->condition('facility_rating', 0, '>=');
+    $related_state = $stateQuery->execute();
+    $state_load_pes = $storage->loadMultiple($related_state);
+
+    $variables['state_showed_respect'] = findAverage($state_load_pes, 'staff_showed_respect', 4);
+    $variables['state_immediate_treatment'] = findAverage($state_load_pes, 'treatment_right_away', 4);
+    $variables['state_ability_to_deal'] = findAverage($state_load_pes, 'ability_to_deal', 5);
+    $variables['state_extent_helped'] = findAverage($state_load_pes, 'extent_helped', 4);
+    $variables['state_info_on_services'] = findAverage($state_load_pes, 'info_on_services', 2);
+    $variables['state_talked_including_family'] = findAverage($state_load_pes, 'talked_including_family', 2);
+    $variables['state_rating_cats'] = facilityRatings($state_load_pes, $stateCount);
+
+  }
+
+
+  /*provide the id for compare view JS
+  $facility = \Drupal::request()->attributes->get('facility_entity');
+  $fid = $facility->id();
+  $variables['fid'] = $fid;*/
 
   //ksm(array_keys($variables['content']['accreditation_fac'][0]));
 
@@ -218,7 +314,7 @@ function buildFormattedTaxonomy($vid, $variables){
     $tempArray['class'] = '';
     $tempArray['icon'] = 'fas fa-check';
     $tempArray['label'] = $term;
-    $tempArray['tooltip'] = addTooltips($term);
+    $tempArray['tooltip'] = addASAMTooltips($term);
     array_push($formattedVocabulary, $tempArray);
   }//end each positiveTerms
   foreach($negativeTerms as $term){
@@ -226,13 +322,13 @@ function buildFormattedTaxonomy($vid, $variables){
     $tempArray['class'] = 'negative';
     $tempArray['icon'] = 'fas fa-times';
     $tempArray['label'] = $term;
-    $tempArray['tooltip'] = addTooltips($term);
+    $tempArray['tooltip'] = addASAMTooltips($term);
     array_push($formattedVocabulary, $tempArray);
   }//end each negativeTerms
   return $formattedVocabulary;
 }//end buildFormattedTaxonomy
 
-function addTooltips($term){
+function addASAMTooltips($term){
   if(stripos($term, 'Intoxication') !== false){
     return 'The examination of an individual’s past and current experience of substance use and withdrawal.';
   }else if(stripos($term, 'General') !== false){
@@ -246,7 +342,138 @@ function addTooltips($term){
   }else if(stripos($term, 'Recovery') !== false){
     return 'The examination of an individual’s recovery or living situation, and the surrounding people, places, and things. Recovery is a process of change through which an individual with a substance use disorder improves their health and wellness, lives a self-directed life, and strives to reach their full potential.';
   }//end check which intake term
-}//end addTooltips
+}//end addASAMTooltips
+
+function alphabetizeVocab($vocab, $variables){
+  $zaVocab = $variables['content'][$vocab];
+  $azVocab = array();
+  for ($i = 0; $i < count($zaVocab); $i++) {
+    if(isset($zaVocab[$i])){
+      array_push($azVocab, $zaVocab[$i]['#plain_text']);
+    }
+  }
+  asort($azVocab);
+  //now add the tooltips if needed
+  if($vocab == 'support_services'){
+    //no tooltips needed
+    return $azVocab;
+  } else {
+    //need tooltips for these
+    $tooltipVocab = array();
+    foreach($azVocab as $term){
+      $tempArray = array();
+      $tempArray['#label'] = $term;
+      $tempArray['#tooltip'] = addBehavioralTooltips($term);
+      array_push($tooltipVocab, $tempArray);
+    }
+    return $tooltipVocab;
+  }//end check if tooltips needed
+}//end alphebetizeVocab
+
+function addBehavioralTooltips($term){
+  if(stripos($term, 'CBT') !== false){
+    return 'This therapy involves changing unhelpful ways of thinking and learning about better ways to deal with problems.';
+  }else if(stripos($term, 'CRA') !== false){
+    return 'This therapy focuses on making a lifestyle with no substance use more rewarding than one with substance use. This approach uses different recreational, family, social, and professional reinforcements and/or material incentives (such as stipends).';
+  }else if(stripos($term, 'Contingency') !== false){
+    return 'This therapy involves giving rewards to strengthen positive behaviors, such as not using substances.';
+  }else if(stripos($term, 'Family') !== false){
+    return 'TThis therapy addresses substance misuse problems and other problems, such as behavioral disorders, child mistreatment, depression, family conflict, and unemployment.';
+  }else if(stripos($term, 'Matrix') !== false){
+    return 'This therapy addresses substance misuse problems and other problems, such as behavioral disorders, child mistreatment, depression, family conflict, and unemployment.';
+  }else if(stripos($term, 'Relapse') !== false){
+    return 'This therapy combines skill-building approaches with mindfulness practices that promote flexible rather than “autopilot” responses to physical and emotional triggers.';
+  }else if(stripos($term, 'Enhancement') !== false){
+    return 'This therapy helps individuals resolve their indecision about engaging in treatment and stopping their substance misuse.';
+  }else if(stripos($term, 'Twelve') !== false){
+    return 'This therapy involves active participation in a 12-Step fellowship, such as Alcoholics Anonymous. The counselor assesses the individual and actively supports initial engagement and ongoing participation in the program. This includes regularly scheduled meetings that focus on connection between members for support and an action plan of 12 progressive steps.';
+  }//end check which behavioral therapy term
+}//end addBehavioralTooltips
+
+function formatOfficeHours($setting, $variables){
+  $allHours = $variables['content'][$setting][0]['#context']['value'];
+  $hoursOnly = array();
+
+  if($allHours == 'Check with Facility'){
+    $hoursOnly['none'] = $allHours;
+  }else{
+    $hours = array_map('trim', explode(';', $allHours));
+
+    foreach($hours as $open){
+      $split = explode(':', $open, 2);
+      $day = strtolower($split[0]);
+      $times = trim($split[1]);
+      $hoursOnly[$day] = $times;
+    }
+  }
+  array_filter($hoursOnly);
+  return $hoursOnly;
+}
+
+function findAverage($peses, $field, $optno){
+  //build an array of the values for this field
+  $temp = array();
+  foreach($peses as $pes){
+    $curr = $pes->get($field)->value;
+    //we only want the ones that are not -7
+    if($curr >= 0){
+      $temp[] = $curr;
+    }
+  }
+  //get the number to divide by
+  $denominator = count($temp);
+  //find out how many of each
+  $counts = array_count_values($temp);
+  //make sure any 77s are at the end of the array since we don't care about them
+  ksort($counts);
+  //build up percentage array
+  $percentages = array();
+  for ($i = 1; $i <= $optno; $i++) {
+    if(array_key_exists($i,$counts)){
+      $percentages[$i] = round($counts[$i]/$denominator*100);
+    }else{
+      $percentages[$i] = 0;
+    }
+  }
+  //send it on back!
+  return $percentages;
+}
+
+function facilityRatings($peses, $denominator){
+  $temp = array(
+    'high' => 0,
+    'med' => 0,
+    'low' => 0,
+    'avg' => 0
+  );
+  foreach($peses as $pes){
+    $curr = $pes->get('facility_rating')->value;
+    //sort the ratings into the three categories
+    if($curr == 9 || $curr == 10){
+      $temp['high'] += 1;
+    }elseif($curr == 7 || $curr == 8){
+      $temp['med'] += 1;
+    }elseif($curr <= 6){
+      $temp['low'] += 1;
+    }
+    //get a running total for the average
+    if($curr < 11){
+      $temp['avg'] = $temp['avg']+$curr;
+    }
+  }
+  //get the percentages/average
+  $high = round(($temp['high']/$denominator)*100);
+  $med = round(($temp['med']/$denominator)*100);
+  $low = round(($temp['low']/$denominator)*100);
+  $avg = round($temp['avg']/$denominator);
+
+  $temp['high'] = $high;
+  $temp['med'] = $med;
+  $temp['low'] = $low;
+  $temp['avg'] = $avg;
+
+  return $temp;
+}//end facilityRatings
 
 /**
  * Implements hook_theme_suggestions_HOOK().

@@ -24,13 +24,34 @@
 }
 
 #reviews .reviewpct {
-  font-size: 1.4rem;
+  font-size: 1.25rem;
   font-weight: 600;
   color: #949598;
 }
 
-#reviews .reviewpct b {
+#reviews .reviewpct strong {
   color: #0C867D;
+}
+
+li.pager__item {
+  float: left;
+  list-style: none;
+  padding-left: 1rem;
+}
+ 
+ 
+li.pager__item.is-active a {
+  color: #0C867D;
+  font-weight: 800;
+}
+ 
+li.pager__item a {
+color: #949598;
+}
+
+li.pager__item.pager__item--last a, li.pager__item.pager__item--next a,
+.pager__item.pager__item--first a, .pager__item.pager__item--previous {
+  color: #3F63AC;
 }
 
 @media (min-width: 768px) {

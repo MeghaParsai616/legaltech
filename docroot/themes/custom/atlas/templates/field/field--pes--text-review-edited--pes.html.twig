@@ -42,35 +42,8 @@
   ]
 %}
 
-{% if label_hidden %}
-  {% if multiple %}
-    <div{{ attributes.addClass('col-12') }}>
-      {% for item in items %}
-        <div{{ item.attributes.addClass('row details-wrapper') }}>
-          <div class="col-6 col-md-7 col-lg-7 quest">
-            <div>
-              {{ item.content }}
-            </div>
-          </div>
-        </div>
-      {% endfor %}
-    </div>
-  {% else %}
-    {% for item in items %}
-      <div{{ attributes }}>{{ item.content }}</div>
-    {% endfor %}
-  {% endif %}
-{% else %}
-  <div{{ attributes }}>
-    <div{{ title_attributes.addClass(title_classes) }}>{{ label }}</div>
-    {% if multiple %}
-      <div>
-    {% endif %}
-    {% for item in items %}
-      <div{{ item.attributes }}>{{ item.content }}</div>
-    {% endfor %}
-    {% if multiple %}
-      </div>
-    {% endif %}
-  </div>
+{% if items|length > 0 %}
+  {% for item in items %}
+    <p{{ attributes.addClass('col-12') }}>{{ item.content }}</p>
+  {% endfor %}
 {% endif %}

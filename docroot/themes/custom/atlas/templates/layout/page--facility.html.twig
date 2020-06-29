@@ -43,17 +43,18 @@
     <div class="container">
       <div class="row">
         <!--logo-->
-        <div class="col-12 col-sm-6 col-lg-4 px-0">
+        <div class="col-12 col-lg-4 px-0 d-flex justify-content-between align-items-center">
           {{ page.header }}
+          <!-- Responsive Toggle Button -->
+          <button class="navbar-toggler navbar-toggler-right btn d-lg-none" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="block-atlas-main-menu" data-toggle="collapse" data-target="#block-atlas-main-menu">
+              <span class="navbar-toggler-icon"></span>
+          </button>
+          <!-- End Responsive Toggle Button -->
         </div>
         <!--end logo-->
-        <div id="topNavs" class="col-12 col-sm-6 col-lg-8 px-sm-0">
+        <div id="topNavs" class="col-12 col-lg-8 px-sm-0">
           {{ page.secondary_menu }}
           <nav class="navbar navbar-expand-lg d-md-flex justify-content-end navbar-light p-0">
-            <!--responsive toggle button-->
-            <button class="navbar-toggler navbar-toggler-right btn" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="block-atlas-main-menu" data-toggle="collapse" data-target="#block-atlas-main-menu">
-              <span class="navbar-toggler-icon"></span>
-            </button>
             <!--main navigation-->
             {{ page.primary_menu }}
             <!--end main navigation-->
@@ -75,27 +76,32 @@
       {{ page.breadcrumb }}
     {% endif %}
     {{ page.content }}
+    {% if page.content_bottom %}
+      <div class="row bg-white contentblock">
+        <div class="container">
+          {% if page.content_bottom_header %}
+            {{ page.content_bottom_header }}
+          {% endif %}
+          {{ page.content_bottom }}
+        </div>
+      </div>
+    {% endif %}
   </div>
 </main>
 {% block footer %}
-  <div class="container-flud bg-white footerrow">
+  <div class="container-fluid bg-white footerrow">
     <div class="container">
-      <footer>
-        <div class="row mt-2 mt-md-2 align-items-center">
-          <div class="col-12 col-md-4">
+      <footer class="pt-5 pb-5">
+        <div class="row align-items-center">
+          <div class="col-lg-5">
             {{ page.footer_first }}
           </div>
-          <div class="col-12 col-md-4 mx-auto mt-md-4">
+          <div class="col-lg-7 mt-4 mt-lg-0">
             {{ page.footer_second }}
-          </div>
-          <div class="col-12 col-md-4 mx-auto text-center mx-md-0 text-lg-left align-self-md-start mt-md-4 mb-md-2">
-              {{ page.footer_third }}
           </div>
         </div>
         <div class="row">
-          <div class="col border-top mt-2 pt-2">
-            {{ page.footer_fourth }}
-          </div>
+            {{ page.footer_third }}
         </div>
       </footer>
     </div>

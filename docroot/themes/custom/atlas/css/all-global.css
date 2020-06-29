@@ -44,7 +44,7 @@ h2 {
   text-transform: uppercase;
   font-weight: 300;
   color: #949598;
-  line-height: 1.15rem;
+  line-height: 2.5rem;
 }
 
 h3 {
@@ -91,6 +91,9 @@ b {
 
 .lastupdate {
   font-size: .95rem;
+}
+.lastupdate > div {
+  display: inline;
 }
 
 .homeTopStyle {
@@ -328,6 +331,9 @@ a.nav-link {
   padding-right: 3rem;
   color: #60C5B7;
 }
+.secondarynav li a {
+  color: #60C5B7;
+}
 
 .secondarynav li:last-of-type {
   padding-right: 0;
@@ -356,6 +362,11 @@ a.nav-link {
   top: 90%;
   content: "\f002";
   z-index: 500;
+}
+
+.secondarynav .badge {
+  background-color: #60C5B7;
+  color: #fff;
 }
 
 /*  ************  begin new navbar styles **********/
@@ -490,6 +501,57 @@ main {
 
 #iconRow > a:hover > .footIcon {
   color: #0C867D;
+}
+
+.footer-logo {
+  max-width: 200px;
+  height: auto;
+  padding: 0 12px 0 0;
+  border-right: 1px solid #dee2e6;
+}
+.subscribe {
+  background-color: #f0f6f6;
+  padding: 12px 0;
+}
+.subscribe input {
+  font-size: 1rem !important;
+  padding: .25rem .5rem;
+}
+.subscribe .d-flex .form-control {
+  width: 32%;
+}
+footer .list-group-item {
+  padding: 3px 0 3px 20px;
+  font-size: 0.95rem;
+}
+footer .list-group-item:first-child {
+  padding-top: 0;
+}
+footer .list-group-item:last-child {
+  padding-bottom: 0;
+}
+footer .list-group-item a, footer .list-group-item a:hover, footer .list-group-item a:focus {
+  color: #2c2c2c;
+}
+.social-icons {
+  list-style: none;
+  padding: 0;
+}
+.social-icons li {
+  padding: 5px 10px;
+  display: inline-block;
+}
+.social-icons li a {
+  font-size: 1.3rem;
+  color: #5c5d5f;
+  -webkit-transition: 400ms all;
+  transition: 400ms all;
+}
+.social-icons li a:hover, .social-icons li a:focus {
+  color: #28a745;
+}
+.footer-cta {
+  font-size: 1.3rem;
 }
 
 .jumbotron {
@@ -664,30 +726,54 @@ main {
   }
 } */
 
-/* Test out new header */
+/* Handle Drupal admin menu with fixed header */
+body.user-logged-in header.fixed-top {
+  top: 39px;
+}
+body.user-logged-in.toolbar-horizontal.toolbar-tray-open header.fixed-top {
+  top: 79px;
+}
+
+/* Newer header */
 header {
   background-color: #fff;
   border-bottom: 1px solid #60C5B7;
   padding-top: 1.5rem;
 }
+header:after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 24px;
+  left: 0;
+  right: 0;
+  border: 0.5px solid #60c5b7;
+}
 header > .container > .flex-md-row {
   position: relative;
 }
-/* Handle Drupal admin menu with fixed header */
-body.toolbar-horizontal.toolbar-fixed.user-logged-in header.fixed-top {
-  top: 39px;
+#block-atlas-branding {
+  width: 100%;
 }
-body.toolbar-horizontal.toolbar-fixed.user-logged-in.toolbar-tray-open header.fixed-top {
-  top: 79px;
-}
-
 .navbar-brand {
   padding-left: 15px;
+  position: relative;
+  width: 70%;
 }
 .navbar-brand img {
   width: 100%;
   max-width: 340px;
   height: auto;
+  position: relative;
+}
+
+.navbar-toggler {
+  color: rgba(0, 0, 0, 0.5);
+  border-color: rgba(0, 0, 0, 0.1);
+  margin-right: 15px;
+}
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3e%3cpath stroke='rgba(0, 0, 0, 0.5)' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
 }
 
 .secondarynav {
@@ -695,6 +781,10 @@ body.toolbar-horizontal.toolbar-fixed.user-logged-in.toolbar-tray-open header.fi
   list-style: none;
   text-align: right;
   margin-bottom: 0.5rem;
+  position: fixed;
+  top: 0;
+  width: calc(100% - 15px);
+  padding-right: 15px;
 }
 .secondarynav > li {
   display: inline-block;
@@ -713,6 +803,10 @@ body.toolbar-horizontal.toolbar-fixed.user-logged-in.toolbar-tray-open header.fi
   font-weight: 900;
   font-size: 0.8rem;
 }
+.secondarynav .badge-primary {
+  background-color: #0C867D;
+  margin-left: 3px;
+}
 
 #block-atlas-main-menu .nav-link {
   padding-bottom: 1.5rem;
@@ -726,7 +820,45 @@ body.toolbar-horizontal.toolbar-fixed.user-logged-in.toolbar-tray-open header.fi
   background: #60c5b7;
 }
 
+main {
+  margin-top: 102px;
+}
+
+@media (min-width: 530px) {
+  main {
+    margin-top: 112px;
+  }
+}
+
+@media (min-width: 576px) {
+  .secondarynav {
+    width: 540px;
+    padding-right: 0;
+  }
+  .navbar-toggler {
+    margin-right: 0;
+  }
+  main {
+    margin-top: 114px;
+  }
+}
+
+@media (min-width: 768px) {
+  .secondarynav {
+    width: 720px;
+  }
+  .secondarynav > li {
+    margin-right: 3em;
+  }
+  main {
+    margin-top: 117px;
+  }
+}
+
 @media (min-width: 992px) {
+  header:after {
+    content: none;
+  }
   .navbar-expand-lg.navbar {
     margin-right: -15px;
   }
@@ -734,11 +866,16 @@ body.toolbar-horizontal.toolbar-fixed.user-logged-in.toolbar-tray-open header.fi
     padding-left: 0.7rem;
     padding-right: 0.7rem;
   }
-}
-
-@media (min-width: 768px) {
-  .secondarynav > li {
-    margin-right: 3em;
+  .navbar-brand {
+    width: 100%;
+  }
+  .secondarynav {
+    position: static;
+    top: auto;
+    width: auto;
+  }
+  main {
+    margin-top: 122px;
   }
 }
 
@@ -768,13 +905,9 @@ body.toolbar-horizontal.toolbar-fixed.user-logged-in.toolbar-tray-open header.fi
   }
 }
 
-@media (max-width: 575.98px) {
-  #topNavs {
-    position: absolute;
-  }
+body.user-logged-in .secondarynav {
+  top: 39px;
 }
-
-
-main {
-  margin-top: 117px;
+body.user-logged-in.toolbar-horizontal.toolbar-tray-open .secondarynav {
+  top: 79px;
 }

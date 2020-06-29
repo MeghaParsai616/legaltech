@@ -26,10 +26,16 @@ i.fa.fa-info-circle.ondark:hover {
 .fa-minus-circle {
   color: #dba500;
 }
+.fas.fa-question-circle {
+  color: #a4a4a4;
+}
 
 a.small {
   font-size: .88rem;
   white-space: nowrap;
+}
+a.small.align-self-end {
+  white-space: normal;
 }
 
 .answ > a.small::after {
@@ -43,11 +49,13 @@ a.small {
   color: #60C5B7 !important;
 }
 
-.answ > a.small[aria-expanded=false]::after {
+.answ > a.small[aria-expanded=false]::after,
+.groupsserved + .answ > a.small:after {
   content: "+ see more";
 }
 
-.answ > a.small[aria-expanded=true]::after {
+.answ > a.small[aria-expanded=true]::after,
+.groupsserved.expanded + .answ > a.small:after {
   content: "- see less";
 }
 

@@ -1,0 +1,39 @@
+{#
+/**
+ * @file
+ * Theme override to display a view of unformatted rows.
+ *
+ * Available variables:
+ * - title: The title of this group of rows. May be empty.
+ * - rows: A list of the view's row items.
+ *   - attributes: The row's HTML attributes.
+ *   - content: The row's content.
+ * - view: The view object.
+ * - default_row_class: A flag indicating whether default classes should be
+ *   used on rows.
+ *
+ * @see template_preprocess_views_view_unformatted()
+ */
+#}
+{% if title %}
+  <h3>{{ title }}</h3>
+{% endif %}
+<div class="row d-flex flex-row align-items-end">
+    <h3 class="col-12 col-md-6 col-lg-6 mt-3 mt-lg-0 mb-0">Patient Experience</h3>
+    <div class="col-12 col-md-6 col-lg-6 mt-auto d-none d-lg-block ">
+        <!--this hidden button is to keep both column's h3's aligned with bottom of the right side button-->
+        <button style="visibility: hidden" class="mt-auto mb-0 float-right btn btn-success my-1 px-5">
+            Leave a review
+        </button>
+    </div>
+    <div class="col-12 col-md-12">
+        <p class="mt-2 small">
+            Patient experience data are published once 20 responses have been received.<a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>This requirement helps protect the privacy of patients and increase measure reliability."><i class="fa fa-info-circle" aria-hidden="true"></i></a>
+        </p>
+    </div>
+</div>
+{% for row in rows %}
+  <div{{ row.attributes.addClass('accordion evalaccordion').setAttribute('id', 'patientexp') }}>
+    {{- row.content -}}
+  </div>
+{% endfor %}

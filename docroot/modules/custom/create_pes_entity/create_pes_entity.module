@@ -1,0 +1,59 @@
+<?php
+
+use Drupal\Core\Render\Element;
+
+/**
+ *
+ * Provides a theme definition for custom content entity
+ * {@inheritdoc}
+ */
+function create_pes_entity_theme($existing, $type, $theme, $path) {
+  $theme = [
+     'pes' => [
+      'path' => $path . '/templates',
+      'template'  => 'pes',
+      'render element' => 'elements',
+    ],
+  ];
+  return $theme;
+}
+
+/**
+ * Prepares variables for templates.
+ * implements hook_preprocess_HOOK()
+ */
+function template_preprocess_pes(&$variables) {
+  // Helpful $content variable for templates.
+  $variables['content'] = [];
+  foreach (Element::children($variables['elements']) as $key) {
+    $variables['content'][$key] = $variables['elements'][$key];
+  }
+  $entity = $variables['elements']['#pes'];
+  //provide the label
+  $variables['label'] = $entity->label();
+  //provide the alias
+  $variables['url'] = $entity->toUrl()->toString();
+
+
+  //ksm($variables['content']['text_review_edited'][0]);
+
+  //kint($variables['content']['offers_same_day_appointments']);
+  //ksm($variables['content']['attested']);
+
+}//end preprocess pes entity
+
+/**
+ * Implements hook_theme_suggestions_HOOK().
+ *
+ */
+function create_pes_entity_theme_suggestions_pes(array $variables) {
+  $suggestions = [];
+ 
+  $pes = $variables['elements']['#pes'];
+  $sanitized_view_mode = strtr($variables['elements']['#view_mode'], '.', '_');
+
+  $suggestions[] = 'pes__' . $pes->bundle() . '__' . $sanitized_view_mode;
+  $suggestions[] = 'pes__' . $pes->id() . '__' . $sanitized_view_mode;
+ 
+  return $suggestions;
+}

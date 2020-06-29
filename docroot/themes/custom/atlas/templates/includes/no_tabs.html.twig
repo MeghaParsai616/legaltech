@@ -2,17 +2,21 @@
               {% set tsop = false %}
               {% set tsip = false %}
               {% set tsres = false %}
-              {% for key,value in content.treatment_setting %}
-                {% if content.treatment_setting[key]['#title'] %}
-                  {% if 'Residential' in content.treatment_setting[key]['#title'] %}
+              {% for key,value in content.treatment_type %}
+                {% if content.treatment_type[key]['#title'] %}
+                  {% if 'Residential' in content.treatment_type[key]['#title'] %}
                     {% set tsres = true %}
-                  {% elseif 'Inpatient' in content.treatment_setting[key]['#title'] %}
+                  {% elseif 'Inpatient' in content.treatment_type[key]['#title'] %}
                     {% set tsip = true %}
-                  {% elseif 'Outpatient' in content.treatment_setting[key]['#title'] %}
+                  {% elseif 'Outpatient' in content.treatment_type[key]['#title'] %}
                     {% set tsop = true %}
                   {% endif %}
                 {% endif %}
               {% endfor %}
+              {# it could be that they are OTP only: #}
+              {% if (tsop == false) and (tsip == false) and (tsres == false) %}
+                {% set tsop = true %}
+              {% endif %}
 
               <div class="row linearGradBottom">
                 <div class="container">
@@ -24,10 +28,10 @@
                           <tbody>
                             <tr>
                               <td>Affiliated Organization <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>An organization that oversees multiple treatment facilities. The organization may focus only on addiction or on healthcare in general."><i class="fa fa-info-circle" aria-hidden="true"></i></a>: &nbsp;&nbsp;&nbsp;</td>
-                              <td><a href="#">PARENT ORG NAME</a></td>
+                              <td>{{ content.facility_parent_organization }}</td>
                             </tr>
                             <tr>
-                              <td>Accreditation <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>Facilities may have an accreditation from an impartial accrediting organization which assesses whether a treatment facility meets nationally accepted standards for safety and care. Facilities must pay for this accreditation process.  When a facility is “accredited,” this means they have met the standards set by the organization.  The following are examples of accrediting bodies:<br/><br/><ul><li><a href='http://www.carf.org/home/' target='_blank'>CARF (Commission on Accreditation of Rehabilitation Facilities) International</a> </li><li><a href='https://coanet.org/' target='_blank'>Council on Accreditation </a></li><li><a href='https://www.jointcommission.org/' target='_blank'>The Joint Commission</a></li> <li><a href='http://www.carf.org/home/' target='_blank'>CARF (Commission on Accreditation of Rehabilitation Facilities) International</a> </li><li><a href='https://coanet.org/' target='_blank'>Council on Accreditation </a></li><li><a href='https://www.jointcommission.org/' target='_blank'>The Joint Commission</a></li></ul>"><i class="fa fa-info-circle" aria-hidden="true"></i></a>: </td>
+                              <td>Accreditation <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>Facilities may have an accreditation from an impartial accrediting organization which assesses whether a treatment facility meets nationally accepted standards for safety and care. Facilities must pay for this accreditation process.  When a facility is “accredited,” this means they have met the standards set by the organization.  The following are examples of accrediting bodies:<br/><br/><ul><li><a href='http://www.carf.org/home/' target='_blank'>CARF (Commission on Accreditation of Rehabilitation Facilities) International</a> </li><li><a href='https://coanet.org/' target='_blank'>Council on Accreditation </a></li><li><a href='https://www.jointcommission.org/' target='_blank'>The Joint Commission</a></li></ul>"><i class="fa fa-info-circle" aria-hidden="true"></i></a>: </td>
                               <td>
                                 {% if content.accreditation_fac['#items'].getValue() %}
                                   {{ content.accreditation_fac }}
@@ -37,7 +41,7 @@
                               </td>
                             </tr>
                             <tr>
-                              <td>Tobacco Policy <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>The intensity of a treatment program, or different levels of care, involves different types of clinical services. The level of care should be based on the individual’s needs.<br><ul><li>Outpatient: A program that provides regular counseling or medication support (or both) while the patient lives on their own.</li><li>Intensive Outpatient: A more intensive program than standard outpatient programs. Typically, these programs include 9 or more hours of service a week.</li><li>Opioid Treatment Programs (or OTPs): Programs certified to offer methadone, an FDA-approved opioid medication for addiction treatment, to people with opioid use disorder.</li><li>Intensive Inpatient: Care that is provided 24/7 at a hospital that typically lasts for days. Treatment often includes managing withdrawal, also known as “detox.”</li><li>Residential: Care that is provided in a setting where the patient lives for an extended period of time. Typically, this can last for one month to a year or longer. The program may offer low-intensity or high-intensity treatment.</li></ul>"><i class="fa fa-info-circle" aria-hidden="true"></i></a>:</td>
+                              <td>Tobacco Policy:</td>
                               <td>
                                 {% if content.tobacco_policy[0]['#markup'] == '-9' %}
                                   {{ dna|raw }}
@@ -47,8 +51,8 @@
                               </td>
                             </tr>
                             <tr>
-                              <td>Treatment Setting:</td>
-                              <td>{{ content.treatment_setting }}</td>
+                              <td>Treatment Type <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>The intensity of a treatment program, or different levels of care, involves different types of clinical services. The level of care should be based on the individual’s needs.<br><ul><li>Outpatient: A program that provides regular counseling or medication support (or both) while the patient lives on their own.</li><li>Intensive Outpatient: A more intensive program than standard outpatient programs. Typically, these programs include 9 or more hours of service a week.</li><li>Opioid Treatment Programs (or OTPs): Programs certified to offer methadone, an FDA-approved opioid medication for addiction treatment, to people with opioid use disorder.</li><li>Intensive Inpatient: Care that is provided 24/7 at a hospital that typically lasts for days. Treatment often includes managing withdrawal, also known as “detox.”</li><li>Residential: Care that is provided in a setting where the patient lives for an extended period of time. Typically, this can last for one month to a year or longer. The program may offer low-intensity or high-intensity treatment.</li></ul>"><i class="fa fa-info-circle" aria-hidden="true"></i></a>:</td>
+                              <td>{{ content.treatment_type }}</td>
                             </tr>
                             <tr>
                               <td>Substance Focus:</td>
@@ -67,11 +71,12 @@
                               </tr>
                             {% endif %}
                             {% if content.special_groups_served['#items'].getValue() %}
-                              <tr>
+                              <tr class="growtr">
                                 <td>Special Groups Served:</td>
                                 <td>
                                   People who are:
                                   {{ content.special_groups_served }}
+                                  <div class="answ specialgroupsexpander"><a class="small"></a></div>
                                 </td>
                               </tr>
                             {% endif %}
@@ -98,8 +103,8 @@
                           <tr>
                             <td>Payment Options <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>Cash or self-payment is the option for individuals to pay for treatment directly—for example, with cash, credit, or debit—rather than using health insurance."><i class="fa fa-info-circle" aria-hidden="true"></i></a>:</td>
                             <td>
-                              {% if content.payment_options['#items'].getValue() %}
-                                {{ content.payment_options }}
+                              {% if content.payment_options_full['#items'].getValue() %}
+                                {{ content.payment_options_full }}
                               {% else %}
                                 {{ dna|raw }}
                               {% endif %}
@@ -108,8 +113,12 @@
                           <tr>
                             <td>Insurance Accepted <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>Call your health plan to make sure this facility is currently in network and understand your coverage options. Information on this website is reported by the facility and does not guarantee coverage."><i class="fa fa-info-circle" aria-hidden="true"></i></a>:</td>
                             <td>
-                              {% if content.payment_options['#items'].getValue() %}
-                                {{ content.private_insurance_accepted }}
+                              {% if content.payment_options_full['#items'].getValue() %}
+                                {% if content.private_insurance_accepted['#items'].getValue() %}
+                                  {{ content.private_insurance_accepted }}
+                                {% else %}
+                                  {{ dna|raw }}
+                                {% endif %}
                               {% else %}
                                 {{ dna|raw }}
                               {% endif %}
@@ -129,46 +138,112 @@
                     <div class="col-12 col-md-12 col-lg-2 mb-3">
                       <p id="facilityhrs" class="text-left text-lg-right facility_header">Facility Hours:</p>
                       <div class="row">
-                        <div class="col-6 col-lg-12">
-                          <table class="facility-top-table timetable float-lg-right ">
-                            <tbody>
-                              <tr>
-                                <td>Mon: </td>
-                                <td>8am - 4pm</td>
-                              </tr>
-                              <tr>
-                                <td>Tue: </td>
-                                <td>8am - 9pm</td>
-                              </tr>
-                              <tr>
-                                <td>Wed: </td>
-                                <td>8am - 9pm</td>
-                              </tr>
-                              <tr>
-                                <td>Thu: </td>
-                                <td>8am - 9pm</td>
-                              </tr>
-                            </tbody>
-                          </table>
-                        </div>
-                        <div class="col-6 col-lg-12">
-                          <table class="facility-top-table timetable float-lg-right ">
-                            <tbody>
-                              <tr>
-                                <td>Fri: </td>
-                                <td>8am - 9pm</td>
-                              </tr>
-                              <tr>
-                                <td>Sat: </td>
-                                <td>8am - 4pm</td>
-                              </tr>
-                              <tr>
-                                <td>Sun: </td>
-                                <td>8am - 4pm</td>
-                              </tr>
-                            </tbody>
-                          </table>
-                        </div>
+                        {% if tsip == true or tsres == true %}
+                          {% if hours_ip['none'] is defined %}
+                            <div class="col-12 text-right">
+                              {{ facil_hours['none'] }}
+                            </div>
+                          {% else %}
+                            <div class="col-12">
+                              <strong>Residential/Inpatient</strong>
+                            </div>
+                            <div class="col-6 col-lg-12">
+                              <table class="facility-top-table timetable float-lg-right ">
+                                <tbody>
+                                  <tr>
+                                    <td>Mon: </td>
+                                    <td>{{ hours_ip['mon'] }}</td>
+                                  </tr>
+                                  <tr>
+                                    <td>Tue: </td>
+                                    <td>{{ hours_ip['tue'] }}</td>
+                                  </tr>
+                                  <tr>
+                                    <td>Wed: </td>
+                                    <td>{{ hours_ip['wed'] }}</td>
+                                  </tr>
+                                  <tr>
+                                    <td>Thu: </td>
+                                    <td>{{ hours_ip['thu'] }}</td>
+                                  </tr>
+                                </tbody>
+                              </table>
+                            </div>
+                            <div class="col-6 col-lg-12">
+                              <table class="facility-top-table timetable float-lg-right ">
+                                <tbody>
+                                  <tr>
+                                    <td>Fri: </td>
+                                    <td>{{ hours_ip['fri'] }}</td>
+                                  </tr>
+                                  <tr>
+                                    <td>Sat: </td>
+                                    <td>{{ hours_ip['sat'] }}</td>
+                                  </tr>
+                                  <tr>
+                                    <td>Sun: </td>
+                                    <td>{{ hours_ip['sun'] }}</td>
+                                  </tr>
+                                </tbody>
+                              </table>
+                            </div>
+                          {% endif %}
+                        {% elseif tsop == true %}
+                          {% if hours_op['none'] is defined %}
+                            <div class="col-12 text-right">
+                              {{ hours_op['none'] }}
+                            </div>
+                          {% else %}
+                            <div class="col-12">
+                              <strong>Outpatient</strong>
+                            </div>
+                            <div class="col-6 col-lg-12">
+                              <table class="facility-top-table timetable float-lg-right ">
+                                <tbody>
+                                  <tr>
+                                    <td>Mon: </td>
+                                    <td>{{ hours_op['mon'] }}</td>
+                                  </tr>
+                                  <tr>
+                                    <td>Tue: </td>
+                                    <td>{{ hours_op['tue'] }}</td>
+                                  </tr>
+                                  <tr>
+                                    <td>Wed: </td>
+                                    <td>{{ hours_op['wed'] }}</td>
+                                  </tr>
+                                  <tr>
+                                    <td>Thu: </td>
+                                    <td>{{ hours_op['thu'] }}</td>
+                                  </tr>
+                                </tbody>
+                              </table>
+                            </div>
+                            <div class="col-6 col-lg-12">
+                              <table class="facility-top-table timetable float-lg-right ">
+                                <tbody>
+                                  <tr>
+                                    <td>Fri: </td>
+                                    <td>{{ hours_op['fri'] }}</td>
+                                  </tr>
+                                  <tr>
+                                    <td>Sat: </td>
+                                    <td>{{ hours_op['sat'] }}</td>
+                                  </tr>
+                                  <tr>
+                                    <td>Sun: </td>
+                                    <td>{{ hours_op['sun'] }}</td>
+                                  </tr>
+                                </tbody>
+                              </table>
+                            </div>
+                          {% endif %}
+                        {% endif %}
+                      </div>
+                      <div class="mt-5 text-right">
+                        <a href="" class="small btn btn-warning share-via">
+                          <i class="fas fa-share"></i> Share via email
+                        </a>
                       </div>
                     </div>
                     <!--end col-2-->
@@ -181,7 +256,7 @@
                 <!--end container-->
               </div>
 
-              <div class="row bg-white">
+              <div class="row bg-white borderBottom">
                 <div class="container">
                     <div class="row contentblock justify-content-center">
 
@@ -225,7 +300,7 @@
                                                   <li class="pl-lg-4">
                                                     <div class="row tier1">
                                                       <div class="col-6 col-md-7 col-lg-7 quest">
-                                                        <span>Helps patients in other ways if residential beds are not available</span>
+                                                        <span>Helps patients in other ways if inpatient/residential beds are not available</span>
                                                       </div>
                                                       <div class="col-2 col-md-1 answ">
                                                         <span><i class="{{ bigIcons['helps_if_no_beds'] }}"></i></span>
@@ -267,7 +342,7 @@
                                                 <li class="pl-lg-4">
                                                   <div class="row tier1">
                                                     <div class="col-6 col-md-7 col-lg-7 quest">
-                                                      <span>Examines all of the 6 critical factors during the intake process to develop the patient's treatment plan</span> <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>Intake is a process that occurs when a person begins treatment and the care team collects information from them to help develop a treatment plan.<br>The American Society of Addiction Medicine (ASAM) has identified 6 factors to assess an individual and develop an addiction treatment plan that meets their needs. A facility must address all 6 factors in order to receive a checkmark. It is critical for facilities to ask not just about substance use, but also mental health, physical health, social supports, and other factors that should make it easier to help with recovery." aria-describedby="tooltip458143"><i class="fa fa-info-circle" aria-hidden="true"></i></a>
+                                                      <span>Examines all of the 6 critical factors during the intake process to develop the patient's treatment plan</span> <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button><p>Intake is a process that occurs when a person begins treatment and the care team collects information from them to help develop a treatment plan.</p><p>The American Society of Addiction Medicine (ASAM) has identified 6 factors to assess an individual and develop an addiction treatment plan that meets their needs. A facility must address all 6 factors in order to receive a checkmark. It is critical for facilities to ask not just about substance use, but also mental health, physical health, social supports, and other factors that should make it easier to help with recovery.</p>"><i class="fa fa-info-circle" aria-hidden="true"></i></a>
                                                     </div>
                                                     <div class="col-2 col-md-1 answ">
                                                       <span><i class="{{ bigIcons['examines_six_factors_intake'] }}"></i></span>
@@ -326,8 +401,8 @@
                                                       <span><i class="{{ bigIcons['meds_for_oud'] }}"></i></span>
                                                     </div>
                                                     <div class="col-4 pt-3 pb-2 pt-lg-0 pb-lg-0 answ">
-                                                      <span>{{ content.meds_for_oud }}</span>
                                                       {% if ('check' in bigIcons['meds_for_oud']) or ('minus' in bigIcons['meds_for_oud']) %}
+                                                        <span>{{ content.meds_for_oud }}</span>
                                                         <a class="small" data-toggle="collapse" data-target="#oudmeds"></a>
                                                       {% endif %}
                                                     </div>
@@ -343,7 +418,7 @@
                                                       {% endif %}
                                                         <div class="col-6 col-lg-7 quest">
                                                           <div>
-                                                              Methadone <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>A medication used since the 1960s to treat opioid addiction. Extensive research shows that methadone treatment is directly related to reducing illicit opioid use, specifically heroin. It also has been shown to reduce death rates; reduce transmission of diseases associated with drug injection; and reduce cravings. Methadone is more often prescribed to patients who have greater dependence on opioids and requires patients to receive treatment in a specially licensed methadone clinic. It can be taken as an oral tablet, liquid, wafer, or injection.<br>NOTE: While withdrawal management may be necessary for some people, treating withdrawal is not the same thing as treating addiction and should always include a follow-up treatment plan. For this reason, we differentiate facilities if they only offer medications for withdrawal management but not for ongoing treatment."><i class="fa fa-info-circle" aria-hidden="true"></i></a>
+                                                              Methadone <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button><p>A medication used since the 1960s to treat opioid addiction. Extensive research shows that methadone treatment is directly related to reducing illicit opioid use, specifically heroin. It also has been shown to reduce death rates; reduce transmission of diseases associated with drug injection; and reduce cravings. Methadone is more often prescribed to patients who have greater dependence on opioids and requires patients to receive treatment in a specially licensed methadone clinic. It can be taken as an oral tablet, liquid, wafer, or injection.</p><p>NOTE: While withdrawal management may be necessary for some people, treating withdrawal is not the same thing as treating addiction and should always include a follow-up treatment plan. For this reason, we differentiate facilities if they only offer medications for withdrawal management but not for ongoing treatment.</p>"><i class="fa fa-info-circle" aria-hidden="true"></i></a>
                                                           </div>
                                                         </div>
                                                         <div class="col-2 col-lg-1 answ"></div>
@@ -359,12 +434,12 @@
                                                       {% endif %}
                                                         <div class="col-6 col-lg-7 quest">
                                                           <div>
-                                                              Buprenorphine with naloxone (e.g., Suboxone<sup>&reg;</sup>, Zubsolv<sup>&reg;</sup>, Bunavail<sup>&reg;</sup>, Cassipa<sup>&reg;</sup>) <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>A newer treatment option approved by the FDA in 2002 for the treatment of opioid use disorder. It's the first medication to treat opioid dependency that is permitted to be prescribed or dispensed in a general physician's office, unlike methadone. Buprenorphine reduces the effects of withdrawal and produces less euphoria. Treatment happens in three phases: induction, stabilization, and maintenance. It can be administered as a film (placed on the cheek), implant, or tablet.<br>NOTE: While withdrawal management may be necessary for some people, treating withdrawal is not the same thing as treating addiction and should always include a follow-up treatment plan. For this reason, we differentiate facilities if they only offer medications for withdrawal management but not for ongoing treatment."><i class="fa fa-info-circle" aria-hidden="true"></i></a>
+                                                              Buprenorphine with naloxone (e.g., Suboxone<sup>&reg;</sup>, Zubsolv<sup>&reg;</sup>, Bunavail<sup>&reg;</sup>, Cassipa<sup>&reg;</sup>) <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button><p>A newer treatment option approved by the FDA in 2002 for the treatment of opioid use disorder. It's the first medication to treat opioid dependency that is permitted to be prescribed or dispensed in a general physician's office, unlike methadone. Buprenorphine reduces the effects of withdrawal and produces less euphoria. Treatment happens in three phases: induction, stabilization, and maintenance. It can be administered as a film (placed on the cheek), implant, or tablet.</p><p>NOTE: While withdrawal management may be necessary for some people, treating withdrawal is not the same thing as treating addiction and should always include a follow-up treatment plan. For this reason, we differentiate facilities if they only offer medications for withdrawal management but not for ongoing treatment.</p>"><i class="fa fa-info-circle" aria-hidden="true"></i></a>
                                                           </div>
                                                         </div>
                                                         <div class="col-2 col-lg-1 answ"></div>
                                                         <div class="col-4 answ">
-                                                          {{ content.buprenorphinewnaloxone }}
+                                                          {{ buprenorphinewnaloxone }}
                                                         </div>
                                                       </div>
                                                       {% set buprenorphinewoutnaloxone = content.buprenorphine_w_out_naloxone[0]['#markup'] %}
@@ -375,7 +450,7 @@
                                                       {% endif %}
                                                         <div class="col-6 col-lg-7 quest">
                                                           <div>
-                                                              Buprenorphine without naloxone (e.g., Subutex<sup>&reg;</sup>) <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>A newer treatment option approved by the FDA in 2002 for the treatment of opioid use disorder. It's the first medication to treat opioid dependency that is permitted to be prescribed or dispensed in a general physician's office, unlike methadone. Buprenorphine reduces the effects of withdrawal and produces less euphoria. Treatment happens in three phases: induction, stabilization, and maintenance. It can be administered as a film (placed on the cheek), implant, or tablet.<br>NOTE: While withdrawal management may be necessary for some people, treating withdrawal is not the same thing as treating addiction and should always include a follow-up treatment plan. For this reason, we differentiate facilities if they only offer medications for withdrawal management but not for ongoing treatment."><i class="fa fa-info-circle" aria-hidden="true"></i></a>
+                                                              Buprenorphine without naloxone (e.g., Subutex<sup>&reg;</sup>) <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button><p>A newer treatment option approved by the FDA in 2002 for the treatment of opioid use disorder. It's the first medication to treat opioid dependency that is permitted to be prescribed or dispensed in a general physician's office, unlike methadone. Buprenorphine reduces the effects of withdrawal and produces less euphoria. Treatment happens in three phases: induction, stabilization, and maintenance. It can be administered as a film (placed on the cheek), implant, or tablet.</p><p>NOTE: While withdrawal management may be necessary for some people, treating withdrawal is not the same thing as treating addiction and should always include a follow-up treatment plan. For this reason, we differentiate facilities if they only offer medications for withdrawal management but not for ongoing treatment.</p>"><i class="fa fa-info-circle" aria-hidden="true"></i></a>
                                                           </div>
                                                         </div>
                                                         <div class="col-2 col-lg-1 answ"></div>
@@ -391,7 +466,7 @@
                                                       {% endif %}
                                                         <div class="col-6 col-lg-7 quest">
                                                           <div>
-                                                              Buprenorphine injection <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>A newer treatment option approved by the FDA in 2002 for the treatment of opioid use disorder. It's the first medication to treat opioid dependency that is permitted to be prescribed or dispensed in a general physician's office, unlike methadone. Buprenorphine reduces the effects of withdrawal and produces less euphoria. Treatment happens in three phases: induction, stabilization, and maintenance. It can be administered as a film (placed on the cheek), implant, or tablet.<br>NOTE: While withdrawal management may be necessary for some people, treating withdrawal is not the same thing as treating addiction and should always include a follow-up treatment plan. For this reason, we differentiate facilities if they only offer medications for withdrawal management but not for ongoing treatment."><i class="fa fa-info-circle" aria-hidden="true"></i></a>
+                                                              Buprenorphine injection <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button><p>A newer treatment option approved by the FDA in 2002 for the treatment of opioid use disorder. It's the first medication to treat opioid dependency that is permitted to be prescribed or dispensed in a general physician's office, unlike methadone. Buprenorphine reduces the effects of withdrawal and produces less euphoria. Treatment happens in three phases: induction, stabilization, and maintenance. It can be administered as a film (placed on the cheek), implant, or tablet.</p><p>NOTE: While withdrawal management may be necessary for some people, treating withdrawal is not the same thing as treating addiction and should always include a follow-up treatment plan. For this reason, we differentiate facilities if they only offer medications for withdrawal management but not for ongoing treatment.</p>"><i class="fa fa-info-circle" aria-hidden="true"></i></a>
                                                           </div>
                                                         </div>
                                                         <div class="col-2 col-lg-1 answ"></div>
@@ -407,7 +482,7 @@
                                                       {% endif %}
                                                         <div class="col-6 col-lg-7 quest">
                                                           <div>
-                                                              Buprenorphine implant(e.g., Probuphine<sup>&reg;</sup>) <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>A newer treatment option approved by the FDA in 2002 for the treatment of opioid use disorder. It's the first medication to treat opioid dependency that is permitted to be prescribed or dispensed in a general physician's office, unlike methadone. Buprenorphine reduces the effects of withdrawal and produces less euphoria. Treatment happens in three phases: induction, stabilization, and maintenance. It can be administered as a film (placed on the cheek), implant, or tablet.<br>NOTE: While withdrawal management may be necessary for some people, treating withdrawal is not the same thing as treating addiction and should always include a follow-up treatment plan. For this reason, we differentiate facilities if they only offer medications for withdrawal management but not for ongoing treatment."><i class="fa fa-info-circle" aria-hidden="true"></i></a>
+                                                              Buprenorphine implant(e.g., Probuphine<sup>&reg;</sup>) <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button><p>A newer treatment option approved by the FDA in 2002 for the treatment of opioid use disorder. It's the first medication to treat opioid dependency that is permitted to be prescribed or dispensed in a general physician's office, unlike methadone. Buprenorphine reduces the effects of withdrawal and produces less euphoria. Treatment happens in three phases: induction, stabilization, and maintenance. It can be administered as a film (placed on the cheek), implant, or tablet.</p><p>NOTE: While withdrawal management may be necessary for some people, treating withdrawal is not the same thing as treating addiction and should always include a follow-up treatment plan. For this reason, we differentiate facilities if they only offer medications for withdrawal management but not for ongoing treatment.</p>"><i class="fa fa-info-circle" aria-hidden="true"></i></a>
                                                           </div>
                                                         </div>
                                                         <div class="col-2 col-lg-1 answ"></div>
@@ -415,8 +490,8 @@
                                                           {{ buprenorphineimplant }}
                                                         </div>
                                                       </div>
-                                                      {% set oralnaltrexone = content.oral_naltrexone[0]['#markup'] %}
-                                                      {% if 'Offered' in oralnaltrexone %}
+                                                      {% set oralnaltrexoneoud = content.oral_naltrexone_oud[0]['#markup'] %}
+                                                      {% if 'Offered' in oralnaltrexoneoud %}
                                                         <div class="row details-wrapper pt-2 negative">
                                                       {% else %}
                                                         <div class="row details-wrapper pt-2">
@@ -428,11 +503,11 @@
                                                         </div>
                                                         <div class="col-2 col-lg-1 answ"></div>
                                                         <div class="col-4 answ">
-                                                          {{ oralnaltrexone }}
+                                                          {{ oralnaltrexoneoud }}
                                                         </div>
                                                       </div>
-                                                      {% set injectablenaltrexone = content.injectable_naltrexone[0]['#markup'] %}
-                                                      {% if 'Offered' in injectablenaltrexone %}
+                                                      {% set injectablenaltrexoneoud = content.injectable_naltrexone_oud[0]['#markup'] %}
+                                                      {% if 'Offered' in injectablenaltrexoneoud %}
                                                         <div class="row details-wrapper pt-2 negative">
                                                       {% else %}
                                                         <div class="row details-wrapper pt-2">
@@ -444,7 +519,7 @@
                                                         </div>
                                                         <div class="col-2 col-lg-1 answ"></div>
                                                         <div class="col-4 answ">
-                                                          {{ injectablenaltrexone }}
+                                                          {{ injectablenaltrexoneoud }}
                                                         </div>
                                                       </div>
                                                     </div>
@@ -453,7 +528,7 @@
                                                 <li class="pl-lg-4">
                                                   <div class="row tier1">
                                                     <div class="col-6 col-md-7 col-lg-7 quest">
-                                                      <span>Provides Naloxone (e.g., Narcan, Evzio) access to patients at risk for overdose</span> <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>A safe, FDA-approved medication proven to reverse an opioid overdose in minutes. It comes in a nasal spray or as an injection. Naloxone is an opioid antagonist. That means it binds to the same receptors as the opioid, displacing the opioid in the process and temporarily undoing its harmful effects. For example, it can help someone start breathing again. Naloxone must be introduced to the body relatively quickly, and its effects wear off in 20 to 90 minutes."><i class="fa fa-info-circle" aria-hidden="true"></i></a>
+                                                      <span>Provides Naloxone (e.g., Narcan, Evzio) onsite to patients at risk for overdose</span> <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>A safe, FDA-approved medication proven to reverse an opioid overdose in minutes. It comes in a nasal spray or as an injection. Naloxone is an opioid antagonist. That means it binds to the same receptors as the opioid, displacing the opioid in the process and temporarily undoing its harmful effects. For example, it can help someone start breathing again. Naloxone must be introduced to the body relatively quickly, and its effects wear off in 20 to 90 minutes."><i class="fa fa-info-circle" aria-hidden="true"></i></a>
                                                     </div>
                                                     <div class="col-2 col-md-1 answ">
                                                       <span><i class="{{ bigIcons['naloxone_available_onsite'] }}"></i></span>
@@ -464,7 +539,7 @@
                                                 <li class="pl-lg-4">
                                                   <div class="row tier1">
                                                     <div class="col-6 col-md-7 col-lg-7 quest">
-                                                      <span>Naloxone training offered</span>
+                                                      <span>Offers Naloxone training</span>
                                                     </div>
                                                     <div class="col-2 col-md-1 answ">
                                                       <span><i class="{{ bigIcons['naloxone_training_offered'] }}"></i></span>
@@ -483,8 +558,8 @@
                                                       <span><i class="{{ bigIcons['meds_for_aud'] }}"></i></span>
                                                     </div>
                                                     <div class="col-4 pt-3 pb-2 pt-lg-0 pb-lg-0 answ">
-                                                      <span>{{ content.meds_for_aud }}</span>
                                                       {% if ('check' in bigIcons['meds_for_aud']) or ('minus' in bigIcons['meds_for_aud']) %}
+                                                        <span>{{ content.meds_for_aud }}</span>
                                                         <a class="small" data-toggle="collapse" data-target="#audmeds"></a>
                                                       {% endif %}
                                                     </div>
@@ -508,7 +583,8 @@
                                                           {{ acamprosate }}
                                                         </div>
                                                       </div>
-                                                      {% if 'Offered' in oralnaltrexone %}
+                                                      {% set oralnaltrexoneaud = content.oral_naltrexone_aud[0]['#markup'] %}
+                                                      {% if 'Offered' in oralnaltrexoneaud %}
                                                         <div class="row details-wrapper pt-2 negative">
                                                       {% else %}
                                                         <div class="row details-wrapper pt-2">
@@ -520,10 +596,11 @@
                                                         </div>
                                                         <div class="col-2 col-lg-1 answ"></div>
                                                         <div class="col-4 answ">
-                                                          {{ oralnaltrexone }}
+                                                          {{ oralnaltrexoneaud }}
                                                         </div>
                                                       </div>
-                                                      {% if 'Offered' in injectablenaltrexone %}
+                                                      {% set injectablenaltrexoneaud = content.injectable_naltrexone_aud[0]['#markup'] %}
+                                                      {% if 'Offered' in injectablenaltrexoneaud %}
                                                         <div class="row details-wrapper pt-2 negative">
                                                       {% else %}
                                                         <div class="row details-wrapper pt-2">
@@ -535,7 +612,7 @@
                                                         </div>
                                                         <div class="col-2 col-lg-1 answ"></div>
                                                         <div class="col-4 answ">
-                                                          {{ injectablenaltrexone }}
+                                                          {{ injectablenaltrexoneaud }}
                                                         </div>
                                                       </div>
                                                       {% set disulfiram = content.disulfiram[0]['#markup'] %}
@@ -607,7 +684,15 @@
                                                         This facility offers the following therapies:
                                                       </p>
                                                     </div>
-                                                    {{ content.behavioral_therapies_fac }}
+                                                    <div class="col-12">
+                                                      {% for therapy in azBehavioralTherapies %}
+                                                        <div class="row details-wrapper">
+                                                          <div class="col-6 col-md-7 col-lg-7 quest">
+                                                            <div>{{ therapy['#label'] }} <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>{{ therapy['#tooltip'] }}"><i class="fa fa-info-circle" aria-hidden="true"></i></a></div>
+                                                          </div>
+                                                        </div>
+                                                      {% endfor %}
+                                                    </div>
                                                   </div>
                                                 </li>
                                                 <li class="pl-lg-4">
@@ -677,7 +762,7 @@
                                                 <li class="pl-lg-4">
                                                   <div class="row tier1">
                                                     <div class="col-6 col-md-7 col-lg-7 quest">
-                                                      <span>Uses lab tests to track patient progress</span> <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>Lab (or drug) tests are designed to measure whether a substance has been used within a particular window of time. Drug testing should be used to monitor recent substance use in all addiction treatment settings. Evidence suggests that drug testing assists with monitoring adherence and abstinence in treatment and can improve patient outcomes. Drug tests should not be used to remove or eject people from treatment programs."><i class="fa fa-info-circle" aria-hidden="true"></i></a>
+                                                      <span>Uses lab tests to track patient progress</span> <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>Lab (or drug) tests are designed to measure whether a substance has been used within a particular window of time. Drug testing should be used to monitor recent substance use in all addiction treatment types. Evidence suggests that drug testing assists with monitoring adherence and abstinence in treatment and can improve patient outcomes. Drug tests should not be used to remove or eject people from treatment programs."><i class="fa fa-info-circle" aria-hidden="true"></i></a>
                                                     </div>
                                                     <div class="col-2 col-md-1 answ">
                                                       <span><i class="{{ bigIcons['lab_tests_track_progress_fac'] }}"></i></span>
@@ -711,34 +796,44 @@
                                                       <span><i class="{{ bigIcons['offers_mh_care_fac'] }}"></i></span>
                                                     </div>
                                                     <div class="col-4 pt-3 pb-2 pt-lg-0 pb-lg-0 answ">
-                                                      <span>{{ content.offers_mh_care_fac }}</span>
-                                                      {% if ('check' in bigIcons['offers_mh_care_fac']) or ('minus' in bigIcons['offers_mh_care_fac']) %}
-                                                        <a class="small" data-toggle="collapse" data-target="#mhcare"></a>
+                                                      {% if 'question' in bigIcons['offers_mh_care_fac'] %}
+                                                        {{ dna|raw }}
+                                                      {% elseif ('check' in bigIcons['offers_mh_care_fac']) or ('minus' in bigIcons['offers_mh_care_fac']) %}
+                                                        <span>{{ content.offers_mh_care_fac }}</span>
                                                       {% endif %}
+                                                      <a class="small" data-toggle="collapse" data-target="#mhcare"></a>
                                                     </div>
                                                   </div>
                                                   <!--end row-->
                                                   <div class="row collapse mb-3" id="mhcare">
                                                     <div class="col-12">
-                                                        <div class="row details-wrapper">
-                                                          <div class="col-6 col-md-7 col-lg-7 quest">
-                                                            <div>Staff include: 
-                                                              {% if content.mh_staffing_fac[0] %}
-                                                                {{ content.mh_staffing_fac }}
-                                                              {% else %}
-                                                                {{ dna|raw }}
-                                                              {% endif %}
-                                                              </div>
+                                                        {% if 'check' in bigIcons['offers_mh_care_fac'] %}
+                                                          <div class="row details-wrapper">
+                                                            <div class="col-6 col-md-7 col-lg-7 quest">
+                                                              <div>Staff include: 
+                                                                {% if content.mh_staffing_fac[0] %}
+                                                                  {{ content.mh_staffing_fac }}
+                                                                {% else %}
+                                                                  {{ dna|raw }}
+                                                                {% endif %}
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-2 col-lg-1 answ"></div>
+                                                            <div class="col-4 col-md-4 col-lg-4 answ"></div>
                                                           </div>
-                                                          <div class="col-2 col-lg-1 answ"></div>
-                                                          <div class="col-4 col-md-4 col-lg-4 answ"></div>
-                                                        </div>
+                                                        {% endif %}
                                                         <div class="row details-wrapper">
                                                           <div class="col-6 col-md-7 col-lg-7 quest">
                                                             <div>Medications offered for mental health</div>
                                                           </div>
                                                           <div class="col-2 col-lg-1 answ"></div>
-                                                          <div class="col-4 col-md-4 col-lg-4 answ">{{ content.meds_offered_for_mh_fac }}</div>
+                                                          <div class="col-4 col-md-4 col-lg-4 answ">
+                                                            {% if content.meds_offered_for_mh_fac[0] %}
+                                                              {{ content.meds_offered_for_mh_fac }}
+                                                            {% else %}
+                                                              {{ dna|raw }}
+                                                            {% endif %}
+                                                          </div>
                                                         </div>
                                                     </div>
                                                   </div>
@@ -752,8 +847,20 @@
                                                       <span><i class="{{ bigIcons['offers_ph_care_fac'] }}"></i></span>
                                                     </div>
                                                     <div class="col-4 pt-3 pb-2 pt-lg-0 pb-lg-0 answ">
-                                                      <span>{{ content.offers_ph_care_fac }}</span>
-                                                      {% if ('check' in bigIcons['offers_ph_care_fac']) or ('minus' in bigIcons['offers_ph_care_fac']) %}
+                                                      {% if 'question' in bigIcons['offers_ph_care_fac'] %}
+                                                        {{ dna|raw }}
+                                                      {% elseif ('check' in bigIcons['offers_ph_care_fac']) or ('minus' in bigIcons['offers_ph_care_fac']) %}
+                                                        <span>{{ content.offers_ph_care_fac }}</span>
+                                                      {% endif %}
+                                                      {% set phstaffing = false %}
+                                                      {% set offerstesting = false %}
+                                                      {% if content.ph_staffing_fac[0] %}
+                                                        {% set phstaffing = true %}
+                                                      {% endif %}
+                                                      {% if content.offers_testing_fac[0] %}
+                                                        {% set offerstesting = true %}
+                                                      {% endif %}
+                                                      {% if (phstaffing == true) or (offerstesting == true) %}
                                                         <a class="small" data-toggle="collapse" data-target="#phcare"></a>
                                                       {% endif %}
                                                     </div>
@@ -761,26 +868,30 @@
                                                   <!--end row-->
                                                   <div class="row collapse mb-3" id="phcare">
                                                     <div class="col-12">
-                                                        <div class="row details-wrapper">
-                                                          <div class="col-6 col-md-7 col-lg-7 quest">
-                                                            <div>Staff include: 
-                                                              {% if content.ph_staffing_fac[0] %}
-                                                                {{ content.ph_staffing_fac }}
-                                                              {% else %}
-                                                                {{ dna|raw }}
-                                                              {% endif %}
+                                                        {% if 'check' in bigIcons['offers_ph_care_fac'] %}
+                                                          <div class="row details-wrapper">
+                                                            <div class="col-6 col-md-7 col-lg-7 quest">
+                                                              <div>Staff include: 
+                                                                {% if phstaffing == true %}
+                                                                  {{ content.ph_staffing_fac }}
+                                                                {% else %}
+                                                                  {{ dna|raw }}
+                                                                {% endif %}
+                                                              </div>
                                                             </div>
+                                                            <div class="col-2 col-lg-1 answ"></div>
+                                                            <div class="col-4 col-md-4 col-lg-4 answ"></div>
                                                           </div>
-                                                          <div class="col-2 col-lg-1 answ"></div>
-                                                          <div class="col-4 col-md-4 col-lg-4 answ"></div>
-                                                        </div>
-                                                        <div class="row details-wrapper">
-                                                          <div class="col-6 col-md-7 col-lg-7 quest">
-                                                            <div>Offers testing for: {{ content.offers_testing_fac }}</div>
+                                                        {% endif %}
+                                                        {% if offerstesting == true %}
+                                                          <div class="row details-wrapper">
+                                                            <div class="col-6 col-md-7 col-lg-7 quest">
+                                                              <div>Offers testing for <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>These lab tests are procedures in which a healthcare provider takes a sample of an individual's blood, urine, or other bodily fluid or tissue to get information about their health. Lab tests can help diagnose, screen, or monitor a specific health condition."><i class="fa fa-info-circle" aria-hidden="true"></i></a>: {{ content.offers_testing_fac }}</div>
+                                                            </div>
+                                                            <div class="col-2 col-lg-1 answ"></div>
+                                                            <div class="col-4 col-md-4 col-lg-4 answ"></div>
                                                           </div>
-                                                          <div class="col-2 col-lg-1 answ"></div>
-                                                          <div class="col-4 col-md-4 col-lg-4 answ"></div>
-                                                        </div>
+                                                        {% endif %}
                                                     </div>
                                                   </div>
                                                 </li>
@@ -823,7 +934,13 @@
                                                       </p>
                                                     </div>
                                                     <div class="col-12">
-                                                      {{ content.support_services }}
+                                                      {% for service in azServices %}
+                                                        <div class="row details-wrapper">
+                                                          <div class="col-6 col-md-7 col-lg-7 quest">
+                                                            <div>{{ service }}</div>
+                                                          </div>
+                                                        </div>
+                                                      {% endfor %}
                                                     </div>
                                                   </div>
                                                 </li>

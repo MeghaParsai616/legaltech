@@ -34,3 +34,21 @@ facility-only:
       css/components/facility-only.css: {}
   js:
     js/components/facility-only.js: {}
+compare-only:
+  css:
+    theme:
+      css/components/quality-table.css: {}
+      css/components/patient-experience.css: {}
+      css/components/reviews.css: {}
+      css/components/facility-only.css: {}
+      css/components/multiColQuality.css: {}
+      css/components/compare-only.css: {}
+  js:
+    js/components/consumerFacility.js: {}
+    js/components/jquery.waypoints.min.js: {}
+    js/components/sticky.js: {}
+    js/components/compare-only.js: {}
+supportpg:
+  css:
+    theme:
+      css/components/supportpgaccordion.css: {}

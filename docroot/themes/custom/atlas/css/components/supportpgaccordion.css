@@ -1,0 +1,212 @@
+.supportpg .hero_overlay {
+  /* Permalink - use to edit and share this gradient: https://colorzilla.com/gradient-editor/#000000+0,000000+100&0+3,1+34,0+83 */
+  background: -moz-linear-gradient(left, transparent 0%, transparent 3%, rgba(0, 0, 0, 0.54) 34%, transparent 83%, transparent 100%);
+  /* FF3.6-15 */
+  background: -webkit-linear-gradient(left, transparent 0%, transparent 3%, rgba(0, 0, 0, 0.54) 34%, transparent 83%, transparent 100%);
+  /* Chrome10-25,Safari5.1-6 */
+  background: linear-gradient(to right, transparent 0%, transparent 3%, rgba(0, 0, 0, 0.54) 34%, transparent 83%, transparent 100%);
+  /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */;
+}
+
+.supportpg .pagetitle {
+  font-family: 'museo-sans';
+  font-size: 2.4rem;
+  font-weight: 400;
+  color: #fff;
+  letter-spacing: .02rem;
+  text-transform: none;
+  margin: 10.5rem 0 4.3rem;
+}
+
+.supportpg h2 {
+  font-size: 2.35rem;
+  line-height: 2.55rem;
+}
+
+.supportpg h3 {
+  font-weight: 400;
+  color: #949598;
+  letter-spacing: .015rem;
+  font-size: 1.01rem;
+}
+
+.supportpg .facility_header {
+  color: #0C867D;
+  letter-spacing: .03rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.supportpg .clickExpand {
+  color: #949598;
+}
+
+.supportpg .toplabel {
+  font-size: .8rem;
+  line-height: 1.1rem;
+  padding: 0 0 0 1rem;
+}
+
+.supportpg .border-bottom {
+  border-bottom: 2px solid #e3e3e3;
+}
+
+.supportpg .internalrow {
+  /*        to make the same as button that is header row*/
+  padding: 0rem 2rem;
+  border-top: 1px solid #dfdfdf;
+  position: relative;
+}
+
+.supportpg .internalrow .col-md-3 {
+  margin-top: 1rem;
+}
+
+.supportpg .card {
+  border-bottom: 12px solid #fff;
+  margin-bottom: 0;
+  border: none;
+  border-radius: 0;
+}
+
+.supportpg .card-header {
+  border-bottom: none;
+  background: none !important;
+  position: relative;
+  border-bottom: 3px solid #fff;
+  padding: 0px;
+}
+
+.supportpg .card-header .btn {
+  color: #5C5D5F !important;
+  line-height: 1.4rem;
+  width: 100%;
+  height: 100%;
+  text-align: left;
+}
+
+.supportpg .card-header .btn[aria-expanded="true"] {
+  margin-bottom: 0;
+  border-bottom: 1px solid #0C867D;
+}
+
+.supportpg .card-header .btn .expander:after {
+  font: normal normal normal 14px/1 FontAwesome;
+  font-family: 'Font Awesome 5 Free';
+  vertical-align: middle;
+  font-weight: 900;
+  position: absolute;
+  background: none;
+  left: -15px;
+  top: .65rem;
+  color: #11857d;
+  -webkit-transition: all 400ms ease-in;
+  transition: all 400ms ease-in;
+}
+
+.supportpg .card-header .btn[aria-expanded="true"] .expander:after {
+  content: "\f068";
+}
+
+.supportpg .card-header .btn[aria-expanded="false"] .expander:after {
+  content: "\f067";
+}
+
+.supportpg .card-header.true:after {
+  color: #0C867D;
+  background: #fff;
+}
+
+.supportpg .card-header.false:after {
+  color: #F26722;
+  background: #fff;
+  content: "\f057";
+}
+
+.supportpg li,
+.supportpg .card ul li {
+  list-style: none;
+  color: #5C5D5F;
+  border-bottom: none;
+  font-size: 1rem;
+}
+
+.supportpg li ul {
+  font-size: 1rem;
+}
+
+.supportpg ul li::before {
+  content: "\2022";
+  color: #0d867d;
+  font-weight: bold;
+  display: inline-block;
+  width: 1rem;
+  margin-left: -1rem;
+}
+
+.supportpg ul li ul li:before {
+  color: #60c5b7;
+  content: '\25AA';
+}
+
+.supportpg ol {
+  list-style: none;
+  counter-reset: my-awesome-counter;
+  padding-inline-start: 25px;
+}
+
+.supportpg ol li {
+  counter-increment: my-awesome-counter;
+}
+
+.supportpg ol li::before {
+  content: counter(my-awesome-counter) ". ";
+  color: #0C867D;
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+
+.supportpg ul.partners-grid {
+  list-style: none;
+  overflow: hidden;
+  padding: 0;
+}
+.partners-grid li {
+  width: 50%;
+  float: left;
+  position: relative;
+  padding: 20px 20px;
+  -webkit-backface-visibility: hidden;
+  height: 200px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+@media (min-width: 992px) {
+  .partners-grid li {
+    width: 25%;
+  }
+}
+.supportpg ul.partners-grid li:before {
+  content: '';
+  position: absolute;
+  height: 100%;
+  top: 0;
+  right: -1px;
+  border-right: 1px solid #eee;
+}
+.supportpg ul.partners-grid li:after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 0;
+  top: auto;
+  left: 0;
+  bottom: -1px;
+  border-bottom: 1px solid #eee;
+}
+.supportpg ul.partners-grid li img {
+  display: block;
+  margin: 0 auto;
+  max-height: 160px;
+}

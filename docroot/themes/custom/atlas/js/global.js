@@ -1,19 +1,22 @@
 (function ($) {
-	//watch for add to compare
+	/*watch for add to compare
 	$('#addToCompare').on('click', function(){
       	//get the fid
-      	var fid = $('#block-atlas-content > article').data('quickedit-entity-id').split('/').pop();
+      	var fid = $(this).data('fid');
       	if($('#facility_multilevel').length){
       		//there are tabs so do the modal choice
       		$('#locModal').modal('show');
       	}
       	//make the cookie
-      	$.cookie('facility', fid);
+      	$.cookie('facility', { fid });
       	console.log($.cookie('facility'));
-	})
+	});*/
+
+  //add compare badge (fake for now)
+  $('.secondarynav > li:first-child').append('<span class="badge badge-pill">3</span>')
 }(jQuery));
 
-/* Handle cookies for Compare View */
+/* Handle cookies for Compare View
 (($, Drupal) => {
   Drupal.behaviors.compareView = {
     attach: () => {
@@ -30,5 +33,5 @@
 
     },
   };
-})(jQuery, Drupal);
+})(jQuery, Drupal); */
 

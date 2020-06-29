@@ -1,0 +1,42 @@
+{#
+/**
+ * @file
+ * Theme override to display a view of unformatted rows.
+ *
+ * Available variables:
+ * - title: The title of this group of rows. May be empty.
+ * - rows: A list of the view's row items.
+ *   - attributes: The row's HTML attributes.
+ *   - content: The row's content.
+ * - view: The view object.
+ * - default_row_class: A flag indicating whether default classes should be
+ *   used on rows.
+ *
+ * @see template_preprocess_views_view_unformatted()
+ */
+#}
+{% if title %}
+  <h3>{{ title }}</h3>
+{% endif %}
+<div class="row d-flex align-items-end">
+    <h3 class="col-12 col-lg-6 mt-3 mt-lg-0 mb-md-0">Patient Reviews</h3>
+    <div class="col-12 col-md-6 col-lg-6 mt-auto">
+        <a href="#">
+            <button class="mt-auto mb-0 float-right btn btn-success my-1 px-5">Leave a review</button>
+        </a>
+    </div>
+    <div class="col-12 col-md-12 d-none d-lg-block">
+        <p class="mt-2 small">&nbsp;<!--placeholder--></p>
+    </div>
+</div>
+{% if view.total_rows < 20 %}
+  <span class="nodata">DATA NOT AVAILABLE</span>
+{% else %}
+  <div class="row mt-3 mt-lg-0">
+    <div id="reviews" class="mb-5 col-12 col-md-12 col-lg-12">
+      {% for row in rows %}
+        {{- row.content -}}
+      {% endfor %}
+    </div>
+  </div>
+{% endif %}
