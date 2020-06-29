@@ -394,16 +394,19 @@ function formatOfficeHours($setting, $variables){
   $allHours = $variables['content'][$setting][0]['#context']['value'];
   $hoursOnly = array();
 
-  if($allHours == 'Check with Facility'){
+  if($allHours == 'Check with Facility' || $allHours == ''){
     $hoursOnly['none'] = $allHours;
   }else{
     $hours = array_map('trim', explode(';', $allHours));
+    array_filter($hours);
 
     foreach($hours as $open){
       $split = explode(':', $open, 2);
-      $day = strtolower($split[0]);
-      $times = trim($split[1]);
-      $hoursOnly[$day] = $times;
+      if(isset($split[1])){
+        $day = strtolower($split[0]);
+        $times = trim($split[1]);
+        $hoursOnly[$day] = $times;
+      }
     }
   }
   array_filter($hoursOnly);

@@ -37,7 +37,9 @@
                           <tbody>
                             <tr>
                               <td>Affiliated Organization <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>An organization that oversees multiple treatment facilities. The organization may focus only on addiction or on healthcare in general."><i class="fa fa-info-circle" aria-hidden="true"></i></a>: &nbsp;&nbsp;&nbsp;</td>
-                              <td><a href="#">PARENT ORG NAME</a></td>
+                              <td>
+                                <a href="/taxonomy/term/{{ content.facility_parent_organization[0]['#taxonomy_term'].tid[0].value }}">{{ content.facility_parent_organization[0]['#taxonomy_term'].field_parent_organization_name[0].value }}</a>
+                              </td>
                             </tr>
                             <tr>
                               <td>Accreditation <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>Facilities may have an accreditation from an impartial accrediting organization which assesses whether a treatment facility meets nationally accepted standards for safety and care. Facilities must pay for this accreditation process.  When a facility is “accredited,” this means they have met the standards set by the organization.  The following are examples of accrediting bodies:<br/><br/><ul><li><a href='http://www.carf.org/home/' target='_blank'>CARF (Commission on Accreditation of Rehabilitation Facilities) International</a> </li><li><a href='https://coanet.org/' target='_blank'>Council on Accreditation </a></li><li><a href='https://www.jointcommission.org/' target='_blank'>The Joint Commission</a></li></ul>"><i class="fa fa-info-circle" aria-hidden="true"></i></a>: </td>
@@ -144,7 +146,7 @@
                     </div>
                     <!--end col-5 position relative-->
                     <div class="col-12 col-md-12 col-lg-2 mb-3">
-                      <p id="facilityhrs{{ key }}" class="text-left text-lg-right facility_header">Facility Hours:</p>
+                      <p id="facilityhrs{{ key }}" class="text-left facility_header">Facility Hours:</p>
                       <div class="row">
                         {% if ('ip' in key) or ('res' in key) %}
                           {% set facil_hours = hours_ip %}
@@ -152,12 +154,12 @@
                           {% set facil_hours = hours_op %}
                         {% endif %}
                         {% if facil_hours['none'] is defined %}
-                          <div class="col-12 text-right">
+                          <div class="col-12">
                             {{ facil_hours['none'] }}
                           </div>
                         {% else %}
                           <div class="col-6 col-lg-12">
-                            <table class="facility-top-table timetable float-lg-right ">
+                            <table class="facility-top-table timetable float-lg-right w-100">
                               <tbody>
                                 <tr>
                                   <td>Mon: </td>
@@ -179,7 +181,7 @@
                             </table>
                           </div>
                           <div class="col-6 col-lg-12">
-                            <table class="facility-top-table timetable float-lg-right ">
+                            <table class="facility-top-table timetable float-lg-right w-100">
                               <tbody>
                                 <tr>
                                   <td>Fri: </td>
@@ -198,7 +200,7 @@
                           </div>
                         {% endif %}
                       </div>
-                      <div class="mt-5 text-right">
+                      <div class="mt-5">
                         <a href="" class="small btn btn-warning share-via">
                           <i class="fas fa-share"></i> Share via email
                         </a>
