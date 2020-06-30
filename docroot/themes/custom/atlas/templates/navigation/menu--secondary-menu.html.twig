@@ -37,7 +37,11 @@
     {% for item in items %}
       {% if loop.last %}
         <li{{ item.attributes }}>
-          {{ link(item.title, item.url) }}
+          {% if item.title == 'Log in' %}
+            {{ link('Professionals', item.url) }}
+          {% else %}
+            {{ link(item.title, item.url) }}
+          {% endif %}
           {% if item.below %}
             {{ menus.menu_links(item.below, attributes, menu_level + 1) }}
           {% endif %}

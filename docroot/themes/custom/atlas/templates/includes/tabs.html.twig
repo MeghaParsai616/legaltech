@@ -480,7 +480,11 @@
                                                         </div>
                                                         <div class="col-2 col-lg-1 answ"></div>
                                                         <div class="col-4 answ">
-                                                          {{ oralnaltrexoneoud }}
+                                                          {% if oralnaltrexoneoud == '3' %}
+                                                            Different Location
+                                                          {% else %}
+                                                            {{ oralnaltrexoneoud }}
+                                                          {% endif %}
                                                         </div>
                                                       </div>
                                                       {% set injectablenaltrexoneoud = content.injectable_naltrexone_oud[0]['#markup'] %}
@@ -496,7 +500,11 @@
                                                         </div>
                                                         <div class="col-2 col-lg-1 answ"></div>
                                                         <div class="col-4 answ">
-                                                          {{ injectablenaltrexoneoud }}
+                                                          {% if injectablenaltrexoneoud == '3' %}
+                                                            Different Location
+                                                          {% else %}
+                                                            {{ injectablenaltrexoneoud }}
+                                                          {% endif %}
                                                         </div>
                                                       </div>
                                                     </div>
