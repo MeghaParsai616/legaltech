@@ -14,7 +14,8 @@ function create_taxonomies_install() {
     'Council on Accreditation Private Organization',
     'Council on Accreditation Public Agency Program',
     'Healthcare Facilities Accreditation Program',
-    'Accreditation Association for Hospital and Health Systems'
+    'Accreditation Association for Hospital and Health Systems',
+    'Not accredited'
   ];
 
   foreach ($items as $item) {
@@ -34,7 +35,8 @@ function create_taxonomies_install() {
     'Council on Accreditation Private Organization',
     'Council on Accreditation Public Agency Program',
     'Healthcare Facilities Accreditation Program',
-    'Accreditation Association for Hospital and Health Systems'
+    'Accreditation Association for Hospital and Health Systems',
+    'Not accredited'
   ];
 
   foreach ($items as $item) {
@@ -54,7 +56,8 @@ function create_taxonomies_install() {
     'Council on Accreditation Private Organization',
     'Council on Accreditation Public Agency Program',
     'Healthcare Facilities Accreditation Program',
-    'Accreditation Association for Hospital and Health Systems'
+    'Accreditation Association for Hospital and Health Systems',
+    'Not accredited'
   ];
 
   foreach ($items as $item) {
@@ -74,7 +77,8 @@ function create_taxonomies_install() {
     'Council on Accreditation Private Organization',
     'Council on Accreditation Public Agency Program',
     'Healthcare Facilities Accreditation Program',
-    'Accreditation Association for Hospital and Health Systems'
+    'Accreditation Association for Hospital and Health Systems',
+    'Not accredited'
   ];
 
   foreach ($items as $item) {

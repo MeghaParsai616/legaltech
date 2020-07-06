@@ -626,6 +626,30 @@ class PesEntity extends EditorialContentEntityBase implements PesEntityInterface
     ->setDisplayConfigurable('view', TRUE)
     ->setRequired(FALSE);
 
+    // code for session_id field
+
+    $fields['session_id'] = BaseFieldDefinition::create('string')
+    ->setLabel(t('Session ID'))
+    ->setDescription(t('Session id for the pes survey respondent'))
+    ->setRevisionable(TRUE)
+    ->setSettings([
+      'text_processing' => 0,
+    ])
+    ->setDefaultValue('')
+    ->setDisplayOptions('view', [
+      'label' => 'hidden',
+      'type' => 'string',
+      'weight' => 1,
+    ])
+    ->setDisplayOptions('form', [
+      'type' => 'string_textfield',
+      'size' => 60,
+      'weight' => 1,
+    ])
+    ->setDisplayConfigurable('form', TRUE)
+    ->setDisplayConfigurable('view', TRUE)
+    ->setRequired(FALSE);
+
 
     return $fields;
   }

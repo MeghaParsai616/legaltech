@@ -1,4 +1,4 @@
-id: pes6
+id: pes_migration
 label: 'PES data import'
 source:
   plugin: spreadsheet

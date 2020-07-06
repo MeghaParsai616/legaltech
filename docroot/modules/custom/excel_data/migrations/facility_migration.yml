@@ -1,5 +1,5 @@
-id: tax5
-label: 'Excel data migration with all columns and limited rows'
+id: facility_migration
+label: 'Facility Excel data migration with all columns and rows'
 source:
   plugin: spreadsheet
   file: modules/custom/excel_data/sources/facility_tax4.xlsx
@@ -22,6 +22,8 @@ source:
     - v2_4
     - v2_6
     - v2_5
+    - v2_194
+    - v2_195
     - accreditation_fac
     - accreditation_ip
     - accreditation_res
@@ -170,6 +172,11 @@ process:
   facility_address/postal_code: v2_6
   facility_address/administrative_area: v2_5
   facility_address/country_code: constants/COUNTRY
+  field_facility_geofield:
+    - plugin: geofield_latlon
+      source:
+        - v2_194
+        - v2_195
   accreditation_fac:
     - plugin: skip_on_empty
       source: accreditation_fac
