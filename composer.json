@@ -38,7 +38,8 @@
     "drupal/search_api_solr": "^1.0",
     "drupal/search_api_location": "^1.0@alpha",
     "drupal/facets": "^1.4",
-    "drupal/geofield_map": "^2.65"
+    "drupal/geofield_map": "^2.65",
+    "geocoder-php/nominatim-provider": "^5.2"
   },
   "require-dev": {
     "drupal/devel": "^1.0",
