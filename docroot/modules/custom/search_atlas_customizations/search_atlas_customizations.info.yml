@@ -1,0 +1,6 @@
+name: Atlas Search customizations
+description: Customize Atlas solr search.  Alter queries
+package: Custom
+type: module
+version: 1.0
+core: 8.x
