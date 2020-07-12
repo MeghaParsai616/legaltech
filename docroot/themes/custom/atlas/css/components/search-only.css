@@ -1,0 +1,815 @@
+#search-filters {
+	height: 100%;
+}
+
+#selectedCompare {
+	border-bottom: 1px solid #60C5B7;
+}
+
+#mapDiv {
+	position: -webkit-sticky;
+	position: sticky;
+	top: 110px;
+}
+
+#mapDiv #leaflet-map-view-facility-search-view-attachment-1 {
+	border: 1px solid #60C5B7 !important;
+}
+
+#appliedfilterbank,
+#appliedfilterLabel,
+#filterholder {
+	display: none;
+}
+
+#zip {
+	background: #fff;
+	border-radius: 0;
+	font-size: .8rem;
+	margin-left: -20px;
+	font-weight: 500;
+	font-size: 1rem;
+	padding-right: 2rem;
+	padding-top: 4px;
+	padding-bottom: 4px;
+}
+
+#distanceastext {
+	color: #0C867D;
+}
+
+#distanceastext .select {
+	color: #0C867D;
+	background: #fff;
+	border: none;
+	width: 48px;
+	display: inline-block;
+	border-radius: 0;
+	margin: 0 auto;
+	height: auto;
+	padding: .5rem 0.5rem 0.5rem 0.5rem;
+	border-radius: 1px;
+	font-size: 1.125rem;
+	font-weight: 500;
+}
+
+#appliedfilterbank .btn-secondary,
+#selectedCompare .btn-secondary {
+	background-color: transparent;
+	border-color: #5C5D5F;
+	color: #5C5D5F;
+	margin-bottom: 0.5rem;
+}
+
+#appliedfilterbank .btn-secondary:hover,
+#selectedCompare .btn-secondary:hover {
+	box-shadow: 4px 7px 10px -3px #adadad;
+}
+
+#appliedfilterbank .btn-secondary:hover .fa-times,
+  #selectedCompare .btn-secondary:hover .fa-times {
+	color: #60C5B7;
+}
+
+#appliedfilterbank .fa-times,
+#selectedCompare .fa-times {
+	color: #0C867D;
+}
+
+#modalappliedfilterbank .fa-times {
+	color: #0C867D;
+}
+
+#modalappliedfilterbank .fa-times:hover {
+	color: #60C5B7;
+}
+
+#exampleModalCenter2 .modal-dialog .modal-content {
+	background: linear-gradient(to right, #ffffff, #e4eeef);
+}
+
+#mobAcc #searchCard #searchLoc {
+	margin-bottom: -.85rem;
+	text-decoration: none;
+	color: #0C867D;
+	letter-spacing: .03rem;
+	font-weight: 700;
+	font-size: 1.2rem !important;
+	line-height: 1.25rem !important;
+	font-family: "museo-sans" !important;
+	padding: 0 0 0 1rem !important;
+}
+
+#mobAcc #searchCard input {
+	background: #fff;
+	border-radius: 0;
+	font-size: .8rem;
+	font-weight: 500;
+	font-size: 1rem;
+	width: 87%;
+	margin-left: -2px;
+	border: 1px solid #C7C8CC;
+	color: #5C5D5F;
+	padding: 4px 1rem;
+	font-family: "museo-sans", 'MuseoSans500', 'Helvetica', 'Arial', sans-serif;
+	font-style: normal;
+}
+
+#mobAcc input {
+	background: #FFFFFF;
+	border: 1px solid #C7C8CC;
+	color: #5C5D5F;
+	padding: 1rem;
+	font-family: "museo-sans", 'MuseoSans500', 'Helvetica', 'Arial', sans-serif;
+	font-style: normal;
+	font-weight: 100;
+	font-size: 1.125rem;
+	width: 100%;
+}
+
+#mobAcc input[type="checkbox"] {
+	-webkit-box-sizing: border-box;
+	box-sizing: border-box;
+	padding: 0;
+}
+
+#mobAcc input.custom-checkbox .custom-control-label::before {
+	position: absolute;
+	display: block;
+	pointer-events: none;
+	content: "";
+	border-radius: 0;
+	width: 1rem;
+	height: 1rem;
+	left: -1.5rem;
+	top: 1px;
+}
+
+#mobAcc input.custom-control-input:not(:disabled):active ~ .custom-control-label::before,
+  #mobAcc input .custom-control-input:checked ~ .custom-control-label::before {
+	color: #fff;
+	border: none;
+	background-color: #0C867D;
+}
+
+#mobAcc input.custom-checkbox .custom-control-input:checked ~ .custom-control-label::after {
+	position: absolute;
+	top: 0.10rem;
+	left: -1.5rem;
+	display: block;
+	width: 1rem;
+	height: 1rem;
+	content: "";
+	background: no-repeat 50% / 50% 50%;
+	background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3e%3cpath fill='%23fff' d='M6.564.75l-3.59 3.612-1.538-1.55L0 4.26 2.974 7.25 8 2.193z'/%3e%3c/svg%3e");
+	background-size: 80%;
+}
+
+#mobAcc label.check {
+	visibility: hidden;
+  /* <-- Hide the default checkbox. The rest is to hide and allow tabbing, which display:none prevents */
+	display: block;
+	height: 0;
+	width: 0;
+	position: absolute;
+	overflow: hidden;
+}
+
+#mobAcc label span {
+	height: 0.8rem;
+	width: 0.8rem;
+	border: 1px solid #5C5D5F;
+	display: inline-block;
+	background: #fff;
+  /* background-image: linear-gradient(45deg, #ffffff, $secondary, #ffffff); */
+}
+
+#mobAcc .custom-control {
+	position: relative;
+	display: block;
+	min-height: 1.5rem;
+	padding-left: 1.5rem;
+}
+
+#mobAcc .custom-control.custom-checkbox {
+	margin-left: -1rem;
+	margin-top: .5rem;
+}
+
+#mobAcc .custom-control.custom-checkbox .custom-control-label::before {
+	border-radius: 0;
+      /*			temp hack styles for selected screenshots*/
+	width: 1.2rem;
+	height: 1.2rem;
+	left: -1.4rem;
+	top: 1px;
+}
+
+#mobAcc .custom-control.custom-checkbox .custom-control-input:checked ~ .custom-control-label::after {
+      /*			temp hack styles for selected screenshots*/
+	background-size: 90%;
+	top: 2px;
+	left: -22px;
+}
+
+#mobAcc .custom-control.custom-checkbox .custom-control-input:checked ~ .custom-control-label::before {
+	color: #fff;
+	border: none;
+	background-color: #0C867D;
+}
+
+#mobAcc .card {
+	background: none;
+	background-color: transparent !important;
+	border-top: 0px;
+	border-left: 0px;
+	border-right: 0px;
+	border-bottom: 1px dotted #60C5B7 !important;
+}
+
+#mobAcc .card:last-of-type {
+	border-bottom: none !important;
+}
+
+#mobAcc .card .col-md-10 {
+	line-height: 1.2rem !important;
+	font-size: 1rem !important;
+}
+
+#mobAcc .card:first-of-type {
+	margin-top: -1rem;
+	border-bottom: none !important;
+	margin-bottom: 0;
+}
+
+#mobAcc .card .card-header {
+	background: none;
+	background-color: transparent !important;
+	padding: 0;
+	border-bottom: none;
+}
+
+#mobAcc .card .card-header::after {
+	content: none !important;
+}
+
+#mobAcc .card .card-header.no-style {
+	background-color: transparent !important;
+	font-family: "museo sans" !important;
+}
+
+#mobAcc .card .card-header .btn {
+	text-decoration: none;
+	color: #0C867D;
+	letter-spacing: .03rem;
+	font-weight: 700;
+	font-size: .88rem;
+      /* font-size: 14.5px; */
+	line-height: 1.25rem;
+	font-family: "museo-sans" !important;
+}
+
+#mobAcc .card .card-header .btn .col-sm-12 {
+	margin-left: 1rem;
+	font-size: 1.1rem;
+	line-height: 1.1rem;
+}
+
+#mobAcc .card .card-header .btn::before {
+	display: inline-block;
+	font-style: normal;
+	font-variant: normal;
+	text-rendering: auto;
+	-webkit-font-smoothing: antialiased;
+}
+
+#mobAcc .card .card-header .btn[aria-expanded="true"]::before {
+	font: normal normal normal 14px/1 FontAwesome;
+	font-family: 'Font Awesome 5 Free';
+	content: "\f068";
+	margin-left: 0.8rem;
+	font-size: 1rem;
+	vertical-align: middle;
+	position: absolute;
+	left: 0;
+	top: 0.6rem;
+	text-align: center;
+	opacity: 1;
+	font-weight: 900;
+}
+
+#mobAcc .card .card-header .btn[aria-expanded="false"]::before {
+	font: normal normal normal 14px/1 FontAwesome;
+	font-family: 'Font Awesome 5 Free';
+	content: "\f067";
+	margin-left: 0.8rem;
+	font-size: 1rem;
+	vertical-align: middle;
+	position: absolute;
+	left: 0;
+	top: 0.6rem;
+	text-align: center;
+	opacity: 1;
+	font-weight: 900;
+}
+
+#mobAcc .card .card-header .btn .fas {
+	color: #0C867D;
+	font-size: .85rem;
+	padding-top: .16rem;
+}
+
+#mobAcc .card .card-body {
+    /*   this left pad should be a temp hack*/
+	padding-left: 32px;
+	padding-right: 0;
+	padding-top: .3em;
+}
+
+#mobAcc .card .card-body .seemore {
+	color: #0C867D;
+}
+
+#mobAcc .card .card-body .seemore > span.small::after {
+	content: "see more";
+}
+
+#mobAcc .card .card-body .seemore[aria-expanded=false] > span.small::after {
+	content: "see more";
+}
+
+#mobAcc .card .card-body .seemore[aria-expanded=true] > span.small::after {
+	content: "see less";
+}
+
+#mobAcc #searchIns {
+	background: #fff;
+	border-radius: 0;
+	font-size: .8rem;
+	font-weight: 500;
+	font-size: 1rem;
+	padding-right: 2rem;
+	padding-top: 4px;
+	padding-bottom: 4px;
+	margin-bottom: 16px;
+	margin-left: -1.5rem;
+}
+
+#searchAccordion {
+	display: none;
+}
+
+#collapseLanguages .custom-select {
+	border: 1px solid #C7C8CC;
+	color: #5C5D5F;
+	padding: .5rem 1rem;
+	font-family: "museo-sans", 'MuseoSans500', 'Helvetica', 'Arial', sans-serif;
+	width: auto;
+	display: inline-block;
+	border-radius: 0;
+	position: relative;
+	font-weight: 500 !important;
+	font-size: 1rem !important;
+	padding-right: 2rem;
+	padding-top: 3px;
+	padding-bottom: 3px;
+}
+
+#collapseLanguages .custom-select:focus {
+	border: 1px solid #C7C8CC !important;
+}
+
+#collapseLanguages #languageselect {
+	color: #60C5B7;
+	padding-right: 1rem;
+	background: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 5'%3e%3cpath fill='%23343a40' d='M2 0L0 2h4zm0 5L0 3h4z'/%3e%3c/svg%3e'") no-repeat right 0.75rem center/8px 10px;
+}
+
+#collapseSubstance .card-body {
+	margin-top: -.5rem;
+	padding-bottom: .5rem;
+}
+
+#collapseSubstance .input-group-text {
+	background: none;
+	border: none;
+}
+
+.resultsheader {
+	background: linear-gradient(to top, #ffffff, #e4eeee);
+	color: #0C867D;
+	border-bottom: 1px solid #60C5B7;
+}
+
+#search-results {
+	border-bottom: 2px solid #60C5B7;
+	margin-bottom: 5rem;
+}
+
+#search-results .search-item {
+	border-bottom: 1px solid #60C5B7;
+	padding-top: 1rem;
+	padding-bottom: 1rem;
+    /* background-color: #d6e5e6ad; */
+    /* background-color: #064f51; */
+	position: relative;
+}
+
+#search-results .search-item a {
+	color: #0C867D;
+}
+
+#search-results .search-item a:hover {
+	color: #60C5B7;
+}
+
+#search-results .treatmentSetting {
+	margin-bottom: -.5rem;
+	font-size: .92rem;
+	line-height: 1.2rem;
+}
+
+#search-results .phonenum a {
+	font-weight: 700;
+	letter-spacing: .04rem;
+	font-size: 1.1rem;
+	line-height: 1.1rem;
+}
+
+#search-results .fac-name > a {
+	line-height: 1.3rem;
+	font-size: 1.25rem;
+	font-weight: 600;
+}
+
+#search-results .denseline,
+#search-results p.address {
+	line-height: 1.2rem;
+}
+
+#search-results .tocompare::before {
+	font: normal normal normal 14px/1 FontAwesome;
+	font-family: 'Font Awesome 5 Free';
+	content: "\f08d";
+	margin-left: 0;
+	font-size: 1.3rem;
+	vertical-align: middle;
+	position: absolute;
+	left: -.7rem;
+	top: 1.8rem;
+	text-align: center;
+	opacity: 1;
+	font-weight: 900;
+	color: #F26722;
+	transform: rotate(25deg);
+}
+
+.item-list__checkbox {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.facet-item label {
+	display: inline;
+}
+.facets-checkbox {
+	width: auto;
+	display: inline-block;
+	margin-right: 5px;
+}
+
+@media (min-width: 992px) {
+	#mobfilter,
+  #mobAcc {
+		display: none;
+	}
+
+	#appliedfilterbank,
+  #appliedfilterLabel {
+		display: block;
+	}
+
+	#searchAccordion {
+		display: block;
+		border-top: 1px solid #60C5B7;
+	}
+
+	#searchAccordion #searchCard #searchLoc {
+		margin-bottom: -.85rem;
+		text-decoration: none;
+		color: #0C867D;
+		letter-spacing: .03rem;
+		font-weight: 700;
+		font-size: 1rem;
+		line-height: 1.25rem;
+		font-family: "museo-sans" !important;
+	}
+/*
+	#searchAccordion #searchCard input {
+		background: #fff;
+		border-radius: 0;
+		font-size: .8rem;
+		margin-left: -20px;
+		font-weight: 500;
+		font-size: 1rem;
+		width: 100%;
+		border: 1px solid #C7C8CC;
+		color: #5C5D5F;
+		padding: 4px 1rem;
+		font-family: "museo-sans", 'MuseoSans500', 'Helvetica', 'Arial', sans-serif;
+		font-style: normal;
+	}
+
+	#searchAccordion input {
+		background: #FFFFFF;
+		border: 1px solid #C7C8CC;
+		color: #5C5D5F;
+		padding: 1rem;
+		font-family: "museo-sans", 'MuseoSans500', 'Helvetica', 'Arial', sans-serif;
+		font-style: normal;
+		font-weight: 100;
+		font-size: 1.125rem;
+		width: 100%;
+		z-index: 100;
+	}
+*/
+	#searchAccordion input[type="checkbox"] {
+		-webkit-box-sizing: border-box;
+		box-sizing: border-box;
+		padding: 0;
+	}
+
+	#searchAccordion input.custom-checkbox .custom-control-label::before {
+		position: absolute;
+		display: block;
+		pointer-events: none;
+		content: "";
+		border-radius: 0;
+		width: 1rem;
+		height: 1rem;
+		left: -1.5rem;
+		top: 1px;
+	}
+
+	#searchAccordion input.custom-control-input:not(:disabled):active ~ .custom-control-label::before,
+      #searchAccordion input .custom-control-input:checked ~ .custom-control-label::before {
+		color: #fff;
+		border: none;
+		background-color: #279184;
+	}
+
+	#searchAccordion input.custom-checkbox .cu#primarystom-control-input:checked ~ .custom-control-label::after {
+		position: absolute;
+		top: 0.10rem;
+		left: -1.5rem;
+		display: block;
+		width: 1rem;
+		height: 1rem;
+		content: "";
+		background: no-repeat 50% / 50% 50%;
+		background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3e%3cpath fill='%23fff' d='M6.564.75l-3.59 3.612-1.538-1.55L0 4.26 2.974 7.25 8 2.193z'/%3e%3c/svg%3e");
+		background-size: 80%;
+	}
+
+	#searchAccordion label.check {
+		visibility: hidden;
+      /* <-- Hide the default checkbox. The rest is to hide and allow tabbing, which display:none prevents */
+		display: block;
+		height: 0;
+		width: 0;
+		position: absolute;
+		overflow: hidden;
+	}
+/*
+	#searchAccordion label span {
+		height: 0.8rem;
+		width: 0.8rem;
+		border: 1px solid #5C5D5F;
+		display: inline-block;
+		background: #fff;
+	}
+*/
+	#searchAccordion .custom-control {
+		position: relative;
+		display: block;
+		min-height: 1.5rem;
+		padding-left: 0;
+	}
+
+	#searchAccordion .custom-control.custom-checkbox,
+	#searchAccordion .facets-widget-checkbox {
+		margin-left: -1rem;
+		margin-top: .5rem;
+	}
+
+	#searchAccordion .custom-control.custom-checkbox .custom-control-label::before {
+		border-radius: 0;
+          /*			temp hack styles for selected screenshots*/
+		width: .9rem;
+		height: .9rem;
+		left: 0;
+		top: 1px;
+	}
+
+	#searchAccordion .custom-control.custom-checkbox .custom-control-input:checked ~ .custom-control-label::after {
+          /*			temp hack styles for selected screenshots*/
+		background-size: 70%;
+		top: .5px;
+		left: 0;
+	}
+
+	#searchAccordion .custom-control.custom-checkbox .custom-control-input:checked ~ .custom-control-label::before {
+		color: #fff;
+		border: none;
+		background-color: #0C867D;
+	}
+
+	#searchAccordion .custom-control .custom-control-label {
+		padding-left: 1.5rem;
+		line-height: 1.1rem;
+	}
+
+	#searchAccordion .card {
+		background: none;
+		background-color: transparent !important;
+		border-top: 0px;
+		border-left: 0px;
+		border-right: 0px;
+		border-bottom: 1px dotted #61BDB0 !important;
+	}
+
+	#searchAccordion .card:last-of-type {
+		border-bottom: none !important;
+	}
+
+	#searchAccordion .card .col-md-10 {
+		line-height: 1.2rem !important;
+		font-size: .92rem !important;
+	}
+
+	#searchAccordion .card:first-of-type {
+		margin-top: -1rem;
+		border-bottom: none !important;
+		margin-bottom: 0;
+	}
+
+	#searchAccordion .card .card-header {
+		background: none;
+		background-color: transparent !important;
+		padding: 0;
+		border-bottom: none;
+	}
+
+	#searchAccordion .card .card-header::after {
+		content: none !important;
+	}
+
+	#searchAccordion .card .card-header.no-style {
+		background-color: transparent !important;
+		font-family: "museo sans" !important;
+	}
+
+	#searchAccordion .card .card-header .btn {
+		text-decoration: none;
+		color: #0C867D;
+		letter-spacing: .03rem;
+		font-weight: 700;
+		font-size: .88rem;
+          /* font-size: 14.5px; */
+		line-height: 1.25rem;
+		font-family: "museo-sans" !important;
+	}
+
+	#searchAccordion .card .card-header .btn .col-sm-12 {
+		margin-left: 1.2rem;
+	}
+
+	#searchAccordion .card .card-header .btn::before {
+		display: inline-block;
+		font-style: normal;
+		font-variant: normal;
+		text-rendering: auto;
+		-webkit-font-smoothing: antialiased;
+	}
+
+	#searchAccordion .card .card-header .btn[aria-expanded="true"]::before {
+		font: normal normal normal 14px/1 FontAwesome;
+		font-family: 'Font Awesome 5 Free';
+		content: "\f068";
+		margin-left: 0.2rem;
+		font-size: 1rem;
+		vertical-align: middle;
+		position: absolute;
+		left: .8rem;
+		top: .6rem;
+		text-align: center;
+		opacity: 1;
+		font-weight: 900;
+	}
+
+	#searchAccordion .card .card-header .btn[aria-expanded="false"]::before {
+		font: normal normal normal 14px/1 FontAwesome;
+		font-family: 'Font Awesome 5 Free';
+		content: "\f067";
+		margin-left: 0.2rem;
+		font-size: 1rem;
+		vertical-align: middle;
+		position: absolute;
+		left: 0.8rem;
+		top: .6rem;
+		text-align: center;
+		opacity: 1;
+		font-weight: 900;
+	}
+
+	#searchAccordion .card .card-header .btn .fas {
+		color: #0C867D;
+		font-size: .85rem;
+		padding-top: .16rem;
+	}
+
+	#searchAccordion .card .card-header .btn:hover {
+		color: #60C5B7;
+	}
+
+	#searchAccordion .card .card-body {
+		padding-left: 0;
+		padding-right: 0;
+		padding-top: .3rem;
+	}
+
+	#searchAccordion .card .card-body .seemore {
+		color: #0C867D;
+	}
+
+	#searchAccordion .card .card-body .seemore .small {
+		font-size: .8rem;
+	}
+
+	#searchAccordion .card .card-body .seemore > span.small::after {
+		content: "see more";
+	}
+
+	#searchAccordion .card .card-body .seemore[aria-expanded=false] > span.small::after {
+		content: "see more";
+	}
+
+	#searchAccordion .card .card-body .seemore[aria-expanded=true] > span.small::after {
+		content: "see less";
+	}
+
+	#searchAccordion #searchIns {
+		background: #fff;
+		border-radius: 0;
+		font-size: .8rem;
+		font-weight: 500;
+		font-size: 1rem;
+		padding-right: 2rem;
+		padding-top: 4px;
+		padding-bottom: 4px;
+		margin-bottom: 16px;
+		margin-left: -1.5rem;
+	}
+
+	#searchAccordion .collapse {
+		padding: 0 0 0 1.2rem;
+	}
+
+	#filterholder {
+		display: block;
+		border-right: 1px solid #60C5B7;
+	}
+
+	#filterholder::before {
+		content: "";
+		background: linear-gradient(to right, #ffffff, #e4eeef);
+		position: absolute;
+		right: 0;
+		top: 0rem;
+		width: 200%;
+		height: 100%;
+		z-index: -1;
+	}
+
+	.resultsheader {
+		border-bottom: 1px solid #60C5B7;
+	}
+}
+
+@media screen and (min-width: 1200px) {
+	#searchAccordion .collapse {
+		padding: 0 0 0 .5rem;
+	}
+}
+
+.caplabel {
+	text-transform: uppercase;
+}
+
+.fa-thumbtack {
+	color: #F26722;
+}
+
+.search-item .warning {
+	color: #F26722;
+}

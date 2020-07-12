@@ -52,3 +52,7 @@ supportpg:
   css:
     theme:
       css/components/supportpgaccordion.css: {}
+search-only:
+  css:
+    theme:
+      css/components/search-only.css: {}

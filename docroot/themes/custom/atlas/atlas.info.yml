@@ -14,11 +14,7 @@ regions:
   highlighted: Highlighted
   breadcrumb: Breadcrumb
   content: Content
-  content_bottom_header: 'Content bottom header'
-  content_bottom: 'Content bottom'
-  sidebar_first: 'Sidebar first'
-  sidebar_second: 'Sidebar second'
+  search_sidebar: 'Search sidebar'
   footer_first: 'Footer first'
   footer_second: 'Footer second'
   footer_third: 'Footer third'
-  footer_fourth: 'Footer fourth'

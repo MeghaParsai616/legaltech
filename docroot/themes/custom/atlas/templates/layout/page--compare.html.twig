@@ -76,16 +76,6 @@
       {{ page.breadcrumb }}
     {% endif %}
     {{ page.content }}
-    {% if page.content_bottom %}
-      <div class="row bg-white contentblock">
-        <div class="container">
-          {% if page.content_bottom_header %}
-            {{ page.content_bottom_header }}
-          {% endif %}
-          {{ page.content_bottom }}
-        </div>
-      </div>
-    {% endif %}
   </div>
 </main>
 {% block footer %}

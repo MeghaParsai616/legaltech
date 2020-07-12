@@ -1,0 +1,20 @@
+{# kint(facets[0]['content'][0]) #}
+{% for facet in facets %}
+  {% set fid = facet.content[0]['#facet'].id %}
+  <div class="card w-100 border-0">
+    {% if show_title %}
+		<div class="card-header">
+			<h3 class="mb-0">
+				<button class="btn btn-link row d-flex flex-row" type="button" data-toggle="collapse" data-target="#{{ fid }}" aria-expanded="true" aria-controls="{{ fid }}">
+					<div class="col-sm-12 text-left">{{ facet.title }}</div>
+				</button>
+			</h3>
+		</div><!--end card-header-->
+    {% endif %}
+    <div id="{{ fid }}" class="collapse show">
+		<div class="card-body row justify-content-center align-items-center">
+    		{{ facet.content }}
+    	</div><!--end card-body-->
+    </div>
+  </div>
+{% endfor %}
