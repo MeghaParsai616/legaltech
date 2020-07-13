@@ -92,24 +92,27 @@
   {% endif %}
 
   <div{{ content_attributes }}>
-    <div class="supportpg row" style="background-image:url(/sites/default/files/images/hands-in-circle.jpg);background-position:center;background-size:cover;">
+  {% if 'On' in content.field_use_hero_image[0] %}
+    <div class="container-fluid supportpg hero" style="background-image:url({{ content.field_hero_image[0]['#markup'] }}); background-position:{{ content.field_hero_image_anchor.0 }};">
       <div class="container text-light hero_overlay">
         <div class="row">
-          <h2 class="col-12 pagetitle">Our Partners</h2>
+          {{ content.field_hero_image_text }}
         </div>
       </div>
     </div>
+  {% endif %}
     <div class="container-fluid supportpg">
-      <div class="row bg-white ">
+      <div class="row bg-white">
         <div class="container">
           <div class="row contentblock">
             <div class="col-12 col-md-12">
-              {{ content }}
+              {{ content|without('field_use_hero_image', 'field_hero_image', "field_hero_image_text", "field_hero_image_anchor") }}
             </div>
           </div>
         </div>
       </div>
-    </div>
+    </div><!--end content supportpg-->
+
   </div>
 
 </article>

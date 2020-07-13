@@ -1,3 +1,8 @@
+.supportpg.hero {
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
 .supportpg .hero_overlay {
   /* Permalink - use to edit and share this gradient: https://colorzilla.com/gradient-editor/#000000+0,000000+100&0+3,1+34,0+83 */
   background: -moz-linear-gradient(left, transparent 0%, transparent 3%, rgba(0, 0, 0, 0.54) 34%, transparent 83%, transparent 100%);
@@ -21,13 +26,34 @@
 .supportpg h2 {
   font-size: 2.35rem;
   line-height: 2.55rem;
+  letter-spacing: .095rem;
 }
 
 .supportpg h3 {
-  font-weight: 400;
-  color: #949598;
-  letter-spacing: .015rem;
-  font-size: 1.01rem;
+  font-size: 1.63rem;
+  letter-spacing: normal;
+  line-height: 1.7rem;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+  margin-top: 0;
+}
+
+.supportpg h4 {
+  font-size: 1.44rem;
+  color: #0c867d;
+  font-weight: 700;
+  letter-spacing: normal;
+  line-height: 2rem;
+}
+
+.supportpg h5 {
+  letter-spacing: normal;
+}
+
+.supportpg h6 {
+  letter-spacing: normal;
+  color: #727279;
+  font-size: 1.15rem;
 }
 
 .supportpg .facility_header {
@@ -123,6 +149,22 @@
   content: "\f057";
 }
 
+.supportpg .paragraph--type--parent-collapsible .paragraph--type--collapsible .card-header h2 {
+  font-size: 1.63rem;
+  letter-spacing: normal;
+  line-height: 1.7rem;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+  margin-top: 0;
+  font-family: inherit;
+  text-transform: none;
+  color: #5C5D5F;
+}
+
+.supportpg ul li, .supportpg ol li {
+  line-height: 30px;
+}
+
 .supportpg li,
 .supportpg .card ul li {
   list-style: none;
@@ -164,6 +206,11 @@
   color: #0C867D;
   font-weight: 600;
   font-size: 1.2rem;
+  display: inline-block;
+  width: 1.2rem;
+  margin-left: -2rem;
+  margin-right: .7rem;
+  text-align: right;
 }
 
 .supportpg ul.partners-grid {
@@ -209,4 +256,8 @@
   display: block;
   margin: 0 auto;
   max-height: 160px;
+}
+
+.orange-border {
+  border: 2px solid #f26722;
 }

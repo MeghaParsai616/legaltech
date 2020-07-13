@@ -64,18 +64,16 @@
   </header>
 {% endblock %}
 <main role="main">
-  <div class="container-fluid">
-    {% if page.help %}
-      {{ page.help }}
-    {% endif %}
-    {% if page.highlighted %}
-      {{ page.highlighted }}
-    {% endif %}
-    {% if page.breadcrumb %}
-      {{ page.breadcrumb }}
-    {% endif %}
-    {{ page.content }}
-  </div>
+  {% if page.help %}
+    {{ page.help }}
+  {% endif %}
+  {% if page.highlighted %}
+    {{ page.highlighted }}
+  {% endif %}
+  {% if page.breadcrumb %}
+    {{ page.breadcrumb }}
+  {% endif %}
+  {{ page.content }}
 </main>
 {% block footer %}
   <div class="container-fluid bg-white footerrow">

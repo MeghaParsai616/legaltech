@@ -21,7 +21,7 @@
               <div class="row linearGradBottom">
                 <div class="container">
                   <div class="row mt-4 facility_geninfo">
-                    <div class="col-12 col-md-12 col-lg-5 mb-3">
+                    <div class="col-12 col-md-12 col-lg-6 mb-3">
                       <div>
                         <p class="facility_header">Facility Information and Features:</p>
                         <table class="facility-top-table" id="facilityinfotable">
@@ -42,18 +42,20 @@
                                 {% endif %}
                               </td>
                             </tr>
+                            {% if (tsip == true) or (tsres == true) %}
+                              <tr>
+                                <td>Tobacco Policy:</td>
+                                <td>
+                                  {% if content.tobacco_policy[0]['#markup'] == '-9' %}
+                                    {{ dna|raw }}
+                                  {% else %}
+                                    {{ content.tobacco_policy }}
+                                  {% endif %}
+                                </td>
+                              </tr>
+                            {% endif %}
                             <tr>
-                              <td>Tobacco Policy:</td>
-                              <td>
-                                {% if content.tobacco_policy[0]['#markup'] == '-9' %}
-                                  {{ dna|raw }}
-                                {% else %}
-                                  {{ content.tobacco_policy }}
-                                {% endif %}
-                              </td>
-                            </tr>
-                            <tr>
-                              <td>Treatment Type <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>The intensity of a treatment program, or different levels of care, involves different types of clinical services. The level of care should be based on the individual’s needs.<br><ul><li>Outpatient: A program that provides regular counseling or medication support (or both) while the patient lives on their own.</li><li>Intensive Outpatient: A more intensive program than standard outpatient programs. Typically, these programs include 9 or more hours of service a week.</li><li>Opioid Treatment Programs (or OTPs): Programs certified to offer methadone, an FDA-approved opioid medication for addiction treatment, to people with opioid use disorder.</li><li>Intensive Inpatient: Care that is provided 24/7 at a hospital that typically lasts for days. Treatment often includes managing withdrawal, also known as “detox.”</li><li>Residential: Care that is provided in a setting where the patient lives for an extended period of time. Typically, this can last for one month to a year or longer. The program may offer low-intensity or high-intensity treatment.</li></ul>"><i class="fa fa-info-circle" aria-hidden="true"></i></a>:</td>
+                              <td>Treatment<br>Type(s) <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>The intensity of a treatment program, or different levels of care, involves different types of clinical services. The level of care should be based on the individual’s needs.<br><ul><li>Outpatient: A program that provides regular counseling or medication support (or both) while the patient lives on their own.</li><li>Intensive Outpatient: A more intensive program than standard outpatient programs. Typically, these programs include 9 or more hours of service a week.</li><li>Opioid Treatment Programs (or OTPs): Programs certified to offer methadone, an FDA-approved opioid medication for addiction treatment, to people with opioid use disorder.</li><li>Intensive Inpatient: Care that is provided 24/7 at a hospital that typically lasts for days. Treatment often includes managing withdrawal, also known as “detox.”</li><li>Residential: Care that is provided in a setting where the patient lives for an extended period of time. Typically, this can last for one month to a year or longer. The program may offer low-intensity or high-intensity treatment.</li></ul>"><i class="fa fa-info-circle" aria-hidden="true"></i></a>:</td>
                               <td>{{ content.treatment_type }}</td>
                             </tr>
                             <tr>
@@ -98,164 +100,167 @@
                         </table>
                       </div>
                     </div>
-                    <div class="col-12 col-md-12 col-lg-5 col-lg-5 mb-3">
-                      <p class="facility_header">Insurance and Payment Options:</p>
-                      <table class="facility-top-table" id="facilitypaytable">
-                        <tbody>
-                          <tr>
-                            <td>Payment Options <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>Cash or self-payment is the option for individuals to pay for treatment directly—for example, with cash, credit, or debit—rather than using health insurance."><i class="fa fa-info-circle" aria-hidden="true"></i></a>:</td>
-                            <td>
-                              {% if content.payment_options_full['#items'].getValue() %}
-                                {{ content.payment_options_full }}
-                              {% else %}
-                                {{ dna|raw }}
-                              {% endif %}
-                            </td>
-                          </tr>
-                          <tr>
-                            <td>Insurance Accepted <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>Call your health plan to make sure this facility is currently in network and understand your coverage options. Information on this website is reported by the facility and does not guarantee coverage."><i class="fa fa-info-circle" aria-hidden="true"></i></a>:</td>
-                            <td>
-                              {% if content.payment_options_full['#items'].getValue() %}
-                                {% if content.private_insurance_accepted['#items'].getValue() %}
-                                  {{ content.private_insurance_accepted }}
-                                {% else %}
-                                  {{ dna|raw }}
-                                {% endif %}
-                              {% else %}
-                                {{ dna|raw }}
-                              {% endif %}
-                            </td>
-                          </tr>
-                          <tr>
-                            <td>Offers Sliding Fee Scale <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>The amount owed for services are adjusted based on an individual’s ability to pay."><i class="fa fa-info-circle" aria-hidden="true"></i></a>:</td>
-                            <td>
-                              {{ content.offers_sliding_fee_scale }}
-                            </td>
-                          </tr>
-                        </tbody>
-                      </table>
-                      <!--end table-->
-                    </div>
-                    <!--end col-5 position relative-->
-                    <div class="col-12 col-md-12 col-lg-2 mb-3">
-                      <p id="facilityhrs" class="text-left facility_header">Facility Hours:</p>
+                    <div class="col-12 col-md-12 col-lg-6 mb-3">
                       <div class="row">
-                        {% if tsip == true or tsres == true %}
-                          {% if hours_ip['none'] is defined %}
-                            <div class="col-12">
-                              {{ hours_ip['none'] }}
-                            </div>
-                          {% else %}
-                            <div class="col-12">
-                              {% if tsip == true and tsres == true %}
-                                <strong>Inpatient/Residential</strong>
-                              {% elseif tsip == true and tsres == false %}
-                                <strong>Inpatient</strong>
-                              {% elseif tsres == true and tsip == false %}
-                                <strong>Residential</strong>
+                        <div class=" col-12 col-lg-7">
+                          <p class="facility_header">Insurance and Payment Options:</p>
+                          <table class="facility-top-table" id="facilitypaytable">
+                            <tbody>
+                              <tr>
+                                <td>Payment<br>Options <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>Cash or self-payment is the option for individuals to pay for treatment directly—for example, with cash, credit, or debit—rather than using health insurance."><i class="fa fa-info-circle" aria-hidden="true"></i></a>:</td>
+                                <td>
+                                  {% if content.payment_options_full['#items'].getValue() %}
+                                    {{ content.payment_options_full }}
+                                  {% else %}
+                                    {{ dna|raw }}
+                                  {% endif %}
+                                </td>
+                              </tr>
+                              <tr>
+                                <td>Insurance Accepted <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>Call your health plan to make sure this facility is currently in network and understand your coverage options. Information on this website is reported by the facility and does not guarantee coverage."><i class="fa fa-info-circle" aria-hidden="true"></i></a>:</td>
+                                <td>
+                                  {% if content.payment_options_full['#items'].getValue() %}
+                                    {% if content.private_insurance_accepted['#items'].getValue() %}
+                                      {{ content.private_insurance_accepted }}
+                                    {% else %}
+                                      {{ dna|raw }}
+                                    {% endif %}
+                                  {% else %}
+                                    {{ dna|raw }}
+                                  {% endif %}
+                                </td>
+                              </tr>
+                              <tr>
+                                <td>Offers Sliding Fee Scale <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>The amount owed for services is adjusted based on an individual’s ability to pay."><i class="fa fa-info-circle" aria-hidden="true"></i></a>:</td>
+                                <td>
+                                  {{ content.offers_sliding_fee_scale }}
+                                </td>
+                              </tr>
+                            </tbody>
+                          </table>
+                          <!--end table-->
+                        </div>
+                        <!--end col-5 position relative-->
+                        <div class="col-12 col-lg-5 mb-3">
+                          <p id="facilityhrs" class="text-left facility_header">Facility Hours:</p>
+                          <div class="row">
+                            {% if tsip == true or tsres == true %}
+                              {% if hours_ip['none'] is defined %}
+                                <div class="col-12">
+                                  {{ hours_ip['none'] }}
+                                </div>
+                              {% else %}
+                                <div class="col-12">
+                                  {% if tsip == true and tsres == true %}
+                                    <strong>Inpatient/Residential</strong>
+                                  {% elseif tsip == true and tsres == false %}
+                                    <strong>Inpatient</strong>
+                                  {% elseif tsres == true and tsip == false %}
+                                    <strong>Residential</strong>
+                                  {% endif %}
+                                </div>
+                                <div class="col-6 col-lg-12">
+                                  <table class="facility-top-table timetable w-100">
+                                    <tbody>
+                                      <tr>
+                                        <td>Mon: </td>
+                                        <td>{{ hours_ip['mon'] }}</td>
+                                      </tr>
+                                      <tr>
+                                        <td>Tue: </td>
+                                        <td>{{ hours_ip['tue'] }}</td>
+                                      </tr>
+                                      <tr>
+                                        <td>Wed: </td>
+                                        <td>{{ hours_ip['wed'] }}</td>
+                                      </tr>
+                                      <tr>
+                                        <td>Thu: </td>
+                                        <td>{{ hours_ip['thu'] }}</td>
+                                      </tr>
+                                    </tbody>
+                                  </table>
+                                </div>
+                                <div class="col-6 col-lg-12">
+                                  <table class="facility-top-table timetable w-100 mb-5">
+                                    <tbody>
+                                      <tr>
+                                        <td>Fri: </td>
+                                        <td>{{ hours_ip['fri'] }}</td>
+                                      </tr>
+                                      <tr>
+                                        <td>Sat: </td>
+                                        <td>{{ hours_ip['sat'] }}</td>
+                                      </tr>
+                                      <tr>
+                                        <td>Sun: </td>
+                                        <td>{{ hours_ip['sun'] }}</td>
+                                      </tr>
+                                    </tbody>
+                                  </table>
+                                </div>
                               {% endif %}
-                            </div>
-                            <div class="col-6 col-lg-12">
-                              <table class="facility-top-table timetable float-lg-right w-100">
-                                <tbody>
-                                  <tr>
-                                    <td>Mon: </td>
-                                    <td>{{ hours_ip['mon'] }}</td>
-                                  </tr>
-                                  <tr>
-                                    <td>Tue: </td>
-                                    <td>{{ hours_ip['tue'] }}</td>
-                                  </tr>
-                                  <tr>
-                                    <td>Wed: </td>
-                                    <td>{{ hours_ip['wed'] }}</td>
-                                  </tr>
-                                  <tr>
-                                    <td>Thu: </td>
-                                    <td>{{ hours_ip['thu'] }}</td>
-                                  </tr>
-                                </tbody>
-                              </table>
-                            </div>
-                            <div class="col-6 col-lg-12">
-                              <table class="facility-top-table timetable float-lg-right w-100 mb-5">
-                                <tbody>
-                                  <tr>
-                                    <td>Fri: </td>
-                                    <td>{{ hours_ip['fri'] }}</td>
-                                  </tr>
-                                  <tr>
-                                    <td>Sat: </td>
-                                    <td>{{ hours_ip['sat'] }}</td>
-                                  </tr>
-                                  <tr>
-                                    <td>Sun: </td>
-                                    <td>{{ hours_ip['sun'] }}</td>
-                                  </tr>
-                                </tbody>
-                              </table>
-                            </div>
-                          {% endif %}
-                        {% endif %}
-                        {% if tsop == true %}
-                          {% if hours_op['none'] is defined %}
-                            <div class="col-12">
-                              {{ hours_op['none'] }}
-                            </div>
-                          {% else %}
-                            <div class="col-12">
-                              <strong>Outpatient</strong>
-                            </div>
-                            <div class="col-6 col-lg-12">
-                              <table class="facility-top-table timetable float-lg-right w-100">
-                                <tbody>
-                                  <tr>
-                                    <td>Mon: </td>
-                                    <td>{{ hours_op['mon'] }}</td>
-                                  </tr>
-                                  <tr>
-                                    <td>Tue: </td>
-                                    <td>{{ hours_op['tue'] }}</td>
-                                  </tr>
-                                  <tr>
-                                    <td>Wed: </td>
-                                    <td>{{ hours_op['wed'] }}</td>
-                                  </tr>
-                                  <tr>
-                                    <td>Thu: </td>
-                                    <td>{{ hours_op['thu'] }}</td>
-                                  </tr>
-                                </tbody>
-                              </table>
-                            </div>
-                            <div class="col-6 col-lg-12">
-                              <table class="facility-top-table timetable float-lg-right w-100 mb-5">
-                                <tbody>
-                                  <tr>
-                                    <td>Fri: </td>
-                                    <td>{{ hours_op['fri'] }}</td>
-                                  </tr>
-                                  <tr>
-                                    <td>Sat: </td>
-                                    <td>{{ hours_op['sat'] }}</td>
-                                  </tr>
-                                  <tr>
-                                    <td>Sun: </td>
-                                    <td>{{ hours_op['sun'] }}</td>
-                                  </tr>
-                                </tbody>
-                              </table>
-                            </div>
-                          {% endif %}
-                        {% endif %}
-                      </div>
-                      <div>
-                        <a href="" class="small btn btn-warning share-via">
-                          <i class="fas fa-share"></i> Share via email
-                        </a>
+                            {% endif %}
+                            {% if tsop == true %}
+                              {% if hours_op['none'] is defined %}
+                                <div class="col-12">
+                                  {{ hours_op['none'] }}
+                                </div>
+                              {% else %}
+                                <div class="col-12">
+                                  <strong>Outpatient</strong>
+                                </div>
+                                <div class="col-6 col-lg-12">
+                                  <table class="facility-top-table timetable w-100">
+                                    <tbody>
+                                      <tr>
+                                        <td>Mon: </td>
+                                        <td>{{ hours_op['mon'] }}</td>
+                                      </tr>
+                                      <tr>
+                                        <td>Tue: </td>
+                                        <td>{{ hours_op['tue'] }}</td>
+                                      </tr>
+                                      <tr>
+                                        <td>Wed: </td>
+                                        <td>{{ hours_op['wed'] }}</td>
+                                      </tr>
+                                      <tr>
+                                        <td>Thu: </td>
+                                        <td>{{ hours_op['thu'] }}</td>
+                                      </tr>
+                                    </tbody>
+                                  </table>
+                                </div>
+                                <div class="col-6 col-lg-12">
+                                  <table class="facility-top-table timetable w-100 mb-5">
+                                    <tbody>
+                                      <tr>
+                                        <td>Fri: </td>
+                                        <td>{{ hours_op['fri'] }}</td>
+                                      </tr>
+                                      <tr>
+                                        <td>Sat: </td>
+                                        <td>{{ hours_op['sat'] }}</td>
+                                      </tr>
+                                      <tr>
+                                        <td>Sun: </td>
+                                        <td>{{ hours_op['sun'] }}</td>
+                                      </tr>
+                                    </tbody>
+                                  </table>
+                                </div>
+                              {% endif %}
+                            {% endif %}
+                          </div>
+                          <div>
+                            <a href="" class="small btn btn-warning share-via">
+                              <i class="fas fa-share"></i> Share via email
+                            </a>
+                          </div>
+                        </div>
                       </div>
                     </div>
-                    <!--end col-2-->
                     <div class="col-12 text-right">
                       <p class="mt-2 text-left text-lg-right font-italic lastupdate">Data last updated 01/31/2020</p>
                     </div>
@@ -274,6 +279,9 @@
                                 <h2 class="col-12 col-md-6">Signs of High-Quality Care</h2>
                                 <div class="col-12 col-md-6">
                                     <div class="mt-2 text-left text-lg-right font-italic lastupdate">Data last updated {{ content.survey_date }}</div>
+                                </div>
+                                <div class="col-12">
+                                  <p>This section indicates whether facilities offer services that align with the <a href="#">Shatterproof National Principles of Care</a> &copy; <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button><p><i class='fas fa-check-circle'></i> = Available / Meets Standards</p><p><i class='fas fa-minus-circle'></i> = Service is not available at this facility's physical location but is available through another affiliated site.</p><p><i class='fas fa-times-circle'></i> = Service is not available</p><p><i class='fas fa-question-circle'></i> = Data are not available for the facility.</p>"><i class="fa fa-info-circle" aria-hidden="true"></i></a>.</p>
                                 </div>
                             </div>
                             <!--end row-->
@@ -569,7 +577,7 @@
                                                 <li class="pl-lg-4">
                                                   <div class="row tier1">
                                                     <div class="col-6 col-md-7 col-lg-7 quest">
-                                                      <span>Offers FDA-approved medication for <strong>alcohol use disorder</strong></span> <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>Link to Shatterproof PDF on medications"><i class="fa fa-info-circle" aria-hidden="true"></i></a>
+                                                      <span>Offers FDA-approved medication for <strong>alcohol use disorder</strong></span> <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>The use of FDA-approved medications, prescribed by a clinician, for alcohol use disorder as part of an individual's addiction treatment plan. These medications manage cravings, prevent relapse, and block the effects of alcohol."><i class="fa fa-info-circle" aria-hidden="true"></i></a>
                                                     </div>
                                                     <div class="col-2 col-md-1 answ">
                                                       <span><i class="{{ bigIcons['meds_for_aud'] }}"></i></span>

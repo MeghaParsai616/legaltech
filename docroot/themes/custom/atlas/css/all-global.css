@@ -23,18 +23,8 @@ body, html {
   margin: 0 0 0 0;
 }
 
-h1,
 h2,
-h3,
-h4,
-h5,
-h6,
-.h1,
-.h2,
-.h3,
-.h4,
-.h5,
-.h6 {
+.h2 {
   letter-spacing: .065rem;
 }
 
@@ -85,7 +75,7 @@ a.text-light:hover, a.text-light:focus {
   font-weight: 200;
 }
 
-b {
+b, strong {
   letter-spacing: .03rem;
 }
 

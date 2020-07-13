@@ -40,7 +40,7 @@
 	color: #0C867D;
 	background: #fff;
 	border: none;
-	width: 48px;
+	width: 4.5rem;
 	display: inline-block;
 	border-radius: 0;
 	margin: 0 auto;
@@ -399,7 +399,7 @@
 }
 
 #search-results {
-	border-bottom: 2px solid #60C5B7;
+	/*border-bottom: 2px solid #60C5B7;*/
 	margin-bottom: 5rem;
 }
 
@@ -549,7 +549,7 @@
 	padding: 0;
 }
 li.pager__item {
-  float: left;
+  display: inline-block;
   list-style: none;
   padding-left: 1rem;
 }

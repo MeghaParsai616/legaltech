@@ -102,11 +102,15 @@ p.text-dark.small.offset-md-1 {
 }
 
 [id^=facilityinfotable] td:first-of-type {
-  min-width: 160px !important;
+  min-width: 120px !important;
 }
 
 [id^=facilitypaytable] td:first-of-type {
-  min-width: 210px !important;
+  min-width: 120px !important;
+}
+
+.facility-top-table.timetable {
+  width: 100%;
 }
 
 #facilityinfocomparetable li {

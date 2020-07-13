@@ -2,7 +2,7 @@
           <div class="container ">
             <div class="row text-light mt-4">
               <div class="col-md-4 pb-4 pr-lg-5">
-                This facility offers multiple treatment types. Please select the setting you are interested in to review information on treatment quality. <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>The intensity of a treatment program, or different levels of care, involves different types of clinical services. The level of care should be based on the individual’s needs.<br/><br/><ul><li><b>Outpatient:</b> A program that provides regular counseling or medication support (or both) while the patient lives on their own.</li><li><b>Intensive Outpatient:</b> A more intensive program than standard outpatient programs. Typically, these programs include 9 or more hours of service a week.</li><li><b>Opioid Treatment Programs (or OTPs):</b> Programs certified to offer methadone, an FDA-approved opioid medication for addiction treatment, to people with opioid use disorder.</li><li><b>Intensive Inpatient:</b> Care that is provided 24/7 at a hospital that typically lasts for days. Treatment often includes managing withdrawal, also known as “detox.”</li><li> <b>Residential:</b> Care that is provided in a setting where the patient lives for an extended period of time. Typically, this can last for one month to a year or longer. The program may offer low-intensity or high-intensity treatment.</li></ul>"><i class="fa fa-info-circle ondark" aria-hidden="true"></i></a>
+                This facility offers multiple treatment types. Please select the type you are interested in to review information on treatment quality. <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>The intensity of a treatment program, or different levels of care, involves different types of clinical services. The level of care should be based on the individual’s needs.<br/><br/><ul><li><b>Outpatient:</b> A program that provides regular counseling or medication support (or both) while the patient lives on their own.</li><li><b>Intensive Outpatient:</b> A more intensive program than standard outpatient programs. Typically, these programs include 9 or more hours of service a week.</li><li><b>Opioid Treatment Programs (or OTPs):</b> Programs certified to offer methadone, an FDA-approved opioid medication for addiction treatment, to people with opioid use disorder.</li><li><b>Intensive Inpatient:</b> Care that is provided 24/7 at a hospital that typically lasts for days. Treatment often includes managing withdrawal, also known as “detox.”</li><li> <b>Residential:</b> Care that is provided in a setting where the patient lives for an extended period of time. Typically, this can last for one month to a year or longer. The program may offer low-intensity or high-intensity treatment.</li></ul>"><i class="fa fa-info-circle ondark" aria-hidden="true"></i></a>
               </div>
               <div class="col-md-8 text-light d-flex align-content-end flex-wrap facInfoheader">
                 <div class="row flex-grow-1 pr-3 list-group" role="tablist">
@@ -30,7 +30,7 @@
               <div class="row linearGradBottom facInfo">
                 <div class="container">
                   <div class="row mt-4 facility_geninfo">
-                    <div class="col-12 col-md-12 col-lg-5 mb-3">
+                    <div class="col-12 col-md-12 col-lg-6 mb-3">
                       <div>
                         <p class="facility_header">Facility Information and Features:</p>
                         <table class="facility-top-table" id="facilityinfotable{{ key }}">
@@ -56,10 +56,18 @@
                                 {% endif %}
                               </td>
                             </tr>
-                            <tr>
-                              <td>Tobacco Policy:</td>
-                              <td>{{ content.tobacco_policy }}</td>
-                            </tr>
+                            {% if ('ip' in key) or ('res' in key) %}
+                              <tr>
+                                <td>Tobacco Policy:</td>
+                                <td>
+                                  {% if content.tobacco_policy[0]['#markup'] == '-9' %}
+                                    {{ dna|raw }}
+                                  {% else %}
+                                    {{ content.tobacco_policy }}
+                                  {% endif %}
+                                </td>
+                              </tr>
+                            {% endif %}
                             <tr>
                               <td>Treatment Type <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>The intensity of a treatment program, or different levels of care, involves different types of clinical services. The level of care should be based on the individual’s needs.<br><ul><li>Outpatient: A program that provides regular counseling or medication support (or both) while the patient lives on their own.</li><li>Intensive Outpatient: A more intensive program than standard outpatient programs. Typically, these programs include 9 or more hours of service a week.</li><li>Opioid Treatment Programs (or OTPs): Programs certified to offer methadone, an FDA-approved opioid medication for addiction treatment, to people with opioid use disorder.</li><li>Intensive Inpatient: Care that is provided 24/7 at a hospital that typically lasts for days. Treatment often includes managing withdrawal, also known as “detox.”</li><li>Residential: Care that is provided in a setting where the patient lives for an extended period of time. Typically, this can last for one month to a year or longer. The program may offer low-intensity or high-intensity treatment.</li></ul>"><i class="fa fa-info-circle" aria-hidden="true"></i></a>:</td>
                               <td>{{ content.treatment_type }}</td>
@@ -106,115 +114,118 @@
                         </table>
                       </div>
                     </div>
-                    <div class="col-12 col-md-12 col-lg-5 col-lg-5 mb-3">
-                      <p class="facility_header">Insurance and Payment Options:</p>
-                      <table class="facility-top-table" id="facilitypaytable{{ key }}">
-                        <tbody>
-                          <tr>
-                            <td>Payment Options <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>Cash or self-payment is the option for individuals to pay for treatment directly—for example, with cash, credit, or debit—rather than using health insurance."><i class="fa fa-info-circle" aria-hidden="true"></i></a>:</td>
-                            <td>
-                              {% if content.payment_options_full['#items'].getValue() %}
-                                {{ content.payment_options_full }}
-                              {% else %}
-                                {{ dna|raw }}
-                              {% endif %}
-                            </td>
-                          </tr>
-                          <tr>
-                            <td>Insurance Accepted <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>Call your health plan to make sure this facility is currently in network and understand your coverage options. Information on this website is reported by the facility and does not guarantee coverage."><i class="fa fa-info-circle" aria-hidden="true"></i></a>:</td>
-                            <td>
-                              {% if content.payment_options_full['#items'].getValue() %}
-                                {% if content.private_insurance_accepted['#items'].getValue() %}
-                                  {{ content.private_insurance_accepted }}
-                                {% else %}
-                                  {{ dna|raw }}
-                                {% endif %}
-                              {% else %}
-                                {{ dna|raw }}
-                              {% endif %}
-                            </td>
-                          </tr>
-                          <tr>
-                            <td>Offers Sliding Fee Scale <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>The amount owed for services are adjusted based on an individual’s ability to pay."><i class="fa fa-info-circle" aria-hidden="true"></i></a>:</td>
-                            <td>
-                              {{ content.offers_sliding_fee_scale }}
-                            </td>
-                          </tr>
-                        </tbody>
-                      </table>
-                      <!--end table-->
-                    </div>
-                    <!--end col-5 position relative-->
-                    <div class="col-12 col-md-12 col-lg-2 mb-3">
-                      <p id="facilityhrs{{ key }}" class="text-left facility_header">Facility Hours:</p>
+                    <div class="col-12 col-md-6 mb-3">
                       <div class="row">
-                        {% if ('ip' in key) or ('res' in key) %}
-                          {% set facil_hours = hours_ip %}
-                        {% elseif 'op' in key %}
-                          {% set facil_hours = hours_op %}
-                        {% endif %}
-                        {% if facil_hours['none'] is defined %}
-                          <div class="col-12">
-                            {{ facil_hours['none'] }}
+                        <div class="col-12 col-lg-7">
+                          <p class="facility_header">Insurance and Payment Options:</p>
+                          <table class="facility-top-table" id="facilitypaytable{{ key }}">
+                            <tbody>
+                              <tr>
+                                <td>Payment<br>Options <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>Cash or self-payment is the option for individuals to pay for treatment directly—for example, with cash, credit, or debit—rather than using health insurance."><i class="fa fa-info-circle" aria-hidden="true"></i></a>:</td>
+                                <td>
+                                  {% if content.payment_options_full['#items'].getValue() %}
+                                    {{ content.payment_options_full }}
+                                  {% else %}
+                                    {{ dna|raw }}
+                                  {% endif %}
+                                </td>
+                              </tr>
+                              <tr>
+                                <td>Insurance Accepted <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>Call your health plan to make sure this facility is currently in network and understand your coverage options. Information on this website is reported by the facility and does not guarantee coverage."><i class="fa fa-info-circle" aria-hidden="true"></i></a>:</td>
+                                <td>
+                                  {% if content.payment_options_full['#items'].getValue() %}
+                                    {% if content.private_insurance_accepted['#items'].getValue() %}
+                                      {{ content.private_insurance_accepted }}
+                                    {% else %}
+                                      {{ dna|raw }}
+                                    {% endif %}
+                                  {% else %}
+                                    {{ dna|raw }}
+                                  {% endif %}
+                                </td>
+                              </tr>
+                              <tr>
+                                <td>Offers Sliding Fee Scale <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>The amount owed for services is adjusted based on an individual’s ability to pay."><i class="fa fa-info-circle" aria-hidden="true"></i></a>:</td>
+                                <td>
+                                  {{ content.offers_sliding_fee_scale }}
+                                </td>
+                              </tr>
+                            </tbody>
+                          </table>
+                          <!--end table-->
+                        </div>
+                        <!--end col-5 position relative-->
+                        <div class="col-12 col-lg-5 mb-3">
+                          <p id="facilityhrs{{ key }}" class="text-left facility_header">Facility Hours:</p>
+                          <div class="row">
+                            {% if ('ip' in key) or ('res' in key) %}
+                              {% set facil_hours = hours_ip %}
+                            {% elseif 'op' in key %}
+                              {% set facil_hours = hours_op %}
+                            {% endif %}
+                            {% if facil_hours['none'] is defined %}
+                              <div class="col-12">
+                                {{ facil_hours['none'] }}
+                              </div>
+                            {% else %}
+                              <div class="col-6 col-lg-12">
+                                <table class="facility-top-table timetable float-lg-right w-100">
+                                  <tbody>
+                                    <tr>
+                                      <td>Mon: </td>
+                                      <td>{{ facil_hours['mon'] }}</td>
+                                    </tr>
+                                    <tr>
+                                      <td>Tue: </td>
+                                      <td>{{ facil_hours['tue'] }}</td>
+                                    </tr>
+                                    <tr>
+                                      <td>Wed: </td>
+                                      <td>{{ facil_hours['wed'] }}</td>
+                                    </tr>
+                                    <tr>
+                                      <td>Thu: </td>
+                                      <td>{{ facil_hours['thu'] }}</td>
+                                    </tr>
+                                  </tbody>
+                                </table>
+                              </div>
+                              <div class="col-6 col-lg-12">
+                                <table class="facility-top-table timetable float-lg-right w-100">
+                                  <tbody>
+                                    <tr>
+                                      <td>Fri: </td>
+                                      <td>{{ facil_hours['fri'] }}</td>
+                                    </tr>
+                                    <tr>
+                                      <td>Sat: </td>
+                                      <td>{{ facil_hours['sat'] }}</td>
+                                    </tr>
+                                    <tr>
+                                      <td>Sun: </td>
+                                      <td>{{ facil_hours['sun'] }}</td>
+                                    </tr>
+                                  </tbody>
+                                </table>
+                              </div>
+                            {% endif %}
                           </div>
-                        {% else %}
-                          <div class="col-6 col-lg-12">
-                            <table class="facility-top-table timetable float-lg-right w-100">
-                              <tbody>
-                                <tr>
-                                  <td>Mon: </td>
-                                  <td>{{ facil_hours['mon'] }}</td>
-                                </tr>
-                                <tr>
-                                  <td>Tue: </td>
-                                  <td>{{ facil_hours['tue'] }}</td>
-                                </tr>
-                                <tr>
-                                  <td>Wed: </td>
-                                  <td>{{ facil_hours['wed'] }}</td>
-                                </tr>
-                                <tr>
-                                  <td>Thu: </td>
-                                  <td>{{ facil_hours['thu'] }}</td>
-                                </tr>
-                              </tbody>
-                            </table>
+                          <div class="mt-5">
+                            <a href="" class="small btn btn-warning share-via">
+                              <i class="fas fa-share"></i> Share via email
+                            </a>
                           </div>
-                          <div class="col-6 col-lg-12">
-                            <table class="facility-top-table timetable float-lg-right w-100">
-                              <tbody>
-                                <tr>
-                                  <td>Fri: </td>
-                                  <td>{{ facil_hours['fri'] }}</td>
-                                </tr>
-                                <tr>
-                                  <td>Sat: </td>
-                                  <td>{{ facil_hours['sat'] }}</td>
-                                </tr>
-                                <tr>
-                                  <td>Sun: </td>
-                                  <td>{{ facil_hours['sun'] }}</td>
-                                </tr>
-                              </tbody>
-                            </table>
-                          </div>
-                        {% endif %}
-                      </div>
-                      <div class="mt-5">
-                        <a href="" class="small btn btn-warning share-via">
-                          <i class="fas fa-share"></i> Share via email
-                        </a>
+                        </div>
                       </div>
                     </div>
-                    <!--end col-2-->
                     <div class="col-12 text-right">
                       <p class="mt-2 text-left text-lg-right font-italic lastupdate">Data last updated 01/31/2020</p>
                     </div>
                   </div>
-                  <!--end internal row-->
+                  <!--end facility_geninfo row-->
                 </div>
                 <!--end container-->
-              </div>
+              </div><!--end facInfo linearGradBottom-->
 
               {% set btq = false %}
               {% set tq = false %}
@@ -243,12 +254,14 @@
                                 <div class="col-12 col-md-6">
                                     <div class="mt-2 text-left text-lg-right font-italic lastupdate">Data last updated {{ content.survey_date }}</div>
                                 </div>
+                                <div class="col-12">
+                                  <p>This section indicates whether facilities offer services that align with the <a href="#">Shatterproof National Principles of Care</a> &copy; <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button><p><i class='fas fa-check-circle'></i> = Available / Meets Standards</p><p><i class='fas fa-minus-circle'></i> = Service is not available at this facility's physical location but is available through another affiliated site.</p><p><i class='fas fa-times-circle'></i> = Service is not available</p><p><i class='fas fa-question-circle'></i> = Data are not available for the facility.</p>"><i class="fa fa-info-circle" aria-hidden="true"></i></a>.</p>
+                                </div>
                             </div>
                             <!--end row-->
 
                             <div class="row">
                                 <div class="col-12 col-md-12 px-0 px-md-3" id="qualityCare{{ key }}">
-
                                     <!--begin cards-->
                                     <!--card: fast access-->
                                     <div class="card fast">
@@ -537,7 +550,7 @@
                                                 <li class="pl-lg-4">
                                                   <div class="row tier1">
                                                     <div class="col-6 col-md-7 col-lg-7 quest">
-                                                      <span>Offers FDA-approved medication for <strong>alcohol use disorder</strong></span> <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>Link to Shatterproof PDF on medications"><i class="fa fa-info-circle" aria-hidden="true"></i></a>
+                                                      <span>Offers FDA-approved medication for <strong>alcohol use disorder</strong></span> <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>The use of FDA-approved medications, prescribed by a clinician, for alcohol use disorder as part of an individual's addiction treatment plan. These medications manage cravings, prevent relapse, and block the effects of alcohol."><i class="fa fa-info-circle" aria-hidden="true"></i></a>
                                                     </div>
                                                     <div class="col-2 col-md-1 answ">
                                                       <span><i class="{{ bigIcons['meds_for_aud'] }}"></i></span>
@@ -1076,34 +1089,8 @@
                     <!--end row-->
                 </div>
                 <!--end container-->
-            </div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+              </div><!--end facInfo row-->
             </div><!--end .tab-pane-->
           {% endfor %}
-
-      </div><!--end .tab-content-->
+          
+        </div><!--end .tab-content-->
