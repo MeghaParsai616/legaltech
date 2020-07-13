@@ -22,13 +22,11 @@
 	display: none;
 }
 
-#zip {
+#searchCard input[type="text"] {
 	background: #fff;
 	border-radius: 0;
-	font-size: .8rem;
-	margin-left: -20px;
+	font-size: .9rem;
 	font-weight: 500;
-	font-size: 1rem;
 	padding-right: 2rem;
 	padding-top: 4px;
 	padding-bottom: 4px;
@@ -38,7 +36,7 @@
 	color: #0C867D;
 }
 
-#distanceastext .select {
+#distanceastext select {
 	color: #0C867D;
 	background: #fff;
 	border: none;
@@ -100,12 +98,11 @@
 	padding: 0 0 0 1rem !important;
 }
 
-#mobAcc #searchCard input {
+#mobAcc #searchCard input[type="text"] {
 	background: #fff;
 	border-radius: 0;
-	font-size: .8rem;
+	font-size: .9rem;
 	font-weight: 500;
-	font-size: 1rem;
 	width: 87%;
 	margin-left: -2px;
 	border: 1px solid #C7C8CC;
@@ -469,13 +466,97 @@
 	padding: 0;
 	list-style: none;
 }
-.facet-item label {
-	display: inline;
+.facet-item {
+	margin-bottom: .5rem;
+}
+.facet-item:last-child {
+	margin-bottom: 0;
 }
 .facets-checkbox {
-	width: auto;
+	width: 0;
+	height: 0;
 	display: inline-block;
-	margin-right: 5px;
+	opacity: 0;
+}
+
+.facet-item label {
+    position: relative;
+    display: inline-block;
+    padding-left: 22px;
+}
+
+.facet-item label::before,
+.facet-item label::after {
+    position: absolute;
+    content: "";
+    display: inline-block;
+    transition: background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out, -webkit-box-shadow 0.15s ease-in-out;
+}
+
+/*Outer box of the fake checkbox*/
+.facet-item label::before{
+    height: 16px;
+    width: 16px;
+    left: 0;
+    top: 0;
+    background-color: #fff;
+    border: 1px solid #adb5bd;
+}
+
+.facet-item label::after {
+    height: 5px;
+    width: 9px;
+    border-left: 2px solid;
+    border-bottom: 2px solid;
+    transform: rotate(-45deg);
+    left: 4px;
+    top: 4px;
+}
+
+.facet-item input[type="checkbox"] + label::after {
+    content: none;
+}
+
+.facet-item input[type="checkbox"]:checked + label::before {
+    background-color: #0C867D;
+}
+.facet-item input[type="checkbox"]:checked + label::after {
+    content: "";
+    color: #fff;
+}
+
+.facet-item input[type="checkbox"]:focus + label::before {
+    outline: rgb(59, 153, 252) auto 5px;
+}
+
+.facet-item.facets-reset {
+	display: none;
+}
+
+.pager__items {
+	padding: 0;
+}
+li.pager__item {
+  float: left;
+  list-style: none;
+  padding-left: 1rem;
+}
+.pager__item--first {
+	padding-left: 0;
+}
+
+li.pager__item.is-active a {
+  color: #0C867D;
+  font-weight: 800;
+}
+ 
+li.pager__item a {
+color: #949598;
+}
+
+li.pager__item.pager__item--last a, li.pager__item.pager__item--next a,
+.pager__item.pager__item--first a, .pager__item.pager__item--previous {
+  color: #3F63AC;
 }
 
 @media (min-width: 992px) {
@@ -504,14 +585,12 @@
 		line-height: 1.25rem;
 		font-family: "museo-sans" !important;
 	}
-/*
-	#searchAccordion #searchCard input {
+
+	#searchAccordion #searchCard input[type="text"] {
 		background: #fff;
 		border-radius: 0;
-		font-size: .8rem;
-		margin-left: -20px;
+		font-size: .9rem;
 		font-weight: 500;
-		font-size: 1rem;
 		width: 100%;
 		border: 1px solid #C7C8CC;
 		color: #5C5D5F;
@@ -519,7 +598,7 @@
 		font-family: "museo-sans", 'MuseoSans500', 'Helvetica', 'Arial', sans-serif;
 		font-style: normal;
 	}
-
+/*
 	#searchAccordion input {
 		background: #FFFFFF;
 		border: 1px solid #C7C8CC;
@@ -640,6 +719,10 @@
 
 	#searchAccordion .card:last-of-type {
 		border-bottom: none !important;
+	}
+
+	#block-exposedformfacility-search-viewpage-1 {
+		border-bottom: 1px dotted #61BDB0 !important;
 	}
 
 	#searchAccordion .card .col-md-10 {

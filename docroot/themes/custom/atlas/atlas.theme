@@ -59,3 +59,27 @@ function atlas_theme_suggestions_container_alter(array &$suggestions, array &$va
 
   array_unshift($suggestions, 'container__' . $type . '__' . $name);
 }
+
+/**
+ * Implementation of hook_theme_suggestions_form_element_alter().
+ */
+function atlas_theme_suggestions_form_element_alter(array &$suggestions, array $variables) {
+  if ( $variables['element']['#id'] === 'edit-latlon-distance-from') {
+    $suggestions[] = $variables['theme_hook_original'] . '__latlon_distance';
+  }
+  if ( $variables['element']['#id'] === 'edit-latlon-value') {
+    $suggestions[] = $variables['theme_hook_original'] . '__latlon_value';
+  }
+}
+
+/**
+* Implements hook_theme_suggestions_input_alter().
+*/
+function atlas_theme_suggestions_input_alter(&$suggestions, array $variables) {
+  if ( $variables['element']['#id'] === 'edit-latlon-value') {
+    $suggestions[] = $variables['theme_hook_original'] . '__latlon_value__input';
+  }
+  if ( $variables['element']['#id'] === 'edit-submit-facility-search-view') {
+    $suggestions[] = $variables['theme_hook_original'] . '__facility_search__submit';
+  }
+}
