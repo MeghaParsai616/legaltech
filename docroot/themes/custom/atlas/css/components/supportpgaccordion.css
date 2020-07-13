@@ -116,6 +116,9 @@
   border-bottom: 1px solid #0C867D;
 }
 
+.card-header .btn .expander h2 {
+  margin-left: 20px;
+}
 .supportpg .card-header .btn .expander:after {
   font: normal normal normal 14px/1 FontAwesome;
   font-family: 'Font Awesome 5 Free';
@@ -123,11 +126,20 @@
   font-weight: 900;
   position: absolute;
   background: none;
-  left: -15px;
+  left: 0;
   top: .65rem;
   color: #11857d;
   -webkit-transition: all 400ms ease-in;
   transition: all 400ms ease-in;
+}
+
+@media (min-width: 576px) {
+  .card-header .btn .expander h2 {
+    margin-left: 0;
+  }
+  .supportpg .card-header .btn .expander:after {
+    left: -15px;
+  }
 }
 
 .supportpg .card-header .btn[aria-expanded="true"] .expander:after {
