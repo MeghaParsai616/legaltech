@@ -477,7 +477,7 @@
 	height: 0;
 	display: inline-block;
 	opacity: 0;
-	-mox-appearance: none;
+	-moz-appearance: none;
 	border: 0;
 }
 
