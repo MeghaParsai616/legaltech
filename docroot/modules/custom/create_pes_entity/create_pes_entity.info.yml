@@ -1,4 +1,4 @@
-name: Create pes entity
+name: 'pes'
 type: module
 description: 'Create pes custom entity for the Atlas website'
 package: Custom
