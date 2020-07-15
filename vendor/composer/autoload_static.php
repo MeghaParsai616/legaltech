@@ -183,6 +183,7 @@ class ComposerStaticInit1f954fec0108074a6129e1d5142eef9c
             'GuzzleHttp\\' => 11,
             'Geocoder\\Provider\\Nominatim\\' => 28,
             'Geocoder\\Provider\\Mapbox\\' => 25,
+            'Geocoder\\Provider\\GoogleMaps\\' => 29,
             'Geocoder\\Http\\' => 14,
             'Geocoder\\' => 9,
         ),
@@ -464,6 +465,10 @@ class ComposerStaticInit1f954fec0108074a6129e1d5142eef9c
         'Geocoder\\Provider\\Mapbox\\' => 
         array (
             0 => __DIR__ . '/..' . '/geocoder-php/mapbox-provider',
+        ),
+        'Geocoder\\Provider\\GoogleMaps\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/geocoder-php/google-maps-provider',
         ),
         'Geocoder\\Http\\' => 
         array (

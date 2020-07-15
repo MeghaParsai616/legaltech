@@ -44,7 +44,8 @@
     "geocoder-php/mapbox-provider": "^1.1",
     "drupal/honeypot": "^2.0",
     "drupal/paragraphs": "^1.12",
-    "drupal/google_tag": "^1.4"
+    "drupal/google_tag": "^1.4",
+    "geocoder-php/google-maps-provider": "^4.5"
   },
   "require-dev": {
     "drupal/devel": "^1.0",
