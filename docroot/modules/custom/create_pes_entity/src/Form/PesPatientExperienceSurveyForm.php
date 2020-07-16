@@ -35,15 +35,11 @@ class PesPatientExperienceSurveyForm extends FormBase {
     $returnValue = NULL;
     $facilityId = \Drupal::request()->query->get('id');
     
-    // fix this
     if (!empty($facilityId)) {
-        //$facilityId = mysql_real_escape_string($facilityId);
-        if (is_int($facilityId)) {
-            $facilityId = intval($facilityId) ;
-            $returnValue = $facilityId;
-        }
+        $id = intval($facilityId);
+        if ($id)
+            $returnValue = $id;
     }
-    $returnValue = $facilityId; // TBD
     return $returnValue;
   }
   
@@ -73,9 +69,9 @@ class PesPatientExperienceSurveyForm extends FormBase {
     }
     else {
         
-    /*
-     *     O T H E R W I S E    ,    P R E S E N T    S U R V E Y    F O R M
-     */
+        /*
+         *     O T H E R W I S E    ,    P R E S E N T    S U R V E Y    F O R M
+         */
 
         $facilityId = $this->getFacilityId();
         // add some code to bail out of screen, if we don't get a facility id to being with
@@ -98,7 +94,7 @@ class PesPatientExperienceSurveyForm extends FormBase {
         $form['respondent_type'] = [
             '#type' => 'radios',
             '#title' => $this->t('1. Please tell us if you are:'),
-            '#description' => $this->t("If you have not been a patient at the facility, please think only about the patient\'s experience with the facility when answering.  Try to answer the questions as best you can from the patient\'s point-of-view."),
+            '#description' => $this->t("If you have not been a patient at the facility, please think only about the patient's experience with the facility when answering.  Try to answer the questions as best you can from the patient's point-of-view."),
             '#required' => TRUE,
             '#options' => array(
                 1 => $this->t('The patient who received services at this facility'),
@@ -149,7 +145,7 @@ class PesPatientExperienceSurveyForm extends FormBase {
 
         $form['ability_to_deal'] = [
             '#type' => 'radios',
-            '#title' => $this->t("5. Compared to when you/the patient entered this treatment facility, how would you rate your/the patient\'s ability to deal with daily problems now?"),
+            '#title' => $this->t("5. Compared to when you/the patient entered this treatment facility, how would you rate your/the patient's ability to deal with daily problems now?"),
             '#required' => FALSE,
             '#options' => array(
                 1 => $this->t('Much worse'),
@@ -297,7 +293,7 @@ class PesPatientExperienceSurveyForm extends FormBase {
     
     // Standard values for PES
     $storage->langcode = 'en';
-    $storage->status = 1;
+    $storage->status = 0;
     $storage->publish_review = 0;
     $storage->text_review_edited = NULL;
     $storage->user_id = 0;
@@ -363,7 +359,8 @@ class PesPatientExperienceSurveyForm extends FormBase {
     $query->addField('f','facility_state');
     $query->condition('f.id',$form_state->getValue('facility_id'));
     $result = $query->execute();
-    $pesState = $result->fetchField(); // TBD, should check result and not just go ahead and store whatever it returns
+    //$pesState = $result->fetchField();
+    $pesState = 2226;
     $storage->pes_state = $pesState;
     
     // Get Session Id for storage
