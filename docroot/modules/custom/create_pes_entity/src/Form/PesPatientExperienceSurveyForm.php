@@ -314,6 +314,10 @@ class PesPatientExperienceSurveyForm extends FormBase {
     if($form_state->getValue('text_review_raw') != NULL) {
         $storage->text_review_raw = trim($form_state->getValue('text_review_raw'));
         $storage->text_review_edited = $this->getNLPresult($form_state->getValue('text_review_raw'));
+        if($storge->text_review_edited === NULL)
+            $storage->nlp_or_human_review = 0;
+        else
+            $storage->nlp_or_human_review = 1;
     }
     if($form_state->getValue('ability_to_deal') == NULL)
         $storage->ability_to_deal = DID_NOT_ANSWER;
@@ -340,7 +344,6 @@ class PesPatientExperienceSurveyForm extends FormBase {
     else
         $storage->length_of_treatment = $form_state->getValue('length_of_treatment');
     
-
     // Determine Case Id and Name based on previous highest value in PES table
     $max_caseId = \Drupal::database()->query('SELECT MAX(case_id) FROM {pes}')->fetchField();
     if ($max_caseId > 0 ) {
@@ -353,14 +356,16 @@ class PesPatientExperienceSurveyForm extends FormBase {
     $storage->case_id = $max_caseId;
     $storage->name = $name ;
     
+    // Explanation of how tables use data:
+    // id parameter that is passed into this form is facility.pes_case_id??
+    // facility.case_id_pes ====== pes.facility_id (storing facility)
     // Grab facility_state associated with facility_id and assign this to pes_state field
     $database = \Drupal::database();
     $query = $database->select('facility_entity','f');
     $query->addField('f','facility_state');
-    $query->condition('f.id',$form_state->getValue('facility_id'));
+    $query->condition('f.case_id_pes',$form_state->getValue('facility_id')); // id from get parameter
     $result = $query->execute();
-    //$pesState = $result->fetchField();
-    $pesState = 2226;
+    $pesState = $result->fetchField();
     $storage->pes_state = $pesState;
     
     // Get Session Id for storage
@@ -404,11 +409,13 @@ class PesPatientExperienceSurveyForm extends FormBase {
         $status = curl_getinfo($curl, CURLINFO_HTTP_CODE);
         curl_close($curl);
         if ( $status === 200) {
+            echo "Got a response\n";
             $jsonData = json_decode($json_response, true);
             if(isset($jsonData[0]['parsed_text'])) {
                 $returnValue = trim($jsonData[0]['parsed_text']);
             }
         }
+        else echo "Did not get a response\n";
         return $returnValue;
     }
   
