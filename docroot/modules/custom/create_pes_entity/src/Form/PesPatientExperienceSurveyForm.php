@@ -6,7 +6,7 @@ use Drupal\Core\Form\FormBase;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\create_pes_entity\Entity\PesEntityInterface;
 
-define ('DID_NOT_ANSWER',-7);
+define ('DID_NOT_ANSWER', -7);
 
 /**
  * PesPatientExperienceSurveyForm controller.
@@ -43,7 +43,7 @@ class PesPatientExperienceSurveyForm extends FormBase {
             $returnValue = $facilityId;
         }
     }
-    $returnValue = $facilityId;
+    $returnValue = $facilityId; // TBD
     return $returnValue;
   }
   
@@ -77,7 +77,6 @@ class PesPatientExperienceSurveyForm extends FormBase {
      *     O T H E R W I S E    ,    P R E S E N T    S U R V E Y    F O R M
      */
 
-
         $facilityId = $this->getFacilityId();
         // add some code to bail out of screen, if we don't get a facility id to being with
         
@@ -99,7 +98,7 @@ class PesPatientExperienceSurveyForm extends FormBase {
         $form['respondent_type'] = [
             '#type' => 'radios',
             '#title' => $this->t('1. Please tell us if you are:'),
-            '#description' => $this->t('If you have not been a patient at the facility, please think only about the patient’s experience with the facility when answering.  Try to answer the questions as best you can from the patient’s point-of-view.'),
+            '#description' => $this->t("If you have not been a patient at the facility, please think only about the patient\'s experience with the facility when answering.  Try to answer the questions as best you can from the patient\'s point-of-view."),
             '#required' => TRUE,
             '#options' => array(
                 1 => $this->t('The patient who received services at this facility'),
@@ -150,7 +149,7 @@ class PesPatientExperienceSurveyForm extends FormBase {
 
         $form['ability_to_deal'] = [
             '#type' => 'radios',
-            '#title' => $this->t('5. Compared to when you/the patient entered this treatment facility, how would you rate your/the patient’s ability to deal with daily problems now?'),
+            '#title' => $this->t("5. Compared to when you/the patient entered this treatment facility, how would you rate your/the patient\'s ability to deal with daily problems now?"),
             '#required' => FALSE,
             '#options' => array(
                 1 => $this->t('Much worse'),
@@ -270,7 +269,6 @@ class PesPatientExperienceSurveyForm extends FormBase {
   public function validateForm(array &$form, FormStateInterface $form_state) {
     parent::validateForm($form, $form_state);
     
-    $facility_id = $form_state->getValue('facility_id');
     // Check facility id - it is included as a hidden field in the form and it originally taken from the URL.
     // If it's missing or not a number, it could be a URL hack, so we reject the form
     $facility_id = $form_state->getValue('facility_id');
@@ -302,6 +300,7 @@ class PesPatientExperienceSurveyForm extends FormBase {
     $storage->status = 1;
     $storage->publish_review = 0;
     $storage->text_review_edited = NULL;
+    $storage->user_id = 0;
     
     // Values from Patient Survey Form
     $storage->facility_id = $form_state->getValue('facility_id');
@@ -354,17 +353,24 @@ class PesPatientExperienceSurveyForm extends FormBase {
     else {
         $max_caseId = 0 ;
     }
-    $name = "PES resonse-" . $max_caseId ;
+    $name = "PES response-" . $max_caseId ;
     $storage->case_id = $max_caseId;
     $storage->name = $name ;
     
-    // Lookup State of Facility and input into PES State (TBD)
-    
-    $storage->date_submitted = date("Y-m-d");
+    // Grab facility_state associated with facility_id and assign this to pes_state field
+    $database = \Drupal::database();
+    $query = $database->select('facility_entity','f');
+    $query->addField('f','facility_state');
+    $query->condition('f.id',$form_state->getValue('facility_id'));
+    $result = $query->execute();
+    $pesState = $result->fetchField(); // TBD, should check result and not just go ahead and store whatever it returns
+    $storage->pes_state = $pesState;
     
     // Get Session Id for storage
+    $storage->session_id = session_id();
     
-    
+    $storage->date_submitted = date("Y-m-d");
+
     $storage->save();
     
     $form_state->setRebuild();
@@ -376,9 +382,15 @@ class PesPatientExperienceSurveyForm extends FormBase {
    * 
    */
   
+    /*
+     * 
+     * Query the Natural Language Processor server, passing in the raw text and getting back a wonderfully filtered
+     * text result.
+     * 
+     */
     private function getNLPresult($raw_text) {
         
-        // allow_url_fopen must be set to On in php.ini
+        // Please note, allow_url_fopen must be set to On in php.ini
         
         $returnValue = NULL;
         
@@ -404,4 +416,3 @@ class PesPatientExperienceSurveyForm extends FormBase {
     }
   
 }
-
