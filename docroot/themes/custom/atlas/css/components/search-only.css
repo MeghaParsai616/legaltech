@@ -545,32 +545,6 @@
     max-width: 83.333333%;
 }
 
-.pager__items {
-	padding: 0;
-}
-li.pager__item {
-  display: inline-block;
-  list-style: none;
-  padding-left: 1rem;
-}
-.pager__item--first {
-	padding-left: 0;
-}
-
-li.pager__item.is-active a {
-  color: #0C867D;
-  font-weight: 800;
-}
- 
-li.pager__item a {
-color: #949598;
-}
-
-li.pager__item.pager__item--last a, li.pager__item.pager__item--next a,
-.pager__item.pager__item--first a, .pager__item.pager__item--previous {
-  color: #3F63AC;
-}
-
 @media (min-width: 992px) {
 	#mobfilter,
   #mobAcc {

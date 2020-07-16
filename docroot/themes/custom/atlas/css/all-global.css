@@ -234,6 +234,17 @@ select {
   width: 100%;
 }
 
+input[type="submit"] {
+  color: #fff !important;
+  border-color: #0C867D;
+  background: linear-gradient(to top right, #064f51, #279184);
+  transition: all 250ms ease-in;
+  border-radius: 0 !important;
+}
+input[type="submit"]:hover, input[type="submit"]:focus {
+  box-shadow: 6px 9px 15px -8px gray; 
+}
+
 .form-control,
 select {
   display: block;
@@ -546,6 +557,32 @@ footer .list-group-item a, footer .list-group-item a:hover, footer .list-group-i
 
 .jumbotron {
   background: none;
+}
+
+.pager__items {
+  padding: 0;
+}
+li.pager__item {
+  display: inline-block;
+  list-style: none;
+  padding-left: 1rem;
+}
+.pager__item--first {
+  padding-left: 0;
+}
+
+li.pager__item.is-active a {
+  color: #0C867D;
+  font-weight: 800;
+}
+ 
+li.pager__item a {
+color: #949598;
+}
+
+li.pager__item.pager__item--last a, li.pager__item.pager__item--next a,
+.pager__item.pager__item--first a, .pager__item.pager__item--previous {
+  color: #3F63AC;
 }
 
 /* MEDIA QUERIES */
