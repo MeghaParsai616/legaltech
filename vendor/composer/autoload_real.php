@@ -13,9 +13,6 @@ class ComposerAutoloaderInit1f954fec0108074a6129e1d5142eef9c
         }
     }
 
-    /**
-     * @return \Composer\Autoload\ClassLoader
-     */
     public static function getLoader()
     {
         if (null !== self::$loader) {

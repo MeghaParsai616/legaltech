@@ -1,0 +1,7 @@
+assessment_tool.assessment:
+  path: '/assessment'
+  defaults:
+    _controller: '\Drupal\assessment_tool\Controller\AssessmentToolController::assessmentTool'
+    _title: 'Addiction Treatment Needs Assessment'
+  requirements:
+    _permission: 'access content'

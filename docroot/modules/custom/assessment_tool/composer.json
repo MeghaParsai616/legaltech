@@ -1,0 +1,13 @@
+{
+  "name": "assessment_tool",
+  "type": "drupal-module",
+  "description": "Creates a JWT token",
+  "keywords": ["JWT"],
+  "license": "GPL-2.0+",
+  "minimum-stability": "dev",
+  "require": {
+    "php": ">=7.0.8",
+    "drupal/core": "^8.7.12 || ^9.0",
+    "firebase/php-jwt": "^4.0 | ^5.0"
+  }
+}

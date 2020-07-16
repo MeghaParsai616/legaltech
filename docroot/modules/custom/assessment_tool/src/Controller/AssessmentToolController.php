@@ -1,0 +1,47 @@
+<?php
+
+namespace Drupal\assessment_tool\Controller;
+
+use Drupal\Core\Controller\ControllerBase;
+use \Firebase\JWT\JWT;
+
+/**
+ * Controller for the assesment tool page
+ */
+Class AssessmentToolController extends ControllerBase {
+  /**
+   * Assessment tool
+   *
+   * @return array
+   */
+  public function assessmentTool() {
+
+    $key = "6tIKfw6MVrPKl5ob";
+    $t_now = time();
+    $t_exp = $t_now + 60*60;
+    $jti = base64_encode(random_bytes(32));
+
+    $payload = array(
+        "iss" => "atlas",
+        "iat" => $t_now,
+        "exp" => $t_exp,
+        "jti" => "id123456"
+    );
+
+    // $jwt = JWT::encode($payload, base64_decode(strtr($key, '-_', '+/')), 'HS256');
+    $jwt = JWT::encode($payload, $key);
+
+    return [
+      '#theme' => 'assessment_template',
+      '#attached' => array(
+        'library' => array(
+          'assessment_tool/assessment-tool',
+          'assessment_tool/openbeds-assessment-tool',
+        ),
+        'drupalSettings' => [
+          'jwt' => $this->t($jwt),
+        ],
+      ),
+    ];
+  }
+}

@@ -187,6 +187,10 @@ class ComposerStaticInit1f954fec0108074a6129e1d5142eef9c
             'Geocoder\\Http\\' => 14,
             'Geocoder\\' => 9,
         ),
+        'F' => 
+        array (
+            'Firebase\\JWT\\' => 13,
+        ),
         'E' => 
         array (
             'Egulias\\EmailValidator\\' => 23,
@@ -477,6 +481,10 @@ class ComposerStaticInit1f954fec0108074a6129e1d5142eef9c
         'Geocoder\\' => 
         array (
             0 => __DIR__ . '/..' . '/willdurand/geocoder',
+        ),
+        'Firebase\\JWT\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/firebase/php-jwt/src',
         ),
         'Egulias\\EmailValidator\\' => 
         array (

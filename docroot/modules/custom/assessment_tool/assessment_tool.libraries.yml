@@ -1,0 +1,12 @@
+assessment-tool:
+  version: 1.x
+  js: 
+    js/assessment_tool.js: {}
+  dependencied:
+    - core/jquery
+    - core/jquery.once
+    - core/drupalSettings
+
+openbeds-assessment-tool:
+  js: 
+    https://pfs-prep-api.openbeds.cloud/assessment/assets/assessment.tool.js: { type: external }
