@@ -233,7 +233,10 @@ select {
   font-size: 1.125rem;
   width: 100%;
 }
-
+.pes-form input,
+.pes-form select {
+  width: auto;
+}
 input[type="submit"] {
   color: #fff !important;
   border-color: #0C867D;
