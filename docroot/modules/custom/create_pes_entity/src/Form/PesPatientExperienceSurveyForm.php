@@ -311,13 +311,18 @@ class PesPatientExperienceSurveyForm extends FormBase {
     else
         $storage->facility_rating = $form_state->getValue('facility_rating');
     $storage->text_review_edited = NULL;
-    if($form_state->getValue('text_review_raw') != NULL) {
+    if(trim($form_state->getValue('text_review_raw')) != NULL) {
         $storage->text_review_raw = trim($form_state->getValue('text_review_raw'));
-        $storage->text_review_edited = $this->getNLPresult($form_state->getValue('text_review_raw'));
-        if($storge->text_review_edited === NULL)
+        //making a variable to use more than once
+        $editedReview = $this->getNLPresult($form_state->getValue('text_review_raw'));
+        $storage->text_review_edited = $editedReview;
+        if($editedReview === NULL)
             $storage->nlp_or_human_review = 0;
         else
             $storage->nlp_or_human_review = 1;
+    }else{
+      //they didn't do a narrative review
+      $storage->nlp_or_human_review = -7;
     }
     if($form_state->getValue('ability_to_deal') == NULL)
         $storage->ability_to_deal = DID_NOT_ANSWER;
