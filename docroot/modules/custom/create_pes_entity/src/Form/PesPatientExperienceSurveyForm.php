@@ -63,7 +63,7 @@ class PesPatientExperienceSurveyForm extends FormBase {
     if ( $form_state->isRebuilding()) {
         $form['results'] = [
             '#type' => 'item',
-            '#markup' => $this->t('<p>Thank you for providing a review of this facility!</p>
+            '#markup' => $this->t('<h2>Leave a Review</h2><p>Thank you for providing a review of this facility!</p>
                                    <p>As a reminder, you will not see your review published immediately after submission, as responses are subject to review and are only published for a facility once 20 responses have been received.</p>'),
         ];
     }

@@ -71,7 +71,9 @@
  */
 #}
 <div{{ attributes.addClass('card') }}>
-  {{ content.text_review_edited }}
+  {% if 'On' in content.publish_review[0] %}
+    {{ content.text_review_edited }}
+  {% endif %}
   {{ content.facility_rating }}
   <div class="col-12 text-right">
   	<span class="text-right text-dark">
