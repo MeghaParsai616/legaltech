@@ -86,14 +86,14 @@
       	//get location stuff
       	var tloc = $('#treatmentLocation').val().trim();
       	var tdist = $('#treatmentDistance').val();
-      	var builtURL = 'https://atlasdev.prod.acquia-sites.com/facility-search?';
+      	var builtURL = 'https://treatmentatlas.org/facility-search?';
       	if(tloc != ''){
       		builtURL = builtURL+'latlon[distance][from]='+tdist+'&latlon[value]='+tloc+'&f[0]=at:1'+extraParams;
       	}else{
       		builtURL = builtURL+'f[0]=at:1'+extraParams;
       	}
       	var encodedURL = encodeURI(builtURL);
-      	console.log('built: '+builtURL+', encoded: '+encodedURL);
+      	//console.log('built: '+builtURL+', encoded: '+encodedURL);
       	window.location.href = encodedURL;
       });//end on findTreatment click
 
@@ -103,9 +103,9 @@
       	var other = document.querySelectorAll('.triage-u6s51o-recommend-type')[1].innerText.toLowerCase().trim();
       	var builtParams = '';
       	var params = [];
-      	console.log('tType: '+tType);
-      	console.log('other: '+other);
-		if($.inArray('residential treatment', tType) !== -1){
+      	//console.log('tType: '+tType);
+      	//console.log('other: '+other);
+		    if($.inArray('residential treatment', tType) !== -1){
       		params.push('tt:1925');
       	}
       	if($.inArray('outpatient treatment', tType) !== -1){
@@ -132,10 +132,10 @@
 
       	for (var i = 0; i < params.length; i++) {
       		var inc = i+1;
-		    builtParams = builtParams+'&f['+inc+']='+params[i];
-		}
-		console.log('builtParams = '+builtParams);
-		return builtParams;
+    		  builtParams = builtParams+'&f['+inc+']='+params[i];
+    		}
+    		console.log('builtParams = '+builtParams);
+    		return builtParams;
       }//end buildParams
 
 

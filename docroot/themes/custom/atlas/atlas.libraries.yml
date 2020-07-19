@@ -24,6 +24,9 @@ home-only:
   css:
     theme:
       css/components/home-only.css: {}
+  js:
+    js/components/bootstrap-combobox.js: {}
+    js/components/home-only.js: {}
 facility-only:
   css:
     theme:
