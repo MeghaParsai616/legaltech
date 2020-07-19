@@ -94,7 +94,8 @@
       	}
       	var encodedURL = encodeURI(builtURL);
       	//console.log('built: '+builtURL+', encoded: '+encodedURL);
-      	window.location.href = encodedURL;
+      	//window.location.href = encodedURL;
+        window.open(encodedURL, "_blank") || window.location.replace(encodedURL);
       });//end on findTreatment click
 
       function buildParams(){
@@ -111,7 +112,7 @@
       	if($.inArray('outpatient treatment', tType) !== -1){
       		params.push('tt:1922');
       	}
-      	if($.inArray('intensive outpatient', tType) !== -1){
+      	if(($.inArray('intensive outpatient', tType) !== -1) || ($.inArray('intensive outpatient treatment', tType) !== -1)){
       		params.push('tt:1923');
       	}
       	if($.inArray('hospital inpatient treatment', tType) !== -1){
