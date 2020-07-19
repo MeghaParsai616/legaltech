@@ -19,7 +19,7 @@
         builtURL = builtURL+'f[0]=at:1'+extraParams;
       }
       var encodedURL = encodeURI(builtURL);
-      console.log('built: '+builtURL+', encoded: '+encodedURL);
+      //console.log('built: '+builtURL+', encoded: '+encodedURL);
       window.location.href = encodedURL;
     });//end click homeSearch
 
@@ -54,7 +54,7 @@
        params.push('sf:'+this.value);
     });
     var pi = $('.combobox-selected > input').val();
-    if(pi != ''){
+    if(pi != null){
       params.push('pi:'+pi);
     }
     if(params.length){
@@ -63,7 +63,7 @@
         builtParams = builtParams+'&f['+inc+']='+params[i];
       }
     }
-    console.log('builtParams = '+builtParams);
+    //console.log('builtParams = '+builtParams);
     return builtParams;
   }//end buildParams
 
