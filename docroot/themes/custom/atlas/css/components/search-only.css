@@ -609,6 +609,9 @@
 	#searchAccordion .card .card-header .btn:hover {
 		color: #60C5B7;
 	}
+	#searchAccordion .card {
+		background-color: transparent;
+	}
 
 @media (min-width: 992px) {
 	#mobfilter,
