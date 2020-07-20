@@ -11,7 +11,10 @@
 	<div class="col-12 col-md-8" id="resultscounter">
   		{% trans %}1 facility matches your search{% plural count %}{{ count }} facilities match your search{% endtrans %}
   		{% if count == 0 %}
-  			There are no results.
+  			<div class="ml-1 ml-lg-3 d-flex noresults">
+  				<i class="fas fa-exclamation-circle"></i>
+  				<div>No results for these criteria.<br>Try removing 1 or more search filters to expand your search.</div>
+  			</div>
   		{% endif %}
 	</div>
 	<div class="col-12 col-md-4 text-right small">sorted by distance</div>

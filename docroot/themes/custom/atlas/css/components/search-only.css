@@ -966,3 +966,11 @@ a.linkclass:not([href]):not([tabindex]):hover, a.linkclass:not([href]):not([tabi
 	font-family: museo-sans;
 	padding-left: 5px;
 }
+.noresults {
+	color: #fff;
+}
+.noresults i {
+	display: block;
+	font-size: 1.75rem;
+	margin-right: 5px;
+}
