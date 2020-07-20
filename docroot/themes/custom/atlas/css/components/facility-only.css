@@ -86,6 +86,10 @@ p.text-dark.small.offset-md-1 {
   color: #f8f9fa;
 }
 
+.text-light .geofield-google-map {
+  color: #5C5D5F !important;
+}
+
 .facilityphone {
   font-weight: bold;
   text-decoration: none;

@@ -113,7 +113,30 @@ function template_preprocess_facility_entity(&$variables) {
       $variables['azBehavioralTherapies_ip'] = alphabetizeVocab('behavioral_therapies_ip', $variables);
       $variables['azBehavioralTherapies_op'] = alphabetizeVocab('behavioral_therapies_op', $variables);
       $variables['azBehavioralTherapies_res'] = alphabetizeVocab('behavioral_therapies_res', $variables);
+
     }//end tabs needed
+
+    //decide whether to show accreditation
+    if(($variables['content']['accreditation_fac'][0]['#plain_text'] == 'Not accredited') || (array_key_exists(0,$variables['content']['accreditation_fac']) == false)){
+      $variables['show_acc_fac'] = false;
+    }else{
+      $variables['show_acc_fac'] = true;
+    }
+    if(($variables['content']['accreditation_op'][0]['#plain_text'] == 'Not accredited') || ($accop == false)){
+      $variables['show_acc_op'] = false;
+    }else{
+      $variables['show_acc_op'] = true;
+    }
+    if(($variables['content']['accreditation_ip'][0]['#plain_text'] == 'Not accredited') || ($accip == false)){
+      $variables['show_acc_ip'] = false;
+    }else{
+      $variables['show_acc_ip'] = true;
+    }
+    if(($variables['content']['accreditation_res'][0]['#plain_text'] == 'Not accredited') || ($accres == false)){
+      $variables['show_acc_res'] = false;
+    }else{
+      $variables['show_acc_res'] = true;
+    }
 
     /* Handle the top-level icons */
     //set up icons
@@ -286,7 +309,7 @@ function template_preprocess_facility_entity(&$variables) {
   //ksm(array_keys($variables['content']['accreditation_fac'][0]));
 
   //kint($variables['content']['offers_same_day_appointments']);
-  //ksm($variables['content']['attested']);
+  //ksm($variables['content']['accreditation_fac'][0]['#plain_text']);
 
 }//end preprocess facility entity
 
