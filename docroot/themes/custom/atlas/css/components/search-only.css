@@ -15,11 +15,14 @@
 #mapDiv #leaflet-map-view-facility-search-view-attachment-1 {
 	border: 1px solid #60C5B7 !important;
 }
-
+/*
 #appliedfilterbank,
 #appliedfilterLabel,
 #filterholder {
 	display: none;
+}*/
+#filterholder {
+	background: linear-gradient(to bottom, #ffffff, #e4eeef);
 }
 
 #searchCard input[type="text"] {
@@ -352,9 +355,9 @@
 	margin-left: -1.5rem;
 }
 
-#searchAccordion {
+/*#searchAccordion {
 	display: none;
-}
+}*/
 
 #collapseLanguages .custom-select {
 	border: 1px solid #C7C8CC;
@@ -847,6 +850,7 @@
 	#filterholder {
 		display: block;
 		border-right: 1px solid #60C5B7;
+		background: transparent;
 	}
 
 	#filterholder::before {

@@ -61,3 +61,5 @@ search-only:
   css:
     theme:
       css/components/search-only.css: {}
+  js:
+    js/components/search-only.js: {}
