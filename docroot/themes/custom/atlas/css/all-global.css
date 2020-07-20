@@ -824,6 +824,7 @@ header > .container > .flex-md-row {
 .secondarynav > li:last-child {
   margin-right: 0;
 }
+/* for after launch
 .secondarynav > li:last-child > a:after {
   font-family: "Font Awesome 5 Free";
   vertical-align: middle;
@@ -832,7 +833,7 @@ header > .container > .flex-md-row {
   margin-left: 6px;
   font-weight: 900;
   font-size: 0.8rem;
-}
+}*/
 .secondarynav .badge-primary {
   background-color: #0C867D;
   margin-left: 3px;
