@@ -3,7 +3,13 @@
  "use strict";
 
   $(document).ready(function(){
-
+    //handle expand/collapse filters
+    $('#showall').click(function(){
+      $('#searchAccordion .collapse').collapse('show');
+    });
+    $('#hideall').click(function(){
+      $('#searchAccordion .collapse').collapse('hide');
+    })
 
   });
 

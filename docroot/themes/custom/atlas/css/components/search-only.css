@@ -664,9 +664,11 @@
 		padding-left: 0;
 	}
 
-	#searchAccordion .custom-control.custom-checkbox,
-	#searchAccordion .facets-widget-checkbox {
+	#searchAccordion .custom-control.custom-checkbox {
 		margin-left: -1rem;
+		margin-top: .5rem;
+	}
+	#searchAccordion .facets-widget-checkbox {
 		margin-top: .5rem;
 	}
 
@@ -768,7 +770,6 @@
 		font: normal normal normal 14px/1 FontAwesome;
 		font-family: 'Font Awesome 5 Free';
 		content: "\f068";
-		margin-left: 0.2rem;
 		font-size: 1rem;
 		vertical-align: middle;
 		position: absolute;
@@ -783,7 +784,6 @@
 		font: normal normal normal 14px/1 FontAwesome;
 		font-family: 'Font Awesome 5 Free';
 		content: "\f067";
-		margin-left: 0.2rem;
 		font-size: 1rem;
 		vertical-align: middle;
 		position: absolute;
@@ -843,7 +843,8 @@
 		margin-left: -1.5rem;
 	}
 
-	#searchAccordion .collapse {
+	#searchAccordion .collapse,
+	#searchAccordion .collpd {
 		padding: 0 0 0 1.2rem;
 	}
 
@@ -870,7 +871,8 @@
 }
 
 @media screen and (min-width: 1200px) {
-	#searchAccordion .collapse {
+	#searchAccordion .collapse,
+	#searchAccordion .collpd {
 		padding: 0 0 0 .5rem;
 	}
 }
@@ -885,4 +887,12 @@
 
 .search-item .warning {
 	color: #F26722;
+}
+
+a.linkclass:not([href]):not([tabindex]) {
+	color: #3F63AC;
+}
+a.linkclass:not([href]):not([tabindex]):hover, a.linkclass:not([href]):not([tabindex]):focus {
+	color: #60C5B7;
+	text-decoration: underline;
 }

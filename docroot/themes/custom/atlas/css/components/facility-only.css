@@ -90,6 +90,13 @@ p.text-dark.small.offset-md-1 {
   color: #5C5D5F !important;
 }
 
+.linearGradTop a {
+  color: #faf9fa !important;
+}
+.linearGradTop a:hover, .linearGradTop a:focus {
+  color: #cbd3da !important;
+}
+
 .facilityphone {
   font-weight: bold;
   text-decoration: none;

@@ -1,0 +1,15 @@
+{#
+/**
+ * @file
+ * Default theme implementation to display source summary block total count.
+ *
+ * Available variables:
+ * - count: The total number of records retrieved.
+ */
+#}
+<div class="row mx-0 mt-4 pt-2 pb-1 source-summary-count" style="background:linear-gradient(to top, #1a6b66, #0d867d);color:#fff;border-bottom:1px solid #61bdb0;">
+	<div class="col-12 col-md-8" id="resultscounter">
+  		{% trans %}1 facility matches your search{% plural count %}{{ count }} facilities match your search{% endtrans %}
+	</div>
+	<div class="col-12 col-md-4 text-right small">sorted by distance</div>
+</div>
