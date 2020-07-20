@@ -29,7 +29,7 @@
                             <tr>
                               <td>Affiliated<br>Organization <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>An organization that oversees multiple treatment facilities. The organization may focus only on addiction or on healthcare in general."><i class="fa fa-info-circle" aria-hidden="true"></i></a>:</td>
                               <td>
-                                <a href="/taxonomy/term/{{ content.facility_parent_organization[0]['#taxonomy_term'].tid[0].value }}">{{ content.facility_parent_organization[0]['#taxonomy_term'].field_parent_organization_name[0].value }}</a>
+                                <a href="/parent-organization?org={{ content.facility_parent_organization[0]['#taxonomy_term'].tid[0].value }}">{{ content.facility_parent_organization[0]['#taxonomy_term'].field_parent_organization_name[0].value }}</a>
                               </td>
                             </tr>
                             {% if show_acc_fac == true %}
@@ -277,7 +277,7 @@
                                     <div class="mt-2 text-left text-lg-right font-italic lastupdate">Data last updated {{ content.survey_date }}</div>
                                 </div>
                                 <div class="col-12">
-                                  <p>This section indicates whether facilities offer services that align with the <a href="#">Shatterproof National Principles of Care</a> &copy; <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button><p><i class='fas fa-check-circle'></i> = Available / Meets Standards</p><p><i class='fas fa-minus-circle'></i> = Service is not available at this facility's physical location but is available through another affiliated site.</p><p><i class='fas fa-times-circle'></i> = Service is not available</p><p><i class='fas fa-question-circle'></i> = Data are not available for the facility.</p>"><i class="fa fa-info-circle" aria-hidden="true"></i></a>.</p>
+                                  <p>This section indicates whether facilities offer services that align with the <a href="/national-principles-care">Shatterproof National Principles of Care</a> &copy; <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button><p><i class='fas fa-check-circle'></i> = Available / Meets Standards</p><p><i class='fas fa-minus-circle'></i> = Service is not available at this facility's physical location but is available through another affiliated site.</p><p><i class='fas fa-times-circle'></i> = Service is not available</p><p><i class='fas fa-question-circle'></i> = Data are not available for the facility.</p>"><i class="fa fa-info-circle" aria-hidden="true"></i></a>.</p>
                                 </div>
                             </div>
                             <!--end row-->

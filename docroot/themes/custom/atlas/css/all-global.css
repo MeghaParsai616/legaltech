@@ -942,3 +942,43 @@ body.user-logged-in .secondarynav {
 body.user-logged-in.toolbar-horizontal.toolbar-tray-open .secondarynav {
   top: 79px;
 }
+
+.parentorg .views-row {
+  border-bottom: 1px solid #60c5b7;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+.parentorg .views-row:last-child {
+  border-bottom: none;
+}
+.parentorg .fac-name a {
+  line-height: 1.3rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.parentorg a {
+  color: #0C867D;
+}
+.parentorg a:hover, .parentorg a:focus {
+  color: #60C5B7;
+}
+.parentorg .address {
+  line-height: 1.2rem;
+}
+.parentorg .phonenum a {
+  font-weight: 700;
+  letter-spacing: .04rem;
+  font-size: 1.1rem;
+  line-height: 1.1rem;
+}
+.parentorg .caplabel {
+  text-transform: uppercase;
+}
+.parentorg .treatmentSetting {
+  margin-bottom: 0;
+}
+.parentorg .views-field-treatment-type-target-id {
+  font-size: .92rem;
+  line-height: 1.2rem;
+  margin-bottom: .5rem;
+}
