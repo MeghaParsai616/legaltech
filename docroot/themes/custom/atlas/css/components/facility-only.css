@@ -91,10 +91,10 @@ p.text-dark.small.offset-md-1 {
 }
 
 .linearGradTop a {
-  color: #faf9fa !important;
+  color: #faf9fa;
 }
 .linearGradTop a:hover, .linearGradTop a:focus {
-  color: #cbd3da !important;
+  color: #cbd3da;
 }
 
 .facilityphone {

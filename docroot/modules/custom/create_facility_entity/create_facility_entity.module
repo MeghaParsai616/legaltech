@@ -117,25 +117,33 @@ function template_preprocess_facility_entity(&$variables) {
     }//end tabs needed
 
     //decide whether to show accreditation
-    if(($variables['content']['accreditation_fac'][0]['#plain_text'] == 'Not accredited') || (array_key_exists(0,$variables['content']['accreditation_fac']) == false)){
-      $variables['show_acc_fac'] = false;
+    if($variables['content']['accreditation_fac'][0]['#plain_text'] == 'Not accredited'){
+      $variables['acc_fac'] = 'unaccredited';
+    }elseif(array_key_exists(0,$variables['content']['accreditation_fac']) == false){
+      $variables['acc_fac'] = 'none';
     }else{
-      $variables['show_acc_fac'] = true;
+      $variables['acc_fac'] = 'show';
     }
-    if(($variables['content']['accreditation_op'][0]['#plain_text'] == 'Not accredited') || ($accop == false)){
-      $variables['show_acc_op'] = false;
+    if($variables['content']['accreditation_op'][0]['#plain_text'] == 'Not accredited'){
+      $variables['acc_op'] = 'unaccredited';
+    }elseif($accop == false){
+      $variables['acc_op'] = 'none';
     }else{
-      $variables['show_acc_op'] = true;
+      $variables['acc_op'] = 'show';
     }
-    if(($variables['content']['accreditation_ip'][0]['#plain_text'] == 'Not accredited') || ($accip == false)){
-      $variables['show_acc_ip'] = false;
+    if($variables['content']['accreditation_ip'][0]['#plain_text'] == 'Not accredited'){
+      $variables['acc_ip'] = 'unaccredited';
+    }elseif($accip == false){
+      $variables['acc_ip'] = 'none';
     }else{
-      $variables['show_acc_ip'] = true;
+      $variables['acc_ip'] = 'show';
     }
-    if(($variables['content']['accreditation_res'][0]['#plain_text'] == 'Not accredited') || ($accres == false)){
-      $variables['show_acc_res'] = false;
+    if($variables['content']['accreditation_res'][0]['#plain_text'] == 'Not accredited'){
+      $variables['acc_res'] = 'unaccredited';
+    }elseif($accres == false){
+      $variables['acc_res'] = 'none';
     }else{
-      $variables['show_acc_res'] = true;
+      $variables['acc_res'] = 'show';
     }
 
     /* Handle the top-level icons */
