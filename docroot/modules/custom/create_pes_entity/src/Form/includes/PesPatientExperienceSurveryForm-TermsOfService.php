@@ -1,26 +1,16 @@
 <?php
 
     
-$termsOfServiceContent = '<h3><strong>Terms of Service</strong></h3>
-
+$termsOfServiceContent = '<div class="tos"><h4>Terms of Service</h4>
 <p><strong>Date of Last Revision</strong>: July 17, 2020</p>
-
 <p>These Terms of Service (the “Terms”) are effective immediately for users accessing or using the Service (as defined below) on or after July 21, 2020.</p>
-
 <p>The Terms govern your access to and use of our products and services, including but not limited to the ratings and reviews of treatment facilities (the “Facility” or “Facilities”) submitted through this website and mobile applications (the “Service”). By accessing or using the Service, you are agreeing to these Terms and concluding a legally binding contract with: (i) Shatterproof, a Commonwealth of Massachusetts non-profit corporation with its headquarters in Norwalk, Connecticut, and (ii) any affiliates (collectively, the “Administrator”). &nbsp;Do not access or use the Service if you are unwilling or unable to be bound by the Terms.</p>
-
-<h4><strong>A. Definitions</strong></h4>
-
+<h5><strong>A. Definitions</strong></h5>
 <p><strong>Parties. </strong>“You,” “your,” and “yourself” refer to you, as a user of the Service. A “user” is someone who accesses or in any way uses the Service. “We,” “us,” and “our” refer to the Administrator.</p>
-
 <p><strong>Content. </strong>“Content” means text, images, photos, audio, video, and all other forms of data or communication. “Your Content” means Content that you submit or transmit to, through, or in connection with the Service, such as ratings, reviews, photos, videos, compliments, invitations, votes, information, and other data that you contribute to your user profile or suggest for a business page. “User Content” means Content that users submit or transmit to, through, or in connection with the Service. “Administrator Content” means Content that we create and make available in connection with the Service. “Third Party Content” means Content that originates from parties other than the Administrator or its users, which is made available in connection with the Service. “Service Content” means all of the Content that is made available in connection with the Service, including Your Content, Administrator Content, and Third Party Content.</p>
-
 <p><strong>Sites and Accounts.</strong> “Administrator Site” means the ratings and review website provided by the Administrator and directed to users in the United States of America (www.treatmentATLAS.org) and related domains and mobile applications, including those directed to users outside the United States of America. “Account” means the account you create to access or use the Administrator Site.&nbsp;</p>
-
-<h4>B. Code of Conduct</h4>
-
+<h5>B. Code of Conduct</h5>
 <p>In connection with your use of the Service, you represent and warrant that you:</p>
-
 <ol>
 	<li>are thirteen (13) or older;</li>
 	<li>will abide by the letter and spirit of the terms and conditions of these Terms and all applicable local, state, national or international laws;</li>
@@ -43,22 +33,16 @@ $termsOfServiceContent = '<h3><strong>Terms of Service</strong></h3>
 	<li>agree not to create an Account or use the Services if your Account previously has been terminated by the Administrator or if you previously have been banned from using the Services; and</li>
 	<li>agree not to: (i) register for more than one Account or register for an Account on behalf of an individual other than yourself; (ii) impersonate any person or entity, including, but not limited to, Administrator personnel or falsely state or otherwise misrepresent your affiliation with a person or entity; or (iii) advocate, encourage or assist any third party in doing any of the foregoing activities in this subsection.</li>
 </ol>
-
-<h4>C. Content</h4>
-
+<h5>C. Content</h5>
 <ol>
 	<li><strong>Responsibility for Your Content.</strong> You alone are responsible for Your Content, and once posted to the Administrator Site, it cannot always be withdrawn. You assume all risks associated with Your Content, including anyone’s reliance on its quality, accuracy, or reliability, and any risks associated with personal information you disclose. You represent that you own or have the necessary permissions to use and authorize the use of Your Content as described herein. You may not imply that Your Content is in any way sponsored or endorsed by the Administrator.<br />
-	<br />
 	You may expose yourself to liability if, for example, Your Content contains material that is false, intentionally misleading, or defamatory; violates any third-party right, including any copyright, trademark, patent, trade secret, moral right, privacy right, right of publicity, or any other intellectual property or proprietary right; contains material that is unlawful, including illegal hate speech or pornography; exploits or otherwise harms minors; violates or advocates the violation of any law or regulation; or violates these Terms.<br />
 	&nbsp;</li>
-	<li><strong>Intellectual Property Rights. </strong>As between you and the Administrator, the Administrator Site and all Intellectual Property Rights (defined below) therein are owned by the Administrator. You acknowledge that the Administrator selected, compiled, arranged and adjusted data and information regarding the Facilities and the ratings and reviews are original compilations (as defined by the 1976 Copyright Act, 17 U.S.C. § 101) containing material wholly and exclusively original to the Administrator. You must not reproduce, republish, distribute, modify, reverse engineer or otherwise exploit the Administrator Site in whole or in part, in any manner not expressly permitted by these Terms and must not remove or modify any copyright or trademark notice, or other notice of ownership. As between you and the Administrator, the Administrator will retain exclusive ownership of the Administrator Site and the ideas embodied therein, and if you make any modification of the Administrator Site in violation of these Terms, you will, and hereby do, assign to Administrator all of your rights, title, and interests in and to such modifications and all Intellectual Property Rights therein. You acknowledge that the Administrator Site constitutes the proprietary trade secrets of the Administrator. You may not allow anyone other than yourself to access or use the Administrator Site and must not repost, retransmit or otherwise distribute the Administrator Site, in whole or in part, to any party, except as expressly permitted herein.<br />
+	<li><strong>Intellectual Property Rights. </strong>As between you and the Administrator, the Administrator Site and all Intellectual Property Rights (defined below) therein are owned by the Administrator. You acknowledge that the Administrator selected, compiled, arranged and adjusted data and information regarding the Facilities and the ratings and reviews are original compilations (as defined by the 1976 Copyright Act, 17 U.S.C. § 101) containing material wholly and exclusively original to the Administrator. You must not reproduce, republish, distribute, modify, reverse engineer or otherwise exploit the Administrator Site in whole or in part, in any manner not expressly permitted by these Terms and must not remove or modify any copyright or trademark notice, or other notice of ownership. As between you and the Administrator, the Administrator will retain exclusive ownership of the Administrator Site and the ideas embodied therein, and if you make any modification of the Administrator Site in violation of these Terms, you will, and hereby do, assign to Administrator all of your rights, title, and interests in and to such modifications and all Intellectual Property Rights therein. You acknowledge that the Administrator Site constitutes the proprietary trade secrets of the Administrator. You may not allow anyone other than yourself to access or use the Administrator Site and must not repost, retransmit or otherwise distribute the Administrator Site, in whole or in part, to any party, except as expressly permitted herein.
 	<br />
 	You understand and agree that, due to the nature of the Administrator Site’s Services, any unauthorized citation, reproduction, re-publication, or use of the Administrator Site is likely to be deceptive and cause confusion in the marketplace, suggest non-existent sponsorship or endorsement by the Administrator, misappropriate the Administrator’s reputation, goodwill, business opportunities and revenues, or otherwise misappropriate the cachet of the Administrator’s Services; thus, you agree not to cite (orally, in writing or otherwise), reproduce or re-publish the Administrator Site without the prior written permission of the Administrator and you hereby waive any right to assert any “nominative fair use” or “nominative use” defense in any trademark infringement action brought against you in the event that you do cite, reproduce or re-publish the &nbsp;Administrator Site without the prior written permission of the Administrator. &nbsp;<br />
-	<br />
 	All rights not explicitly granted to you and licensees under these Terms will remain with the Administrator. Unless explicitly stated herein, nothing in these Terms will be construed as conferring any license to Intellectual Property Rights of the Administrator, whether by estoppel, implication, or otherwise. Please be aware that we actively and aggressively enforce our intellectual property rights to the fullest extent of the law. Please send an email to ATLAS@shatterproof.org to receive additional information.<br />
-	<br />
 	“Intellectual Property Rights” means all intellectual property rights of any kind or nature however denominated throughout the world, including, without limitation all copyrights, patents, patent applications, trade secrets, inventions, proprietary know-how, registered and unregistered trademarks, registered and unregistered service marks, domain names, registered and unregistered trade names, rights of privacy and publicity, moral rights, and database rights.<br />
-	<br />
 	In partial consideration of the Administrator providing the Administrator Site, you agree that all Intellectual Property Rights and all ownership of any ideas, modifications, enhancements, improvements, inventions, works of authorship, or any other suggestions you or any of your personnel provides to the Administrator relating to the Administrator Site will be, and are hereby, assigned to the Administrator and shall be the sole and exclusive property of the Administrator.<br />
 	&nbsp;</li>
 	<li><strong>Our Right to Use Your Content.</strong> We may use Your Content in a number of different ways, including by publicly displaying it, reformatting it, incorporating it into advertisements and other works, creating derivative works from it, promoting it, distributing it, and allowing others to do the same in connection with their own websites and media platforms (“Other Media”). As such, you hereby irrevocably grant us world-wide, perpetual, non-exclusive, royalty-free, assignable, sublicensable, transferable rights to use Your Content for any purpose. Please note that you also irrevocably grant the users of the Service and any Other Media the right to access Your Content in connection with their use of the Service and any Other Media. Finally, you irrevocably waive, and cause to be waived, against the Administrator and its users any claims and assertions of moral rights or attribution with respect to Your Content. By “use” we mean use, copy, publicly perform and display, reproduce, distribute, modify, translate, remove, analyze, commercialize, and prepare derivative works of Your Content.<br />
@@ -69,18 +53,13 @@ $termsOfServiceContent = '<h3><strong>Terms of Service</strong></h3>
 	&nbsp;</li>
 	<li><strong>Other.</strong> User Content (including any that may have been created by users employed or contracted by the Administrator) does not necessarily reflect the opinion of the Administrator. We reserve the right to remove, screen, edit, or reinstate User Content at our sole discretion for any reason or no reason, and without notice to you. Except as otherwise required by law, we have no obligation to retain or provide you with copies of Your Content, and we do not guarantee any confidentiality with respect to Your Content.</li>
 </ol>
-
-<h4>D. Policy for Flagging Material</h4>
-
+<h5>D. Policy for Flagging Material</h5>
 <p>The Administrator reviews website submissions for compliance with the Terms of Service (“Submission Review”). Reviews are assessed using data quality thresholds, which are constructed with benchmarks of acceptability based on the Terms of Service. Applying this review methodology, the Administrator assigns each response into one of two categories:</p>
-
 <ul>
 	<li><strong>Category A</strong>: The submission conforms with the Terms of Service, including but not limited to the Code of Conduct and Content guidelines provided therein.&nbsp;</li>
 	<li><strong>Category B</strong>: The submission does not conform with the Terms of Service, including but not limited to the Code of Conduct and Content guidelines provided therein. For example, the submission may be unlawful, harassing, libelous, abusive, threatening, obscene, profane, hateful, harmful, vulgar, distasteful, defamatory, invasive of another person’s privacy rights, or racially or ethnically objectionable, or otherwise displays bigoted content. &nbsp;The Administrator has full discretion to remove the submission from the website.&nbsp;</li>
 </ul>
-
 <p>In the event the Administrator is contacted with regard to a particular submission or the Administrator’s representatives are made aware of a potential error, the Administrator will take steps it deems reasonably necessary to review the content at issue.</p>
-
 <strong>E. No Recommendations or Medical Advice</strong>
 <ol>
 	<li><strong>Not a Referral Service. </strong>The Administrator Site is not a referral service and does not recommend or endorse any particular Facility. &nbsp;Rather, the Administrator Site is only an intermediary that provides selected information about Facilities. We do not offer advice regarding the quality or suitability of any particular Facility for specific treatments or health conditions, and no information on the Administrator Site should be construed as health or medical advice. You should obtain any additional information necessary to make an informed decision prior to utilizing any specific Facility.&nbsp;<br />
@@ -98,6 +77,6 @@ $termsOfServiceContent = '<h3><strong>Terms of Service</strong></h3>
 	<li><strong>Third-Party Content. </strong>The Administrator Site and the Services are based upon Third Party Content and are provided to you and other users as a public service. The Administrator does not select Facilities, health care organizations or clinicians for users, nor does it endorse or recommend any Facilities, healthcare organizations or clinicians. The Administrator also does not evaluate the financial stability of Facilities, health care organizations or clinicians.<br />
 	<br />
 	The Administrator Site may contain links and pointers to other sites on the Internet that may be maintained by third parties. Such links do not constitute an endorsement by the Administrator, its affiliates or its members of any third-party site or any materials contained therein. The Administrator, its affiliates and its members are not responsible for, and do not control, the availability, accuracy or privacy policy of such third-party sites or any information, products or services accessible from such sites, including any and all Third Party Content.</li>
-</ol>';
+</ol></div>';
 
 $termsOfServiceContent = nl2br($termsOfServiceContent );

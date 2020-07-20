@@ -63,8 +63,7 @@ class PesPatientExperienceSurveyForm extends FormBase {
     if ( $form_state->isRebuilding()) {
         $form['results'] = [
             '#type' => 'item',
-            '#markup' => $this->t('<h2>Leave a Review</h2><p>Thank you for providing a review of this facility!</p>
-                                   <p>As a reminder, you will not see your review published immediately after submission, as responses are subject to review and are only published for a facility once 20 responses have been received.</p>'),
+            '#markup' => $this->t('<h2 class="mt-5">Thank You</h2><p>Thank you for providing a review of this facility!</p><p>As a reminder, you will not see your review published immediately after submission, as responses are subject to review and are only published for a facility once 20 responses have been received.</p>'),
         ];
     }
     else {
@@ -83,12 +82,12 @@ class PesPatientExperienceSurveyForm extends FormBase {
         
         $form['intro-1'] = [
           '#type' => 'item',
-          '#markup' => $this->t('Thank you for submitting anonymous feedback on the services you received at this addiction treatment facility. This information will help potential patients learn more about the facility and help the facility identify opportunities for improvement.'),
+          '#markup' => $this->t('<h2 class="mt-5">Leave a Review</h2><p>Thank you for submitting anonymous feedback on the services you received at this addiction treatment facility. This information will help potential patients learn more about the facility and help the facility identify opportunities for improvement.</p>'),
         ];
 
         $form['intro-2'] = [
           '#type' => 'item',
-          '#markup' => $this->t('The responses you provide will not be linked to your name or any other identifying information. You will not see your review published immediately after submission as responses are subject to review and are only published for a facility once 20 responses have been received. This requirement helps protect the privacy of patients and increase measure reliability.'),
+          '#markup' => $this->t('<p>The responses you provide will not be linked to your name or any other identifying information. You will not see your review published immediately after submission as responses are subject to review and are only published for a facility once 20 responses have been received. This requirement helps protect the privacy of patients and increase measure reliability.</p>'),
         ];
 
         $form['respondent_type'] = [
@@ -117,7 +116,7 @@ class PesPatientExperienceSurveyForm extends FormBase {
 
         $form['facility_rating'] = [
             '#type' => 'radios',
-            '#title' => $this->t('3. Using <u>any number from 0 to 10</u>, where 0 is the worst treatment facility possible and 10 is the best treatment facility possible, what number would you use to rate this treatment facility? '),
+            '#title' => $this->t('3. Using <u>any number from 0 to 10</u>, where 0 is the worst treatment facility possible and 10 is the best treatment facility possible, what number would you use to rate this treatment facility?'),
             '#required' => FALSE,
             '#options' => array(
                 0 => $this->t('0 Worst treatment possible'),
@@ -137,10 +136,10 @@ class PesPatientExperienceSurveyForm extends FormBase {
 
         $form['text_review_raw'] = [
             '#type' => 'textarea',
+            '#title' => $this->t('4. What is the facility doing right? What could be done to improve this facility?'),
             '#rows' => 5,
             '#cols' => 60,
             '#maxlength' => 2000,
-            '#title' => $this->t('4. What is the facility doing right? What could be done to improve this facility?'),
         ];
 
         $form['ability_to_deal'] = [
