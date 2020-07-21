@@ -13,8 +13,12 @@
 
   });
 
-  $('.infodot').tooltip({
-      trigger: 'click'
+
+  //$('label[for="at-1"]').append('<a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type=\'button\' class=\'close\' data-dismiss=\'modal\' aria-label=\'Close\'><span aria-hidden=\'true\'>×</span></button>This filters the list of addiction treatment facilities to only include those that submitted validated quality data to ATLAS. To view all addiction treatment facilities, please uncheck this filter."><i class="fa fa-info-circle" aria-hidden="true"></i></a>');
+
+  $('#searchAccordion').tooltip({
+    selector: '.infodot',
+    trigger: 'click'
   });
   $('.infodot').on('show.bs.tooltip', function(){
     //only show one tooltip at a time

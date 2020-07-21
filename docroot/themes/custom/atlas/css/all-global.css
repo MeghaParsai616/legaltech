@@ -982,3 +982,46 @@ body.user-logged-in.toolbar-horizontal.toolbar-tray-open .secondarynav {
   line-height: 1.2rem;
   margin-bottom: .5rem;
 }
+.fa-check-circle {
+  color: #0C867D;
+}
+
+.fa-times-circle {
+  color: #F26722;
+}
+
+.fa-minus-circle {
+  color: #dba500;
+}
+.fas.fa-question-circle {
+  color: #a4a4a4;
+}
+.tooltip-inner {
+  max-width: 400px;
+  padding: 1rem 1.5rem;
+  color: inherit;
+  text-align: center;
+  background-color: white;
+  border-radius: 0.25rem;
+  /* opacity: 1; */
+  -webkit-box-shadow: 5px 5px 11px 1px rgba(0, 0, 0, 0.31);
+  box-shadow: 5px 5px 11px 1px rgba(0, 0, 0, 0.31);
+  opacity: 1 !important;
+  text-align: left;
+  font-size: .97rem;
+  line-height: 1.35rem;
+  font-weight: 400;
+}
+
+.tooltip-inner ul {
+  padding-left: 1rem;
+  margin-bottom: 0;
+}
+
+.tooltip-inner ul li {
+  padding-bottom: .7rem;
+}
+
+.tooltip.show {
+  opacity: 1;
+}
