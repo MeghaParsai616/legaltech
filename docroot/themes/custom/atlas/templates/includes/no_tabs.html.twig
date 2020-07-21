@@ -32,7 +32,7 @@
                                 <a href="/parent-organization?org={{ content.facility_parent_organization[0]['#taxonomy_term'].tid[0].value }}">{{ content.facility_parent_organization[0]['#taxonomy_term'].field_parent_organization_name[0].value }}</a>
                               </td>
                             </tr>
-                            {% if show_acc_fac == true %}
+                            {% if 'show' in acc_fac %}
                               <tr>
                                 <td>Accreditation <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>Facilities may have an accreditation from an impartial accrediting organization which assesses whether a treatment facility meets nationally accepted standards for safety and care. Facilities must pay for this accreditation process.  When a facility is “accredited,” this means they have met the standards set by the organization.  The following are examples of accrediting bodies:<br/><br/><ul><li><a href='http://www.carf.org/home/' target='_blank'>CARF (Commission on Accreditation of Rehabilitation Facilities) International</a> </li><li><a href='https://coanet.org/' target='_blank'>Council on Accreditation </a></li><li><a href='https://www.jointcommission.org/' target='_blank'>The Joint Commission</a></li></ul>"><i class="fa fa-info-circle" aria-hidden="true"></i></a>: </td>
                                 <td>{{ content.accreditation_fac }}</td>

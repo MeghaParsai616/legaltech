@@ -117,33 +117,44 @@ function template_preprocess_facility_entity(&$variables) {
     }//end tabs needed
 
     //decide whether to show accreditation
-    if($variables['content']['accreditation_fac'][0]['#plain_text'] == 'Not accredited'){
-      $variables['acc_fac'] = 'unaccredited';
-    }elseif(array_key_exists(0,$variables['content']['accreditation_fac']) == false){
+    if(array_key_exists(0,$variables['content']['accreditation_fac'])){
+      if($variables['content']['accreditation_fac'][0]['#plain_text'] == 'Not accredited'){
+        $variables['acc_fac'] = 'unaccredited';
+      }else{
+        $variables['acc_fac'] = 'show';
+      }
+    }else{
       $variables['acc_fac'] = 'none';
-    }else{
-      $variables['acc_fac'] = 'show';
     }
-    if($variables['content']['accreditation_op'][0]['#plain_text'] == 'Not accredited'){
-      $variables['acc_op'] = 'unaccredited';
-    }elseif($accop == false){
+    
+    if($accop){
+      if($variables['content']['accreditation_op'][0]['#plain_text'] == 'Not accredited'){
+        $variables['acc_op'] = 'unaccredited';
+      }else{
+        $variables['acc_op'] = 'show';
+      }
+    }else{
       $variables['acc_op'] = 'none';
-    }else{
-      $variables['acc_op'] = 'show';
     }
-    if($variables['content']['accreditation_ip'][0]['#plain_text'] == 'Not accredited'){
-      $variables['acc_ip'] = 'unaccredited';
-    }elseif($accip == false){
+    
+    if($accip){
+      if($variables['content']['accreditation_ip'][0]['#plain_text'] == 'Not accredited'){
+        $variables['acc_ip'] = 'unaccredited';
+      }else{
+        $variables['acc_ip'] = 'show';
+      }
+    }else{
       $variables['acc_ip'] = 'none';
-    }else{
-      $variables['acc_ip'] = 'show';
     }
-    if($variables['content']['accreditation_res'][0]['#plain_text'] == 'Not accredited'){
-      $variables['acc_res'] = 'unaccredited';
-    }elseif($accres == false){
-      $variables['acc_res'] = 'none';
+    
+    if($accres){
+      if($variables['content']['accreditation_res'][0]['#plain_text'] == 'Not accredited'){
+        $variables['acc_res'] = 'unaccredited';
+      }else{
+        $variables['acc_res'] = 'show';
+      }
     }else{
-      $variables['acc_res'] = 'show';
+      $variables['acc_res'] = 'none';
     }
 
     /* Handle the top-level icons */
