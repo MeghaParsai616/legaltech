@@ -19,18 +19,22 @@
  */
 #}
 {% import _self as menus %}
-
-{#
-  We call a macro which calls itself to render the full tree.
-  @see https://twig.symfony.com/doc/1.x/tags/macro.html
-#}
-{{ menus.menu_links(items, attributes, 0) }}
+<div class="d-flex align-items-center">
+  <a href="http://www.shatterproof.org" target="_blank" class="d-block w-50 pr-3 text-right">
+    <img src="/sites/default/files/images/Shatterproof_withtag.svg" alt="Shatterproof TM. Stronger Than Addiction" class="footer-logo">
+  </a>
+  {#
+    We call a macro which calls itself to render the full tree.
+    @see https://twig.symfony.com/doc/1.x/tags/macro.html
+  #}
+  {{ menus.menu_links(items, attributes, 0) }}
+</div>
 
 {% macro menu_links(items, attributes, menu_level) %}
   {% import _self as menus %}
   {% if items %}
     {% if menu_level == 0 %}
-      <ul{{ attributes.addClass('list-group list-group-flush') }}>
+      <ul{{ attributes.addClass('list-group list-group-flush border-left') }}>
     {% else %}
       <ul>
     {% endif %}

@@ -508,10 +508,7 @@ main {
 }
 
 .footer-logo {
-  max-width: 200px;
-  height: auto;
-  padding: 0 12px 0 0;
-  border-right: 1px solid #dee2e6;
+  max-height: 169px;
 }
 .subscribe {
   background-color: #f0f6f6;
