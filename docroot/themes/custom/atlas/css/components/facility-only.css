@@ -36,10 +36,13 @@ p.text-dark.small.offset-md-1 {
 }
 
 .facility_geninfo .nodata,
-.views-element-container .nodata,
-.pes .nodata {
+.views-element-container .nodata {
   color: #949598;
   text-transform: uppercase;
+  font-weight: 400;
+}
+.pes .nodata {
+  color: #949598;
   font-weight: 400;
 }
 

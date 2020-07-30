@@ -468,6 +468,9 @@ table tbody tr:first-child td {
   font-weight: 500;
   line-height: 1.5;
 }
+.triage-u6s51o-result-panel-body p:last-of-type {
+  display: none;
+}
 @media (max-width: 767px) {
     .triage-u6s51o-modal-header h4 {
         font-size: 12px;
