@@ -14,15 +14,31 @@
   	});
   });
 
-
-
   	function formReset() {
         console.log("formreset");
         renderTheTool(document.getElementById('assessment'));
         
         $('#assessment').on('select2:select', function(e) {
+          console.log('select item added');
           substanceChange(this);
+          handleSelectNext();
         });
+        $('#assessment').on('select2:unselect', function(e) {
+          console.log('select item removed');
+          handleSelectNext();
+        });
+        $('#assessment').on('change', 'input[name="q3"]', function(){handleSelectNext(true);});
+        document.addEventListener('click',function(e){
+          if(e.target && (e.target.id == 'triage-u6s51o-next-btn' || e.target.id == 'triage-u6s51o-back-btn')){
+            //get which chunk
+            var currChunk = $('.triage-u6s51o-form-chunk.current').data('chunk');
+            //manage buttons for chunk 1
+            if(currChunk == 1){
+              handleSelectNext();
+            }
+          }
+        });
+        //todo: on fwd and back, check if current chunk is 1 and if so, check status of inputs to manage next button
       }
 
       // This MutationObserver will monitor the div we're using to
@@ -37,9 +53,12 @@
             $nodes.each(function() {
               var $node = $(this);
               if($node.find('.triage-u6s51o-multi-select').length){
+                console.log('select2 init');
               	$(".triage-u6s51o-multi-select").select2({
-		          placeholder: "Substances"
-		        });
+    		          placeholder: "Substances",
+                  width: '100%'
+    		        });
+                $('.select2-search__field').attr('placeholder','Substances').width('auto');
               }
               if($node.find('.triage-u6s51o-result-panel').length){
               	$('#assessmentSub').text('Use your assessment results to make an informed choice about addiction treatment.');
@@ -139,6 +158,27 @@
     		return builtParams;
       }//end buildParams
 
+      function handleSelectNext(){
+        if(!$('input[name="q3"]:checked').val()){
+          var radioStatus = false;
+        }else{
+          var radioStatus = true;
+        }
+        if($('.triage-u6s51o-multi-select').find(':selected').length){
+          var selectStatus = true;
+        }else{
+          var selectStatus = false;
+        }
+
+        if(selectStatus == true && radioStatus == true){
+          $('#triage-u6s51o-next-btn').removeAttr('disabled');
+          $('#triage-u6s51o-next-btn + div').addClass('triage-u6s51o-hidden');
+        }else{
+          $('#triage-u6s51o-next-btn').prop('disabled','true');
+          $('#triage-u6s51o-next-btn + div').removeClass('triage-u6s51o-hidden');
+        }
+      }//end handleSelectNext
+
 
 
 })(jQuery, Drupal, drupalSettings);
@@ -179,6 +219,35 @@ function hideFind (e) {
 	var findModal  = document.getElementsByClassName('treatment-modal');
 	findModal[0].hidden = true;
 	document.body.classList.remove("modal-open");
+}
+
+function showButtonTooltip (wrapper) {
+  var button = wrapper.querySelector('.triage-u6s51o-btn');
+  var target = button.nextElementSibling;
+  var popups = wrapper.querySelectorAll('.triage-u6s51o-definition-popup');
+
+  if (target.hidden) {
+    for (var i = 0; i < popups.length; i ++ ) {
+      popups[i].hidden = true;
+    }
+
+    var hasDisabledClass = target.classList.contains('triage-u6s51o-hidden');
+    if (!hasDisabledClass) {
+      target.hidden = false;
+      target.style.display = 'inline-block';
+    }
+  } else {
+    target.hidden = true;
+    target.style.display = 'none';
+  }
+}
+
+function hideDefinition (el) {
+  let popups = document.querySelectorAll('.triage-u6s51o-definition-popup');
+  for (var i = 0; i < popups.length; i ++ ) {
+    popups[i].hidden = true;
+    popups[i].style.display = 'none';
+  }
 }
 
 /*
