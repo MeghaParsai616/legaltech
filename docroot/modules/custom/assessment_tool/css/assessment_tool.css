@@ -578,6 +578,29 @@ table tbody tr:first-child td {
 .question-row.odd {
   background-color: #f2f2f2;
 }
+.assessment-popup {
+  display: none;
+  position: relative;
+  left: 50%;
+  -webkit-transform: translateX(-50%);
+  transform: translateX(-50%);
+  max-width: 300px;
+  margin-top: 25px;
+  padding: 15px;
+  background-color: #fff;
+  border: 2px solid #f28255;
+  text-align: center;
+}
+.assessment-popup h3 {
+  color: #111;
+  font-weight: 700;
+  font-size: 1em;
+  margin: 0 0 10px;
+}
+.assessment-popup p {
+  font-size: .9em;
+  margin: 0;
+}
 @media (max-width: 767px) {
     .triage-u6s51o-modal-header h4 {
         font-size: 12px;
