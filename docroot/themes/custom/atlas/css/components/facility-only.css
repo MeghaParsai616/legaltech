@@ -110,9 +110,6 @@ p.text-dark.small.offset-md-1 {
   font-weight: 300 !important;
   min-width: 2.35rem;
 }
-.facility-top-table.timetable td:first-of-type {
-  width: 2.6rem;
-}
 
 .facility-top-table td:first-of-type {
   display: table-cell;

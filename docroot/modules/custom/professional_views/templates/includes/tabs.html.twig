@@ -1,0 +1,2345 @@
+<div class="row linearGradTop" id="facility_multilevel">
+  <div class="container">
+    <div class="row text-light mt-4">
+      <div class="col-md-4 pb-4 pr-lg-5">
+        This facility offers multiple treatment types. Please select the type you are interested in to review information on treatment quality. <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>The intensity of a treatment program, or different levels of care, involves different types of clinical services. The level of care should be based on the individual’s needs.<br/><br/><ul><li><b>Outpatient:</b> A program that provides regular counseling or medication support (or both) while the patient lives on their own.</li><li><b>Intensive Outpatient:</b> A more intensive program than standard outpatient programs. Typically, these programs include 9 or more hours of service a week.</li><li><b>Opioid Treatment Programs (or OTPs):</b> Programs certified to offer methadone, an FDA-approved opioid medication for addiction treatment, to people with opioid use disorder.</li><li><b>Intensive Inpatient:</b> Care that is provided 24/7 at a hospital that typically lasts for days. Treatment often includes managing withdrawal, also known as “detox.”</li><li> <b>Residential:</b> Care that is provided in a setting where the patient lives for an extended period of time. Typically, this can last for one month to a year or longer. The program may offer low-intensity or high-intensity treatment.</li></ul>"><i class="fa fa-info-circle ondark" aria-hidden="true"></i></a>
+      </div>
+      <div class="col-md-8 text-light d-flex align-content-end flex-wrap facInfoheader">
+        <div class="row flex-grow-1 pr-3 list-group" role="tablist">
+
+          {% for key,value in tabs %}
+            <a href="#ts{{ key }}" class="col pb-1 pt-3 text-center careleveltab button" data-toggle="list" role="tab">
+              <div>
+                <span>{{ tabs[key] }}</span>
+              </div>
+            </a>
+          {% endfor %}
+
+        </div><!--end tablist row-->
+      </div><!--end .facInfoheader-->
+    </div><!--end row-->
+  </div><!--end container-->
+</div><!--end #facility_multilevel-->
+
+<!--tabs container-->
+<div class="tab-content borderBottom">
+
+  {% for key,value in tabs %}
+    <div class="tab-pane" id="ts{{ key }}" role="tabpanel">
+
+      <div class="row linearGradBottom facInfo">
+        <div class="container">
+          <div class="row mt-4 facility_geninfo">
+            <div class="col-12 col-md-12 col-lg-6 mb-3">
+              <div>
+                <p class="facility_header">Facility Information and Features:</p>
+                <table class="facility-top-table" id="facilityinfotable{{ key }}">
+                  <tbody>
+                    <tr>
+                      <td>Affiliated<br>Organization <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>An organization that oversees multiple treatment facilities. The organization may focus only on addiction or on healthcare in general."><i class="fa fa-info-circle" aria-hidden="true"></i></a>:</td>
+                      <td>
+                        <a href="/parent-organization?org={{ facility.facility_parent_organization.entity.id }}">{{ facility.facility_parent_organization.entity.field_parent_organization_name.value }}</a>
+                      </td>
+                    </tr>
+                    {% if 'op' in key %}
+                      {% if (('show' in acc_op) or ('show' in acc_fac)) and ('unaccredited' not in acc_op) %}
+                        <tr>
+                          <td>Accreditation <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>Facilities may have an accreditation from an impartial accrediting organization which assesses whether a treatment facility meets nationally accepted standards for safety and care. Facilities must pay for this accreditation process.  When a facility is “accredited,” this means they have met the standards set by the organization.  The following are examples of accrediting bodies:<br/><br/><ul><li><a href='http://www.carf.org/home/' target='_blank'>CARF (Commission on Accreditation of Rehabilitation Facilities) International</a> </li><li><a href='https://coanet.org/' target='_blank'>Council on Accreditation </a></li><li><a href='https://www.jointcommission.org/' target='_blank'>The Joint Commission</a></li></ul>"><i class="fa fa-info-circle" aria-hidden="true"></i></a>: </td>
+                          <td>
+                            {% if 'show' in acc_op %}
+                              {% for term in facility.accreditation_op %}
+                                {{ term.entity.name.value -}}
+                                {% if not loop.last %}, {% endif %}
+                              {% endfor %}
+                            {% else %}
+                              {% for term in facility.accreditation_fac %}
+                                {{ term.entity.name.value -}}
+                                {% if not loop.last %}, {% endif %}
+                              {% endfor %}
+                            {% endif %}
+                          </td>
+                        </tr>
+                      {% endif %}
+                    {% endif %}
+                    {% if 'ip' in key %}
+                      {% if ('show' in acc_ip) or ('show' in acc_fac) %}
+                        <tr>
+                          <td>Accreditation <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>Facilities may have an accreditation from an impartial accrediting organization which assesses whether a treatment facility meets nationally accepted standards for safety and care. Facilities must pay for this accreditation process.  When a facility is “accredited,” this means they have met the standards set by the organization.  The following are examples of accrediting bodies:<br/><br/><ul><li><a href='http://www.carf.org/home/' target='_blank'>CARF (Commission on Accreditation of Rehabilitation Facilities) International</a> </li><li><a href='https://coanet.org/' target='_blank'>Council on Accreditation </a></li><li><a href='https://www.jointcommission.org/' target='_blank'>The Joint Commission</a></li></ul>"><i class="fa fa-info-circle" aria-hidden="true"></i></a>: </td>
+                          <td>
+                            {% if 'show' in acc_ip %}
+                              {% for term in facility.accreditation_ip %}
+                                {{ term.entity.name.value -}}
+                                {% if not loop.last %}, {% endif %}
+                              {% endfor %}
+                            {% else %}
+                              {% for term in facility.accreditation_fac %}
+                                {{ term.entity.name.value -}}
+                                {% if not loop.last %}, {% endif %}
+                              {% endfor %}
+                            {% endif %}
+                          </td>
+                        </tr>
+                      {% endif %}
+                    {% endif %}
+                    {% if 'res' in key %}
+                      {% if ('show' in acc_res) or ('show' in acc_fac) %}
+                        <tr>
+                          <td>Accreditation <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>Facilities may have an accreditation from an impartial accrediting organization which assesses whether a treatment facility meets nationally accepted standards for safety and care. Facilities must pay for this accreditation process.  When a facility is “accredited,” this means they have met the standards set by the organization.  The following are examples of accrediting bodies:<br/><br/><ul><li><a href='http://www.carf.org/home/' target='_blank'>CARF (Commission on Accreditation of Rehabilitation Facilities) International</a> </li><li><a href='https://coanet.org/' target='_blank'>Council on Accreditation </a></li><li><a href='https://www.jointcommission.org/' target='_blank'>The Joint Commission</a></li></ul>"><i class="fa fa-info-circle" aria-hidden="true"></i></a>: </td>
+                          <td>
+                            {% if 'show' in acc_res %}
+                              {% for term in facility.accreditation_res %}
+                                {{ term.entity.name.value -}}
+                                {% if not loop.last %}, {% endif %}
+                              {% endfor %}
+                            {% else %}
+                              {% for term in facility.accreditation_fac %}
+                                {{ term.entity.name.value -}}
+                                {% if not loop.last %}, {% endif %}
+                              {% endfor %}
+                            {% endif %}
+                          </td>
+                        </tr>
+                      {% endif %}
+                    {% endif %}
+                    {% if ('ip' in key) or ('res' in key) %}
+                      <tr>
+                        <td>Tobacco Policy:</td>
+                        <td>
+                          {% set tobacco = facility.tobacco_policy.getSetting('allowed_values')[facility.tobacco_policy.value] %}
+                          {% if tobacco == '-9' %}
+                            {{ dna|raw }}
+                          {% else %}
+                            {{ tobacco }}
+                          {% endif %}
+                        </td>
+                      </tr>
+                    {% endif %}
+                    <tr>
+                      <td>Treatment<br>Type(s) <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>The intensity of a treatment program, or different levels of care, involves different types of clinical services. The level of care should be based on the individual’s needs.<br><ul><li>Outpatient: A program that provides regular counseling or medication support (or both) while the patient lives on their own.</li><li>Intensive Outpatient: A more intensive program than standard outpatient programs. Typically, these programs include 9 or more hours of service a week.</li><li>Opioid Treatment Programs (or OTPs): Programs certified to offer methadone, an FDA-approved opioid medication for addiction treatment, to people with opioid use disorder.</li><li>Intensive Inpatient: Care that is provided 24/7 at a hospital that typically lasts for days. Treatment often includes managing withdrawal, also known as “detox.”</li><li>Residential: Care that is provided in a setting where the patient lives for an extended period of time. Typically, this can last for one month to a year or longer. The program may offer low-intensity or high-intensity treatment.</li></ul>"><i class="fa fa-info-circle" aria-hidden="true"></i></a>:</td>
+                      <td>
+                        {% for term in facility.treatment_type %}
+                          {{ term.entity.name.value -}}
+                          {% if not loop.last %}, {% endif %}
+                        {% endfor %}
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Substance Focus:</td>
+                      <td>
+                        {% if facility.substance_focus.value %}
+                          {% for term in facility.substance_focus %}
+                            {{ term.entity.name.value -}}
+                            {% if not loop.last %}, {% endif %}
+                          {% endfor %}
+                        {% else %}
+                          {{ dna|raw }}
+                        {% endif %}
+                      </td>
+                    </tr>
+                    {% if facility.age_specific_programming.value %}
+                      <tr>
+                        <td>Age-Specific Programming Available:</td>
+                        <td>
+                          {% for term in facility.age_specific_programming %}
+                            {{ term.entity.name.value -}}
+                            {% if not loop.last %}, {% endif %}
+                          {% endfor %}
+                        </td>
+                      </tr>
+                    {% endif %}
+                    {% if facility.special_groups_served.value %}
+                      <tr class="growtr">
+                        <td>Special Groups Served:</td>
+                        <td>
+                          People who are:
+                          <ul class="groupsserved pl-4 pt-2">
+                            {% for term in facility.special_groups_served %}
+                              <li>{{ term.entity.name.value }}</li>
+                            {% endfor %}
+                          </ul>
+                          <div class="answ specialgroupsexpander"><a class="small"></a></div>
+                        </td>
+                      </tr>
+                    {% endif %}
+                    {% if facility.lgbtq_welcoming.value %}
+                      <tr>
+                        <td>LGBTQ+ Welcoming:</td>
+                        <td>
+                          {% for term in facility.lgbtq_welcoming %}
+                            {{ term.entity.name.value -}}
+                            {% if not loop.last %}, {% endif %}
+                          {% endfor %}
+                        </td>
+                      </tr>
+                    {% endif %}
+                    {% if facility.other_languages_spoken.value %}
+                      <tr>
+                        <td>Other Languages Spoken:</td>
+                        <td>
+                          {% for term in facility.other_languages_spoken %}
+                            {{ term.entity.name.value -}}
+                            {% if not loop.last %}, {% endif %}
+                          {% endfor %}
+                        </td>
+                      </tr>
+                    {% endif %}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="col-12 col-md-12 col-lg-6 mb-3">
+              <div class="row">
+                <div class=" col-12 col-lg-7">
+                  <p class="facility_header">Insurance and Payment Options:</p>
+                  <table class="facility-top-table" id="facilitypaytable{{ key }}">
+                    <tbody>
+                      <tr>
+                        <td>Payment<br>Options <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>Cash or self-payment is the option for individuals to pay for treatment directly—for example, with cash, credit, or debit—rather than using health insurance."><i class="fa fa-info-circle" aria-hidden="true"></i></a>:</td>
+                        <td>
+                          {% if facility.payment_options_full.value %}
+                            {% for term in facility.payment_options_full %}
+                              {{ term.entity.name.value -}}
+                              {% if not loop.last %}, {% endif %}
+                            {% endfor %}
+                          {% else %}
+                            {{ dna|raw }}
+                          {% endif %}
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>Insurance<br>Accepted <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>Call your health plan to make sure this facility is currently in network and understand your coverage options. Information on this website is reported by the facility and does not guarantee coverage."><i class="fa fa-info-circle" aria-hidden="true"></i></a>:</td>
+                        <td>
+                          {% if facility.payment_options_full.value %}
+                            {% if facility.private_insurance_accepted.value %}
+                              {% for term in facility.private_insurance_accepted %}
+                                {{ term.entity.name.value -}}
+                                {% if not loop.last %}, {% endif %}
+                              {% endfor %}
+                            {% else %}
+                              {{ dna|raw }}
+                            {% endif %}
+                          {% else %}
+                            {{ dna|raw }}
+                          {% endif %}
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>Offers Sliding Fee Scale <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>The amount owed for services is adjusted based on an individual’s ability to pay."><i class="fa fa-info-circle" aria-hidden="true"></i></a>:</td>
+                        <td>
+                          {% set sliding = facility.offers_sliding_fee_scale.getSetting('allowed_values')[facility.offers_sliding_fee_scale.value] %}
+                          {% if sliding == '-9' %}
+                            {{ dna|raw }}
+                          {% else %}
+                            {{ sliding }}
+                          {% endif %}
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <!--end table-->
+                </div>
+                <!--end col-5 position relative-->
+                <div class="col-12 col-lg-5 mb-3">
+                  <p id="facilityhrs{{ key }}" class="text-left facility_header">Facility Hours:</p>
+                  <div class="row">
+                    {% if ('ip' in key) or ('res' in key) %}
+                      {% set facil_hours = hours_ip %}
+                    {% elseif 'op' in key %}
+                      {% set facil_hours = hours_op %}
+                    {% endif %}
+                    {% if facil_hours['none'] is defined %}
+                      <div class="col-12 mb-285">
+                        {{ facil_hours['none'] }}
+                      </div>
+                    {% else %}
+                      <div class="col-6 col-lg-12">
+                        <table class="facility-top-table timetable float-lg-right w-100">
+                          <tbody>
+                            <tr>
+                              <td>Mon: </td>
+                              <td>{{ facil_hours['mon'] }}</td>
+                            </tr>
+                            <tr>
+                              <td>Tue: </td>
+                              <td>{{ facil_hours['tue'] }}</td>
+                            </tr>
+                            <tr>
+                              <td>Wed: </td>
+                              <td>{{ facil_hours['wed'] }}</td>
+                            </tr>
+                            <tr>
+                              <td>Thu: </td>
+                              <td>{{ facil_hours['thu'] }}</td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <div class="col-6 col-lg-12">
+                        <table class="facility-top-table timetable float-lg-right w-100">
+                          <tbody>
+                            <tr>
+                              <td>Fri: </td>
+                              <td>{{ facil_hours['fri'] }}</td>
+                            </tr>
+                            <tr>
+                              <td>Sat: </td>
+                              <td>{{ facil_hours['sat'] }}</td>
+                            </tr>
+                            <tr>
+                              <td>Sun: </td>
+                              <td>{{ facil_hours['sun'] }}</td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    {% endif %}
+                  </div>
+                  <div class="col-12 text-right pt-4 pl-0">
+                    <a id="editcontent{{ key }}" title="edit facility content"><i class="fas fa-pencil-alt"></i> <span>edit facility information</span></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-12 text-right">
+              <p class="mt-2 text-left text-lg-right font-italic lastupdate">Data last updated 01/31/2020</p>
+            </div>
+          </div><!--end internal row-->
+        </div><!--end container-->
+      </div><!--end top area-->
+
+      {% set btq = false %}
+      {% set tq = false %}
+      {% set mhq = false %}
+      {% set phq = false %}
+      {% if facility.behavioral_therapy_at_loc.value == '1' %}
+        {% set btq = true %}
+      {% endif %}
+      {% if facility.tracking_questions_at_loc.value == '1' %}
+        {% set tq = true %}
+      {% endif %}
+      {% if facility.mental_health_questions_at_loc.value == '1' %}
+        {% set mhq = true %}
+      {% endif %}
+      {% if facility.ph_questions_at_loc.value == '1' %}
+        {% set phq = true %}
+      {% endif %}
+
+      <!--begin quality measures-->
+      <div class="row bg-white facInfo">
+        <div class="container">
+          <div class="row contentblock justify-content-center">
+            <div class="col-md-12">
+              <div class="row mb-3">
+                <h2 class="col-md-7 mb-3">Signs of High-Quality Care</h2>
+                <div class="col-md-5 mb-3 text-right font-italic d-flex align-items-end justify-content-end">Data last updated {{ facility.survey_date.value }}</div>
+                <div class="col-md-12">
+                  <div class="row">
+                    <label class="col" style="color: #0c867d; letter-spacing: 0.03em; font-size: 0.9em;">Select State-Level Stratifications:</label>
+                  </div>
+                  <div class="row">
+                    <div class="col-md-12 input-group mb-4 text-right colSelect">
+                      <div class="custom-control custom-checkbox form-check">
+                        <input type="checkbox" class="custom-control-input" id="showInpatient" checked />
+                        <label class="custom-control-label" for="showInpatient">Inpatient</label>
+                      </div>
+                      <div class="custom-control custom-checkbox form-check">
+                        <input type="checkbox" class="custom-control-input" id="showOutpatient" checked />
+                        <label class="custom-control-label" for="showOutpatient">Outpatient</label>
+                      </div>
+                      <div class="custom-control custom-checkbox form-check">
+                        <input type="checkbox" class="custom-control-input" id="showOTP" checked />
+                        <label class="custom-control-label" for="showOTP">OTP</label>
+                      </div>
+                      <div class="custom-control custom-checkbox form-check">
+                        <input type="checkbox" class="custom-control-input" id="showResidential" checked />
+                        <label class="custom-control-label" for="showResidential">Residential</label>
+                      </div>
+                      <div class="custom-control custom-checkbox form-check">
+                        <input type="checkbox" class="custom-control-input" id="showState" checked />
+                        <label class="custom-control-label" for="showState">State Overall</label>
+                      </div>
+                      <div class="custom-control custom-checkbox form-check">
+                        <input type="checkbox" class="custom-control-input" id="showMedicaid" checked />
+                        <label class="custom-control-label" for="showMedicaid">Facilities Accepting Medicaid</label>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-12 col-md-12 px-0 px-md-3" id="qualityCare{{ key }}">
+                  <div class="toStick">
+                    <div class="col-md-12">
+                      <div class="row pl-md-5">
+                        <div id="collapseSix{{ key }}" class="col-12">
+                          <div class="row tier1">
+                            <div class="col-sm-12 col-md-3 quest align-self-center"></div>
+                            <div class="col flex-grow-1">
+                              <div class="row">
+                                <div class="col-1 answ d-flex align-items-center justify-content-end facilcol"></div>
+                                <div class="col-2 answ d-flex align-items-center facilcol"></div>
+                                <div class="col small text-center facility headertoprow">ATLAS facilities- State average for:</div>
+                              </div>
+                              <div class="row mt-3">
+                                <div class="col-3 col-md-4 col-lg-3"></div>
+                                <div class="col answ align-self-center">
+                                  <div class="row">
+                                    <div class="col-8 loc text-center">
+                                      Level of Care
+                                    </div>
+                                    <div class="col-4">
+                                      <!--placeholder above state  
+                                        realize this and the flex cells for LOC columns vs not might need rearranging to resize properly depending upon what's included from user selections in top checkboxes-->
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="row">
+                                <div class="col-3 col-md-4 col-lg-3 answ d-flex align-content-end flex-wrap facilcol">
+                                  <div class="w-100 small facility toplabel">this facility:</div>
+                                </div>
+                                <div class="col answ align-self-center">
+                                  <div class="row">
+                                    <div class="col col-sm pr-1 pl-1 pl-md-2 mt-1 d-flex align-content-end flex-wrap comparecol loccol showInpatient">
+                                      <div class="d-none d-md-block w-100 small toplabel text-uppercase">Inpatient:</div>
+                                      <div class="w-100 small toplabel d-md-none text-uppercase">IP</div>
+                                    </div>
+                                    <div class="col col-sm pr-1 pl-1 pl-md-2 mt-1 d-flex align-content-end flex-wrap comparecol loccol showOutpatient">
+                                      <div class="d-none d-md-block w-100 small toplabel text-uppercase">outpatient:</div>
+                                      <div class="w-100 small toplabel d-md-none text-uppercase">OP</div>
+                                    </div>
+                                    <div class="col col-sm pr-1 pl-1 pl-md-2 mt-1 d-flex align-content-end flex-wrap comparecol loccol showOTP">
+                                      <div class="d-none d-md-block w-100 small toplabel text-uppercase">OTP:</div>
+                                      <div class="w-100 small toplabel d-md-none text-uppercase">OTP</div>
+                                    </div>
+                                    <div class="col col-sm pr-1 pl-1 pl-md-2 mt-1 d-flex align-content-end flex-wrap comparecol loccol showResidential">
+                                      <div class="d-none d-md-block w-100 small toplabel text-uppercase">Residential:</div>
+                                      <div class="w-100 small toplabel d-md-none text-uppercase">Res</div>
+                                    </div>
+                                    <div class="col col-sm pr-1 pl-1 pl-md-3 mt-1 d-flex align-content-end flex-wrap comparecol statecol showState">
+                                      <div class="d-none d-md-block w-100 small toplabel text-uppercase">state:</div>
+                                      <div class="w-100 small toplabel d-md-none text-uppercase">State</div>
+                                    </div>
+                                    <div class="col col-sm pr-1 pl-1 pl-md-3 mt-1 d-flex align-content-end flex-wrap comparecol statecol showMedicaid">
+                                      <div class="d-none d-md-block w-100 small toplabel text-uppercase">Facilities Accepting Medicaid:</div>
+                                      <div class="w-100 small toplabel d-md-none text-uppercase">Medi caid</div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <!--begin cards-->
+                  <div class="card fast">
+                    <div class="col-md-12 card-header true" id="headingFast{{ key }}">
+                      <div class="row d-flex pl-md-5 mt-3">
+                        <h4 class="col-lg-3 mb-3">
+                          Fast Access to Treatment
+                        </h4>
+                      </div>
+                      <div class="row pl-md-5">
+                        <div id="collapseFast{{ key }}" class="col-12">
+                          {% if key == 'op' %}
+                            <div class="row tier1">
+                              <div class="col-sm-12 col-md-3 quest align-self-center">
+                                <span>Offers same day or walk-in appointments</span>
+                              </div>
+                              <div class="col flex-grow-1">
+                                <div class="row h-100">
+                                  <div class="col-3 col-md-4 col-lg-3">
+                                    <div class="row h-100">
+                                      <div class="pb-2 pb-md-0 col-12 col-md-4 answ d-flex align-items-center justify-content-md-end">
+                                        <span><i class="{{ bigIcons['offers_same_day_appointments'] }}"></i></span>
+                                      </div>
+                                      <div class="col-12 col-md-8 pb-3 pb-md-0 answ d-flex align-items-center"></div>
+                                    </div>
+                                  </div>
+                                  <div class="col answ align-self-center fasd">
+                                    <div class="row">
+                                      <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showInpatient">
+                                        <div class="w-100 surveypct">42<sup>%</sup></div>
+                                      </div>
+                                      <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOutpatient">
+                                        <div class="w-100 surveypct">42<sup>%</sup></div>
+                                      </div>
+                                      <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOTP">
+                                        <div class="w-100 surveypct">42<sup>%</sup></div>
+                                      </div>
+                                      <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showResidential">
+                                        <div class="w-100 surveypct">42<sup>%</sup></div>
+                                      </div>
+                                      <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showState">
+                                        <div class="w-100 surveypct">42<sup>%</sup></div>
+                                      </div>
+                                      <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showMedicaid">
+                                        <div class="w-100 surveypct">42<sup>%</sup></div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          {% endif %}
+                          {% if key == 'ip' or key == 'res' %}
+                            <div class="row tier1">
+                              <div class="col-sm-12 col-md-3 quest align-self-center">
+                                <span>Helps patients in other ways if inpatient/residential beds are not available</span>
+                              </div>
+                              <div class="col flex-grow-1">
+                                <div class="row h-100">
+                                  <div class="col-1 answ d-flex align-items-center justify-content-end">
+                                    <span><i class="{{ bigIcons['helps_if_no_beds'] }}"></i></span>
+                                  </div>
+                                  <div class="col-1 col-md-2 answ d-flex align-items-center">
+                                    {% if 'Yes' in facility.helps_if_no_beds.getSetting('allowed_values')[facility.helps_if_no_beds.value] %}
+                                      <a class="small ml-auto mt-auto align-self-end" data-toggle="collapse" data-target="#nobeds{{ key }}"></a>
+                                    {% endif %}
+                                  </div>
+                                  <div class="col answ align-self-center faho">
+                                    <div class="row">
+                                      <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showInpatient">
+                                        <div class="w-100 surveypct">42<sup>%</sup></div>
+                                      </div>
+                                      <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOutpatient">
+                                        <div class="w-100 surveypct">42<sup>%</sup></div>
+                                      </div>
+                                      <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOTP">
+                                        <div class="w-100 surveypct">42<sup>%</sup></div>
+                                      </div>
+                                      <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showResidential">
+                                        <div class="w-100 surveypct">42<sup>%</sup></div>
+                                      </div>
+                                      <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showState">
+                                        <div class="w-100 surveypct">42<sup>%</sup></div>
+                                      </div>
+                                      <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showMedicaid">
+                                        <div class="w-100 surveypct">42<sup>%</sup></div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="row mb-3 collapse" id="nobeds{{ key }}">
+                              <div class="my-1 col-12 pl-5">This facility:</div>
+                              <div class="col-md-12">
+                                {% for term in facility.no_beds_interim_services %}
+                                  <div class="row details-wrapper">
+                                    <div class="col-sm-12 col-md-3 quest align-self-center">
+                                      <span>
+                                        {% if 'until residential' in term.entity.name.value %}
+                                          {{ term.entity.name.value }} <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>Outpatient services include regular counseling or medication support (or both) while the patient lives on their own. This facility provides outpatient services to support patients until they are able to receive the residential treatment that they truly need."><i class="fa fa-info-circle" aria-hidden="true"></i></a>
+                                        {% elseif 'waiting list' in term.entity.name.value %}
+                                          {{ term.entity.name.value }} <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>Waiting lists are not a best practice since this does not promote immediate, alternative treatment. There is evidence that individuals will continue to use substances while on waitlists. For someone struggling with addiction, waiting for treatment can be the difference between life and death."><i class="fa fa-info-circle" aria-hidden="true"></i></a>
+                                        {% else %}
+                                          {{ term.entity.name.value -}}
+                                        {% endif %}
+                                      </span>
+                                    </div>
+                                    <div class="col flex-grow-1"></div>
+                                  </div>
+                                {% endfor %}
+                              </div>
+                            </div><!--end #nobeds collapse-->
+                          {% endif %}
+                        </div>
+                      </div>
+                    </div>
+                  </div><!--end card fast-->
+                  <div class="card personal">
+                    <div class="col-md-12 card-header true" id="headingPersonal{{ key }}">
+                      <div class="row d-flex pl-md-5 mt-3">
+                        <h4 class="col-lg-3 mb-3">
+                          Personalized Evaluation and Treatment Plan
+                        </h4>
+                      </div>
+                      <div class="row pl-md-5">
+                        <div id="collapsePersonal{{ key }}" class="col-12">
+                          <div class="row tier1">
+                            <div class="col-sm-12 col-md-3 quest align-self-center">
+                              <span>Examines all of the 6 critical factors during the intake process to develop the patient's treatment plan</span> <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button><p>Intake is a process that occurs when a person begins treatment and the care team collects information from them to help develop a treatment plan.</p><p>The American Society of Addiction Medicine (ASAM) has identified 6 factors to assess an individual and develop an addiction treatment plan that meets their needs. A facility must address all 6 factors in order to receive a checkmark. It is critical for facilities to ask not just about substance use, but also mental health, physical health, social supports, and other factors that should make it easier to help with recovery.</p>"><i class="fa fa-info-circle" aria-hidden="true"></i></a>
+                            </div>
+                            <div class="col flex-grow-1">
+                              <div class="row h-100">
+                                <div class="col-3 col-md-4 col-lg-3">
+                                  <div class="row h-100">
+                                    <div class="pb-2 pb-md-0 col-12 col-md-4 answ d-flex align-items-center justify-content-md-end">
+                                      <span><i class="{{ bigIcons['examines_six_factors_intake'] }}"></i></span>
+                                    </div>
+                                    <div class="col-12 col-md-8 pb-3 pb-md-0 answ d-flex align-items-center">
+                                      {% if ('check' in bigIcons['examines_six_factors_intake']) or ('times' in bigIcons['examines_six_factors_intake']) %}
+                                        <a class="small ml-auto mt-auto align-self-end" data-toggle="collapse" data-target="#intakesix{{ key }}"></a>
+                                      {% endif %}
+                                    </div>
+                                  </div>
+                                </div>
+                                <div class="col answ align-self-center pesf">
+                                  <div class="row">
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showInpatient">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOutpatient">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOTP">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showResidential">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showState">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showMedicaid">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="row mb-3 collapse" id="intakesix{{ key }}">
+                            <div class="my-1 col-12 pl-5">Before starting treatment, asks about:</div>
+                            <div class="col-md-12">
+                              {% for row in formattedASAMIntake %}
+                                <div class="row details-wrapper {{ row.class }}">
+                                  <div class="col-sm-12 col-md-3 quest align-self-center"><span>{{row.label}}</span> <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>{{ row.tooltip }}"><i class="fa fa-info-circle" aria-hidden="true"></i></a></div>
+                                  <div class="col flex-grow-1">
+                                    <div class="row h-100 align-content-end">
+                                      <div class="col-3 col-md-4 col-lg-3">
+                                        <div class="row h-100">
+                                          <div class="pb-2 pb-md-0 col-12 col-md-4 answ d-flex align-items-center justify-content-md-end">
+                                            <i class="{{ row.icon }}"></i>
+                                          </div>
+                                          <div class="col-12 col-md-8 pb-3 pb-md-0 answ d-flex align-items-center"></div>
+                                        </div>
+                                      </div>
+                                      <div class="col answ align-self-center pe{{ row.pct }}">
+                                        <div class="row">
+                                          <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showInpatient">
+                                            <div class="w-100 small toplabel">onsite:</div>
+                                            <div class="w-100 surveypct">42<sup>%</sup></div>
+                                          </div>
+                                          <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOutpatient">
+                                            <div class="w-100 surveypct">42<sup>%</sup></div>
+                                          </div>
+                                          <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOTP">
+                                            <div class="w-100 surveypct">42<sup>%</sup></div>
+                                          </div>
+                                          <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showResidential">
+                                            <div class="w-100 surveypct">42<sup>%</sup></div>
+                                          </div>
+                                          <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showState">
+                                            <div class="w-100 surveypct">42<sup>%</sup></div>
+                                          </div>
+                                          <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showMedicaid">
+                                            <div class="w-100 surveypct">42<sup>%</sup></div>
+                                          </div>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              {% endfor %}
+                            </div>
+                          </div><!--end intakesix-->
+                        </div>
+                      </div>
+                    </div>
+                  </div><!--end card personal-->
+                  <div class="card access">
+                    <div class="col-md-12 card-header true" id="headingAccess{{ key }}">
+                      <div class="row d-flex pl-md-5 mt-3">
+                        <h4 class="col-lg-3 mb-3">
+                          Access to Medications for Opioid or Alcohol Use Disorder
+                        </h4>
+                      </div>
+                      <div class="row pl-md-5">
+                        <div id="collapseAccess{{ key }}" class="col-12">
+                          <div class="row tier1">
+                            <div class="col-sm-12 col-md-3 quest align-self-center">
+                              <span>Offers FDA-approved medication for <b>opioid use disorder</b>:</span> <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>ATLAS displays information on whether methdadone, buprenorphine, and naltrexone are available through the facility. Methadone and buprenorphine are displayed as available through the facility if these medications are available for both withdrawal management (detox or detoxification) and maintenance (long-term use) OR maintenance only. ATLAS does not display these medications as available through the facility if they are offered for withdrawal management only, since this does not align with proven best practices in addiction treatment. Learn more about Medication for Opioid Use Disorder here: <a href='/sites/default/files/mat_quick_facts_for_patients.pdf' target='_blank'>Medications for Addiction Treatment (MAT) Quick Facts for Patients</a>."><i class="fa fa-info-circle" aria-hidden="true"></i></a>
+                            </div>
+                            <div class="col flex-grow-1">
+                              <div class="row h-100">
+                                <div class="col-3 col-md-4 col-lg-3">
+                                  <div class="row h-100">
+                                    <div class="pb-2 pb-md-0 col-12 col-md-4 answ d-flex align-items-center justify-content-md-end">
+                                      <span><i class="{{ bigIcons['meds_for_oud'] }}"></i></span>
+                                    </div>
+                                    <div class="col-12 col-md-8 pb-3 pb-md-0 answ d-flex align-items-center">
+                                      {% if ('check' in bigIcons['meds_for_oud']) or ('minus' in bigIcons['meds_for_oud']) %}
+                                        <span>{{ facility.meds_for_oud.getSetting('allowed_values')[facility.meds_for_oud.value] }}</span>
+                                      <br />
+                                        <a class="small ml-auto mt-auto align-self-end" data-toggle="collapse" data-target="#oudmeds{{ key }}"></a>
+                                      {% endif %}
+                                    </div>
+                                  </div>
+                                </div>
+                                <div class="col answ align-self-center amod">
+                                  <div class="row">
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showInpatient">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOutpatient">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOTP">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showResidential">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showState">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showMedicaid">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="row mb-3 collapse" id="oudmeds{{ key }}">
+                            <div class="col-md-12">
+                              {% set methadone = facility.methadone.getSetting('allowed_values')[facility.methadone.value] %}
+                              {% if 'Offered' in methadone %}
+                                <div class="row details-wrapper negative">
+                              {% else %}
+                                <div class="row details-wrapper">
+                              {% endif %}
+                                <div class="col-sm-12 col-md-3 quest align-self-center"><span>Methadone</span> <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button><p>A medication used since the 1960s to treat opioid addiction. Extensive research shows that methadone treatment is directly related to reducing illicit opioid use, specifically heroin. It also has been shown to reduce death rates; reduce transmission of diseases associated with drug injection; and reduce cravings. Methadone is more often prescribed to patients who have greater dependence on opioids and requires patients to receive treatment in a specially licensed methadone clinic. It can be taken as an oral tablet, liquid, wafer, or injection.</p><p>NOTE: While withdrawal management may be necessary for some people, treating withdrawal is not the same thing as treating addiction and should always include a follow-up treatment plan. For this reason, we differentiate facilities if they only offer medications for withdrawal management but not for ongoing treatment.</p>"><i class="fa fa-info-circle" aria-hidden="true"></i></a></div>
+                                <div class="col flex-grow-1">
+                                  <div class="row h-100 align-content-end">
+                                    <div class="col-3 col-md-4 col-lg-3">
+                                      <div class="row h-100">
+                                        <div class="pb-2 pb-md-0 col-12 col-md-4 answ d-flex align-items-center justify-content-md-end">
+                                          <!--PLACEHOLDER- SOME OF THESE GET ICONS (NO CIRCLE) HERE-->
+                                        </div>
+                                        <div class="col-12 col-md-8 pb-3 pb-md-0 answ d-flex align-items-center">
+                                          {{ methadone }}
+                                        </div>
+                                      </div>
+                                    </div>
+                                    <div class="col answ align-self-center amm">
+                                      <div class="row">
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showInpatient">
+                                          <div class="w-100 small toplabel">onsite:</div>
+                                          <div class="w-100 surveypct">42<sup>%</sup></div>
+                                        </div>
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOutpatient">
+                                          <div class="w-100 surveypct">42<sup>%</sup></div>
+                                        </div>
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOTP">
+                                          <div class="w-100 surveypct">42<sup>%</sup></div>
+                                        </div>
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showResidential">
+                                          <div class="w-100 surveypct">42<sup>%</sup></div>
+                                        </div>
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showState">
+                                          <div class="w-100 surveypct">42<sup>%</sup></div>
+                                        </div>
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showMedicaid">
+                                          <div class="w-100 surveypct">42<sup>%</sup></div>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                              {% set buprenorphinewnaloxone = facility.buprenorphine_w_naloxone.getSetting('allowed_values')[facility.buprenorphine_w_naloxone.value] %}
+                              {% if 'Offered' in buprenorphinewnaloxone %}
+                                <div class="row details-wrapper negative">
+                              {% else %}
+                                <div class="row details-wrapper">
+                              {% endif %}
+                                <div class="col-sm-12 col-md-3 quest align-self-center">Buprenorphine with naloxone (e.g., Suboxone<sup>&reg;</sup>, Zubsolv<sup>&reg;</sup>, Bunavail<sup>&reg;</sup>, Cassipa<sup>&reg;</sup>) <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button><p>A newer treatment option approved by the FDA in 2002 for the treatment of opioid use disorder. It's the first medication to treat opioid dependency that is permitted to be prescribed or dispensed in a general physician's office, unlike methadone. Buprenorphine reduces the effects of withdrawal and produces less euphoria. Treatment happens in three phases: induction, stabilization, and maintenance. It can be administered as a film (placed on the cheek), implant, or tablet.</p><p>NOTE: While withdrawal management may be necessary for some people, treating withdrawal is not the same thing as treating addiction and should always include a follow-up treatment plan. For this reason, we differentiate facilities if they only offer medications for withdrawal management but not for ongoing treatment.</p>"><i class="fa fa-info-circle" aria-hidden="true"></i></a></div>
+                                <div class="col flex-grow-1">
+                                  <div class="row h-100 align-content-end">
+                                    <div class="col-3 col-md-4 col-lg-3">
+                                      <div class="row h-100">
+                                        <div class="pb-2 pb-md-0 col-12 col-md-4 answ d-flex align-items-center justify-content-md-end">
+                                          <!--PLACEHOLDER- SOME OF THESE GET ICONS (NO CIRCLE) HERE-->
+                                        </div>
+                                        <div class="col-12 col-md-8 pb-3 pb-md-0 answ d-flex align-items-center">
+                                          {{ buprenorphinewnaloxone }}
+                                        </div>
+                                      </div>
+                                    </div>
+                                    <div class="col answ align-self-center ambn">
+                                      <div class="row">
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showInpatient">
+                                          <div class="w-100 small toplabel">onsite:</div>
+                                          <div class="w-100 surveypct">42<sup>%</sup></div>
+                                        </div>
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOutpatient">
+                                          <div class="w-100 surveypct">42<sup>%</sup></div>
+                                        </div>
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOTP">
+                                          <div class="w-100 surveypct">42<sup>%</sup></div>
+                                        </div>
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showResidential">
+                                          <div class="w-100 surveypct">42<sup>%</sup></div>
+                                        </div>
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showState">
+                                          <div class="w-100 surveypct">42<sup>%</sup></div>
+                                        </div>
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showMedicaid">
+                                          <div class="w-100 surveypct">42<sup>%</sup></div>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                              {% set buprenorphinewoutnaloxone = facility.buprenorphine_w_out_naloxone.getSetting('allowed_values')[facility.buprenorphine_w_out_naloxone.value] %}
+                              {% if 'Offered' in buprenorphinewoutnaloxone %}
+                                <div class="row details-wrapper negative">
+                              {% else %}
+                                <div class="row details-wrapper">
+                              {% endif %}
+                                <div class="col-sm-12 col-md-3 quest align-self-center">Buprenorphine without naloxone (e.g., Subutex<sup>&reg;</sup>) <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button><p>A newer treatment option approved by the FDA in 2002 for the treatment of opioid use disorder. It's the first medication to treat opioid dependency that is permitted to be prescribed or dispensed in a general physician's office, unlike methadone. Buprenorphine reduces the effects of withdrawal and produces less euphoria. Treatment happens in three phases: induction, stabilization, and maintenance. It can be administered as a film (placed on the cheek), implant, or tablet.</p><p>NOTE: While withdrawal management may be necessary for some people, treating withdrawal is not the same thing as treating addiction and should always include a follow-up treatment plan. For this reason, we differentiate facilities if they only offer medications for withdrawal management but not for ongoing treatment.</p>"><i class="fa fa-info-circle" aria-hidden="true"></i></a></div>
+                                <div class="col flex-grow-1">
+                                  <div class="row h-100 align-content-end">
+                                    <div class="col-3 col-md-4 col-lg-3">
+                                      <div class="row h-100">
+                                        <div class="pb-2 pb-md-0 col-12 col-md-4 answ d-flex align-items-center justify-content-md-end">
+                                          <!--PLACEHOLDER- SOME OF THESE GET ICONS (NO CIRCLE) HERE-->
+                                        </div>
+                                        <div class="col-12 col-md-8 pb-3 pb-md-0 answ d-flex align-items-center">
+                                          {{ buprenorphinewoutnaloxone }}
+                                        </div>
+                                      </div>
+                                    </div>
+                                    <div class="col answ align-self-center ambwn">
+                                      <div class="row">
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showInpatient">
+                                          <div class="w-100 small toplabel">onsite:</div>
+                                          <div class="w-100 surveypct">42<sup>%</sup></div>
+                                        </div>
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOutpatient">
+                                          <div class="w-100 surveypct">42<sup>%</sup></div>
+                                        </div>
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOTP">
+                                          <div class="w-100 surveypct">42<sup>%</sup></div>
+                                        </div>
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showResidential">
+                                          <div class="w-100 surveypct">42<sup>%</sup></div>
+                                        </div>
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showState">
+                                          <div class="w-100 surveypct">42<sup>%</sup></div>
+                                        </div>
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showMedicaid">
+                                          <div class="w-100 surveypct">42<sup>%</sup></div>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                              {% set buprenorphineinjection = facility.buprenorphine_injection.getSetting('allowed_values')[facility.buprenorphine_injection.value] %}
+                              {% if 'Offered' in buprenorphineinjection %}
+                                <div class="row details-wrapper negative">
+                              {% else %}
+                                <div class="row details-wrapper">
+                              {% endif %}
+                                <div class="col-sm-12 col-md-3 quest align-self-center">Buprenorphine injection <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button><p>A newer treatment option approved by the FDA in 2002 for the treatment of opioid use disorder. It's the first medication to treat opioid dependency that is permitted to be prescribed or dispensed in a general physician's office, unlike methadone. Buprenorphine reduces the effects of withdrawal and produces less euphoria. Treatment happens in three phases: induction, stabilization, and maintenance. It can be administered as a film (placed on the cheek), implant, or tablet.</p><p>NOTE: While withdrawal management may be necessary for some people, treating withdrawal is not the same thing as treating addiction and should always include a follow-up treatment plan. For this reason, we differentiate facilities if they only offer medications for withdrawal management but not for ongoing treatment.</p>"><i class="fa fa-info-circle" aria-hidden="true"></i></a></div>
+                                <div class="col flex-grow-1">
+                                  <div class="row h-100 align-content-end">
+                                    <div class="col-3 col-md-4 col-lg-3">
+                                      <div class="row h-100">
+                                        <div class="pb-2 pb-md-0 col-12 col-md-4 answ d-flex align-items-center justify-content-md-end">
+                                          <!--PLACEHOLDER- SOME OF THESE GET ICONS (NO CIRCLE) HERE-->
+                                        </div>
+                                        <div class="col-12 col-md-8 pb-3 pb-md-0 answ d-flex align-items-center">
+                                          {{ buprenorphineinjection }}
+                                        </div>
+                                      </div>
+                                    </div>
+                                    <div class="col answ align-self-center ambij">
+                                      <div class="row">
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showInpatient">
+                                          <div class="w-100 small toplabel">onsite:</div>
+                                          <div class="w-100 surveypct">42<sup>%</sup></div>
+                                        </div>
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOutpatient">
+                                          <div class="w-100 surveypct">42<sup>%</sup></div>
+                                        </div>
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOTP">
+                                          <div class="w-100 surveypct">42<sup>%</sup></div>
+                                        </div>
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showResidential">
+                                          <div class="w-100 surveypct">42<sup>%</sup></div>
+                                        </div>
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showState">
+                                          <div class="w-100 surveypct">42<sup>%</sup></div>
+                                        </div>
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showMedicaid">
+                                          <div class="w-100 surveypct">42<sup>%</sup></div>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                              {% set buprenorphineimplant = facility.buprenorphine_implant.getSetting('allowed_values')[facility.buprenorphine_implant.value] %}
+                              {% if 'Offered' in buprenorphineimplant %}
+                                <div class="row details-wrapper negative">
+                              {% else %}
+                                <div class="row details-wrapper">
+                              {% endif %}
+                                <div class="col-sm-12 col-md-3 quest align-self-center">Buprenorphine implant (e.g., Probuphine<sup>&reg;</sup>) <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button><p>A newer treatment option approved by the FDA in 2002 for the treatment of opioid use disorder. It's the first medication to treat opioid dependency that is permitted to be prescribed or dispensed in a general physician's office, unlike methadone. Buprenorphine reduces the effects of withdrawal and produces less euphoria. Treatment happens in three phases: induction, stabilization, and maintenance. It can be administered as a film (placed on the cheek), implant, or tablet.</p><p>NOTE: While withdrawal management may be necessary for some people, treating withdrawal is not the same thing as treating addiction and should always include a follow-up treatment plan. For this reason, we differentiate facilities if they only offer medications for withdrawal management but not for ongoing treatment.</p>"><i class="fa fa-info-circle" aria-hidden="true"></i></a></div>
+                                <div class="col flex-grow-1">
+                                  <div class="row h-100 align-content-end">
+                                    <div class="col-3 col-md-4 col-lg-3">
+                                      <div class="row h-100">
+                                        <div class="pb-2 pb-md-0 col-12 col-md-4 answ d-flex align-items-center justify-content-md-end">
+                                          <!--PLACEHOLDER- SOME OF THESE GET ICONS (NO CIRCLE) HERE-->
+                                        </div>
+                                        <div class="col-12 col-md-8 pb-3 pb-md-0 answ d-flex align-items-center">
+                                          {{ buprenorphineimplant }}
+                                        </div>
+                                      </div>
+                                    </div>
+                                    <div class="col answ align-self-center ambim">
+                                      <div class="row">
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showInpatient">
+                                          <div class="w-100 small toplabel">onsite:</div>
+                                          <div class="w-100 surveypct">42<sup>%</sup></div>
+                                        </div>
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOutpatient">
+                                          <div class="w-100 surveypct">42<sup>%</sup></div>
+                                        </div>
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOTP">
+                                          <div class="w-100 surveypct">42<sup>%</sup></div>
+                                        </div>
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showResidential">
+                                          <div class="w-100 surveypct">42<sup>%</sup></div>
+                                        </div>
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showState">
+                                          <div class="w-100 surveypct">42<sup>%</sup></div>
+                                        </div>
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showMedicaid">
+                                          <div class="w-100 surveypct">42<sup>%</sup></div>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                              {% set oralnaltrexoneoud = facility.oral_naltrexone_oud.getSetting('allowed_values')[facility.oral_naltrexone_oud.value] %}
+                              {% if 'Offered' in oralnaltrexoneoud %}
+                                <div class="row details-wrapper negative">
+                              {% else %}
+                                <div class="row details-wrapper">
+                              {% endif %}
+                                <div class="col-sm-12 col-md-3 quest align-self-center">Oral Naltrexone (e.g., Depade<sup>&reg;</sup>, Revia<sup>&reg;</sup>) <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>A medication used to treat both opioid and alcohol use disorders. It works by attaching to drug receptors in the brain without activating them; essentially blocking them. As a result, opioids and alcohol cannot attach to the brain receptors and have no effect. Unlike other medications for opioid use disorder, Naltrexone does not curb cravings and cannot be used for withdrawal management. It can be taken as an oral tablet or a monthly injection."><i class="fa fa-info-circle" aria-hidden="true"></i></a></div>
+                                <div class="col flex-grow-1">
+                                  <div class="row h-100 align-content-end">
+                                    <div class="col-3 col-md-4 col-lg-3">
+                                      <div class="row h-100">
+                                        <div class="pb-2 pb-md-0 col-12 col-md-4 answ d-flex align-items-center justify-content-md-end">
+                                          <!--PLACEHOLDER- SOME OF THESE GET ICONS (NO CIRCLE) HERE-->
+                                        </div>
+                                        <div class="col-12 col-md-8 pb-3 pb-md-0 answ d-flex align-items-center">
+                                          {{ oralnaltrexoneoud }}
+                                        </div>
+                                      </div>
+                                    </div>
+                                    <div class="col answ align-self-center amoon">
+                                      <div class="row">
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showInpatient">
+                                          <div class="w-100 small toplabel">onsite:</div>
+                                          <div class="w-100 surveypct">42<sup>%</sup></div>
+                                        </div>
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOutpatient">
+                                          <div class="w-100 surveypct">42<sup>%</sup></div>
+                                        </div>
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOTP">
+                                          <div class="w-100 surveypct">42<sup>%</sup></div>
+                                        </div>
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showResidential">
+                                          <div class="w-100 surveypct">42<sup>%</sup></div>
+                                        </div>
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showState">
+                                          <div class="w-100 surveypct">42<sup>%</sup></div>
+                                        </div>
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showMedicaid">
+                                          <div class="w-100 surveypct">42<sup>%</sup></div>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                              {% set injectablenaltrexoneoud = facility.injectable_naltrexone_oud.getSetting('allowed_values')[facility.injectable_naltrexone_oud.value] %}
+                              {% if 'Offered' in injectablenaltrexoneoud %}
+                                <div class="row details-wrapper negative">
+                              {% else %}
+                                <div class="row details-wrapper">
+                              {% endif %}
+                                <div class="col-sm-12 col-md-3 quest align-self-center">Injectable long-acting Naltrexone (e.g., Vivitrol<sup>&reg;</sup>) <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>A medication used to treat both opioid and alcohol use disorders. It works by attaching to drug receptors in the brain without activating them; essentially blocking them. As a result, opioids and alcohol cannot attach to the brain receptors and have no effect. Unlike other medications for opioid use disorder, Naltrexone does not curb cravings and cannot be used for withdrawal management. It can be taken as an oral tablet or a monthly injection."><i class="fa fa-info-circle" aria-hidden="true"></i></a></div>
+                                <div class="col flex-grow-1">
+                                  <div class="row h-100 align-content-end">
+                                    <div class="col-3 col-md-4 col-lg-3">
+                                      <div class="row h-100">
+                                        <div class="col-12 col-md-8 offset-md-4 answ d-flex align-items-center">
+                                          {{ injectablenaltrexoneoud }}
+                                        </div>
+                                      </div>
+                                    </div>
+                                    <div class="col answ align-self-center amin">
+                                      <div class="row">
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showInpatient">
+                                          <div class="w-100 small toplabel">onsite:</div>
+                                          <div class="w-100 surveypct">42<sup>%</sup></div>
+                                        </div>
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOutpatient">
+                                          <div class="w-100 surveypct">42<sup>%</sup></div>
+                                        </div>
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOTP">
+                                          <div class="w-100 surveypct">42<sup>%</sup></div>
+                                        </div>
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showResidential">
+                                          <div class="w-100 surveypct">42<sup>%</sup></div>
+                                        </div>
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showState">
+                                          <div class="w-100 surveypct">42<sup>%</sup></div>
+                                        </div>
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showMedicaid">
+                                          <div class="w-100 surveypct">42<sup>%</sup></div>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div><!--end #oudmeds collapse-->
+                          </div><!--end oud-->
+                          <div class="row tier1">
+                            <div class="col-sm-12 col-md-3 quest align-self-center">
+                              <span>Provides Naloxone (e.g., Narcan, Evzio) onsite to patients at risk for overdose</span> <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>A safe, FDA-approved medication proven to reverse an opioid overdose in minutes. It comes in a nasal spray or as an injection. Naloxone is an opioid antagonist. That means it binds to the same receptors as the opioid, displacing the opioid in the process and temporarily undoing its harmful effects. For example, it can help someone start breathing again. Naloxone must be introduced to the body relatively quickly, and its effects wear off in 20 to 90 minutes."><i class="fa fa-info-circle" aria-hidden="true"></i></a>
+                            </div>
+                            <div class="col flex-grow-1">
+                              <div class="row h-100">
+                                <div class="col-3 col-md-4 col-lg-3">
+                                  <div class="row h-100">
+                                    <div class="pb-2 pb-md-0 col-12 col-md-4 answ d-flex align-items-center justify-content-md-end">
+                                      <span><i class="{{ bigIcons['naloxone_available_onsite'] }}"></i></span>
+                                    </div>
+                                    <div class="col-12 col-md-8 pb-3 pb-md-0 answ d-flex align-items-center"></div>
+                                  </div>
+                                </div>
+                                <div class="col answ align-self-center amnal">
+                                  <div class="row">
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showInpatient">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOutpatient">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOTP">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showResidential">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showState">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showMedicaid">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div><!--end provides naloxone-->
+                          <div class="row tier1">
+                            <div class="col-sm-12 col-md-3 quest align-self-center">
+                              <span>Offers Naloxone training</span>
+                            </div>
+                            <div class="col flex-grow-1">
+                              <div class="row h-100">
+                                <div class="col-3 col-md-4 col-lg-3">
+                                  <div class="row h-100">
+                                    <div class="pb-2 pb-md-0 col-12 col-md-4 answ d-flex align-items-center justify-content-md-end">
+                                      <span><i class="{{ bigIcons['naloxone_training_offered'] }}"></i></span>
+                                    </div>
+                                    <div class="col-12 col-md-8 pb-3 pb-md-0 answ d-flex align-items-center">
+                                        {% if 'check' in bigIcons['naloxone_training_offered'] %}
+                                          <a class="small ml-auto mt-auto align-self-end" data-toggle="collapse" data-target="#ntraining"></a>
+                                        {% endif %}
+                                    </div>
+                                  </div>
+                                </div>
+                                <div class="col answ align-self-center amnt">
+                                  <div class="row">
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showInpatient">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOutpatient">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOTP">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showResidential">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showState">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showMedicaid">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div><!--end offers naloxone training-->
+                          <div class="row mb-3 collapse" id="ntraining">
+                            {% if 'family' in term.entity.name.value %}
+                              {% set pctclass = 'amntf' %}
+                            {% else %}
+                              {% set pctclass = 'amntp' %}
+                            {% endif %}
+                            <div class="col-md-12">
+                              {% for term in facility.naloxone_training_offered %}
+                                <div class="row details-wrapper">
+                                  <div class="col-sm-12 col-md-3 quest align-self-center"><span>{{ term.entity.name.value -}}</span></div>
+                                  <div class="col flex-grow-1">
+                                    <div class="row h-100 align-content-end">
+                                      <div class="col-3 col-md-4 col-lg-3">
+                                        <div class="row h-100">
+                                          <div class="pb-2 pb-md-0 col-12 col-md-4 answ d-flex align-items-center justify-content-md-end"></div>
+                                          <div class="col-12 col-md-8 pb-3 pb-md-0 answ d-flex align-items-center"></div>
+                                        </div>
+                                      </div>
+                                      <div class="col answ align-self-center {{ pctclass }}">
+                                        <div class="row">
+                                          <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showInpatient">
+                                            <div class="w-100 small toplabel">onsite:</div>
+                                            <div class="w-100 surveypct"><sup>%</sup></div>
+                                          </div>
+                                          <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOutpatient">
+                                            <div class="w-100 surveypct"><sup>%</sup></div>
+                                          </div>
+                                          <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOTP">
+                                            <div class="w-100 surveypct"><sup>%</sup></div>
+                                          </div>
+                                          <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showResidential">
+                                            <div class="w-100 surveypct"><sup>%</sup></div>
+                                          </div>
+                                          <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showState">
+                                            <div class="w-100 surveypct"><sup>%</sup></div>
+                                          </div>
+                                          <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showMedicaid">
+                                            <div class="w-100 surveypct"><sup>%</sup></div>
+                                          </div>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              {% endfor %}
+                            </div>
+                          </div><!--end ntraining-->
+                          <div class="row tier1">
+                            <div class="col-sm-12 col-md-3 quest align-self-center">
+                              <span>Offers FDA-approved medication for <strong>alcohol use disorder</strong></span> <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>The use of FDA-approved medications, prescribed by a clinician, for alcohol use disorder as part of an individual's addiction treatment plan. These medications manage cravings, prevent relapse, and block the effects of alcohol."><i class="fa fa-info-circle" aria-hidden="true"></i></a>
+                            </div>
+                            <div class="col flex-grow-1">
+                              <div class="row h-100">
+                                <div class="col-3 col-md-4 col-lg-3">
+                                  <div class="row h-100">
+                                    <div class="pb-2 pb-md-0 col-12 col-md-4 answ d-flex align-items-center justify-content-md-end">
+                                      <span><i class="{{ bigIcons['meds_for_aud'] }}"></i></span>
+                                    </div>
+                                    <div class="col-12 col-md-8 pb-3 pb-md-0 answ d-flex align-items-center">
+                                      {% if ('check' in bigIcons['meds_for_aud']) or ('minus' in bigIcons['meds_for_aud']) %}
+                                        <span>{{ facility.meds_for_aud.getSetting('allowed_values')[facility.meds_for_aud.value] }}</span>
+                                        <br />
+                                        <a class="small ml-auto mt-auto align-self-end" data-toggle="collapse" data-target="#audmeds{{ key }}"></a>
+                                      {% endif %}
+                                    </div>
+                                  </div>
+                                </div>
+                                <div class="col answ align-self-center amad">
+                                  <div class="row">
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showInpatient">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOutpatient">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOTP">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showResidential">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showState">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showMedicaid">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="row mb-3 collapse" id="audmeds{{ key }}">
+                            <div class="col-md-12">
+                              {% set acamprosate = facility.acamprosate.getSetting('allowed_values')[facility.acamprosate.value] %}
+                              {% if 'Offered' in acamprosate %}
+                                <div class="row details-wrapper negative">
+                              {% else %}
+                                <div class="row details-wrapper">
+                              {% endif %}
+                                <div class="col-sm-12 col-md-3 quest align-self-center">Acamprosate (e.g., Campral<sup>&reg;</sup>) <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>A medication that may be used to reduce symptoms of extended withdrawal, such as insomnia, anxiety, and restlessness in individuals with severe dependence. Acamprosate has been shown to help individuals with alcohol use disorder maintain abstinence for several weeks to months."><i class="fa fa-info-circle" aria-hidden="true"></i></a></div>
+                                <div class="col flex-grow-1">
+                                  <div class="row h-100 align-content-end">
+                                    <div class="col-3 col-md-4 col-lg-3">
+                                      <div class="row h-100">
+                                        <div class="pb-2 pb-md-0 col-12 col-md-4 answ d-flex align-items-center justify-content-md-end">
+                                          <!--PLACEHOLDER- SOME OF THESE GET ICONS (NO CIRCLE) HERE-->
+                                        </div>
+                                        <div class="col-12 col-md-8 pb-3 pb-md-0 answ d-flex align-items-center">
+                                          {{ acamprosate }}
+                                        </div>
+                                      </div>
+                                    </div>
+                                    <div class="col answ align-self-center amac">
+                                      <div class="row">
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showInpatient">
+                                          <div class="w-100 small toplabel">onsite:</div>
+                                          <div class="w-100 surveypct">42<sup>%</sup></div>
+                                        </div>
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOutpatient">
+                                          <div class="w-100 surveypct">42<sup>%</sup></div>
+                                        </div>
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOTP">
+                                          <div class="w-100 surveypct">42<sup>%</sup></div>
+                                        </div>
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showResidential">
+                                          <div class="w-100 surveypct">42<sup>%</sup></div>
+                                        </div>
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showState">
+                                          <div class="w-100 surveypct">42<sup>%</sup></div>
+                                        </div>
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showMedicaid">
+                                          <div class="w-100 surveypct">42<sup>%</sup></div>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                              {% set oralnaltrexoneaud = facility.oral_naltrexone_aud.getSetting('allowed_values')[facility.oral_naltrexone_aud.value] %}
+                              {% if 'Offered' in oralnaltrexoneaud %}
+                                <div class="row details-wrapper negative">
+                              {% else %}
+                                <div class="row details-wrapper">
+                              {% endif %}
+                                <div class="col-sm-12 col-md-3 quest align-self-center">Oral Naltrexone (e.g., Depade<sup>&reg;</sup>, Revia<sup>&reg;</sup>) <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>A medication used to treat both opioid and alcohol use disorders. It works by attaching to drug receptors in the brain without activating them; essentially blocking them. As a result, opioids and alcohol cannot attach to the brain receptors and have no effect. Unlike other medications for opioid use disorder, Naltrexone does not curb cravings and cannot be used for withdrawal management. It can be taken as an oral tablet or a monthly injection."><i class="fa fa-info-circle" aria-hidden="true"></i></a></div>
+                                <div class="col flex-grow-1">
+                                  <div class="row h-100 align-content-end">
+                                    <div class="col-3 col-md-4 col-lg-3">
+                                      <div class="row h-100">
+                                        <div class="pb-2 pb-md-0 col-12 col-md-4 answ d-flex align-items-center justify-content-md-end">
+                                          <!--PLACEHOLDER- SOME OF THESE GET ICONS (NO CIRCLE) HERE-->
+                                        </div>
+                                        <div class="col-12 col-md-8 pb-3 pb-md-0 answ d-flex align-items-center">
+                                          {% if oralnaltrexoneaud == '3' %}
+                                            Different Location
+                                          {% else %}
+                                            {{ oralnaltrexoneaud }}
+                                          {% endif %}
+                                        </div>
+                                      </div>
+                                    </div>
+                                    <div class="col answ align-self-center amaon">
+                                      <div class="row">
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showInpatient">
+                                          <div class="w-100 small toplabel">onsite:</div>
+                                          <div class="w-100 surveypct">42<sup>%</sup></div>
+                                        </div>
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOutpatient">
+                                          <div class="w-100 surveypct">42<sup>%</sup></div>
+                                        </div>
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOTP">
+                                          <div class="w-100 surveypct">42<sup>%</sup></div>
+                                        </div>
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showResidential">
+                                          <div class="w-100 surveypct">42<sup>%</sup></div>
+                                        </div>
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showState">
+                                          <div class="w-100 surveypct">42<sup>%</sup></div>
+                                        </div>
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showMedicaid">
+                                          <div class="w-100 surveypct">42<sup>%</sup></div>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                              {% set injectablenaltrexoneaud = facility.injectable_naltrexone_aud.getSetting('allowed_values')[facility.injectable_naltrexone_aud.value] %}
+                              {% if 'Offered' in injectablenaltrexoneaud %}
+                                <div class="row details-wrapper negative">
+                              {% else %}
+                                <div class="row details-wrapper">
+                              {% endif %}
+                                <div class="col-sm-12 col-md-3 quest align-self-center">Injectable long-acting Naltrexone (e.g., Vivitrol<sup>&reg;</sup>) <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>A medication used to treat both opioid and alcohol use disorders. It works by attaching to drug receptors in the brain without activating them; essentially blocking them. As a result, opioids and alcohol cannot attach to the brain receptors and have no effect. Unlike other medications for opioid use disorder, Naltrexone does not curb cravings and cannot be used for withdrawal management. It can be taken as an oral tablet or a monthly injection."><i class="fa fa-info-circle" aria-hidden="true"></i></a></div>
+                                <div class="col flex-grow-1">
+                                  <div class="row h-100 align-content-end">
+                                    <div class="col-3 col-md-4 col-lg-3">
+                                      <div class="row h-100">
+                                        <div class="pb-2 pb-md-0 col-12 col-md-4 answ d-flex align-items-center justify-content-md-end">
+                                          <!--PLACEHOLDER- SOME OF THESE GET ICONS (NO CIRCLE) HERE-->
+                                        </div>
+                                        <div class="col-12 col-md-8 pb-3 pb-md-0 answ d-flex align-items-center">
+                                          {{ injectablenaltrexoneaud }}
+                                        </div>
+                                      </div>
+                                    </div>
+                                    <div class="col answ align-self-center amain">
+                                      <div class="row">
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showInpatient">
+                                          <div class="w-100 small toplabel">onsite:</div>
+                                          <div class="w-100 surveypct">42<sup>%</sup></div>
+                                        </div>
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOutpatient">
+                                          <div class="w-100 surveypct">42<sup>%</sup></div>
+                                        </div>
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOTP">
+                                          <div class="w-100 surveypct">42<sup>%</sup></div>
+                                        </div>
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showResidential">
+                                          <div class="w-100 surveypct">42<sup>%</sup></div>
+                                        </div>
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showState">
+                                          <div class="w-100 surveypct">42<sup>%</sup></div>
+                                        </div>
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showMedicaid">
+                                          <div class="w-100 surveypct">42<sup>%</sup></div>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                              {% set disulfiram = facility.disulfiram.getSetting('allowed_values')[facility.disulfiram.value] %}
+                              {% if 'Offered' in disulfiram %}
+                                <div class="row details-wrapper negative">
+                              {% else %}
+                                <div class="row details-wrapper">
+                              {% endif %}
+                                <div class="col-sm-12 col-md-3 quest align-self-center">Disulfiram (e.g., Antabuse<sup>&reg;</sup>) <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>A medication that produces a very unpleasant reaction that includes flushing, nausea, and palpitations if a person drinks alcohol. The usefulness and effectiveness of disulfiram are limited because individuals often do not consistently take this medication. However, among patients who are highly motivated, disulfiram can be effective. Some patients use it every so often for high-risk situations, such as social events where alcohol is present."><i class="fa fa-info-circle" aria-hidden="true"></i></a></div>
+                                <div class="col flex-grow-1">
+                                  <div class="row h-100 align-content-end">
+                                    <div class="col-3 col-md-4 col-lg-3">
+                                      <div class="row h-100">
+                                        <div class="pb-2 pb-md-0 col-12 col-md-4 answ d-flex align-items-center justify-content-md-end">
+                                          <!--PLACEHOLDER- SOME OF THESE GET ICONS (NO CIRCLE) HERE-->
+                                        </div>
+                                        <div class="col-12 col-md-8 pb-3 pb-md-0 answ d-flex align-items-center">
+                                          {{ disulfiram }}
+                                        </div>
+                                      </div>
+                                    </div>
+                                    <div class="col answ align-self-center amd">
+                                      <div class="row">
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showInpatient">
+                                          <div class="w-100 small toplabel">onsite:</div>
+                                          <div class="w-100 surveypct">42<sup>%</sup></div>
+                                        </div>
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOutpatient">
+                                          <div class="w-100 surveypct">42<sup>%</sup></div>
+                                        </div>
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOTP">
+                                          <div class="w-100 surveypct">42<sup>%</sup></div>
+                                        </div>
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showResidential">
+                                          <div class="w-100 surveypct">42<sup>%</sup></div>
+                                        </div>
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showState">
+                                          <div class="w-100 surveypct">42<sup>%</sup></div>
+                                        </div>
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showMedicaid">
+                                          <div class="w-100 surveypct">42<sup>%</sup></div>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div><!--end #audmeds collapse-->
+                          </div><!--end aud-->
+                        </div>
+                      </div>
+                    </div>
+                  </div><!--end card access-->
+                  <div class="card evidence">
+                    <div class="col-md-12 card-header true" id="headingEvidence{{ key }}">
+                      <div class="row d-flex pl-md-5 mt-3">
+                        <h4 class="col-lg-3 mb-3">
+                          Effective Behavioral Therapies for Addiction
+                        </h4>
+                      </div>
+                      <div class="row pl-md-5">
+                        <div id="collapseEvidence{{ key }}" class="col-12">
+                          <div class="row tier1">
+                            <div class="col-sm-12 col-md-3 quest align-self-center">
+                              <span>Offers behavioral therapy that has been shown to help people with addiction</span> <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>Behavioral therapies are therapies that treat mental health disorders and substance use disorders. They also are used to treat other health conditions. These types of therapies are focused on helping an individual identify and change their behaviors to improve how they’re feeling."><i class="fa fa-info-circle" aria-hidden="true"></i></a>
+                            </div>
+                            <div class="col flex-grow-1">
+                              <div class="row h-100">
+                                <div class="col-3 col-md-4 col-lg-3">
+                                  <div class="row h-100">
+                                    <div class="pb-2 pb-md-0 col-12 col-md-4 answ d-flex align-items-center justify-content-md-end">
+                                      <span><i class="{{ bigIcons['offers_behavioral_therapy'] }}"></i></span>
+                                    </div>
+                                    <div class="col-12 col-md-8 pb-3 pb-md-0 answ d-flex align-items-center">
+                                      {% if 'check' in bigIcons['offers_behavioral_therapy'] %}
+                                        <a class="small ml-auto mt-auto align-self-end" data-toggle="collapse" data-target="#btherapy{{ key }}"></a>
+                                      {% endif %}
+                                    </div>
+                                  </div>
+                                </div>
+                                <div class="col answ align-self-center ebbt">
+                                  <div class="row">
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showInpatient">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOutpatient">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOTP">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showResidential">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showState">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showMedicaid">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="row mb-3 collapse" id="btherapy{{ key }}">
+                            <div class="my-1 col-12 pl-5">This facility offers the following therapies:</div>
+                            <div class="col-md-12">
+                              {% if btq == true %}
+                                {% if 'op' in key %}
+                                  {% for therapy in azBehavioralTherapies_op %}
+                                    <div class="row details-wrapper">
+                                      <div class="col-sm-12 col-md-3 quest align-self-center"><span>{{ therapy['label'] }}</span> <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>{{ therapy['tooltip'] }}"><i class="fa fa-info-circle" aria-hidden="true"></i></a></div>
+                                      <div class="col flex-grow-1">
+                                        <div class="row h-100 align-content-end">
+                                          <div class="col-3 col-md-4 col-lg-3">
+                                            <div class="row h-100">
+                                              <div class="pb-2 pb-md-0 col-12 col-md-4 answ d-flex align-items-center justify-content-md-end"></div>
+                                              <div class="col-12 col-md-8 pb-3 pb-md-0 answ d-flex align-items-center"></div>
+                                            </div>
+                                          </div>
+                                          <div class="col answ align-self-center {{ therapy['class'] }}">
+                                            <div class="row">
+                                              <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showInpatient">
+                                                <div class="w-100 small toplabel">onsite:</div>
+                                                <div class="w-100 surveypct">42<sup>%</sup></div>
+                                              </div>
+                                              <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOutpatient">
+                                                <div class="w-100 surveypct">42<sup>%</sup></div>
+                                              </div>
+                                              <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOTP">
+                                                <div class="w-100 surveypct">42<sup>%</sup></div>
+                                              </div>
+                                              <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showResidential">
+                                                <div class="w-100 surveypct">42<sup>%</sup></div>
+                                              </div>
+                                              <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showState">
+                                                <div class="w-100 surveypct">42<sup>%</sup></div>
+                                              </div>
+                                              <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showMedicaid">
+                                                <div class="w-100 surveypct">42<sup>%</sup></div>
+                                              </div>
+                                            </div>
+                                          </div>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  {% endfor %}
+                                {% elseif 'ip' in key %}
+                                  {% for therapy in azBehavioralTherapies_ip %}
+                                    <div class="row details-wrapper">
+                                      <div class="col-sm-12 col-md-3 quest align-self-center"><span>{{ therapy['label'] }}</span> <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>{{ therapy['tooltip'] }}"><i class="fa fa-info-circle" aria-hidden="true"></i></a></div>
+                                      <div class="col flex-grow-1">
+                                        <div class="row h-100 align-content-end">
+                                          <div class="col-3 col-md-4 col-lg-3">
+                                            <div class="row h-100">
+                                              <div class="pb-2 pb-md-0 col-12 col-md-4 answ d-flex align-items-center justify-content-md-end"></div>
+                                              <div class="col-12 col-md-8 pb-3 pb-md-0 answ d-flex align-items-center"></div>
+                                            </div>
+                                          </div>
+                                          <div class="col answ align-self-center {{ therapy['class'] }}">
+                                            <div class="row">
+                                              <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showInpatient">
+                                                <div class="w-100 small toplabel">onsite:</div>
+                                                <div class="w-100 surveypct">42<sup>%</sup></div>
+                                              </div>
+                                              <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOutpatient">
+                                                <div class="w-100 surveypct">42<sup>%</sup></div>
+                                              </div>
+                                              <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOTP">
+                                                <div class="w-100 surveypct">42<sup>%</sup></div>
+                                              </div>
+                                              <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showResidential">
+                                                <div class="w-100 surveypct">42<sup>%</sup></div>
+                                              </div>
+                                              <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showState">
+                                                <div class="w-100 surveypct">42<sup>%</sup></div>
+                                              </div>
+                                              <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showMedicaid">
+                                                <div class="w-100 surveypct">42<sup>%</sup></div>
+                                              </div>
+                                            </div>
+                                          </div>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  {% endfor %}
+                                {% elseif 'res' in key %}
+                                  {% for therapy in azBehavioralTherapies_res %}
+                                    <div class="row details-wrapper">
+                                      <div class="col-sm-12 col-md-3 quest align-self-center"><span>{{ therapy['label'] }}</span> <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>{{ therapy['tooltip'] }}"><i class="fa fa-info-circle" aria-hidden="true"></i></a></div>
+                                      <div class="col flex-grow-1">
+                                        <div class="row h-100 align-content-end">
+                                          <div class="col-3 col-md-4 col-lg-3">
+                                            <div class="row h-100">
+                                              <div class="pb-2 pb-md-0 col-12 col-md-4 answ d-flex align-items-center justify-content-md-end"></div>
+                                              <div class="col-12 col-md-8 pb-3 pb-md-0 answ d-flex align-items-center"></div>
+                                            </div>
+                                          </div>
+                                          <div class="col answ align-self-center {{ therapy['class'] }}">
+                                            <div class="row">
+                                              <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showInpatient">
+                                                <div class="w-100 small toplabel">onsite:</div>
+                                                <div class="w-100 surveypct">42<sup>%</sup></div>
+                                              </div>
+                                              <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOutpatient">
+                                                <div class="w-100 surveypct">42<sup>%</sup></div>
+                                              </div>
+                                              <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOTP">
+                                                <div class="w-100 surveypct">42<sup>%</sup></div>
+                                              </div>
+                                              <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showResidential">
+                                                <div class="w-100 surveypct">42<sup>%</sup></div>
+                                              </div>
+                                              <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showState">
+                                                <div class="w-100 surveypct">42<sup>%</sup></div>
+                                              </div>
+                                              <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showMedicaid">
+                                                <div class="w-100 surveypct">42<sup>%</sup></div>
+                                              </div>
+                                            </div>
+                                          </div>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  {% endfor %}
+                                {% endif %}
+                              {% else %}
+                                {% for therapy in azBehavioralTherapies %}
+                                  <div class="row details-wrapper">
+                                    <div class="col-sm-12 col-md-3 quest align-self-center"><span>{{ therapy['label'] }}</span> <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>{{ therapy['tooltip'] }}"><i class="fa fa-info-circle" aria-hidden="true"></i></a></div>
+                                    <div class="col flex-grow-1">
+                                      <div class="row h-100 align-content-end">
+                                        <div class="col-3 col-md-4 col-lg-3">
+                                          <div class="row h-100">
+                                            <div class="pb-2 pb-md-0 col-12 col-md-4 answ d-flex align-items-center justify-content-md-end"></div>
+                                            <div class="col-12 col-md-8 pb-3 pb-md-0 answ d-flex align-items-center"></div>
+                                          </div>
+                                        </div>
+                                        <div class="col answ align-self-center {{ therapy['class'] }}">
+                                          <div class="row">
+                                            <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showInpatient">
+                                              <div class="w-100 small toplabel">onsite:</div>
+                                              <div class="w-100 surveypct">42<sup>%</sup></div>
+                                            </div>
+                                            <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOutpatient">
+                                              <div class="w-100 surveypct">42<sup>%</sup></div>
+                                            </div>
+                                            <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOTP">
+                                              <div class="w-100 surveypct">42<sup>%</sup></div>
+                                            </div>
+                                            <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showResidential">
+                                              <div class="w-100 surveypct">42<sup>%</sup></div>
+                                            </div>
+                                            <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showState">
+                                              <div class="w-100 surveypct">42<sup>%</sup></div>
+                                            </div>
+                                            <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showMedicaid">
+                                              <div class="w-100 surveypct">42<sup>%</sup></div>
+                                            </div>
+                                          </div>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                {% endfor %}
+                              {% endif %}
+                            </div>
+                          </div><!--end btherapy-->
+                          <div class="row tier1">
+                            <div class="col-sm-12 col-md-3 quest align-self-center">
+                              <span>Offers individual counseling</span>
+                            </div>
+                            <div class="col flex-grow-1">
+                              <div class="row h-100">
+                                <div class="col-3 col-md-4 col-lg-3">
+                                  <div class="row h-100">
+                                    {% if btq == true %}
+                                      {% set individualcounselingicon = bigIcons['individual_counseling_' ~ key] %}
+                                    {% else %}
+                                      {% set individualcounselingicon = bigIcons['individual_counseling_fac'] %}
+                                    {% endif %}
+                                    <div class="pb-2 pb-md-0 col-12 col-md-4 answ d-flex align-items-center justify-content-md-end">
+                                      <span><i class="{{ individualcounselingicon }}"></i></span>
+                                    </div>
+                                    <div class="col-12 col-md-8 pb-3 pb-md-0 answ d-flex align-items-center">
+                                      {% if 'question' in individualcounselingicon %}
+                                        {{ dna|raw }}
+                                      {% endif %}
+                                    </div>
+                                  </div>
+                                </div>
+                                <div class="col answ align-self-center ebic">
+                                  <div class="row">
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showInpatient">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOutpatient">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOTP">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showResidential">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showState">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showMedicaid">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div><!--end individual counseling-->
+                        </div>
+                      </div>
+                    </div>
+                  </div><!--end card evidence-->
+                  <div class="card monitor">
+                    <div class="col-md-12 card-header true" id="headingMonitor{{ key }}">
+                      <div class="row d-flex pl-md-5 mt-3">
+                        <h4 class="col-lg-3 mb-3">
+                          Long-term Treatment and Follow-up
+                        </h4>
+                      </div>
+                      <div class="row pl-md-5">
+                        <div id="collapseMonitor{{ key }}" class="col-12">
+                          <div class="row tier1">
+                            <div class="col-sm-12 col-md-3 quest align-self-center">
+                              <span>Tracks patient progress over time on all 6 critical factors</span> <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>The continued outpatient treatment an individual receives after leaving an addiction treatment program. This may include medication; ongoing therapy and counseling; follow-up meetings with a healthcare professional; peer support; and/or additional education, such as anger management or job skills training. The American Society of Addiction Medicine (ASAM) has identified six factors on which to assess an individual and track their progress."><i class="fa fa-info-circle" aria-hidden="true"></i></a>
+                            </div>
+                            {% if tq == true %}
+                              {% set trackssixfactorsicon = bigIcons['tracks_six_factors_' ~ key] %}
+                              {% set labteststrackprogressicon = bigIcons['lab_tests_track_progress_' ~ key] %}
+                            {% else %}
+                              {% set trackssixfactorsicon = bigIcons['tracks_six_factors_fac'] %}
+                              {% set labteststrackprogressicon = bigIcons['lab_tests_track_progress_fac'] %}
+                            {% endif %}
+                            <div class="col flex-grow-1">
+                              <div class="row h-100">
+                                <div class="col-3 col-md-4 col-lg-3">
+                                  <div class="row h-100">
+                                    <div class="pb-2 pb-md-0 col-12 col-md-4 answ d-flex align-items-center justify-content-md-end">
+                                      <span><i class="{{ trackssixfactorsicon }}"></i></span>
+                                    </div>
+                                    <div class="col-12 col-md-8 pb-3 pb-md-0 answ d-flex align-items-center">
+                                      {% if ('check' in trackssixfactorsicon) or ('times' in trackssixfactorsicon) %}
+                                        <a class="small ml-auto mt-auto align-self-end" data-toggle="collapse" data-target="#tracksix{{ key }}"></a>
+                                      {% endif %}
+                                    </div>
+                                  </div>
+                                </div>
+                                <div class="col answ align-self-center lttp">
+                                  <div class="row">
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showInpatient">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOutpatient">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOTP">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showResidential">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showState">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showMedicaid">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="row mb-3 collapse" id="tracksix{{ key }}">
+                            <div class="my-1 col-12 pl-5">Tracks patient progress on:</div>
+                            <div class="col-md-12">
+                              {% if tq == true %}
+                                {% if 'op' in key %}
+                                  {% for row in formattedASAMTrack_op %}
+                                    <div class="row details-wrapper {{ row.class }}">
+                                      <div class="col-sm-12 col-md-3 quest align-self-center"><span>{{row.label}}</span> <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>{{ row.tooltip }}"><i class="fa fa-info-circle" aria-hidden="true"></i></a></div>
+                                      <div class="col flex-grow-1">
+                                        <div class="row h-100 align-content-end">
+                                          <div class="col-3 col-md-4 col-lg-3">
+                                            <div class="row h-100">
+                                              <div class="pb-2 pb-md-0 col-12 col-md-4 answ d-flex align-items-center justify-content-md-end">
+                                                <i class="{{ row.icon }}"></i>
+                                              </div>
+                                              <div class="col-12 col-md-8 pb-3 pb-md-0 answ d-flex align-items-center"></div>
+                                            </div>
+                                          </div>
+                                          <div class="col answ align-self-center lt{{ row.pct }}">
+                                            <div class="row">
+                                              <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showInpatient">
+                                                <div class="w-100 small toplabel">onsite:</div>
+                                                <div class="w-100 surveypct">42<sup>%</sup></div>
+                                              </div>
+                                              <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOutpatient">
+                                                <div class="w-100 surveypct">42<sup>%</sup></div>
+                                              </div>
+                                              <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOTP">
+                                                <div class="w-100 surveypct">42<sup>%</sup></div>
+                                              </div>
+                                              <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showResidential">
+                                                <div class="w-100 surveypct">42<sup>%</sup></div>
+                                              </div>
+                                              <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showState">
+                                                <div class="w-100 surveypct">42<sup>%</sup></div>
+                                              </div>
+                                              <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showMedicaid">
+                                                <div class="w-100 surveypct">42<sup>%</sup></div>
+                                              </div>
+                                            </div>
+                                          </div>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  {% endfor %}
+                                {% elseif 'ip' in key %}
+                                  {% for row in formattedASAMTrack_ip %}
+                                    <div class="row details-wrapper {{ row.class }}">
+                                      <div class="col-sm-12 col-md-3 quest align-self-center"><span>{{row.label}}</span> <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>{{ row.tooltip }}"><i class="fa fa-info-circle" aria-hidden="true"></i></a></div>
+                                      <div class="col flex-grow-1">
+                                        <div class="row h-100 align-content-end">
+                                          <div class="col-3 col-md-4 col-lg-3">
+                                            <div class="row h-100">
+                                              <div class="pb-2 pb-md-0 col-12 col-md-4 answ d-flex align-items-center justify-content-md-end">
+                                                <i class="{{ row.icon }}"></i>
+                                              </div>
+                                              <div class="col-12 col-md-8 pb-3 pb-md-0 answ d-flex align-items-center"></div>
+                                            </div>
+                                          </div>
+                                          <div class="col answ align-self-center lt{{ row.pct }}">
+                                            <div class="row">
+                                              <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showInpatient">
+                                                <div class="w-100 small toplabel">onsite:</div>
+                                                <div class="w-100 surveypct">42<sup>%</sup></div>
+                                              </div>
+                                              <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOutpatient">
+                                                <div class="w-100 surveypct">42<sup>%</sup></div>
+                                              </div>
+                                              <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOTP">
+                                                <div class="w-100 surveypct">42<sup>%</sup></div>
+                                              </div>
+                                              <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showResidential">
+                                                <div class="w-100 surveypct">42<sup>%</sup></div>
+                                              </div>
+                                              <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showState">
+                                                <div class="w-100 surveypct">42<sup>%</sup></div>
+                                              </div>
+                                              <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showMedicaid">
+                                                <div class="w-100 surveypct">42<sup>%</sup></div>
+                                              </div>
+                                            </div>
+                                          </div>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  {% endfor %}
+                                {% elseif 'res' in key %}
+                                  {% for row in formattedASAMTrack_res %}
+                                    <div class="row details-wrapper {{ row.class }}">
+                                      <div class="col-sm-12 col-md-3 quest align-self-center"><span>{{row.label}}</span> <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>{{ row.tooltip }}"><i class="fa fa-info-circle" aria-hidden="true"></i></a></div>
+                                      <div class="col flex-grow-1">
+                                        <div class="row h-100 align-content-end">
+                                          <div class="col-3 col-md-4 col-lg-3">
+                                            <div class="row h-100">
+                                              <div class="pb-2 pb-md-0 col-12 col-md-4 answ d-flex align-items-center justify-content-md-end">
+                                                <i class="{{ row.icon }}"></i>
+                                              </div>
+                                              <div class="col-12 col-md-8 pb-3 pb-md-0 answ d-flex align-items-center"></div>
+                                            </div>
+                                          </div>
+                                          <div class="col answ align-self-center lt{{ row.pct }}">
+                                            <div class="row">
+                                              <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showInpatient">
+                                                <div class="w-100 small toplabel">onsite:</div>
+                                                <div class="w-100 surveypct">42<sup>%</sup></div>
+                                              </div>
+                                              <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOutpatient">
+                                                <div class="w-100 surveypct">42<sup>%</sup></div>
+                                              </div>
+                                              <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOTP">
+                                                <div class="w-100 surveypct">42<sup>%</sup></div>
+                                              </div>
+                                              <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showResidential">
+                                                <div class="w-100 surveypct">42<sup>%</sup></div>
+                                              </div>
+                                              <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showState">
+                                                <div class="w-100 surveypct">42<sup>%</sup></div>
+                                              </div>
+                                              <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showMedicaid">
+                                                <div class="w-100 surveypct">42<sup>%</sup></div>
+                                              </div>
+                                            </div>
+                                          </div>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  {% endfor %}
+                                {% endif %}
+                              {% else %}
+                                {% for row in formattedASAMTrack %}
+                                  <div class="row details-wrapper {{ row.class }}">
+                                    <div class="col-sm-12 col-md-3 quest align-self-center"><span>{{row.label}}</span> <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>{{ row.tooltip }}"><i class="fa fa-info-circle" aria-hidden="true"></i></a></div>
+                                    <div class="col flex-grow-1">
+                                      <div class="row h-100 align-content-end">
+                                        <div class="col-3 col-md-4 col-lg-3">
+                                          <div class="row h-100">
+                                            <div class="pb-2 pb-md-0 col-12 col-md-4 answ d-flex align-items-center justify-content-md-end">
+                                              <i class="{{ row.icon }}"></i>
+                                            </div>
+                                            <div class="col-12 col-md-8 pb-3 pb-md-0 answ d-flex align-items-center"></div>
+                                          </div>
+                                        </div>
+                                        <div class="col answ align-self-center lt{{ row.pct }}">
+                                          <div class="row">
+                                            <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showInpatient">
+                                              <div class="w-100 small toplabel">onsite:</div>
+                                              <div class="w-100 surveypct">42<sup>%</sup></div>
+                                            </div>
+                                            <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOutpatient">
+                                              <div class="w-100 surveypct">42<sup>%</sup></div>
+                                            </div>
+                                            <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOTP">
+                                              <div class="w-100 surveypct">42<sup>%</sup></div>
+                                            </div>
+                                            <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showResidential">
+                                              <div class="w-100 surveypct">42<sup>%</sup></div>
+                                            </div>
+                                            <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showState">
+                                              <div class="w-100 surveypct">42<sup>%</sup></div>
+                                            </div>
+                                            <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showMedicaid">
+                                              <div class="w-100 surveypct">42<sup>%</sup></div>
+                                            </div>
+                                          </div>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                {% endfor %}
+                              {% endif %}
+                            </div>
+                          </div><!--end tracksix-->
+                          <div class="row tier1">
+                            <div class="col-sm-12 col-md-3 quest align-self-center">
+                              <span>Uses lab tests to track patient progress</span> <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>Lab (or drug) tests are designed to measure whether a substance has been used within a particular window of time. Drug testing should be used to monitor recent substance use in all addiction treatment types. Evidence suggests that drug testing assists with monitoring adherence and abstinence in treatment and can improve patient outcomes. Drug tests should not be used to remove or eject people from treatment programs."><i class="fa fa-info-circle" aria-hidden="true"></i></a>
+                            </div>
+                            <div class="col flex-grow-1">
+                              <div class="row h-100">
+                                <div class="col-3 col-md-4 col-lg-3">
+                                  <div class="row h-100">
+                                    <div class="pb-2 pb-md-0 col-12 col-md-4 answ d-flex align-items-center justify-content-md-end">
+                                      <span><i class="{{ labteststrackprogressicon }}"></i></span>
+                                    </div>
+                                    <div class="col-12 col-md-8 pb-3 pb-md-0 answ d-flex align-items-center">
+                                      {% if 'question' in labteststrackprogressicon %}
+                                        {{ dna|raw }}
+                                      {% endif %}
+                                    </div>
+                                  </div>
+                                </div>
+                                <div class="col answ align-self-center ltlt">
+                                  <div class="row">
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showInpatient">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOutpatient">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOTP">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showResidential">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showState">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showMedicaid">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div><!--end lab test track-->
+                          <div class="row tier1">
+                            <div class="col-sm-12 col-md-3 quest align-self-center">
+                              <span>Uses an Electronic Health Record</span>
+                            </div>
+                            <div class="col flex-grow-1">
+                              <div class="row h-100">
+                                <div class="col-3 col-md-4 col-lg-3">
+                                  <div class="row h-100">
+                                    <div class="pb-2 pb-md-0 col-12 col-md-4 answ d-flex align-items-center justify-content-md-end">
+                                      <span><i class="{{ bigIcons['uses_ehr'] }}"></i></span>
+                                    </div>
+                                    <div class="col-12 col-md-8 pb-3 pb-md-0 answ d-flex align-items-center"></div>
+                                  </div>
+                                </div>
+                                <div class="col answ align-self-center ltehr">
+                                  <div class="row">
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showInpatient">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOutpatient">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOTP">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showResidential">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showState">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showMedicaid">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div><!--end ehealth record-->
+                        </div>
+                      </div>
+                    </div>
+                  </div><!--end card monitor-->
+                  <div class="card carecoord">
+                    <div class="col-md-12 card-header true" id="headingCarecoord{{ key }}">
+                      <div class="row d-flex pl-md-5 mt-3">
+                        <h4 class="col-lg-3 mb-3">
+                          Coordinated Care for Mental and Physical Health
+                        </h4>
+                      </div>
+                      <div class="row pl-md-5">
+                        <div id="collapseCarecoord{{ key }}" class="col-12">
+                          <div class="row tier1">
+                            <div class="col-sm-12 col-md-3 quest align-self-center">
+                              <span>Offers <strong>mental health</strong> care</span> <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>Health services that cover diagnosis and treatment of mental health conditions (also called illness or mental disorders) to improve emotional, psychological, and social well-being."><i class="fa fa-info-circle" aria-hidden="true"></i></a>
+                            </div>
+                            {% if mhq == true %}
+                              {% set offersmhcareicon = bigIcons['offers_mh_care_' ~ key] %}
+                              {% if 'op' in key %}
+                                {% set offersmhcare = facility.offers_mh_care_op.getSetting('allowed_values')[facility.offers_mh_care_op.value] %}
+                                {% set mhstaffing = facility.mh_staffing_op %}
+                                {% set medsofferedformh = facility.meds_offered_for_mh_op.getSetting('allowed_values')[facility.meds_offered_for_mh_op.value] %}
+                              {% elseif 'ip' in key %}
+                                {% set offersmhcare = facility.offers_mh_care_ip.getSetting('allowed_values')[facility.offers_mh_care_ip.value] %}
+                                {% set mhstaffing = facility.mh_staffing_ip %}
+                                {% set medsofferedformh = facility.meds_offered_for_mh_ip.getSetting('allowed_values')[facility.meds_offered_for_mh_ip.value] %}
+                              {% elseif 'res' in key %}
+                                {% set offersmhcare = facility.offers_mh_care_res.getSetting('allowed_values')[facility.offers_mh_care_res.value] %}
+                                {% set mhstaffing = facility.mh_staffing_res %}
+                                {% set medsofferedformh = facility.meds_offered_for_mh_res.getSetting('allowed_values')[facility.meds_offered_for_mh_res.value] %}
+                              {% endif %}
+                            {% else %}
+                              {% set offersmhcareicon = bigIcons['offers_mh_care_fac'] %}
+                              {% set offersmhcare = facility.offers_mh_care_fac.getSetting('allowed_values')[facility.offers_mh_care_fac.value] %}
+                              {% set mhstaffing = facility.mh_staffing_fac %}
+                              {% set medsofferedformh = facility.meds_offered_for_mh_fac.getSetting('allowed_values')[facility.meds_offered_for_mh_fac.value] %}
+                            {% endif %}
+                            <div class="col flex-grow-1">
+                              <div class="row h-100">
+                                <div class="col-3 col-md-4 col-lg-3">
+                                  <div class="row h-100">
+                                    <div class="pb-2 pb-md-0 col-12 col-md-4 answ d-flex align-items-center justify-content-md-end">
+                                      <span><i class="{{ offersmhcareicon }}"></i></span>
+                                    </div>
+                                    <div class="col-12 col-md-8 pb-3 pb-md-0 answ d-flex align-items-center">
+                                      {% if 'question' in offersmhcareicon %}
+                                        {{ dna|raw }}
+                                      {% elseif ('check' in offersmhcareicon) or ('minus' in offersmhcareicon) %}
+                                        <span>{{ offersmhcare }}</span>
+                                      {% endif %}
+                                      <a class="small ml-auto mt-auto align-self-end" data-toggle="collapse" data-target="#mhcare{{ key }}"></a>
+                                    </div>
+                                  </div>
+                                </div>
+                                <div class="col answ align-self-center ccmh">
+                                  <div class="row">
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showInpatient">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOutpatient">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOTP">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showResidential">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showState">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showMedicaid">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="row mb-3 collapse" id="mhcare{{ key }}">
+                            <div class="col-md-12">
+                              {% if 'check' in offersmhcareicon %}
+                                <div class="row details-wrapper">
+                                  <div class="col-sm-12 col-md-3 quest align-self-center">
+                                    <span>Staff include:
+                                      {% if mhstaffing.value %}
+                                        {% for term in mhstaffing %}
+                                          {{ term.entity.name.value -}}
+                                          {% if not loop.last %}, {% endif %}
+                                        {% endfor %}
+                                      {% else %}
+                                        {{ dna|raw }}
+                                      {% endif %}
+                                    </span>
+                                  </div>
+                                  <div class="col flex-grow-1"></div>
+                                </div>
+                              {% endif %}
+                              <div class="row details-wrapper">
+                                <div class="col-sm-12 col-md-3 quest align-self-center"><span>Medications offered for mental health</span></div>
+                                <div class="col flex-grow-1">
+                                  <div class="row h-100">
+                                    <div class="col-3 col-md-4 col-lg-3">
+                                      <div class="row h-100">
+                                        <div class="pb-2 pb-md-0 col-12 col-md-4 answ d-flex align-items-center justify-content-md-end"></div>
+                                        <div class="col-12 col-md-8 pb-3 pb-md-0 answ d-flex align-items-center">
+                                          {% if ('No' in medsofferedformh) or ('Yes' in medsofferedformh) %}
+                                            {{ medsofferedformh }}
+                                          {% else %}
+                                            {{ dna|raw }}
+                                          {% endif %}
+                                        </div>
+                                      </div>
+                                    </div>
+                                    <div class="col answ align-self-center ccmhmpd">
+                                      <div class="row">
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showInpatient">
+                                          <div class="w-100 surveypct"><sup>%</sup></div>
+                                        </div>
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOutpatient">
+                                          <div class="w-100 surveypct"><sup>%</sup></div>
+                                        </div>
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOTP">
+                                          <div class="w-100 surveypct"><sup>%</sup></div>
+                                        </div>
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showResidential">
+                                          <div class="w-100 surveypct"><sup>%</sup></div>
+                                        </div>
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showState">
+                                          <div class="w-100 surveypct"><sup>%</sup></div>
+                                        </div>
+                                        <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showMedicaid">
+                                          <div class="w-100 surveypct"><sup>%</sup></div>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div><!--end mhcare-->
+                          <div class="row tier1">
+                            <div class="col-sm-12 col-md-3 quest align-self-center">
+                              <span>Offers <strong>primary health</strong> care</span> <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>Health services that help people prevent and treat common illnesses and promote general well-being. "><i class="fa fa-info-circle" aria-hidden="true"></i></a>
+                            </div>
+                            {% if phq == true %}
+                              {% set offersphcareicon = bigIcons['offers_ph_care_' ~ key] %}
+                              {% if 'op' in key %}
+                                {% set offersphcare = facility.offers_ph_care_op.getSetting('allowed_values')[facility.offers_ph_care_op.value] %}
+                                {% set phstaffing = facility.ph_staffing_op %}
+                                {% set offerstesting = facility.offers_testing_op %}
+                              {% elseif 'ip' in key %}
+                                {% set offersphcare = facility.offers_ph_care_ip.getSetting('allowed_values')[facility.offers_ph_care_ip.value] %}
+                                {% set phstaffing = facility.ph_staffing_ip %}
+                                {% set offerstesting = facility.offers_testing_ip %}
+                              {% elseif 'res' in key %}
+                                {% set offersphcare = facility.offers_ph_care_res.getSetting('allowed_values')[facility.offers_ph_care_res.value] %}
+                                {% set phstaffing = facility.ph_staffing_res %}
+                                {% set offerstesting = facility.offers_testing_res %}
+                              {% endif %}
+                            {% else %}
+                              {% set offersphcareicon = bigIcons['offers_ph_care_fac'] %}                                
+                              {% set offersphcare = facility.offers_ph_care_fac.getSetting('allowed_values')[facility.offers_ph_care_fac.value] %}
+                              {% set phstaffing = facility.ph_staffing_fac %}
+                              {% set offerstesting = facility.offers_testing_fac %}
+                            {% endif %}
+                            <div class="col flex-grow-1">
+                              <div class="row h-100">
+                                <div class="col-3 col-md-4 col-lg-3">
+                                  <div class="row h-100">
+                                    <div class="pb-2 pb-md-0 col-12 col-md-4 answ d-flex align-items-center justify-content-md-end">
+                                      <span><i class="{{ offersphcareicon }}"></i></span>
+                                    </div>
+                                    <div class="col-12 col-md-8 pb-3 pb-md-0 answ d-flex align-items-center">
+                                      {% if 'question' in offersphcareicon %}
+                                        {{ dna|raw }}
+                                      {% elseif ('check' in offersphcareicon) or ('minus' in offersphcareicon) %}
+                                        <span>{{ offersphcare }}</span>
+                                      {% endif %}
+                                      {% set phstaffingexists = false %}
+                                      {% set offerstestingexists = false %}
+                                      {% if phstaffing.value %}
+                                        {% set phstaffingexists = true %}
+                                      {% endif %}
+                                      {% if offerstesting.value %}
+                                        {% set offerstestingexists = true %}
+                                      {% endif %}
+                                      {% if (phstaffingexists == true) or (offerstestingexists == true) %}
+                                        <a class="small ml-auto mt-auto align-self-end" data-toggle="collapse" data-target="#phcare{{ key }}"></a>
+                                      {% endif %}
+                                    </div>
+                                  </div>
+                                </div>
+                                <div class="col answ align-self-center ccph">
+                                  <div class="row">
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showInpatient">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOutpatient">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOTP">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showResidential">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showState">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showMedicaid">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="row mb-3 collapse" id="phcare{{ key }}">
+                            <div class="col-md-12">
+                              {% if 'check' in offersphcareicon %}
+                                <div class="row details-wrapper">
+                                  <div class="col-sm-12 col-md-3 quest align-self-center">
+                                    <span>Staff include:
+                                      {% if phstaffingexists == true %}
+                                        {% for term in phstaffing %}
+                                          {{ term.entity.name.value -}}
+                                          {% if not loop.last %}, {% endif %}
+                                        {% endfor %}
+                                      {% else %}
+                                        {{ dna|raw }}
+                                      {% endif %}
+                                    </span>
+                                  </div>
+                                  <div class="col flex-grow-1"></div>
+                                </div>
+                              {% endif %}
+                              {% if offerstestingexists == true %}
+                                <div class="row details-wrapper">
+                                  <div class="col-sm-12 col-md-3 quest align-self-center">
+                                    <span>Offers testing for <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>These lab tests are procedures in which a healthcare provider takes a sample of an individual's blood, urine, or other bodily fluid or tissue to get information about their health. Lab tests can help diagnose, screen, or monitor a specific health condition."><i class="fa fa-info-circle" aria-hidden="true"></i></a>:
+                                      {% for term in offerstesting %}
+                                        {{ term.entity.name.value -}}
+                                        {% if not loop.last %}, {% endif %}
+                                      {% endfor %}
+                                    </span>
+                                  </div>
+                                  <div class="col flex-grow-1">
+                                    <div class="row h-100">
+                                      <div class="col-3 col-md-4 col-lg-3">
+                                        <div class="row h-100">
+                                          <div class="pb-2 pb-md-0 col-12 col-md-4 answ d-flex align-items-center justify-content-md-end"></div>
+                                          <div class="col-12 col-md-8 pb-3 pb-md-0 answ d-flex align-items-center"></div>
+                                        </div>
+                                      </div>
+                                      <div class="col answ align-self-center"></div>
+                                    </div>
+                                  </div>
+                                </div>
+                              {% endif %}
+                            </div>
+                          </div><!--end phcare-->
+                        </div>
+                      </div>
+                    </div>
+                  </div><!--end card carecoord-->
+                  <div class="card recovery">
+                    <div class="col-md-12 card-header true" id="headingRecovery{{ key }}">
+                      <div class="row d-flex pl-md-5 mt-3">
+                        <h4 class="col-lg-3 mb-3">
+                          Additional Services to Support Recovery
+                        </h4>
+                      </div>
+                      <div class="row pl-md-5">
+                        <div id="collapseRecovery{{ key }}" class="col-12">
+                          <div class="row tier1">
+                            <div class="col-sm-12 col-md-3 quest align-self-center">
+                              <span>Offers recovery support services</span> <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>Recovery support services help people with mental health and substance use disorders manage these conditions and maintain a healthy and fulfilling life. These services may include peer recovery support (such as mutual aid groups) and community services (such as housing, childcare assistance, transportation assistance, and more) that can provide continuing emotional and practical support for recovery."><i class="fa fa-info-circle" aria-hidden="true"></i></a>
+                            </div>
+                            <div class="col flex-grow-1">
+                              <div class="row h-100">
+                                <div class="col-3 col-md-4 col-lg-3">
+                                  <div class="row h-100">
+                                    <div class="pb-2 pb-md-0 col-12 col-md-4 answ d-flex align-items-center justify-content-md-end">
+                                      <span><i class="{{ bigIcons['recovery_support_services'] }}"></i></span>
+                                    </div>
+                                    <div class="col-12 col-md-8 pb-3 pb-md-0 answ d-flex align-items-center">
+                                      {% if 'check' in bigIcons['recovery_support_services'] %}
+                                        <a class="small ml-auto mt-auto align-self-end" data-toggle="collapse" data-target="#supportservices{{ key }}"></a>
+                                      {% endif %}
+                                    </div>
+                                  </div>
+                                </div>
+                                <div class="col answ align-self-center asrs">
+                                  <div class="row">
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showInpatient">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOutpatient">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOTP">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showResidential">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showState">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                    <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showMedicaid">
+                                      <div class="w-100 surveypct">42<sup>%</sup></div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="row mb-3 collapse" id="supportservices{{ key }}">
+                            <div class="my-1 col-12 pl-5">This facility offers the following services:</div>
+                            <div class="col-md-12">
+                              {% for service in azServices %}
+                                <div class="row details-wrapper">
+                                  <div class="col-sm-12 col-md-3 quest align-self-center"><span>{{ service['label'] }}</span></div>
+                                  <div class="col flex-grow-1">
+                                    <div class="row h-100 align-content-end">
+                                      <div class="col-3 col-md-4 col-lg-3">
+                                        <div class="row h-100">
+                                          <div class="pb-2 pb-md-0 col-12 col-md-4 answ d-flex align-items-center justify-content-md-end"></div>
+                                          <div class="col-12 col-md-8 pb-3 pb-md-0 answ d-flex align-items-center"></div>
+                                        </div>
+                                      </div>
+                                      <div class="col answ align-self-center {{ service['class'] }}">
+                                        <div class="row">
+                                          <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showInpatient">
+                                            <div class="w-100 small toplabel">onsite:</div>
+                                            <div class="w-100 surveypct">42<sup>%</sup></div>
+                                          </div>
+                                          <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOutpatient">
+                                            <div class="w-100 surveypct">42<sup>%</sup></div>
+                                          </div>
+                                          <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOTP">
+                                            <div class="w-100 surveypct">42<sup>%</sup></div>
+                                          </div>
+                                          <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showResidential">
+                                            <div class="w-100 surveypct">42<sup>%</sup></div>
+                                          </div>
+                                          <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showState">
+                                            <div class="w-100 surveypct">42<sup>%</sup></div>
+                                          </div>
+                                          <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showMedicaid">
+                                            <div class="w-100 surveypct">42<sup>%</sup></div>
+                                          </div>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              {% endfor %}
+                            </div>
+                          </div><!--end supportservices-->
+                        </div>
+                      </div>
+                    </div>
+                  </div><!--end card recovery-->
+                </div><!--end accordion-->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div><!--end .tab-pane-->
+  {% endfor %}
+</div><!--end .tab-content-->

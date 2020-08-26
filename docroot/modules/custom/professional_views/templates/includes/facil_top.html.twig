@@ -1,0 +1,46 @@
+<div class="row linearGradTop pt-md-4 facility-top">
+  <div class="container my-4 text-light">
+    <div class="row mb-3">
+      <div class="col-12 col-md-8 col-lg-8">
+        <div class="row">
+          <div class="col-12 col-md-12 col-lg-8">
+            <h2 class="facilitytitle">{{ facility.name.value }}</h2>
+            <p class="m-0">
+              <a href="{{ facility.facility_webpage.value }}" class="text-light" target="_blank">{{ facility.facility_webpage.value }}</a>
+            </p>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-12 col-md-12 col-lg-8">
+            {% if 'true' in attested %}
+            	<p class="mt-3"><strong>Mission Statement:</strong> {{ facility.facility_mission.value }}</p>
+            {% else %}
+            	<p><i class="fas fa-question-circle"></i> Quality {{ dna|raw }}</p>
+            {% endif %}
+          </div><!--end col-lg-8-->
+          <div class="col-lg-4 d-flex">
+            <span>
+              <p></p>
+              <div>
+                <p class="address" translate="no">
+                  <span class="address-line1">{{ facility.facility_address[0].address_line1 }}</span><br>
+                  {% set address2 = facility.facility_address[0].address_line2 %}
+                  {% if address2 is not empty %}
+                  <span class="address-line2">{{ address2 }}</span><br>
+                  {% endif %}
+                  <span class="locality">{{ facility.facility_address[0].locality }}</span>, <span class="administrative-area">{{ facility.facility_address[0].administrative_area }}</span> <span class="postal-code">{{ facility.facility_address[0].postal_code }}</span>
+                </p>
+              </div>
+              <p class="text-light" style="font-weight:bold;font-size:1.3em;">
+                {{ facility.facility_phone.value }}
+              </p>
+            </span>
+          </div><!--end col-4 -->
+        </div><!--end row-->
+      </div><!--end col-lg-8 -->
+      <div class="col-12 col-md-4 col-lg-4" style="position: relative">
+        {{ map }}
+      </div><!--end map div -->
+    </div><!--end  internal row-->
+  </div><!--end container-->
+</div><!--end row linearGrad-->

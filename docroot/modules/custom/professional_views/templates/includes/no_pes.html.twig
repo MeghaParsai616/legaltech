@@ -1,0 +1,50 @@
+<div class="row bg-white contentblock pes borderBottom">
+    <div class="container">
+      <div class="row mb-lg-3">
+        <div class="col-12 col-md-6">
+          <div class="row d-flex">
+            <h2 class="col-12">Patient Reviews</h2>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 text-right">
+          {% if date_submitted is empty %}
+            {% set date_submitted = '01/31/2020' %}
+          {% endif %}
+          <p class="mt-2 text-left text-lg-right font-italic lastupdate">Data last updated {{ date_submitted }}</p>
+        </div>
+        <div class="col-12">
+          Patient reviews include multiple choice questions and one narrative question. Reviews are published once 20 responses have been submitted for the facility. <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>This requirement helps protect the privacy of patients and increase measure reliability."><i class="fa fa-info-circle" aria-hidden="true"></i></a>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-12 col-md-12 col-lg-6">
+          <div class="row">
+            <div class="col-lg-11">
+              <div class="row d-flex flex-row align-items-end">
+                <h3 class="col-12 mt-3 mt-lg-0 mb-0">Patient Experience</h3>
+                <div class="col-12 col-md-12">
+                  <p class="mt-2 small">
+                    This section displays responses to the multiple choice questions and shows how frequently each option was selected for the facility next to the average across all facilities in the state.
+                  </p>
+                  <p class="mt-2 nodata">This facility has not reached the 20 submission minimum threshold to display patient feedback.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-lg-6 mt-lg-0">
+          <div class="row">
+            <div class="col-lg-11 offset-lg-1">
+              <div class="row d-flex align-items-end">
+                <h3 class="col-12 mt-3 mt-lg-0 mb-md-0">Patient Feedback</h3>
+                <div class="col-12 col-md-12">
+                  <p class="mt-2 small">This section displays narrative responses about patient experiences at the facility along with patient ratings (0 - 10) of the facility.</p>
+                  <p class="mt-2 nodata">This facility has not reached the 20 submission minimum threshold to display patient feedback.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div><!--end container-->
+  </div><!--end PES contentblock-->

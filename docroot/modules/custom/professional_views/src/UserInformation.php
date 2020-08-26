@@ -1,0 +1,87 @@
+<?php
+
+namespace Drupal\professional_views;
+
+/**
+ * Retrieve current user and get permissions and roles
+ */
+class UserInformation {
+  /**
+   * Returns current user
+   */
+  public function getUserInformation() {
+    $user_information = [];
+    $current_user = \Drupal\user\Entity\User::load(\Drupal::currentUser()->id());
+
+    // Set array of roles
+    $roles = (array)$current_user->getRoles();
+    $user_information["roles"] = $roles;
+
+    // Set user_type value
+    $user_information["user_type"] = [];
+    if (in_array("facility_manager", $roles) || in_array("facility_designee", $roles)) {
+      $user_information["user_type"] = "facility";
+    } 
+    if (in_array("payer_manager", $roles) || in_array("payer_designee", $roles)) {
+      $user_information["user_type"] = "payer";
+    } 
+    if (in_array("partner_manager", $roles) || in_array("partner_designee", $roles)) {
+      $user_information["user_type"] = "partner";
+    }
+
+    // Get facility user info
+    $user_information["facility_manager"] = [];
+    $user_information["facility_designee"] = [];
+    if ($user_information["user_type"] === "facility") {
+      $user_information['facility_manager'] = array_column($current_user->get('field_facility_manager')->getValue(), 'target_id');
+      $user_information['facility_designee'] = array_column($current_user->get('field_facility_designee')->getValue(), 'target_id');
+    }
+
+    // Get payer field info
+    $user_information['payer_info'] = [];
+    if ($user_information["user_type"] === "payer") {
+      $role_field = in_array('payer_manager', $roles) ? 'field_payer_manager' : 'field_payer_designee';
+      $org_tid = $current_user->get($role_field)->getString();
+      $org_term = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->load($org_tid);
+      $org_name = $org_term->label();
+      $payer_state_tid = (array)$org_term->get('field_payer_state')->getValue();
+
+      $private_insurance_states = array();
+      foreach ($payer_state_tid as &$value) {
+        $term = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->load($value['target_id']);
+        $payer_state_name = $term->label();
+        $private_insurance_states[$payer_state_name] = $value['target_id'];
+      }
+
+      $payer_info = [
+        'private_insurance_tid' => $org_tid,
+        'private_insurance_name' => $org_name,
+        'private_insurance_states' => $private_insurance_states,
+        ];
+      $user_information["payer_info"] = $payer_info;
+    }
+
+    // Get partner field info
+    $user_information['partner_info'] = [];
+    if ($user_information["user_type"] === "partner") {
+      $role_field = in_array('partner_manager', $roles) ? 'field_partner_manager' : 'field_partner_designee';
+      $org_tid = $current_user->get($role_field)->getString();
+      $org_term = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->load($org_tid);
+      $org_name = $org_term->label();
+      $partner_state_tid = $org_term->get('field_partner_state')->getString();
+      $term = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->load($partner_state_tid);
+      $partner_state_name = $term->label();
+      $partner_state[$partner_state_name] = $partner_state_tid;
+
+      $partner_info = [
+        'partner_tid' => $org_tid,
+        'partner_name' => $org_name,
+        'partner_state' => $partner_state,
+        ];
+      $user_information["partner_info"] = $partner_info;
+    }
+
+    return $user_information;
+  }
+
+}

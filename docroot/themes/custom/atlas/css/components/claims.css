@@ -1,0 +1,46 @@
+#claims .accordion .card {
+    background: #f1f1f2;
+    border-top: none;
+    border-top-width: 0px;
+    padding-top: 1rem;
+    padding-bottom: .7rem;
+}
+#claims .tier1 {
+    border-bottom: 1px solid #fff;
+}
+#claims .details-wrapper {
+    border-bottom: 1px solid #fff;
+}
+#claims .details-wrapper:after {
+    border: 1px solid #f1f1f2;
+}
+#claims .col.col-sm.pr-1.mt-1.d-flex.align-content-end.flex-wrap {
+    border-left: 2px solid #fff;
+}
+#claims .quest {
+    font-size: 15px;
+}
+#claims .card h4 {
+    font-size: 1.1rem;
+    line-height: 1.2rem;
+    font-weight: 600;
+    padding-bottom: 1rem;
+}
+#claims .card h4.quest {
+    padding-bottom: .4rem;
+}
+#claims .card h4 .toplabel {
+    display: inline-block;
+    font-size: .86rem;
+    font-weight: 400;
+    border-bottom: 1px solid;
+}
+#claims a.small.pt-1 {
+    display: inline-block;
+}
+#claims .tier1:last-of-type {
+    border-bottom: none;
+}
+#claims .surveypct {
+    padding: .2rem 0;
+}

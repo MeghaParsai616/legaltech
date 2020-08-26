@@ -63,3 +63,20 @@ search-only:
       css/components/search-only.css: {}
   js:
     js/components/search-only.js: {}
+proffacil-only:
+  css:
+    theme:
+      css/components/bar-rating.css: {}
+      css/components/quality-table.css: {}
+      css/components/patient-experience.css: {}
+      css/components/reviews.css: {}
+      css/components/facility-only.css: {}
+      css/components/proffacil-only.css: {}
+      css/components/multiColQuality.css: {}
+      css/components/claims.css: {}
+  js:
+    js/components/shqcData.js: {}
+    js/components/consumerFacility.js: {}
+    js/components/jquery.waypoints.min.js: {}
+    js/components/sticky.js: {}
+    js/components/proffacil-only.js: {}

@@ -1,0 +1,17 @@
+custom.routes.professional-facility:
+  path: '/professional/{type}/{id}'
+  defaults:
+    _controller: '\Drupal\professional_views\Controller\ProfessionalViewsController::professionalFacility'
+    type: ''
+    id: 0
+    _title: 'Professional View Route'
+  requirements:
+    _custom_access: '\Drupal\professional_views\Controller\ProfessionalViewsController::accessView'
+
+custom.routes.professional-payer:
+  path: '/professional/user'
+  defaults:
+    _controller: '\Drupal\professional_views\Controller\ProfessionalViewsController::professionalPayer'
+  requirements:
+    _permission: 'access content'
+    _title: 'Payer Professional Route'

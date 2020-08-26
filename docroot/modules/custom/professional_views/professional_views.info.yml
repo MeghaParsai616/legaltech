@@ -1,0 +1,6 @@
+name: 'professional_views'
+type: module
+description: 'professional views routes and controllers'
+version: 8.x
+core: 8.x
+package: 'Custom'

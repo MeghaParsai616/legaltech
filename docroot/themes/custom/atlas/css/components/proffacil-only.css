@@ -1,0 +1,152 @@
+[id^=editcontent] {
+	color: #60C5B7 !important;
+	font-size: .85em;
+}
+
+[id^=editcontent] i {
+	font-size: 1.35em;
+}
+
+[id^=editcontent]:hover {
+	color: #0C867D !important;
+}
+
+.custom-control.custom-checkbox.form-check {
+	padding-right: 2em;
+	font-size: .9em;
+}
+
+.loc {
+	background: linear-gradient(to top, #ffffff, #d6e5e6);
+	color: #0C867D;
+}
+
+.headertoprow {
+	color: #0C867D;
+	text-transform: uppercase;
+	border-bottom: 2px solid #0C867D;
+}
+
+.loccol {
+	background: linear-gradient(to top, #ffffff, #d6e5e6);
+}
+
+.statecol {
+	background: linear-gradient(to bottom, #ffffff, #d6e5e6);
+}
+
+.tostick .facilcol .toplabel {
+	color: #0C867D;
+}
+
+.stuck .flex-grow-1 {
+	background: #fff;
+}
+
+[id^=qualityCare] .surveypct {
+	padding: .5rem 0;
+}
+
+.toplabel {
+	line-height: 1.15em;
+	word-break: break-word;
+}
+
+.answ > a.small::after {
+	text-align: right;
+	position: absolute;
+	bottom: -2px;
+	right: 6px;
+}
+
+@media (max-width: 768px) {
+	.facInfo {
+		border-left: none;
+		border-right: none;
+	}
+
+	.stuck {
+		padding-left: 15px;
+		width: 100%;
+	}
+}
+
+.facility .surveypct,
+.surveypct.facility {
+	color: #0C867D;
+}
+
+.statetitle {
+	font-family: 'museo-sans';
+	font-size: 2.4rem;
+	font-weight: 400;
+	color: #fff;
+	letter-spacing: .02rem;
+	text-transform: none;
+}
+
+#qualityCare .card.toStick.fromcomp {
+	border: none;
+}
+
+#stateselect {
+	font-size: .9rem;
+}
+
+table#stateinfotable2 {
+	font-size: .9rem;
+}
+
+#stateinfotable2 td {
+	width: 25%;
+	letter-spacing: .03rem;
+}
+
+#stateinfotable2 td .surveypct {
+	padding-bottom: .42rem;
+	display: inline-block;
+}
+
+#stateinfotable2 .surveypct {
+	color: inherit;
+	font-size: 1.4rem;
+}
+
+#stateinfotable2 .toplabel {
+	padding-top: .37rem;
+	padding-bottom: .2rem;
+	padding-right: .6rem;
+	font-size: .8rem;
+	font-weight: 300;
+}
+
+#stateinfotable2 b {
+	letter-spacing: .03rem;
+	font-size: 1rem;
+	letter-spacing: .04rem;
+	padding-top: .7rem;
+	display: inline-block;
+	padding-bottom: .1rem;
+}
+
+#stateinfotable2 .headerrow {
+	border-top: 1px solid #53ad9f;
+}
+
+#stateinfotable2 .headerrow:first-of-type {
+	border-top: none;
+}
+
+.custom-select {
+	color: #5C5D5F;
+	height: auto;
+	padding: .5rem 1rem;
+}
+#statetitle {
+  font-family: 'museo-sans' !important;
+  font-size: 2.4rem !important;
+  font-weight: 400;
+  color: #fff;
+  letter-spacing: .02em;
+  text-transform: none;
+}

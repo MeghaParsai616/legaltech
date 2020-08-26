@@ -1,0 +1,11 @@
+services:
+  professional_views.pes_averages:
+    class: Drupal\professional_views\PesAverages
+  professional_views.get_facility:
+    class: Drupal\professional_views\Facility
+  professional_views.get_facility_pes:
+    class: Drupal\professional_views\FacilityPes
+  professional_views.get_state_pes:
+    class: Drupal\professional_views\StatePes
+  professional_views.get_user_information:
+    class: Drupal\professional_views\UserInformation

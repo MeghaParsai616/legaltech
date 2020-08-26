@@ -1,0 +1,55 @@
+{% set dna = '<span class="nodata">Data Not Available</span>' %}
+<article{{ attributes }}>
+  {% if 'facility' in user.user_type %}
+    {% set stateabbrev = facility.facility_state.entity.name.value %}
+    {% include '@professional_views/includes/facil_top.html.twig' %}
+    {% if 'true' in attested %}
+      {% if tabs is empty %}
+        {% include '@professional_views/includes/no_tabs.html.twig' %}
+      {% else %}
+        {% include '@professional_views/includes/tabs.html.twig' %}
+      {% endif %}{# end check for tabs #}
+    {% else %}
+      {% include '@professional_views/includes/not_attested.html.twig' %}
+    {% endif %}{# end check attested #}
+    <div id="endqualitymeasures"></div>
+    {% if ('NC' not in stateabbrev) and ('LA' not in stateabbrev) %}
+      {% include '@professional_views/includes/facil_claims.html.twig' %}
+    {% endif %}
+    {% if pes|length < '20' %}
+      {% include '@professional_views/includes/no_pes.html.twig' %}
+    {% else %}
+      {% include '@professional_views/includes/pes.html.twig' %}
+    {% endif %}{# end check for pes #}
+    {% include '@professional_views/includes/facil_bg.html.twig' %}
+  {% elseif 'partner' in user.user_type %}
+    {% include '@professional_views/includes/state_top.html.twig' %}
+    {% include '@professional_views/includes/hqc.html.twig' %}
+    {% include '@professional_views/includes/claimpesbg.html.twig' %}
+  {% elseif 'payer' in user.user_type %}
+    {% include '@professional_views/includes/pay_top.html.twig' %}
+    {% include '@professional_views/includes/hqc.html.twig' %}
+    {% include '@professional_views/includes/claimpesbg.html.twig' %}
+  {% endif %}{# end check user type #}
+  <div class="row bg-white contentblock">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-md-12">
+          <div class="row">
+            <h2 class="mb-3 col-12">
+              DATA FILES FOR DOWNLOAD:
+            </h2>
+          </div>
+          <div class="row">
+            <div class="col-12">
+              <ul>
+                <li><a href="#">Treatment Facility and Patient Experience Data</a></li>
+                <li><a href="#">Claims Data</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>

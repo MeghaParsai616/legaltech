@@ -1,0 +1,92 @@
+<h2>Twig file says: Facility and PES data in this route</h2>
+
+<h3>Indivudual facility fields</h3>
+<p>{{ facility.created.value }}</p>
+<p>{{ facility.survey_date.value }}</p>
+
+<div>{{ facility.name.value }}</div>
+<div>{{ facility.facility_state.entity.name.value }}</div>
+<div>{{ facility.case_id.value }}</div>
+<div>{{ facility.facility_address[0].address_line1 }}</div>
+<div>{{ facility.facility_address[0].locality }}, {{ facility.facility_address[0].administrative_area }} {{ facility.facility_address[0].postal_code }} {{ facility.facility_address[0].country_code }}</div>
+<div>{{ facility.facility_phone.value }}</div>
+<div>{{ facility.facility_mission.value }}</div>
+
+<h3>Substance focus terms:</h3>
+<div>
+  {% for term in facility.substance_focus %}
+    {{ term.entity.name.value -}}
+    {% if not loop.last %}, {% endif %}
+  {% endfor %}
+</div>
+
+{{ tobacco_policy }}
+<p>
+{{ map }}
+</p>
+
+<h3>PES field values:</h3>
+
+<p>Facility PES count: {{ pes|length }}</p>
+
+<p>Facility Ratings:<br />
+  High -{{ pes_facility_rating.high }}</br />
+  Med - {{ pes_facility_rating.med }}</br />
+  Low - {{ pes_facility_rating.low }}</br />
+  Avg - {{ pes_facility_rating.avg }}
+</p>
+
+<p>Facility Averages:
+  {% for key in pes_facility_averages|keys %}
+    <div>{{ key }}</div>
+    {% for optno, percentage in pes_facility_averages[key] %}
+      <div>{{ optno }} - {{ percentage }}</div>
+    {% endfor %}
+  {% endfor %}
+</p>
+
+<p>State Averages:
+<p>
+  {% for state_key, value in pes_state_averages %}
+    <div>state: {{ state_key }}</div>
+    {% for key in pes_state_averages[state_key]|keys %}
+      <p>{{ key }}
+      {% for optno, percentage in pes_state_averages[state_key][key] %}
+        <div>{{ optno }} - {{ percentage }}</div>
+      {% endfor %}
+      </p>
+    {% endfor %}
+  {% endfor %}
+</p>
+
+<p>State Facility Rating:<br />
+  {% for state_key, value in pes_state_averages %}
+    High -{{ pes_state_rating[state_key].high }}</br />
+    Med - {{ pes_state_rating[state_key].med }}</br />
+    Low - {{ pes_state_rating[state_key].low }}</br />
+    Avg - {{ pes_state_rating[state_key].avg }}
+  {% endfor %}
+</p>
+  
+
+<h4>Edited reviews</h4>
+  {% for key, value in pes %}
+    <p>{{ pes[key].text_review_edited.value }}</p>
+  {% endfor %}
+
+<div>Keys:</div>
+<ol>
+  {% for key, value in _context  %}
+    <li>{{ key }}</li>
+  {% endfor %}
+</ol>
+
+<p>
+  <div>Secondary Keys:</div>
+  <ul>
+    {% for key, value in pes_state_averages %}
+      <li>{{ key }}</li>
+    {% endfor %}
+  </ul>
+</p>
+

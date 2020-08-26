@@ -1,0 +1,545 @@
+<?php
+
+use Drupal\Core\Render\Element;
+use Drupal\Core\Entity\ContentEntityBase;
+
+/**
+ * Implements hook_theme().
+ */
+function professional_views_theme($existing, $type, $theme, $path) {
+  return [
+    'professional_facility_template' => [
+      'variables' => [
+        'user' => NULL,
+        'facility' => NULL,
+        'tobacco_policy' => NULL,
+        'map' => NULL,
+        'pes' => NULL,
+        'pes_facility_averages' => NULL,
+        'pes_facility_rating' => NULL,
+        'pes_state_averages' => NULL,
+        'pes_state_rating' => NULL
+      ],
+    ],
+    'professional_payer_template' => [
+      'variables' => [
+        'current_user' => NULL,
+        'roles' => NULL,
+        'user_information' => NULL,
+        'test_var' => NULL,
+      ],
+    ],
+  ];
+}
+
+/**
+ * Prepares variables for templates.
+ * implements hook_preprocess_HOOK()
+ */
+function template_preprocess_professional_facility_template(&$variables) {
+
+  /* Code for Facilities */
+  if($variables['user']['user_type'] == 'facility'){
+    
+    //get attested
+    if($variables['facility']->get('attested')->value == 1){
+      $variables['attested'] = 'true';
+    }else{
+      $variables['attested'] = 'false';
+    }
+
+    //some additional processing for attested facilities:
+    if($variables['facility']->get('attested')->value == 1){
+
+      //get some variables around accreditation
+      $accop = $variables['facility']->get('accreditation_op')->first();
+      $accip = $variables['facility']->get('accreditation_ip')->first();
+      $accres = $variables['facility']->get('accreditation_res')->first();
+      $accfac = $variables['facility']->get('accreditation_fac')->first();
+      if($accop || $accip || $accres){
+        $accloc = '1';
+      }else{
+        $accloc = '0';
+      }
+      
+      //set variables to help decide whether to show accreditation
+      if($accop){
+        if($variables['facility']->get('accreditation_op')->entity->name->value == 'Not accredited'){
+          $variables['acc_op'] = 'unaccredited';
+        }else{
+          $variables['acc_op'] = 'show';
+        }
+      }else{
+        $variables['acc_op'] = 'none';
+      }
+      if($accip){
+        if($variables['facility']->get('accreditation_ip')->entity->name->value == 'Not accredited'){
+          $variables['acc_ip'] = 'unaccredited';
+        }else{
+          $variables['acc_ip'] = 'show';
+        }
+      }else{
+        $variables['acc_ip'] = 'none';
+      }
+      if($accres){
+        if($variables['facility']->get('accreditation_res')->entity->name->value == 'Not accredited'){
+          $variables['acc_res'] = 'unaccredited';
+        }else{
+          $variables['acc_res'] = 'show';
+        }
+      }else{
+        $variables['acc_res'] = 'none';
+      }
+      if($accfac){
+        if($variables['facility']->get('accreditation_fac')->entity->name->value == 'Not accredited'){
+          $variables['acc_fac'] = 'unaccredited';
+        }else{
+          $variables['acc_fac'] = 'show';
+        }
+      }else{
+        $variables['acc_fac'] = 'none';
+      }
+
+      /* Determine if tabs are needed */
+      //get boolean values
+      $btq = $variables['facility']->get('behavioral_therapy_at_loc')->value;
+      $tq = $variables['facility']->get('tracking_questions_at_loc')->value;
+      $mhq = $variables['facility']->get('mental_health_questions_at_loc')->value;
+      $phq = $variables['facility']->get('ph_questions_at_loc')->value;
+
+      //set up the tabs array
+      $tabs = array();
+
+      //check booleans + accreditation to see if tabs are needed
+      if($btq == '1' || $tq == '1' || $mhq == '1' || $phq == '1' || $accloc == '1'){
+        //tabs are needed; get treatment types
+        $temptt = array();
+        $locs = $variables['facility']->get('treatment_type');
+        foreach($locs as $type){
+          array_push($temptt, $type->entity->name->value);
+        }//end foreach location type
+        $variables['temptt'] = $temptt;
+
+        //make the tabs array
+        $outpatientExists = 0;
+        foreach($temptt as $setting){
+          if(stripos($setting, 'residential') !== false){
+            //it has residential: #1
+            $tabs['res'] = '1';
+          }elseif(stripos($setting, 'inpatient') !== false){
+            //it has inpatient: #2
+            $tabs['ip'] = '2';
+          }elseif(stripos($setting, 'outpatient') !== false){
+            //it has outpatient. Check to see if we've already added it.
+            if($outpatientExists === 0){
+              //marker is still 0; add it: #0
+              $tabs['op'] = '0';
+              //now mark it
+              $outpatientExists = 1;
+            }
+          }//end check for substrings
+        }//end iterate temptt array
+        
+        //put 'em in display order
+        asort($tabs);
+
+        //replace with tab display titles
+        $tabs = str_replace('0','Outpatient Program',$tabs);
+        $tabs = str_replace('1','Residential Program',$tabs);
+        $tabs = str_replace('2','Inpatient Program',$tabs);
+        $variables['tabs'] = $tabs;
+
+        /* Handle Tab-Only Positive/Negative Vocabularies */
+        $variables['formattedASAMTrack_ip'] = formatTaxonomy('track_asam_measures_ip', $variables);
+        $variables['formattedASAMTrack_op'] = formatTaxonomy('track_asam_measures_op', $variables);
+        $variables['formattedASAMTrack_res'] = formatTaxonomy('track_asam_measures_res', $variables);
+
+        /* Handle Tab-Only Vocabularies that should be alphabetical */
+        $variables['azBehavioralTherapies_ip'] = atozVocab('behavioral_therapies_ip', $variables);
+        $variables['azBehavioralTherapies_op'] = atozVocab('behavioral_therapies_op', $variables);
+        $variables['azBehavioralTherapies_res'] = atozVocab('behavioral_therapies_res', $variables);
+
+      }//end tabs needed
+
+      /* Handle Office Hours */
+      //check for values
+      $ipHours = $variables['facility']->get('facility_hours_ip')->value;
+      $opHours = $variables['facility']->get('facility_hours_op')->value;
+      //send to hours formatting function
+      if($ipHours){
+        $variables['hours_ip'] = formatHours('facility_hours_ip', $variables);
+      }
+      if($opHours){
+        $variables['hours_op'] = formatHours('facility_hours_op', $variables);
+      }
+
+      /* Handle the top-level icons */
+      //set up icons
+      $check = 'fas fa-check-circle';
+      $eks = 'fas fa-times-circle';
+      $dash = 'fas fa-minus-circle';
+      $nota = 'fas fa-question-circle';
+      //make a list of top-level items needing big icons
+      $bigIcons = array();
+      $bigIcons['offers_same_day_appointments'] = '';
+      $bigIcons['helps_if_no_beds'] = '';
+      $bigIcons['examines_six_factors_intake'] = '';
+      $bigIcons['meds_for_oud'] = '';
+      $bigIcons['naloxone_available_onsite'] = '';
+      $bigIcons['naloxone_training_offered'] = '';
+      $bigIcons['meds_for_aud'] = '';
+      $bigIcons['meds_offered_for_mh_fac'] = '';
+      $bigIcons['meds_offered_for_mh_ip'] = '';
+      $bigIcons['meds_offered_for_mh_op'] = '';
+      $bigIcons['meds_offered_for_mh_res'] = '';
+      $bigIcons['offers_behavioral_therapy'] = '';
+      $bigIcons['individual_counseling_fac'] = '';
+      $bigIcons['individual_counseling_ip'] = '';
+      $bigIcons['individual_counseling_op'] = '';
+      $bigIcons['individual_counseling_res'] = '';
+      $bigIcons['tracks_six_factors_fac'] = '';
+      $bigIcons['tracks_six_factors_ip'] = '';
+      $bigIcons['tracks_six_factors_op'] = '';
+      $bigIcons['tracks_six_factors_res'] = '';
+      $bigIcons['lab_tests_track_progress_fac'] = '';
+      $bigIcons['lab_tests_track_progress_ip'] = '';
+      $bigIcons['lab_tests_track_progress_op'] = '';
+      $bigIcons['lab_tests_track_progress_res'] = '';
+      $bigIcons['offers_mh_care_fac'] = '';
+      $bigIcons['offers_mh_care_ip'] = '';
+      $bigIcons['offers_mh_care_op'] = '';
+      $bigIcons['offers_mh_care_res'] = '';
+      $bigIcons['offers_ph_care_fac'] = '';
+      $bigIcons['offers_ph_care_ip'] = '';
+      $bigIcons['offers_ph_care_op'] = '';
+      $bigIcons['offers_ph_care_res'] = '';
+      $bigIcons['recovery_support_services'] = '';
+      $bigIcons['uses_ehr'] = '';
+
+      /*$variables['test'] = $variables['facility']->offers_same_day_appointments->getSetting('allowed_values')[$variables['facility']->offers_same_day_appointments->value];
+      kint($variables['facility']->get('offers_same_day_appointments')->value);
+      if($variables['facility']->get('offers_same_day_appointments')->value == '-9'){
+        $variables['test'] = 'it is -9';
+      }else{
+        $variables['test'] = 'it is not -9';
+      }*/
+
+      //go through the list and assign the appropriate icon classes
+      foreach($bigIcons as $key => $value){
+        if($key == 'naloxone_training_offered'){
+          //special handling for this one field
+          if(!empty($variables['facility']->get('naloxone_training_offered')->referencedEntities())){
+            //it exists
+            $bigIcons[$key] = $check;
+          }else{
+            $bigIcons[$key] = $eks;
+          }//end check if value in field
+        }else{
+          $currField = $variables['facility']->$key->getSetting('allowed_values')[$variables['facility']->$key->value];
+          if(!is_null($currField)){
+            if($currField == 'Yes' || $currField == 'Onsite'){
+              $bigIcons[$key] = $check;
+            }else if($currField == 'No' || $currField == 'Not Offered'){
+              $bigIcons[$key] = $eks;
+            }else if($currField == 'Different Location' || $currField == 'Will Connect Patient with Care'){
+              $bigIcons[$key] = $dash;
+            }else{
+              $bigIcons[$key] = $nota;
+            }
+          }else{
+            $bigIcons[$key] = $nota;
+          }//end if field has value
+        }//end check for training field
+      }//end foreach bigIcons field
+      $variables['bigIcons'] = $bigIcons;
+
+      /* Handle Positive/Negative Vocabularies */
+      $variables['formattedASAMIntake'] = formatTaxonomy('intake_asam_measures', $variables);
+      $variables['formattedASAMTrack'] = formatTaxonomy('track_asam_measures_fac', $variables);
+
+      /* Handle vocabularies that should be alphabetical */
+      $variables['azServices'] = atozVocab('support_services', $variables);
+      $variables['azBehavioralTherapies'] = atozVocab('behavioral_therapies_fac', $variables);
+
+    }//end if attested
+
+  }//end if facility view
+
+  /* Code for Partner/Payer */
+  if(($variables['user']['user_type'] == 'partner') || ($variables['user']['user_type'] == 'payer')){
+    //get full vocabularies that are needed
+    $variables['no_beds_interim_services'] = getAllTerms('no_beds_interim_services');//need to add classes for these
+    $variables['naloxone_training_offered'] = getAllTerms('naloxone_training_offered');
+    $variables['formattedASAMIntake'] = formatTaxonomy('intake_asam_measures', $variables);
+    $variables['formattedASAMTrack'] = formatTaxonomy('track_asam_measures_fac', $variables);
+    $variables['azServices'] = atozVocab('support_services', $variables);
+    $variables['azBehavioralTherapies'] = atozVocab('behavioral_therapies_fac', $variables);
+
+
+  }//end if partner/payer view
+
+
+  //$variables['test'] = 'Hello from preprocess';
+  //kint($variables['facility']);
+}//end preprocess professional_views_theme
+
+function formatHours($setting, $variables){
+  $allHours = $variables['facility']->get($setting)->value;
+  $hoursOnly = array();
+
+  if($allHours == 'Check with Facility' || $allHours == ''){
+    $hoursOnly['none'] = $allHours;
+  }else{
+    $hours = array_map('trim', explode(';', $allHours));
+    array_filter($hours);
+
+    foreach($hours as $open){
+      $split = explode(':', $open, 2);
+      if(isset($split[1])){
+        $day = strtolower($split[0]);
+        $times = trim($split[1]);
+        $hoursOnly[$day] = $times;
+      }
+    }
+  }
+  array_filter($hoursOnly);
+  return $hoursOnly;
+}
+
+function formatTaxonomy($vid, $variables){
+  //get all the terms in the vocabulary
+  $terms =\Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadTree($vid);
+  $allTerms = array();
+  foreach ($terms as $term) {
+   array_push($allTerms, $term->name);
+  }
+  //different handling for facility vs. payer/partner
+  if($variables['user']['user_type'] != 'facility'){
+    //make an array with all the info for these terms
+    $formattedVocabulary = array();
+    foreach($allTerms as $term){
+      $tempArray = array();
+      $tempArray['label'] = $term;
+      $tempArray['tooltip'] = addTips($term);
+      $tempArray['pct'] = addASAMClass($term);
+      array_push($formattedVocabulary, $tempArray);
+    }
+  }else{
+    //get the terms for this facility
+    $positiveTerms = array();
+    $terms = $variables['facility']->get($vid)->referencedEntities();
+    if (!empty($terms)) {
+      foreach ($terms as $tag) {
+        array_push($positiveTerms, $tag->name->value);
+      }
+    }
+    //find the difference between the two
+    $negativeTerms = array_diff($allTerms,$positiveTerms);
+    $variables['negativeTerms'] = $negativeTerms;
+    //make a new array with all the info for each term
+    $formattedVocabulary = array();
+    foreach($positiveTerms as $term){
+      $tempArray = array();
+      $tempArray['class'] = '';
+      $tempArray['icon'] = 'fas fa-check';
+      $tempArray['label'] = $term;
+      $tempArray['tooltip'] = addTips($term);
+      $tempArray['pct'] = addASAMClass($term);
+      array_push($formattedVocabulary, $tempArray);
+    }//end each positiveTerms
+    foreach($negativeTerms as $term){
+      $tempArray = array();
+      $tempArray['class'] = 'negative';
+      $tempArray['icon'] = 'fas fa-times';
+      $tempArray['label'] = $term;
+      $tempArray['tooltip'] = addTips($term);
+      $tempArray['pct'] = addASAMClass($term);
+      array_push($formattedVocabulary, $tempArray);
+    }//end each negativeTerms
+  }//end check if facility
+  
+  return $formattedVocabulary;
+}//end formatTaxonomy
+
+function addTips($term){
+  if(stripos($term, 'Intoxication') !== false){
+    return 'The examination of an individual’s past and current experience of substance use and withdrawal.';
+  }else if(stripos($term, 'General') !== false){
+    return 'The examination of an individual’s health history and current physical condition.';
+  }else if(stripos($term, 'Mental') !== false){
+    return 'The examination of an individual’s thoughts, emotions, and mental health.';
+  }else if(stripos($term, 'Readiness') !== false){
+    return 'The examination of an individual’s readiness and interest in changing their behaviors.';
+  }else if(stripos($term, 'Potential') !== false){
+    return 'The examination of an individual’s unique relationship with relapse, continued substance use, or substance use problems. Relapse is the return to substance use after an attempt to stop. Relapse is the return to substance use after an attempt to stop. Relapse is a common occurrence in many chronic health disorders, including addiction, that requires frequent adjustments to a person’s care plan in order to be treated effectively.';
+  }else if(stripos($term, 'Recovery') !== false){
+    return 'The examination of an individual’s recovery or living situation, and the surrounding people, places, and things. Recovery is a process of change through which an individual with a substance use disorder improves their health and wellness, lives a self-directed life, and strives to reach their full potential.';
+  }//end check which intake term
+}//end addTips
+
+function atozVocab($vocab, $variables){
+  $zaVocab = array();
+  //different handling for facility vs. payer/partner
+  if($variables['user']['user_type'] != 'facility'){
+    $terms =\Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadTree($vocab);
+    foreach ($terms as $term) {
+     array_push($zaVocab, $term->name);
+    }
+  }else{
+    $terms = $variables['facility']->get($vocab)->referencedEntities();
+    if (!empty($terms)) {
+      foreach ($terms as $tag) {
+        array_push($zaVocab, $tag->name->value);
+      }
+    }
+  }
+  $azVocab = array();
+  for ($i = 0; $i < count($zaVocab); $i++) {
+    if(isset($zaVocab[$i])){
+      array_push($azVocab, $zaVocab[$i]);
+    }
+  }
+  asort($azVocab);
+  //now add the tooltips if needed
+  if($vocab == 'support_services'){
+    //no tooltips needed; need classes
+    $classArray = array();
+    foreach($azVocab as $term){
+      $tempArray = array();
+      $tempArray['label'] = $term;
+      $tempArray['class'] = addSupportClass($term);
+      array_push($classArray, $tempArray);
+    }
+    return $classArray;
+  } else {
+    //need tooltips for these
+    $tooltipVocab = array();
+    foreach($azVocab as $term){
+      $tempArray = array();
+      $tempArray['label'] = $term;
+      $tempArray['tooltip'] = addBehavioralTips($term);
+      $tempArray['class'] = addBehavioralClass($term);
+      array_push($tooltipVocab, $tempArray);
+    }
+    return $tooltipVocab;
+  }//end check if tooltips needed
+}//end atozVocab
+
+function getAllTerms($vid){
+  $terms =\Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadTree($vid);
+  $allTerms = array();
+  foreach ($terms as $term) {
+   array_push($allTerms, $term->name);
+  }
+  //need classes
+  $classArray = array();
+  foreach($allTerms as $term){
+    $tempArray = array();
+    $tempArray['label'] = $term;
+    $tempArray['class'] = addAllTermClass($term);
+    array_push($classArray, $tempArray);
+  }
+  return $classArray;
+}//end getAllTerms
+
+function addBehavioralTips($term){
+  if(stripos($term, 'CBT') !== false){
+    return 'This therapy involves changing unhelpful ways of thinking and learning about better ways to deal with problems.';
+  }else if(stripos($term, 'CRA') !== false){
+    return 'This therapy focuses on making a lifestyle with no substance use more rewarding than one with substance use. This approach uses different recreational, family, social, and professional reinforcements and/or material incentives (such as stipends).';
+  }else if(stripos($term, 'Contingency') !== false){
+    return 'This therapy involves giving rewards to strengthen positive behaviors, such as not using substances.';
+  }else if(stripos($term, 'Family') !== false){
+    return 'TThis therapy addresses substance misuse problems and other problems, such as behavioral disorders, child mistreatment, depression, family conflict, and unemployment.';
+  }else if(stripos($term, 'Matrix') !== false){
+    return 'This therapy addresses substance misuse problems and other problems, such as behavioral disorders, child mistreatment, depression, family conflict, and unemployment.';
+  }else if(stripos($term, 'Relapse') !== false){
+    return 'This therapy combines skill-building approaches with mindfulness practices that promote flexible rather than “autopilot” responses to physical and emotional triggers.';
+  }else if(stripos($term, 'Enhancement') !== false){
+    return 'This therapy helps individuals resolve their indecision about engaging in treatment and stopping their substance misuse.';
+  }else if(stripos($term, 'Twelve') !== false){
+    return 'This therapy involves active participation in a 12-Step fellowship, such as Alcoholics Anonymous. The counselor assesses the individual and actively supports initial engagement and ongoing participation in the program. This includes regularly scheduled meetings that focus on connection between members for support and an action plan of 12 progressive steps.';
+  }//end check which behavioral therapy term
+}//end addBehavioralTips
+
+function addBehavioralClass($term){
+  if(stripos($term, 'CBT') !== false){
+    return 'ebcbt';
+  }else if(stripos($term, 'CRA') !== false){
+    return 'ebcra';
+  }else if(stripos($term, 'Contingency') !== false){
+    return 'ebcmmi';
+  }else if(stripos($term, 'Family') !== false){
+    return 'ebfbt';
+  }else if(stripos($term, 'Matrix') !== false){
+    return 'ebmm';
+  }else if(stripos($term, 'Relapse') !== false){
+    return 'ebmrp';
+  }else if(stripos($term, 'Enhancement') !== false){
+    return 'ebmet';
+  }else if(stripos($term, 'Twelve') !== false){
+    return 'ebtsf';
+  }//end check which behavioral therapy term
+}//end addBehavioralClass
+
+function addSupportClass($term){
+  if(stripos($term, 'childcare') !== false){
+    return 'ascc';
+  }else if(stripos($term, 'WIC') !== false){
+    return 'asss';
+  }else if(stripos($term, 'transportation') !== false){
+    return 'asta';
+  }else if(stripos($term, 'Case') !== false){
+    return 'ascm';
+  }else if(stripos($term, 'violence') !== false){
+    return 'asdv';
+  }else if(stripos($term, 'Educational') !== false){
+    return 'asea';
+  }else if(stripos($term, 'Employment') !== false){
+    return 'asemp';
+  }else if(stripos($term, 'Family') !== false){
+    return 'asfs';
+  }else if(stripos($term, 'Housing') !== false){
+    return 'ashou';
+  }else if(stripos($term, 'Legal') !== false){
+    return 'asla';
+  }else if(stripos($term, 'Peer') !== false){
+    return 'aspr';
+  }else if(stripos($term, 'Spiritual') !== false){
+    return 'assp';
+  }else if(stripos($term, 'Wellness') !== false){
+    return 'aswh';
+  }//end check which support services term
+}//end addSupportClass
+
+function addASAMClass($term){
+  if(stripos($term, 'Intoxication') !== false){
+    return 'ai';
+  }else if(stripos($term, 'General') !== false){
+    return 'bc';
+  }else if(stripos($term, 'Mental') !== false){
+    return 'eb';
+  }else if(stripos($term, 'Readiness') !== false){
+    return 'rc';
+  }else if(stripos($term, 'relapse') !== false){
+    return 'pp';
+  }else if(stripos($term, 'Recovery') !== false){
+    return 'rl';
+  }
+}//end addASAMClass
+
+function addAllTermClass($term){
+  if(stripos($term, 'Offers') !== false){
+    return 'faop';
+  }else if(stripos($term, 'Calls') !== false){
+    return 'faca';
+  }else if(stripos($term, 'Refers') !== false){
+    return 'farf';
+  }else if(stripos($term, 'Keeps') !== false){
+    return 'fawl';
+  }else if(stripos($term, 'For patients') !== false){
+    return 'amntp';
+  }else if(stripos($term, 'family') !== false){
+    return 'amntf';
+  }
+}//end addAllTermClass

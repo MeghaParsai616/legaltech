@@ -197,6 +197,9 @@ a.small.align-self-end {
   font-size: 1rem;
   line-height: 1.25rem;
 }
+[id^=qualityCare] .card .tier1:last-child {
+  border-bottom: none;
+}
 
 [id^=qualityCare] .card li:last-child .tier1 {
   border-bottom: none;
@@ -469,4 +472,7 @@ a.small.align-self-end {
 [id^=mhcare] .details-wrapper .quest > div > div,
 [id^=phcare] .details-wrapper .quest > div > div {
   display: inline;
+}
+.collapse > .my-1.col-12.pl-5 {
+  font-size: 0.93rem;
 }
