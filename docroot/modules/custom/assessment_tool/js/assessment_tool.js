@@ -109,7 +109,7 @@
 		    if($.inArray('residential treatment', tType) !== -1){
       		params.push('tt:1925');
       	}
-      	if($.inArray('outpatient treatment', tType) !== -1){
+      	if(($.inArray('outpatient treatment', tType) !== -1) || ($.inArray('outpatient services', tType) !== -1)){
       		params.push('tt:1922');
       	}
       	if(($.inArray('intensive outpatient', tType) !== -1) || ($.inArray('intensive outpatient treatment', tType) !== -1)){
