@@ -44,3 +44,10 @@
 #claims .surveypct {
     padding: .2rem 0;
 }
+
+#claims .white-divider {
+    border-left: 2px solid #fff;
+}
+#claims .white-divider .quest {
+    padding-left: 15px;
+}

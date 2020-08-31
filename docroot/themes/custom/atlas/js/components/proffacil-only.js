@@ -60,21 +60,45 @@
 		}
 	});//end colSelect change
 
-	/* Fill in Signs of High Quality Care Percentages */
-	//get state
-	var state = $('.administrative-area').text();
-	//loop and fill
-	$.each(shqcData[state], function(i, val) {
-		var loc = i;
-		$.each(val, function(row, num){
-			if(num != 'N/A'){
-				var pct = Math.round(num*100);
-				$('.'+row+' .'+loc+' .surveypct').html(pct+'<sup>%</sup>');
-			}else{
-				$('.'+row+' .'+loc+' .surveypct').html(num);
+	/* Fill in some JSON */
+	if(($('.facility-top').length) || ($('.partner').length)){
+		var state = $('.administrative-area').text().trim();
+		fillSHQC(state);
+		fillStateClaims(state);
+		fillBG(state);
+	}
+
+	fillBG('US');
+
+	//handle payer stuff
+	if($('.payer').length){
+		if($('#stateselect').length){
+			showPayerState();
+			$('#stateselect select').change(function(){
+				showPayerState();
+			});//end on state select change
+		}//end check for multistate
+	}//end check for payer
+	
+	//handle facility claims
+	if($('.facility-top').length){
+		//get parent org
+		var parent = $('#claims').data('parent');
+		//loop and fill
+		$.each(orgClaims, function(i, val) {
+			var num = val[parent];
+			if(typeof num !== 'undefined'){
+				if(num != 'N/A'){
+					var pct = Math.round(num*100);
+					$('#claims .'+i+' .facility').html(pct+'<sup>%</sup>');
+				}else{
+					$('#claims .'+i+' .facility').html(num);
+				}
 			}
-		});
-	});
+		});//end each orgClaims
+	}//end if facility
+
+	
 
 	//waypoints
 	var sticky = new Waypoint.Sticky({
@@ -96,4 +120,83 @@
           offset: 108,
         }
       );
+
+      /* Show the appropriate state based on Payer dropdown selection */
+      function showPayerState(){
+      	//get value of select
+      	var currentState = $('#stateselect select').val();
+      	//first, hide all of them
+		$('[class*="state-"]').hide();
+		//now show the right ones
+		$('.state-'+currentState).show();
+		//fill in the full state name
+		switch(currentState){
+			case 'DE':
+				var statename = 'Delaware';
+				break;
+			case 'LA':
+				var statename = 'Louisiana';
+				break;
+			case 'MA':
+				var statename = 'Massachusetts';
+				break;
+			case 'NC':
+				var statename = 'North Carolina';
+				break;
+			case 'NY':
+				var statename = 'New York';
+				break;
+			case 'WV':
+				var statename = 'West Virginia';
+				break;
+			default:
+				var statename = 'this state';
+		}//end switch on state abbreviation
+		$('.statename').text(statename);
+		fillSHQC(currentState);
+		fillStateClaims(currentState);
+		fillBG(currentState);
+      }//end showPayerState
+
+      function fillSHQC(state){
+      	//loop and fill
+		$.each(shqcData[state], function(i, val) {
+			var loc = i;
+			$.each(val, function(row, num){
+				if(num != 'N/A'){
+					var pct = Math.round(num*100);
+					$('.'+row+' .'+loc+' .surveypct').html(pct+'<sup>%</sup>');
+				}else{
+					$('.'+row+' .'+loc+' .surveypct').html(num);
+				}
+			});
+		});
+	}//end fillSHQC
+
+	function fillBG(state){
+		//loop and fill
+		$.each(bgData[state], function(i, val){
+			if(val != 'N/A'){
+				var pct = Math.round(val*100);
+				$('.'+i+' .surveypct').html(pct+'<sup>%</sup>');
+			}else{
+				$('.'+i+' .surveypct').html(val);
+			}
+		});//end each bgData
+	}
+
+	function fillStateClaims(state){
+		$.each(stateClaims, function(i, val){
+			var num = val[state];
+			if(typeof num !== 'undefined'){
+				if(num != 'N/A'){
+					var pct = Math.round(num*100);
+					$('#claims .'+i+' .state').html(pct+'<sup>%</sup>');
+				}else{
+					$('#claims .'+i+' .state').html(num);
+				}
+			}
+		});//end each stateClaims
+	}
+
 }(jQuery));

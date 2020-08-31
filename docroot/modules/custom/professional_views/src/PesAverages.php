@@ -68,10 +68,17 @@ class PesAverages {
   }
 
   //get the percentages/average
-  $high = round(($temp['high']/$denominator)*100);
-  $med = round(($temp['med']/$denominator)*100);
-  $low = round(($temp['low']/$denominator)*100);
-  $avg = round($temp['avg']/$denominator);
+  if($denominator > 0){
+    $high = round(($temp['high']/$denominator)*100);
+    $med = round(($temp['med']/$denominator)*100);
+    $low = round(($temp['low']/$denominator)*100);
+    $avg = round($temp['avg']/$denominator);
+  }else{
+    $high = 'Data Not Available';
+    $med = 'Data Not Available';
+    $low = 'Data Not Available';
+    $avg = 'Data Not Available';
+  }
 
   $temp['high'] = $high;
   $temp['med'] = $med;

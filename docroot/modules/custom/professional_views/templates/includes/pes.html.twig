@@ -7,10 +7,11 @@
           </div>
         </div>
         <div class="col-12 col-md-6 text-right">
-          {% if date_submitted is empty %}
-            {% set date_submitted = '01/31/2020' %}
+          {% set last_submitted = facility_pes_info.date_submitted %}
+          {% if last_submitted is empty %}
+            {% set last_submitted = '01/31/2020' %}
           {% endif %}
-          <p class="mt-2 text-left text-lg-right font-italic lastupdate">Data last updated {{ date_submitted }}</p>
+          <p class="mt-2 text-left text-lg-right font-italic lastupdate">Data last updated {{ last_submitted }}</p>
         </div>
         <div class="col-12">
           Patient reviews include multiple choice questions and one narrative question. Reviews are published once 20 responses have been submitted for the facility. <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>This requirement helps protect the privacy of patients and increase measure reliability."><i class="fa fa-info-circle" aria-hidden="true"></i></a>
@@ -54,8 +55,7 @@
                               </div>
                             </div>
                             <span class="surveypct">
-                            	{# state_pes_count #}
-                            	503
+                            	{{ pes_state_info.state_pes_count }}
                             </span>
                           </div>
                           <!--end col-3-->
@@ -861,13 +861,12 @@
 					        </div>
 					    </div>
 					  {% endif %}
-            <div class="row">
-              <div class="col-1">
+            <div class="col-12 d-flex justify-content-between">
+              <div>
                 <a title="flag this review"><i class="fas fa-flag"></i></a>
               </div>
-
-              <div class="col-11 text-right text-dark">
-                <span>{{ pes[key].date_submitted.value }}</span>
+              <div class="text-right text-dark">
+                <span>{{ pes[key].date_submitted.value|date('F j, Y') }}</span>
               </div>
             </div>
 					</div>

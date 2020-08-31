@@ -1,7 +1,21 @@
+{% if 'DE' in stateabbrev %}
+  {% set statename = 'Delaware' %}
+{% elseif 'LA' in stateabbrev %}
+  {% set statename = 'Louisiana' %}
+{% elseif 'MA' in stateabbrev %}
+  {% set statename = 'Massachusetts' %}
+{% elseif 'NC' in stateabbrev %}
+  {% set statename = 'North Carolina' %}
+{% elseif 'NY' in stateabbrev %}
+  {% set statename = 'New York' %}
+{% elseif 'WV' in stateabbrev %}
+  {% set statename = 'West Virginia' %}
+{% endif %}
+
 <div class="row linearGradTop partner" id="statetop">
   <div class="container mt-5 text-light">
     <div class="row pb-4">
-      <h2 class="col-sm-12 mb-0 statetitle">Delaware</h2>
+      <h2 class="col-sm-12 mb-0 statetitle">{{ statename }}</h2>
     </div>
     <!--end row-->
     <div class="row mb-3">
@@ -53,8 +67,8 @@
             </td>
           </tr>
           <tr>
-            <td colspan="4">
-              <span class="surveypct">42<sup>%</sup></span> in the state completed the ATLAS survey
+            <td colspan="4" class="scs">
+              <span class="surveypct">N/A</span> in the state completed the ATLAS survey
             </td>
           </tr>
           <tr class="headerrow">
@@ -63,8 +77,8 @@
             </td>
           </tr>
           <tr>
-            <td colspan="4">
-              <span class="surveypct">42<sup>%</sup></span> of facilities have claims data in ATLAS
+            <td colspan="4" class="anymed">
+              <span class="surveypct">N/A</span> of facilities have claims data in ATLAS
             </td>
           </tr>
           <tr class="headerrow">

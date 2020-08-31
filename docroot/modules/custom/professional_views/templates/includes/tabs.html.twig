@@ -294,9 +294,11 @@
                       </div>
                     {% endif %}
                   </div>
-                  <div class="col-12 text-right pt-4 pl-0">
-                    <a id="editcontent{{ key }}" title="edit facility content"><i class="fas fa-pencil-alt"></i> <span>edit facility information</span></a>
-                  </div>
+                  {% if 'facility_manager' in user.roles %}
+                    <div class="col-12 text-right pt-4 pl-0">
+                      <a id="editcontent" title="edit facility content"><i class="fas fa-pencil-alt"></i> <span>edit facility information</span></a>
+                    </div>
+                  {% endif %}
                 </div>
               </div>
             </div>
@@ -331,7 +333,7 @@
             <div class="col-md-12">
               <div class="row mb-3">
                 <h2 class="col-md-7 mb-3">Signs of High-Quality Care</h2>
-                <div class="col-md-5 mb-3 text-right font-italic d-flex align-items-end justify-content-end">Data last updated {{ facility.survey_date.value }}</div>
+                <div class="col-md-5 mb-3 text-right font-italic d-flex align-items-end justify-content-end">Data last updated {{ survey_date }}</div>
                 <div class="col-md-12">
                   <div class="row">
                     <label class="col" style="color: #0c867d; letter-spacing: 0.03em; font-size: 0.9em;">Select State-Level Stratifications:</label>
@@ -2342,4 +2344,13 @@
       </div>
     </div><!--end .tab-pane-->
   {% endfor %}
+  <div class="row bg-white facInfo">
+    <div class="container">
+      <div class="row">
+        <div class="col-12">
+          <p><a href="/resources-providers">Find resources</a> to help you improve the quality of care at your facility.</p>
+        </div>
+      </div>
+    </div>
+  </div>
 </div><!--end .tab-content-->

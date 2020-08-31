@@ -1,111 +1,152 @@
+{% if stateabbrev is not empty %}
+  {% if ('NC' not in stateabbrev) and ('LA' not in stateabbrev) %}
+    {% set showClaims = true %}
+  {% else %}
+    {% set showClaims = false %}
+  {% endif %}
+{% else %}
+  {% if ('NC' not in user.payer_info.private_insurance_states|keys) and ('LA' not in user.payer_info.private_insurance_states|keys) %}
+    {% set showClaims = true %}
+  {% else %}
+    {% set showClaims = false %}
+  {% endif %}
+{% endif %}
 <div class="row bg-white contentblock pes borderBottom">
     <div class="container">
       <div class="row mb-lg-3">
-        <div class="col-12 col-lg-6 mt-lg-0">
-          <div class="row">
-            <h2 class="col mb-4">Claims-Based Measures: <small>Averages Across DE</small></h2>
-            <div class="col-12 mb-2 text-right font-italic d-flex align-items-end justify-content-end">Data last updated 02/28/2020</div>
-          </div>
-          <div class="row claims2 stateclaims" id="claims">
-            <div class="col-12  accordion">
-              <div class="card">
-                <div class="col-12">
-                  <div class="row tier1">
-                    <div class="col-sm-12 pb-3 d-flex align-self-end quest">Patients received follow-up treatment within 30 days of being discharged from inpatient or residential treatment</div>
-                    <div class="col">
-                      <div class="row answ">
-                        <div class="col quest d-flex align-self-end">
-                          <!--quest tag still needed here for alignment- better to rework padding for card overall-->
-                          <div class="small toplabel">patients in <b>DE</b> with Medicaid:</div>
+        {% if showClaims == true %}  
+          <div class="col-12 col-lg-6 mt-lg-0">
+            <div class="row">
+              <h2 class="col mb-4">Claims-Based Measures: <small>Averages Across 
+                {% if stateabbrev is not empty %}
+                  {{ stateabbrev }}
+                {% else %}
+                  {% for key in user.payer_info.private_insurance_states|keys %}<span class="state-{{ key }}">{{ key }}</span>{% endfor %}
+                {% endif %}</small></h2>
+              <div class="col-12 mb-2 text-right font-italic d-flex align-items-end justify-content-end">Data last updated 01/31/2020</div>
+            </div>
+            <div class="row claims2 stateclaims" id="claims">
+              <div class="col-12 accordion">
+                <div class="card">
+                  <div class="col-12">
+                    <div class="row tier1 flwseven">
+                      <div class="col-sm-12 col-md-9 d-flex align-self-center quest">Percentage of Medicaid patients who received follow-up treatment within 7 days of being discharged from inpatient or residential treatment</div>
+                      <div class="col col-md-3 my-auto white-divider">
+                        <div class="row answ">
+                          <div class="col quest d-flex align-self-end">
+                            <!--quest tag still needed here for alignment- better to rework padding for card overall-->
+                            <div class="small toplabel">patients in <b>
+                              {% if stateabbrev is not empty %}
+                                {{ stateabbrev }}
+                              {% else %}
+                                {% for key in user.payer_info.private_insurance_states|keys %}<span class="state-{{ key }}">{{ key }}</span>{% endfor %}
+                              {% endif %}</b>:</div>
+                          </div>
                         </div>
-                        <div class="col d-flex align-self-end">
-                          <div class="small toplabel">patients in <b>DE</b> with Private insurance:</div>
-                        </div>
-                      </div>
-                      <div class="row answ">
-                        <div class="col quest d-flex align-self-end">
-                          <div class="surveypct">42<sup>%</sup> </div>
-                        </div>
-                        <div class="col d-flex align-self-end">
-                          <div class="surveypct">42<sup>%</sup> </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="card">
-                <div class="col-12">
-                  <div class="row tier1">
-                    <div class="col-sm-12 pb-3 d-flex align-self-end quest">Patients with opioid use disorders received opioid use disorder medications within 30 days of being treated for opioid use disorder by the organization
-                    </div>
-                    <div class="col">
-                      <div class="row answ">
-                        <div class="col quest d-flex align-self-end">
-                          <div class="small toplabel">patients in <b>DE</b> with Medicaid:</div>
-                        </div>
-                        <div class="col d-flex align-self-end">
-                          <div class="small toplabel">patients in <b>DE</b> with Private insurance:</div>
-                        </div>
-                      </div>
-                      <div class="row answ">
-                        <div class="col quest d-flex align-self-end">
-                          <div class="surveypct">42<sup>%</sup> </div>
-                        </div>
-                        <div class="col d-flex align-self-end ">
-                          <div class="surveypct">42<sup>%</sup> </div>
+                        <div class="row answ">
+                          <div class="col quest d-flex align-self-end">
+                            <div class="surveypct state">N/A</div>
+                          </div>
                         </div>
                       </div>
                     </div>
                   </div>
                 </div>
-              </div>
-              <div class="card">
-                <div class="col-12">
-                  <div class="row tier1">
-                    <div class="col-sm-12 pb-3 d-flex align-self-end quest">Patients with opioid use disorders received opioid use disorder medications for at least for 180 days
-                    </div>
-                    <div class="col">
-                      <div class="row answ">
-                        <div class="col quest d-flex align-self-end">
-                          <div class="small toplabel">patients in <b>DE</b> with Medicaid:</div>
+                <div class="card">
+                  <div class="col-12">
+                    <div class="row tier1 flwthirty">
+                      <div class="col-sm-12 col-md-9 d-flex align-self-center quest">Percentage of Medicaid patients who received follow-up treatment within 30 days of being discharged from inpatient or residential treatment</div>
+                      <div class="col col-md-3 my-auto white-divider">
+                        <div class="row answ">
+                          <div class="col quest d-flex align-self-end">
+                            <!--quest tag still needed here for alignment- better to rework padding for card overall-->
+                            <div class="small toplabel">patients in <b>
+                              {% if stateabbrev is not empty %}
+                                {{ stateabbrev }}
+                              {% else %}
+                                {% for key in user.payer_info.private_insurance_states|keys %}<span class="state-{{ key }}">{{ key }}</span>{% endfor %}
+                              {% endif %}</b>:</div>
+                          </div>
                         </div>
-                        <div class="col d-flex align-self-end ">
-                          <div class="small toplabel">patients in <b>DE</b> with Private insurance:</div>
-                        </div>
-                      </div>
-                      <div class="row answ">
-                        <div class="col quest d-flex align-self-end ">
-                          <div class="surveypct">42<sup>%</sup> </div>
-                        </div>
-                        <div class="col d-flex align-self-end">
-                          <div class="surveypct">42<sup>%</sup> </div>
+                        <div class="row answ">
+                          <div class="col quest d-flex align-self-end">
+                            <div class="surveypct state">N/A</div>
+                          </div>
                         </div>
                       </div>
                     </div>
                   </div>
                 </div>
-              </div>
-              <div class="card">
-                <div class="col-12">
-                  <div class="row tier1">
-                    <div class="col-sm-12 pb-3 d-flex align-self-end quest">Patients visited the hospital or emergency department for a reason related to substance use disorder
-                    </div>
-                    <div class="col">
-                      <div class="row pt-3 answ">
-                        <div class="col quest d-flex align-self-end">
-                          <div class="small toplabel">patients in <b>DE</b> with Medicaid:</div>
+                <div class="card">
+                  <div class="col-12">
+                    <div class="row tier1 medsthirty">
+                      <div class="col-sm-12 col-md-9 d-flex align-self-center quest">Percentage of Medicaid patients with opioid use disorders who received opioid use disorder medications within 30 days of being treated for opioid use disorder by the organization
+                      </div>
+                      <div class="col col-md-3 my-auto white-divider">
+                        <div class="row answ">
+                          <div class="col quest d-flex align-self-end">
+                            <div class="small toplabel">patients in <b>
+                              {% if stateabbrev is not empty %}
+                                {{ stateabbrev }}
+                              {% else %}
+                                {% for key in user.payer_info.private_insurance_states|keys %}<span class="state-{{ key }}">{{ key }}</span>{% endfor %}
+                              {% endif %}</b>:</div>
+                          </div>
                         </div>
-                        <div class="col d-flex align-self-end">
-                          <div class="small toplabel">patients in <b>DE</b> with Private insurance:</div>
+                        <div class="row answ">
+                          <div class="col quest d-flex align-self-end">
+                            <div class="surveypct state">N/A</div>
+                          </div>
                         </div>
                       </div>
-                      <div class="row answ">
-                        <div class="col quest d-flex align-self-end">
-                          <div class="surveypct ">42<sup>%</sup> </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="card">
+                  <div class="col-12">
+                    <div class="row tier1 medsoneeighty">
+                      <div class="col-sm-12 col-md-9 d-flex align-self-center quest">Percentage of Medicaid patients with opioid use disorders who received opioid use disorder medications for at least for 180 days
+                      </div>
+                      <div class="col col-md-3 my-auto white-divider">
+                        <div class="row answ">
+                          <div class="col quest d-flex align-self-end">
+                            <div class="small toplabel">patients in <b>
+                              {% if stateabbrev is not empty %}
+                                {{ stateabbrev }}
+                              {% else %}
+                                {% for key in user.payer_info.private_insurance_states|keys %}<span class="state-{{ key }}">{{ key }}</span>{% endfor %}
+                              {% endif %}</b>:</div>
+                          </div>
                         </div>
-                        <div class="col d-flex align-self-end">
-                          <div class="surveypct">42<sup>%</sup> </div>
+                        <div class="row answ">
+                          <div class="col quest d-flex align-self-end ">
+                            <div class="surveypct state">N/A</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="card">
+                  <div class="col-12">
+                    <div class="row tier1 hosponeeighty">
+                      <div class="col-sm-12 col-md-9 d-flex align-self-center quest">Percentage of Medicaid patients who visited the hospital or emergency department for a reason related to substance use disorder within 30 days of receiving treatment
+                      </div>
+                      <div class="col col-md-3 my-auto white-divider">
+                        <div class="row pt-3 answ">
+                          <div class="col quest d-flex align-self-end">
+                            <div class="small toplabel">patients in <b>
+                              {% if stateabbrev is not empty %}
+                                {{ stateabbrev }}
+                              {% else %}
+                                {% for key in user.payer_info.private_insurance_states|keys %}<span class="state-{{ key }}">{{ key }}</span>{% endfor %}
+                              {% endif %}</b>:</div>
+                          </div>
+                        </div>
+                        <div class="row answ">
+                          <div class="col quest d-flex align-self-end">
+                            <div class="surveypct state">N/A</div>
+                          </div>
                         </div>
                       </div>
                     </div>
@@ -113,13 +154,22 @@
                 </div>
               </div>
             </div>
+            <div class="col-12 small pt-3">Note: These measures were calculated by state Medicaid agencies based on Medicaid claims at in-state facilities operated by organizations providing substance use disorder (SUD) treatment.</div>
           </div>
-          <div class="col-12 small pt-3">Note: Medicaid measures were calculated by state Medicaid agencies based on Medicaid claims at in-state facilities operated by organizations providing substance use disorder (SUD) treatment. Commercial measures were calculated by several participating health plans based on the commercial membership of each participating state. Measures calculated by each participating health plan were aggregated at the organization level. The commercial measures do not include <i>all</i> commercially-insured patients in the state.</div>
-        </div>
-        <div class="col-12 col-md-6">
+        {% endif %}
+        {% if showClaims == false %}
+          <div class="col-12">
+        {% else %}
+          <div class="col-12 col-md-6">
+        {% endif %}
           <div class="row">
-            <h2 class="col mb-4">Patient Feedback: <small>Average Responses Across DE</small></h2>
-            <div class="col-12 mb-2 text-right font-italic d-flex align-items-end justify-content-end">Data last updated 03/02/2020</div>
+            <h2 class="col mb-4">Patient Feedback: <small>Average Responses Across <span class="administrative-area">
+              {% if stateabbrev is not empty %}
+                {{ stateabbrev }}
+              {% else %}
+                {% for key in user.payer_info.private_insurance_states|keys %}<span class="state-{{ key }}">{{ key }}</span>{% endfor %}
+                {% endif %}</span></small></h2>
+            <div class="col-12 mb-2 text-right font-italic d-flex align-items-end justify-content-end">Data last updated {{ pes_state_info.date_submitted }}</div>
           </div><!--pasted-->
           <div class="accordion evalaccordion" id="patientexp">
             <div class="card">
@@ -127,14 +177,23 @@
                 <h4 class="mb-0">
                   <button class="btn" type="button" data-toggle="collapse" data-target="#collapseEightpatientexp" aria-expanded="true" aria-controls="collapseEight">
                     <div class="row d-flex flex-row">
-                      <div class="col-9  mt-auto font-weight-normal">
-                        <span class ="surveyanswer">Number of survey responses <i class="fa fa-info-circle" aria-hidden="true"></i></span> 
+                      <div class="col-9 mt-auto font-weight-normal">
+                        <span class ="surveyanswer">Number of survey responses</span> 
                       </div>
                       <div class="col-3 mt-auto  stateavg">
                         <div class="row">
-                          <div class="col mb-2 toplabel"><b>DE</b>:</div>
+                          <div class="col mb-2 toplabel"><b>
+                            {% if stateabbrev is not empty %}
+                              {{ stateabbrev }}
+                            {% else %}
+                              {% for key in user.payer_info.private_insurance_states|keys %}<span class="state-{{ key }}">{{ key }}</span>{% endfor %}
+                            {% endif %}</b>:</div>
                         </div>
-                        <span class="surveypct">503</span>
+                        <span class="surveypct">
+                          {% for key, value in pes_state_info.state_pes_count %}
+                            <span class="state-{{ key }}">{{ value }}</span>
+                          {% endfor %}
+                        </span>
                       </div>
                     </div>
                     <!--end row -->
@@ -176,10 +235,18 @@
                           <div class="col-3 mt-auto stateavg">
                             <div class="row">
                               <div class="col mb-2 toplabel">
-                                {{ stateabbrev }} Average:
+                                {% if stateabbrev is not empty %}
+                                  {{ stateabbrev }}
+                                {% else %}
+                                  {% for key in user.payer_info.private_insurance_states|keys %}<span class="state-{{ key }}">{{ key }}</span>{% endfor %}
+                                {% endif %} Average:
                               </div>
                             </div>
-                            <span class="surveypct">{{ pes_state_averages.extent_helped[4] }}<sup>%</sup></span>
+                            {% for key, value in pes_state_averages %}
+                              <span class="surveypct state-{{ key }}">
+                                {{ value.extent_helped[4] }}<sup>%</sup>
+                              </span>
+                            {% endfor %}
                           </div>
                         </div>
                       </div>
@@ -198,7 +265,11 @@
                       </div>
                     </div>
                     <div class="col-3 stateavg">
-                      <span class="surveypct">{{ pes_state_averages.extent_helped[3] }}<sup>%</sup> </span>
+                      {% for key, value in pes_state_averages %}
+                        <span class="surveypct state-{{ key }}">
+                          {{ value.extent_helped[3] }}<sup>%</sup>
+                        </span>
+                      {% endfor %}
                     </div>
                   </div>
                   <div class="row internalrow d-flex align-items-baseline py-1">
@@ -206,7 +277,11 @@
                       <span class="surveyanswer">“A little”</span>
                     </div>
                     <div class="col-3 stateavg">
-                      <span class="surveypct">{{ pes_state_averages.extent_helped[2] }}<sup>%</sup></span>
+                      {% for key, value in pes_state_averages %}
+                        <span class="surveypct state-{{ key }}">
+                          {{ value.extent_helped[2] }}<sup>%</sup>
+                        </span>
+                      {% endfor %}
                     </div>
                   </div>
                   <div class="row internalrow d-flex align-items-baseline py-1">
@@ -214,7 +289,11 @@
                       <span class="surveyanswer">“Not at all”</span>
                     </div>
                     <div class="col-3 stateavg">
-                      <span class="surveypct">{{ pes_state_averages.extent_helped[1] }}<sup>%</sup></span>
+                      {% for key, value in pes_state_averages %}
+                        <span class="surveypct state-{{ key }}">
+                          {{ value.extent_helped[1] }}<sup>%</sup>
+                        </span>
+                      {% endfor %}
                     </div>
                   </div>
                 </div>
@@ -237,7 +316,11 @@
                           <div class="col-3 mt-auto stateavg">
                             <div class="row">
                               <div class="col mb-2 toplabel">
-                                {{ stateabbrev }} Average:
+                                {% if stateabbrev is not empty %}
+                                  {{ stateabbrev }}
+                                {% else %}
+                                  {% for key in user.payer_info.private_insurance_states|keys %}<span class="state-{{ key }}">{{ key }}</span>{% endfor %}
+                                {% endif %} Average:
                               </div>
                             </div>
                           </div>
@@ -252,7 +335,11 @@
                             </div>
                           </div>
                           <div class="col-3 mt-auto stateavg">
-                            <span class="surveypct">{{ pes_state_rating.avg }}</span>
+                            {% for key, value in pes_state_rating %}
+                              <span class="surveypct state-{{ key }}">
+                                  {{ value.avg }}
+                              </span>
+                            {% endfor %}
                           </div>
                         </div>
                       </div>
@@ -284,7 +371,11 @@
                       </div>
                     </div>
                     <div class="col-3 stateavg">
-                      <span class="surveypct">{{ pes_state_rating.high }}<sup>%</sup> </span>
+                      {% for key, value in pes_state_rating %}
+                        <span class="surveypct state-{{ key }}">
+                          {{ value.high }}<sup>%</sup>
+                        </span>
+                      {% endfor %}
                     </div>
                   </div>
                   <div class="row internalrow d-flex align-items-baseline py-1">
@@ -294,7 +385,11 @@
                       </div>
                     </div>
                     <div class="col-3 stateavg">
-                      <span class="surveypct">{{ pes_state_rating.med }}<sup>%</sup> </span>
+                      {% for key, value in pes_state_rating %}
+                        <span class="surveypct state-{{ key }}">
+                          {{ value.med }}<sup>%</sup>
+                        </span>
+                      {% endfor %}
                     </div>
                   </div>
                   <div class="row internalrow d-flex align-items-baseline py-1">
@@ -302,7 +397,11 @@
                       <span class="surveyanswer">6 or lower</span>
                     </div>
                     <div class="col-3 stateavg">
-                      <span class="surveypct">{{ pes_state_rating.low }}<sup>%</sup> </span>
+                      {% for key, value in pes_state_rating %}
+                        <span class="surveypct state-{{ key }}">
+                          {{ value.low }}<sup>%</sup>
+                        </span>
+                      {% endfor %}
                     </div>
                   </div>
                 </div>
@@ -331,7 +430,11 @@
                           <div class="col-3 mt-auto stateavg">
                             <div class="row">
                               <div class="col mb-2 toplabel">
-                                {{ stateabbrev }} Average:
+                                {% if stateabbrev is not empty %}
+                                  {{ stateabbrev }}
+                                {% else %}
+                                  {% for key in user.payer_info.private_insurance_states|keys %}<span class="state-{{ key }}">{{ key }}</span>{% endfor %}
+                                {% endif %} Average:
                               </div>
                             </div>
                           </div>
@@ -345,7 +448,11 @@
                             </div>
                           </div>
                           <div class="col-3 stateavg">
-                            <span class="surveypct">{{ pes_state_averages.ability_to_deal[5] }}<sup>%</sup> </span>
+                            {% for key, value in pes_state_averages %}
+                              <span class="surveypct state-{{ key }}">
+                                {{ value.ability_to_deal[5] }}<sup>%</sup>
+                              </span>
+                            {% endfor %}
                           </div>
                         </div>
                       </div>
@@ -364,7 +471,11 @@
                       </div>
                     </div>
                     <div class="col-3 stateavg">
-                      <span class="surveypct">{{ pes_state_averages.ability_to_deal[4] }}<sup>%</sup> </span>
+                      {% for key, value in pes_state_averages %}
+                        <span class="surveypct state-{{ key }}">
+                          {{ value.ability_to_deal[4] }}<sup>%</sup>
+                        </span>
+                      {% endfor %}
                     </div>
                   </div>
                   <div class="row internalrow d-flex align-items-baseline py-1">
@@ -374,7 +485,11 @@
                       </div>
                     </div>
                     <div class="col-3 stateavg">
-                      <span class="surveypct">{{ pes_state_averages.ability_to_deal[3] }}<sup>%</sup> </span>
+                      {% for key, value in pes_state_averages %}
+                        <span class="surveypct state-{{ key }}">
+                          {{ value.ability_to_deal[3] }}<sup>%</sup>
+                        </span>
+                      {% endfor %}
                     </div>
                   </div>
                   <div class="row internalrow d-flex align-items-baseline py-1">
@@ -384,7 +499,11 @@
                       </div>
                     </div>
                     <div class="col-3 stateavg">
-                      <span class="surveypct">{{ pes_state_averages.ability_to_deal[2] }}<sup>%</sup> </span>
+                      {% for key, value in pes_state_averages %}
+                        <span class="surveypct state-{{ key }}">
+                          {{ value.ability_to_deal[2] }}<sup>%</sup>
+                        </span>
+                      {% endfor %}
                     </div>
                   </div>
                   <div class="row internalrow d-flex align-items-baseline py-1">
@@ -394,7 +513,11 @@
                       </div>
                     </div>
                     <div class="col-3 stateavg">
-                      <span class="surveypct">{{ pes_state_averages.ability_to_deal[1] }}<sup>%</sup> </span>
+                      {% for key, value in pes_state_averages %}
+                        <span class="surveypct state-{{ key }}">
+                          {{ value.ability_to_deal[1] }}<sup>%</sup>
+                        </span>
+                      {% endfor %}
                     </div>
                   </div>
                 </div>
@@ -427,10 +550,18 @@
                           <div class="col-3 stateavg">
                             <div class="row">
                               <div class="col mb-2 toplabel">
-                                {{ stateabbrev }} Average:
+                                {% if stateabbrev is not empty %}
+                                  {{ stateabbrev }}
+                                {% else %}
+                                  {% for key in user.payer_info.private_insurance_states|keys %}<span class="state-{{ key }}">{{ key }}</span>{% endfor %}
+                                {% endif %} Average:
                               </div>
                             </div>
-                            <span class="surveypct">{{ pes_state_averages.talked_including_family[1] }}<sup>%</sup></span>
+                            {% for key, value in pes_state_averages %}
+                              <span class="surveypct state-{{ key }}">
+                                {{ value.talked_including_family[1] }}<sup>%</sup>
+                              </span>
+                            {% endfor %}
                           </div>
                         </div>
                       </div>
@@ -449,7 +580,11 @@
                       </div>
                     </div>
                     <div class="col-3 stateavg">
-                      <span class="surveypct">{{ pes_state_averages.talked_including_family[2] }}<sup>%</sup> </span>
+                      {% for key, value in pes_state_averages %}
+                        <span class="surveypct state-{{ key }}">
+                          {{ value.talked_including_family[2] }}<sup>%</sup>
+                        </span>
+                      {% endfor %}
                     </div>
                   </div>
                 </div>
@@ -478,7 +613,11 @@
                           <div class="col-3  mt-auto stateavg">
                             <div class="row">
                               <div class="col mb-2 toplabel">
-                                {{ stateabbrev }} Average:
+                                {% if stateabbrev is not empty %}
+                                  {{ stateabbrev }}
+                                {% else %}
+                                  {% for key in user.payer_info.private_insurance_states|keys %}<span class="state-{{ key }}">{{ key }}</span>{% endfor %}
+                                {% endif %} Average:
                               </div>
                             </div>
                           </div>
@@ -490,7 +629,11 @@
                             </div>
                           </div>
                           <div class="col-3 stateavg">
-                            <span class="surveypct">{{ pes_state_averages.treatment_right_away[4] }}<sup>%</sup></span>
+                            {% for key, value in pes_state_averages %}
+                              <span class="surveypct state-{{ key }}">
+                                {{ value.treatment_right_away[4] }}<sup>%</sup>
+                              </span>
+                            {% endfor %}
                           </div>
                         </div>
                       </div>
@@ -509,7 +652,11 @@
                       </div>
                     </div>
                     <div class="col-3 stateavg">
-                      <span class="surveypct">{{ pes_state_averages.treatment_right_away[3] }}<sup>%</sup> </span>
+                      {% for key, value in pes_state_averages %}
+                        <span class="surveypct state-{{ key }}">
+                          {{ value.treatment_right_away[3] }}<sup>%</sup>
+                        </span>
+                      {% endfor %}
                     </div>
                   </div>
                   <div class="row internalrow d-flex align-items-baseline py-1">
@@ -517,7 +664,11 @@
                       <span class="surveyanswer">"Sometimes"</span>
                     </div>
                     <div class="col-3 stateavg">
-                      <span class="surveypct">{{ pes_state_averages.treatment_right_away[2] }}<sup>%</sup></span>
+                      {% for key, value in pes_state_averages %}
+                        <span class="surveypct state-{{ key }}">
+                          {{ value.treatment_right_away[2] }}<sup>%</sup>
+                        </span>
+                      {% endfor %}
                     </div>
                   </div>
                   <div class="row internalrow d-flex align-items-baseline py-1">
@@ -525,7 +676,11 @@
                       <span class="surveyanswer">"Never"</span>
                     </div>
                     <div class="col-3 stateavg">
-                      <span class="surveypct">{{ pes_state_averages.treatment_right_away[1] }}<sup>%</sup></span>
+                      {% for key, value in pes_state_averages %}
+                        <span class="surveypct state-{{ key }}">
+                          {{ value.treatment_right_away[1] }}<sup>%</sup>
+                        </span>
+                      {% endfor %}
                     </div>
                   </div>
                 </div>
@@ -565,7 +720,11 @@
                             </div>
                           </div>
                           <div class="col-3 stateavg">
-                            <span class="surveypct">{{ pes_state_averages.staff_showed_respect[4] }}<sup>%</sup></span>
+                            {% for key, value in pes_state_averages %}
+                              <span class="surveypct state-{{ key }}">
+                                {{ value.staff_showed_respect[4] }}<sup>%</sup>
+                              </span>
+                            {% endfor %}
                           </div>
                         </div>
                       </div>
@@ -584,7 +743,11 @@
                       </div>
                     </div>
                     <div class="col-3 stateavg">
-                      <span class="surveypct">{{ pes_state_averages.staff_showed_respect[3] }}<sup>%</sup> </span>
+                      {% for key, value in pes_state_averages %}
+                        <span class="surveypct state-{{ key }}">
+                          {{ value.staff_showed_respect[3] }}<sup>%</sup>
+                        </span>
+                      {% endfor %}
                     </div>
                   </div>
                   <div class="row internalrow d-flex align-items-baseline py-1">
@@ -592,7 +755,11 @@
                       <span class="surveyanswer">"Sometimes"</span>
                     </div>
                     <div class="col-3 stateavg">
-                      <span class="surveypct">{{ pes_state_averages.staff_showed_respect[2] }}<sup>%</sup></span>
+                      {% for key, value in pes_state_averages %}
+                        <span class="surveypct state-{{ key }}">
+                          {{ value.staff_showed_respect[2] }}<sup>%</sup>
+                        </span>
+                      {% endfor %}
                     </div>
                   </div>
                   <div class="row internalrow d-flex align-items-baseline py-1">
@@ -600,7 +767,11 @@
                       <span class="surveyanswer">"Never"</span>
                     </div>
                     <div class="col-3 stateavg">
-                      <span class="surveypct">{{ pes_state_averages.staff_showed_respect[1] }}<sup>%</sup></span>
+                      {% for key, value in pes_state_averages %}
+                        <span class="surveypct state-{{ key }}">
+                          {{ value.staff_showed_respect[1] }}<sup>%</sup>
+                        </span>
+                      {% endfor %}
                     </div>
                   </div>
                 </div>
@@ -628,7 +799,11 @@
                           <div class="col-3 mt-auto stateavg">
                             <div class="row">
                               <div class="col mb-2 toplabel">
-                                {{ stateabbrev }} Average:
+                                {% if stateabbrev is not empty %}
+                                  {{ stateabbrev }}
+                                {% else %}
+                                  {% for key in user.payer_info.private_insurance_states|keys %}<span class="state-{{ key }}">{{ key }}</span>{% endfor %}
+                                {% endif %} Average:
                               </div>
                             </div>
                           </div>
@@ -640,7 +815,11 @@
                             </div>
                           </div>
                           <div class="col-3 mt-auto stateavg">
-                            <span class="surveypct">{{ pes_state_averages.info_on_services[1] }}<sup>%</sup></span>
+                            {% for key, value in pes_state_averages %}
+                              <span class="surveypct state-{{ key }}">
+                                {{ value.info_on_services[1] }}<sup>%</sup>
+                              </span>
+                            {% endfor %}
                           </div>
                         </div>
                       </div>
@@ -659,7 +838,11 @@
                       </div>
                     </div>
                     <div class="col-3 stateavg">
-                      <span class="surveypct">{{ pes_state_averages.info_on_services[2] }}<sup>%</sup> </span>
+                      {% for key, value in pes_state_averages %}
+                        <span class="surveypct state-{{ key }}">
+                          {{ value.info_on_services[2] }}<sup>%</sup>
+                        </span>
+                      {% endfor %}
                     </div>
                   </div>
                 </div>
@@ -699,7 +882,12 @@
                   <div class="col flex-grow-1 align-self-end">
                     <div class="row d-flex align-content-end justify-content-end">
                       <div class="col col-sm mt-1 d-flex align-content-end flex-wrap">
-                        <div class="w-100 small toplabel" style="text-transform: uppercase;">{{ stateabbrev }}:</div>
+                        <div class="w-100 small toplabel" style="text-transform: uppercase;">
+                          {% if stateabbrev is not empty %}
+                            {{ stateabbrev }}
+                          {% else %}
+                            {% for key in user.payer_info.private_insurance_states|keys %}<span class="state-{{ key }}">{{ key }}</span>{% endfor %}
+                          {% endif %}:</div>
                       </div>
                       <div class="col col-sm mt-1 d-flex align-content-end flex-wrap">
                         <div class="w-100 small toplabel" style="text-transform: uppercase;">United States:</div>
@@ -717,11 +905,11 @@
                     <div class="row h-100 align-content-end">
                       <div class="col answ align-self-center">
                         <div class="row">
-                          <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol">
-                            <div class="w-100 surveypct">42<sup>%</sup></div>
+                          <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol coveredmed">
+                            <div class="w-100 surveypct">N/A</div>
                           </div>
-                          <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol">
-                            <div class="w-100 surveypct">42<sup>%</sup></div>
+                          <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol coveredmed-us">
+                            <div class="w-100 surveypct">N/A</div>
                           </div>
                         </div>
                       </div>
@@ -738,11 +926,11 @@
                     <div class="row h-100 align-content-end">
                       <div class="col answ align-self-center">
                         <div class="row">
-                          <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol">
-                            <div class="w-100 surveypct">42<sup>%</sup></div>
+                          <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol uninsu">
+                            <div class="w-100 surveypct">N/A</div>
                           </div>
-                          <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol">
-                            <div class="w-100 surveypct">42<sup>%</sup></div>
+                          <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol uninsu-us">
+                            <div class="w-100 surveypct">N/A</div>
                           </div>
                         </div>
                       </div>
@@ -767,11 +955,11 @@
                     <div class="row h-100 align-content-end">
                       <div class="col answ align-self-center">
                         <div class="row">
-                          <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol">
-                            <div class="w-100 surveypct">42<sup>%</sup></div>
+                          <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol psud">
+                            <div class="w-100 surveypct">N/A</div>
                           </div>
-                          <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol">
-                            <div class="w-100 surveypct">42<sup>%</sup></div>
+                          <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol psud-us">
+                            <div class="w-100 surveypct">N/A</div>
                           </div>
                         </div>
                       </div>
@@ -789,11 +977,11 @@
                     <div class="row h-100 align-content-end">
                       <div class="col answ align-self-center">
                         <div class="row">
-                          <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol">
-                            <div class="w-100 surveypct">42<sup>%</sup></div>
+                          <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol pneed">
+                            <div class="w-100 surveypct">N/A</div>
                           </div>
-                          <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol">
-                            <div class="w-100 surveypct">42<sup>%</sup></div>
+                          <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol pneed-us">
+                            <div class="w-100 surveypct">N/A</div>
                           </div>
                         </div>
                       </div>
@@ -810,11 +998,11 @@
                     <div class="row h-100 align-content-end">
                       <div class="col answ align-self-center">
                         <div class="row">
-                          <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol">
-                            <div class="w-100 surveypct">42<sup>%</sup></div>
+                          <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol dod">
+                            <div class="w-100 surveypct">N/A</div>
                           </div>
-                          <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol">
-                            <div class="w-100 surveypct">42<sup>%</sup></div>
+                          <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol dod-us">
+                            <div class="w-100 surveypct">N/A</div>
                           </div>
                         </div>
                       </div>

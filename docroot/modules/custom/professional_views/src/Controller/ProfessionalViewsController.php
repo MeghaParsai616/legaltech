@@ -82,30 +82,66 @@ Class ProfessionalViewsController extends ControllerBase {
           $facility_entity = $this->getFacility->getFacilityEntity($id);
 
           $caseid = $facility_entity->get("case_id")->getString();
-          $tobacco_policy = $facility_entity->tobacco_policy->view();
+          //$tobacco_policy = $facility_entity->tobacco_policy->view();
+          $survey_date = $facility_entity->survey_date->date->format('m/d/Y');
           $map_display_options = EntityViewDisplay::collectRenderDisplay($facility_entity, 'default')->getComponent('field_facility_geofield');
           $map = $facility_entity->field_facility_geofield->view($map_display_options);
           $facility_state_tid = $facility_entity->get("facility_state")->getString();
           $term = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->load($facility_state_tid);
           $facility_state_name = $term->label();
 
+          /* Last Updated Date of Facility */
+          $facility_saved = date('m/d/Y', $facility_entity->changed->value);
+
           $pes_storage = \Drupal::entityTypeManager()->getStorage('pes');
           $facility_pes = $this->getFacilityPes->getFacilityPes($caseid);
           $state_pes = $this->getStatePes->getStatePes($facility_state_tid);
-          $state_pes_info['state_pes_count'][$facility_state_name] = count($state_pes);
+          $state_pes_info['state_pes_count'] = count($state_pes);
+
+          if(!empty($facility_pes)){
+            $latestDate = reset($facility_pes)->date_submitted->value;
+            $facility_pes_info['date_submitted'] = date('m/d/Y', strtotime($latestDate));
+          }else{
+            $facility_pes_info['date_submitted'] = '01/31/2020';
+          }
 
           $pes_facility_averages = $this->pesAverages->calculatePesAverages($pes_fields, $facility_pes);
           $pes_facility_rating = $this->pesAverages->calculatePesRating($facility_pes);
           $pes_state_averages[$facility_state_name] = $this->pesAverages->calculatePesAverages($pes_fields, $state_pes);
           $pes_state_rating[$facility_state_name] = $this->pesAverages->calculatePesRating($state_pes);
         }
-      } else {
+      } elseif ($type === 'payer') {
         foreach($user['payer_info']['private_insurance_states'] as $state => $tid) {
           $state_pes = $this->getStatePes->getStatePes($tid);
           $state_pes_info['state_pes_count'][$state] = count($state_pes);
           $pes_state_averages[$state] = $this->pesAverages->calculatePesAverages($pes_fields, $state_pes);
           $pes_state_rating[$state] = $this->pesAverages->calculatePesRating($state_pes);
+
+          $facility_entity = NULL;
+          $facility_pes = NULL;
+          $survey_date = NULL;
+          $map = NULL;
+          $pes_facility_averages = NULL;
+          $pes_facility_rating = NULL;
+          $facility_pes_info = NULL;
         }
+      } elseif ($type === 'partner') {
+        $state = key($user['partner_info']['partner_state']);
+        $tid = $user['partner_info']['partner_state'][$state];
+        $state_pes = $this->getStatePes->getStatePes($tid);
+        $state_pes_info['state_pes_count'][$state] = count($state_pes);
+        $pes_state_averages[$state] = $this->pesAverages->calculatePesAverages($pes_fields, $state_pes);
+        $pes_state_rating[$state] = $this->pesAverages->calculatePesRating($state_pes);
+        $latestDate = reset($state_pes)->date_submitted->value;
+        $state_pes_info['date_submitted'] = date('m/d/Y', strtotime($latestDate));
+
+        $facility_entity = NULL;
+        $facility_pes = NULL;
+        $survey_date = NULL;
+        $map = NULL;
+        $pes_facility_averages = NULL;
+        $pes_facility_rating = NULL;
+        $facility_pes_info = NULL;
       }
     }
 
@@ -113,13 +149,15 @@ Class ProfessionalViewsController extends ControllerBase {
       '#theme' => 'professional_facility_template',
       '#user' => $user,
       '#facility' => $facility_entity,
-      '#tobacco_policy' => $tobacco_policy,
+      '#survey_date' => $survey_date,
       '#map' => $map,
       '#pes' => $facility_pes,
       '#pes_facility_averages' => $pes_facility_averages,
       '#pes_facility_rating' => $pes_facility_rating,
       '#pes_state_averages' => $pes_state_averages,
-      '#pes_state_rating' => $pes_state_rating
+      '#pes_state_rating' => $pes_state_rating,
+      '#pes_state_info' => $state_pes_info,
+      '#facility_pes_info' => $facility_pes_info
     ];
   }
 

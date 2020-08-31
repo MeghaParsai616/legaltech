@@ -12,13 +12,15 @@ function professional_views_theme($existing, $type, $theme, $path) {
       'variables' => [
         'user' => NULL,
         'facility' => NULL,
-        'tobacco_policy' => NULL,
+        'survey_date' => NULL,
         'map' => NULL,
         'pes' => NULL,
         'pes_facility_averages' => NULL,
         'pes_facility_rating' => NULL,
         'pes_state_averages' => NULL,
-        'pes_state_rating' => NULL
+        'pes_state_rating' => NULL,
+        'pes_state_info' => NULL,
+        'facility_pes_info' => NULL
       ],
     ],
     'professional_payer_template' => [
@@ -261,6 +263,7 @@ function template_preprocess_professional_facility_template(&$variables) {
       $variables['azServices'] = atozVocab('support_services', $variables);
       $variables['azBehavioralTherapies'] = atozVocab('behavioral_therapies_fac', $variables);
 
+
     }//end if attested
 
   }//end if facility view
@@ -275,11 +278,12 @@ function template_preprocess_professional_facility_template(&$variables) {
     $variables['azServices'] = atozVocab('support_services', $variables);
     $variables['azBehavioralTherapies'] = atozVocab('behavioral_therapies_fac', $variables);
 
+    //kint($variables['pes_state_averages']);
+    //kint($variables['pes_state_rating']);
 
   }//end if partner/payer view
 
 
-  //$variables['test'] = 'Hello from preprocess';
   //kint($variables['facility']);
 }//end preprocess professional_views_theme
 

@@ -76,6 +76,9 @@ proffacil-only:
       css/components/claims.css: {}
   js:
     js/components/shqcData.js: {}
+    js/components/orgClaims.js: {}
+    js/components/stateClaims.js: {}
+    js/components/bgData.js: {}
     js/components/consumerFacility.js: {}
     js/components/jquery.waypoints.min.js: {}
     js/components/sticky.js: {}

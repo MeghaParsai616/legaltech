@@ -1,18 +1,32 @@
 <div class="row linearGradTop payer" id="statetop">
   <div class="container mt-5 text-light">
     <div class="row pb-4">
-      <h2 class="col-sm-12 col-md-7 statetitle mb-0">Aetna</h2>
-      <div class="col-md-4 offset-md-1 align-self-end pb-4">
-        <!--fix this for true bottom alignment-->
-        <div class="mt-2" id="stateselect" style="color: #0d867d; background: url(data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 5'%3e%3cpath fill='%23343a40' d='M2 0L0 2h4zm0 5L0 3h4z'/%3e%3c/svg%3e) no-repeat right 0.75rem center/8px 10px; ">
-          <select class="custom-select" style="width: auto; display: inline-block; border-radius: 0; font-weight: 500; font-size:1em;     padding-right: 2em; padding-top: 3px;
-            padding-bottom: 3px;">
-            <option value="Louisiana">Louisiana</option>
-            <option value="New York">New York</option>
-            <option value="West Viriginia">West Viriginia</option>
-          </select>
+      <h2 class="col-sm-12 col-md-7 statetitle mb-0">{{ user.payer_info.private_insurance_name }}</h2>
+      {% if user.payer_info.private_insurance_states|length > 1 %}
+        <div class="col-md-4 offset-md-1 align-self-end pb-4">
+          <!--fix this for true bottom alignment-->
+          <div class="mt-2" id="stateselect" style="color: #0d867d; background: url(data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 5'%3e%3cpath fill='%23343a40' d='M2 0L0 2h4zm0 5L0 3h4z'/%3e%3c/svg%3e) no-repeat right 0.75rem center/8px 10px; ">
+            <select class="custom-select" style="width: auto; display: inline-block; border-radius: 0; font-weight: 500; font-size:1em;     padding-right: 2em; padding-top: 3px;
+              padding-bottom: 3px;">
+              {% for key in user.payer_info.private_insurance_states|keys %}
+                {% if 'DE' in key %}
+                  <option value="{{ key }}">Delaware</option>
+                {% elseif 'LA' in key %}
+                  <option value="{{ key }}">Louisiana</option>
+                {% elseif 'MA' in key %}
+                  <option value="{{ key }}">Massachusetts</option>
+                {% elseif 'NC' in key %}
+                  <option value="{{ key }}">North Carolina</option>
+                {% elseif 'NY' in key %}
+                  <option value="{{ key }}">New York</option>
+                {% elseif 'WV' in key %}
+                  <option value="{{ key }}">West Virginia</option>
+                {% endif %}
+              {% endfor %}
+            </select>
+          </div>
         </div>
-      </div>
+      {% endif %}
     </div>
     <div class="row  mb-3">
       <div class="col-md-7">
@@ -21,7 +35,7 @@
             <td colspan="4"><b>Insurance Plan Distribution:</b></td>
           </tr>
           <tr>
-            <td colspan="4"><span class="surveypct">42<sup>%</sup></span> of ATLAS facilities who say they accept <b>Empire BlueCross BlueShield</b></td>
+            <td colspan="4"><span class="surveypct">42<sup>%</sup></span> of ATLAS facilities who say they accept <b>{{ user.payer_info.private_insurance_name }}</b></td>
           </tr>
           <tr class="headerrow">
             <td colspan="4"><b>Payer Distribution: </b> <i>Percentage of ATLAS facilities accepting - </i></td>
@@ -61,19 +75,19 @@
             <td colspan="4"><b>Survey Completion:</b></td>
           </tr>
           <tr>
-            <td colspan="4"><span class="surveypct">42<sup>%</sup></span> in the state completed the ATLAS survey</td>
+            <td colspan="4" class="scs"><span class="surveypct">N/A</span> in the state completed the ATLAS survey</td>
           </tr>
           <tr class="headerrow">
             <td colspan="4"><b>Claims Data:</b></td>
           </tr>
           <tr>
-            <td colspan="4"><span class="surveypct">42<sup>%</sup></span> of facilities have claims data in ATLAS</td>
+            <td colspan="4" class="anymed"><span class="surveypct">N/A</span> of facilities have claims data in ATLAS</td>
           </tr>
           <tr class="headerrow">
             <td colspan="4"><b>Patient Experience Feedback:</b></td>
           </tr>
           <tr>
-            <td colspan="4"><span class="surveypct">42<sup>%</sup></span> of facilities in Louisiana that have any patient experience surveys completed</td>
+            <td colspan="4"><span class="surveypct">42<sup>%</sup></span> of facilities in <span class="statename"></span> that have any patient experience surveys completed</td>
           </tr>
         </table>
       </div>

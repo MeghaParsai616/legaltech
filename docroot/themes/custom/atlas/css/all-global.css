@@ -754,10 +754,10 @@ li.pager__item.pager__item--last a, li.pager__item.pager__item--next a,
 } */
 
 /* Handle Drupal admin menu with fixed header */
-body.user-logged-in header.fixed-top {
+/*body.user-logged-in header.fixed-top {
   top: 39px;
-}
-body.user-logged-in.toolbar-horizontal.toolbar-tray-open header.fixed-top {
+}*/
+body.toolbar-horizontal.toolbar-tray-open header.fixed-top {
   top: 79px;
 }
 

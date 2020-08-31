@@ -9,10 +9,10 @@
       {% else %}
         {% include '@professional_views/includes/tabs.html.twig' %}
       {% endif %}{# end check for tabs #}
+      <div id="endqualitymeasures"></div>
     {% else %}
       {% include '@professional_views/includes/not_attested.html.twig' %}
     {% endif %}{# end check attested #}
-    <div id="endqualitymeasures"></div>
     {% if ('NC' not in stateabbrev) and ('LA' not in stateabbrev) %}
       {% include '@professional_views/includes/facil_claims.html.twig' %}
     {% endif %}
@@ -23,10 +23,12 @@
     {% endif %}{# end check for pes #}
     {% include '@professional_views/includes/facil_bg.html.twig' %}
   {% elseif 'partner' in user.user_type %}
+    {% set stateabbrev = user.partner_info.partner_state|keys|first %}
     {% include '@professional_views/includes/state_top.html.twig' %}
     {% include '@professional_views/includes/hqc.html.twig' %}
     {% include '@professional_views/includes/claimpesbg.html.twig' %}
   {% elseif 'payer' in user.user_type %}
+    {% set stateabbrev = '' %}
     {% include '@professional_views/includes/pay_top.html.twig' %}
     {% include '@professional_views/includes/hqc.html.twig' %}
     {% include '@professional_views/includes/claimpesbg.html.twig' %}

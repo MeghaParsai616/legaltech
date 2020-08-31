@@ -8,13 +8,13 @@
           </h2>
           <div class="col-md-5 mb-3 text-right font-italic d-flex align-items-end justify-content-end">Data last updated 02/28/2020</div>
         </div>
-        <div class="row" id="claims">
+        <div class="row" data-parent="{{ facility.facility_parent_organization.entity.name.value }}" id="claims">
           <div class="col-12 accordion">
             <div class="card">
               <div class="col-12">
                 <div class="row tier1">
                   <div class="col-sm-12 col-md-6 d-flex align-self-center quest">
-                    Patients received follow-up treatment within 30 days of being discharged from inpatient or residential treatment
+                    Percentage of Medicaid patients who received follow-up treatment within 7 days of being discharged from inpatient or residential treatment
                   </div>
                   <div class="col flex-grow-1">
                     <div class="row h-100 align-content-end">
@@ -30,15 +30,15 @@
                             <div class="toplabel pb-2">{{ stateabbrev }} Average:</div>
                           </div>
                         </div>
-                        <div class="row tier1">
+                        <div class="row tier1 flwseven">
                           <div class="col col-sm pr-1 mt-1 d-flex align-self-center justify-content-end">
                             <div class="toplabel">Medicaid:</div>
                           </div>
                           <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol">
-                            <div class="w-100 surveypct facility">42<sup>%</sup></div>
+                            <div class="w-100 surveypct facility">N/A</div>
                           </div>
                           <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol">
-                            <div class="w-100 surveypct">42<sup>%</sup></div>
+                            <div class="w-100 surveypct state">N/A</div>
                           </div>
                         </div>
                       </div>
@@ -51,7 +51,7 @@
               <div class="col-12">
                 <div class="row tier1">
                   <div class="col-sm-12 col-md-6 d-flex align-self-center quest">
-                    Patients with opioid use disorders received opioid use disorder medications within 30 days of being treated for opioid use disorder by the organization
+                    Percentage of Medicaid patients who received follow-up treatment within 30 days of being discharged from inpatient or residential treatment
                   </div>
                   <div class="col flex-grow-1">
                     <div class="row h-100 align-content-end">
@@ -67,15 +67,15 @@
                             <div class="toplabel pb-2">{{ stateabbrev }} Average:</div>
                           </div>
                         </div>
-                        <div class="row tier1">
+                        <div class="row tier1 flwthirty">
                           <div class="col col-sm pr-1 mt-1 d-flex align-self-center justify-content-end">
                             <div class="toplabel">Medicaid:</div>
                           </div>
                           <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol">
-                            <div class="w-100 surveypct facility">42<sup>%</sup></div>
+                            <div class="w-100 surveypct facility">N/A</div>
                           </div>
                           <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol">
-                            <div class="w-100 surveypct">42<sup>%</sup></div>
+                            <div class="w-100 surveypct state">N/A</div>
                           </div>
                         </div>
                       </div>
@@ -87,7 +87,9 @@
             <div class="card">
               <div class="col-12">
                 <div class="row tier1">
-                  <div class="col-sm-12 col-md-6 d-flex align-self-center quest">Patients with opioid use disorders received opioid use disorder medications for at least for 180 days</div>
+                  <div class="col-sm-12 col-md-6 d-flex align-self-center quest">
+                    Percentage of Medicaid patients with opioid use disorders who received opioid use disorder medications within 30 days of being treated for opioid use disorder by the organization
+                  </div>
                   <div class="col flex-grow-1">
                     <div class="row h-100 align-content-end">
                       <div class="col answ align-self-center">
@@ -102,15 +104,15 @@
                             <div class="toplabel pb-2">{{ stateabbrev }} Average:</div>
                           </div>
                         </div>
-                        <div class="row tier1">
+                        <div class="row tier1 medsthirty">
                           <div class="col col-sm pr-1 mt-1 d-flex align-self-center justify-content-end">
                             <div class="toplabel">Medicaid:</div>
                           </div>
                           <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol">
-                            <div class="w-100 surveypct facility">42<sup>%</sup></div>
+                            <div class="w-100 surveypct facility">N/A</div>
                           </div>
                           <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol">
-                            <div class="w-100 surveypct">42<sup>%</sup></div>
+                            <div class="w-100 surveypct state">N/A</div>
                           </div>
                         </div>
                       </div>
@@ -122,7 +124,7 @@
             <div class="card">
               <div class="col-12">
                 <div class="row tier1">
-                  <div class="col-sm-12 col-md-6 d-flex align-self-center quest">Patients visited the hospital or emergency department for a reason related to substance use disorder</div>
+                  <div class="col-sm-12 col-md-6 d-flex align-self-center quest">Percentage of Medicaid patients with opioid use disorders who received opioid use disorder medications for at least for 180 days</div>
                   <div class="col flex-grow-1">
                     <div class="row h-100 align-content-end">
                       <div class="col answ align-self-center">
@@ -137,15 +139,50 @@
                             <div class="toplabel pb-2">{{ stateabbrev }} Average:</div>
                           </div>
                         </div>
-                        <div class="row tier1">
+                        <div class="row tier1 medsoneeighty">
                           <div class="col col-sm pr-1 mt-1 d-flex align-self-center justify-content-end">
                             <div class="toplabel">Medicaid:</div>
                           </div>
                           <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol">
-                            <div class="w-100 surveypct facility">42<sup>%</sup></div>
+                            <div class="w-100 surveypct facility">N/A</div>
                           </div>
                           <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol">
-                            <div class="w-100 surveypct">42<sup>%</sup></div>
+                            <div class="w-100 surveypct state">N/A</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="col-12">
+                <div class="row tier1">
+                  <div class="col-sm-12 col-md-6 d-flex align-self-center quest">Percentage of Medicaid patients who visited the hospital or emergency department for a reason related to substance use disorder within 30 days of receiving treatment</div>
+                  <div class="col flex-grow-1">
+                    <div class="row h-100 align-content-end">
+                      <div class="col answ align-self-center">
+                        <div class="row">
+                          <div class="col col-sm pr-1 mt-1 d-flex flex-wrap">
+                            <div class="toplabel"></div>
+                          </div>
+                          <div class="col col-sm pr-1 mt-1 d-flex align-self-end facility">
+                            <div class="toplabel pb-2">Your Affiliated Organization:</div>
+                          </div>
+                          <div class="col col-sm pr-1 mt-1 d-flex align-self-end">
+                            <div class="toplabel pb-2">{{ stateabbrev }} Average:</div>
+                          </div>
+                        </div>
+                        <div class="row tier1 hosponeeighty">
+                          <div class="col col-sm pr-1 mt-1 d-flex align-self-center justify-content-end">
+                            <div class="toplabel">Medicaid:</div>
+                          </div>
+                          <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol">
+                            <div class="w-100 surveypct facility">N/A</div>
+                          </div>
+                          <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol">
+                            <div class="w-100 surveypct state">N/A</div>
                           </div>
                         </div>
                       </div>
@@ -156,7 +193,7 @@
             </div><!--end new-->
           </div>
           <div class="col-12 small pt-3">
-            Note: Medicaid measures were calculated by state Medicaid agencies based on Medicaid claims at in-state facilities operated by organizations providing substance use disorder (SUD) treatment. Commercial measures were calculated by several participating health plans based on the commercial membership of each participating state. Measures calculated by each participating health plan were aggregated at the organization level. The commercial measures do not include all commercially-insured patients in the state.
+            Note: These measures were calculated by state Medicaid agencies based on Medicaid claims at in-state facilities operated by organizations providing substance use disorder (SUD) treatment.
           </div>
         </div>
       </div>

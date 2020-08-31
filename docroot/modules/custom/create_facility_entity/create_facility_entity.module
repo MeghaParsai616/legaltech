@@ -23,6 +23,7 @@ function create_facility_entity_theme($existing, $type, $theme, $path) {
  * implements hook_preprocess_HOOK()
  */
 function template_preprocess_facility_entity(&$variables) {
+
   // Helpful $content variable for templates.
   $variables['content'] = [];
   foreach (Element::children($variables['elements']) as $key) {
@@ -244,6 +245,8 @@ function template_preprocess_facility_entity(&$variables) {
 
 
   }//end if attested
+
+  $variables['facility_updated'] = date('m/d/Y', $variables['elements']['#facility_entity']->changed->value);
 
   //get the case id
   $caseid = $variables['content']['case_id'][0]['#markup'];
