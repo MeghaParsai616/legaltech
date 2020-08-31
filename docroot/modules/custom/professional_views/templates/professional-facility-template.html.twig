@@ -28,7 +28,11 @@
     {% include '@professional_views/includes/hqc.html.twig' %}
     {% include '@professional_views/includes/claimpesbg.html.twig' %}
   {% elseif 'payer' in user.user_type %}
-    {% set stateabbrev = '' %}
+    {% if user.payer_info.private_insurance_states|length > 1 %}
+      {% set stateabbrev = '' %}
+    {% else %}
+      {% set stateabbrev = user.payer_info.private_insurance_states|keys|first %}
+    {% endif %}
     {% include '@professional_views/includes/pay_top.html.twig' %}
     {% include '@professional_views/includes/hqc.html.twig' %}
     {% include '@professional_views/includes/claimpesbg.html.twig' %}

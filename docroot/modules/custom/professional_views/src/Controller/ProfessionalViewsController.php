@@ -116,6 +116,8 @@ Class ProfessionalViewsController extends ControllerBase {
           $state_pes_info['state_pes_count'][$state] = count($state_pes);
           $pes_state_averages[$state] = $this->pesAverages->calculatePesAverages($pes_fields, $state_pes);
           $pes_state_rating[$state] = $this->pesAverages->calculatePesRating($state_pes);
+          $latestDate = reset($state_pes)->date_submitted->value;
+          $state_pes_info['date_submitted'] = date('m/d/Y', strtotime($latestDate));
 
           $facility_entity = NULL;
           $facility_pes = NULL;

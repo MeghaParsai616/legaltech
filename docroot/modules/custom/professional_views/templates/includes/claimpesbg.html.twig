@@ -1,21 +1,21 @@
 {% if stateabbrev is not empty %}
   {% if ('NC' not in stateabbrev) and ('LA' not in stateabbrev) %}
-    {% set showClaims = true %}
+    {% set showClaims = 'true' %}
   {% else %}
-    {% set showClaims = false %}
+    {% set showClaims = 'false' %}
   {% endif %}
 {% else %}
   {% if ('NC' not in user.payer_info.private_insurance_states|keys) and ('LA' not in user.payer_info.private_insurance_states|keys) %}
-    {% set showClaims = true %}
+    {% set showClaims = 'true' %}
   {% else %}
-    {% set showClaims = false %}
+    {% set showClaims = 'hide' %}
   {% endif %}
 {% endif %}
 <div class="row bg-white contentblock pes borderBottom">
     <div class="container">
       <div class="row mb-lg-3">
-        {% if showClaims == true %}  
-          <div class="col-12 col-lg-6 mt-lg-0">
+        {% if ('true' in showClaims) or ('hide' in showClaims) %}  
+          <div class="col-12 col-lg-6 mt-lg-0 showClaims">
             <div class="row">
               <h2 class="col mb-4">Claims-Based Measures: <small>Averages Across 
                 {% if stateabbrev is not empty %}
@@ -34,17 +34,6 @@
                       <div class="col col-md-3 my-auto white-divider">
                         <div class="row answ">
                           <div class="col quest d-flex align-self-end">
-                            <!--quest tag still needed here for alignment- better to rework padding for card overall-->
-                            <div class="small toplabel">patients in <b>
-                              {% if stateabbrev is not empty %}
-                                {{ stateabbrev }}
-                              {% else %}
-                                {% for key in user.payer_info.private_insurance_states|keys %}<span class="state-{{ key }}">{{ key }}</span>{% endfor %}
-                              {% endif %}</b>:</div>
-                          </div>
-                        </div>
-                        <div class="row answ">
-                          <div class="col quest d-flex align-self-end">
                             <div class="surveypct state">N/A</div>
                           </div>
                         </div>
@@ -57,17 +46,6 @@
                     <div class="row tier1 flwthirty">
                       <div class="col-sm-12 col-md-9 d-flex align-self-center quest">Percentage of Medicaid patients who received follow-up treatment within 30 days of being discharged from inpatient or residential treatment</div>
                       <div class="col col-md-3 my-auto white-divider">
-                        <div class="row answ">
-                          <div class="col quest d-flex align-self-end">
-                            <!--quest tag still needed here for alignment- better to rework padding for card overall-->
-                            <div class="small toplabel">patients in <b>
-                              {% if stateabbrev is not empty %}
-                                {{ stateabbrev }}
-                              {% else %}
-                                {% for key in user.payer_info.private_insurance_states|keys %}<span class="state-{{ key }}">{{ key }}</span>{% endfor %}
-                              {% endif %}</b>:</div>
-                          </div>
-                        </div>
                         <div class="row answ">
                           <div class="col quest d-flex align-self-end">
                             <div class="surveypct state">N/A</div>
@@ -85,16 +63,6 @@
                       <div class="col col-md-3 my-auto white-divider">
                         <div class="row answ">
                           <div class="col quest d-flex align-self-end">
-                            <div class="small toplabel">patients in <b>
-                              {% if stateabbrev is not empty %}
-                                {{ stateabbrev }}
-                              {% else %}
-                                {% for key in user.payer_info.private_insurance_states|keys %}<span class="state-{{ key }}">{{ key }}</span>{% endfor %}
-                              {% endif %}</b>:</div>
-                          </div>
-                        </div>
-                        <div class="row answ">
-                          <div class="col quest d-flex align-self-end">
                             <div class="surveypct state">N/A</div>
                           </div>
                         </div>
@@ -108,16 +76,6 @@
                       <div class="col-sm-12 col-md-9 d-flex align-self-center quest">Percentage of Medicaid patients with opioid use disorders who received opioid use disorder medications for at least for 180 days
                       </div>
                       <div class="col col-md-3 my-auto white-divider">
-                        <div class="row answ">
-                          <div class="col quest d-flex align-self-end">
-                            <div class="small toplabel">patients in <b>
-                              {% if stateabbrev is not empty %}
-                                {{ stateabbrev }}
-                              {% else %}
-                                {% for key in user.payer_info.private_insurance_states|keys %}<span class="state-{{ key }}">{{ key }}</span>{% endfor %}
-                              {% endif %}</b>:</div>
-                          </div>
-                        </div>
                         <div class="row answ">
                           <div class="col quest d-flex align-self-end ">
                             <div class="surveypct state">N/A</div>
@@ -133,16 +91,6 @@
                       <div class="col-sm-12 col-md-9 d-flex align-self-center quest">Percentage of Medicaid patients who visited the hospital or emergency department for a reason related to substance use disorder within 30 days of receiving treatment
                       </div>
                       <div class="col col-md-3 my-auto white-divider">
-                        <div class="row pt-3 answ">
-                          <div class="col quest d-flex align-self-end">
-                            <div class="small toplabel">patients in <b>
-                              {% if stateabbrev is not empty %}
-                                {{ stateabbrev }}
-                              {% else %}
-                                {% for key in user.payer_info.private_insurance_states|keys %}<span class="state-{{ key }}">{{ key }}</span>{% endfor %}
-                              {% endif %}</b>:</div>
-                          </div>
-                        </div>
                         <div class="row answ">
                           <div class="col quest d-flex align-self-end">
                             <div class="surveypct state">N/A</div>
@@ -157,18 +105,18 @@
             <div class="col-12 small pt-3">Note: These measures were calculated by state Medicaid agencies based on Medicaid claims at in-state facilities operated by organizations providing substance use disorder (SUD) treatment.</div>
           </div>
         {% endif %}
-        {% if showClaims == false %}
+        {% if 'false' in showClaims %}
           <div class="col-12">
         {% else %}
-          <div class="col-12 col-md-6">
+          <div class="col-12 col-md-6 pesCol">
         {% endif %}
           <div class="row">
-            <h2 class="col mb-4">Patient Feedback: <small>Average Responses Across <span class="administrative-area">
+            <h2 class="col mb-4">Patient Feedback: <small>Average Responses Across 
               {% if stateabbrev is not empty %}
-                {{ stateabbrev }}
+                <span class="administrative-area">{{ stateabbrev }}</span>
               {% else %}
-                {% for key in user.payer_info.private_insurance_states|keys %}<span class="state-{{ key }}">{{ key }}</span>{% endfor %}
-                {% endif %}</span></small></h2>
+                {% for key in user.payer_info.private_insurance_states|keys %}<span class="state-{{ key }} administrative-area">{{ key }}</span>{% endfor %}
+                {% endif %}</small></h2>
             <div class="col-12 mb-2 text-right font-italic d-flex align-items-end justify-content-end">Data last updated {{ pes_state_info.date_submitted }}</div>
           </div><!--pasted-->
           <div class="accordion evalaccordion" id="patientexp">

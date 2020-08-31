@@ -77,6 +77,11 @@
 			$('#stateselect select').change(function(){
 				showPayerState();
 			});//end on state select change
+		}else{
+			var state = $('.administrative-area').text().trim();
+			fillSHQC(state);
+			fillStateClaims(state);
+			fillBG(state);
 		}//end check for multistate
 	}//end check for payer
 	
@@ -153,6 +158,15 @@
 				var statename = 'this state';
 		}//end switch on state abbreviation
 		$('.statename').text(statename);
+		//show/hide claims
+		if((currentState == 'NC') || (currentState == 'LA')){
+			$('.showClaims').hide();
+			$('.pesCol').removeClass('col-md-6');
+		}else{
+			$('.showClaims').show();
+			$('.pesCol').addClass('col-md-6');
+		}
+		//fill in other stuff
 		fillSHQC(currentState);
 		fillStateClaims(currentState);
 		fillBG(currentState);
