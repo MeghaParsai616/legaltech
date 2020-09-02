@@ -116,7 +116,8 @@ hr {
   margin-bottom: 5px;
 }
 .triage-u6s51o-submit-btn,
-.triage-u6s51o-navigation button {
+.triage-u6s51o-navigation button,
+.triage-u6s51o-next-btn {
   color: #fff !important;
   border-color: #0C867D;
   background: linear-gradient(to top right, #064f51, #279184);
@@ -131,18 +132,49 @@ hr {
   border-radius: 0;
   border: 1px solid transparent;
 }
+
+.triage-u6s51o-back-btn {
+  color: #3F63AC !important;
+  border-color: transparent;
+  background: none;
+  transition: 300ms all;
+  display: inline-block;
+  font-weight: 400;
+  text-align: center;
+  vertical-align: middle;
+  padding: .375rem .75rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  border-radius: 0;
+  border: 1px solid transparent;
+}
+
+.triage-u6s51o-back-btn:hover,
+.triage-u6s51o-back-btn:focus {
+  color: #60C5B7 !important;
+  text-decoration: underline;
+}
+    
 .triage-u6s51o-submit-btn:hover, .triage-u6s51o-submit-btn:focus,
 .triage-u6s51o-navigation button:hover,
-.triage-u6s51o-navigation button:focus {
+.triage-u6s51o-navigation button:focus,
+.triage-u6s51o-next-btn:hover,
+.triage-u6s51o-next-btn:focus {
   box-shadow: 6px 9px 15px -8px gray;
 }
 .triage-u6s51o-table-logo-left,
-.triage-u6s51o-table-results-right {
+.triage-u6s51o-table-results-right,
+.triage-u6s51o-table-logo-right {
   display: none;
 }
 .triage-u6s51o-navigation {
   text-align: right;
   margin: 10px;
+}
+.triage-u6s51o-next-btn:disabled, .triage-u6s51o-submit-btn:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+  pointer-events: all;
 }
 
 .triage-u6s51o-result-panel {
@@ -252,6 +284,22 @@ table tbody tr:first-child td {
   color: white;
   font-size: 12px;
   opacity: 1;
+}
+.triage-u6s51o-definition-popup, .triage-u6s51o-definition-popup-btn {
+  position: absolute;
+  background: #3d3d3d;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  padding: 10px;
+  color: #fff;
+  font-size: 12px;
+  opacity: 1;
+}
+.triage-u6s51o-definition-popup-btn {
+  right: 0;
+  top: 0;
+  -webkit-transform: translateY(-30px);
+  transform: translateY(-30px);
 }
 .triage-u6s51o-result-panel-body p:last-child {
   display: none;
@@ -423,7 +471,7 @@ table tbody tr:first-child td {
   top: -33px;
 }
 .select2-container {
-    margin-bottom: 7px;
+  width: 100%;
 }
 .select2-container .select2-search--inline .select2-search__field {
     padding-top: 2px;
@@ -470,6 +518,88 @@ table tbody tr:first-child td {
 }
 .triage-u6s51o-result-panel-body p:last-of-type {
   display: none;
+}
+.triage-u6s51o-form-chunks .progress-background {
+  background-color: #f2f2f2;
+}
+.triage-u6s51o-form-chunks .progress-done, .triage-u6s51o-form-chunks .zero-progress {
+  font-weight: 700;
+  line-height: 1.2em;
+  padding: 2px 10px;
+}
+.triage-u6s51o-form-chunks .progress-done {
+  background-color: #0C867D;
+  background: linear-gradient(to top right,#064f51,#279184);
+  color: #fff;
+  text-align: right;
+  border-radius: 0 10em 10em 0;
+}
+.triage-u6s51o-button-group {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+}
+.triage-u6s51o-button-group:last-child {
+  margin-left: auto;
+}
+.triage-u6s51o-form .third-person {
+  display: none;
+}
+.triage-u6s51o-form.third-person .third-person {
+  display: inline;
+}
+.triage-u6s51o-form.third-person .first-person {
+  display: none;
+}
+.question-group-header, .question-row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  padding: 12px 8px;
+}
+.question-group-header {
+  text-transform: uppercase;
+  padding-bottom: 0;
+}
+.question-group-header .progress-text, .question-row .control-label {
+  width: calc(100% - 80px);
+}
+.question-group-header .question-group-header-legend, .question-row .triage-u6s51o-radio {
+  width: 40px;
+  margin-top: 0;
+  margin-bottom: 0;
+  text-align: center;
+  align-self: flex-end;
+}
+.question-group-header .question-group-header-legend {
+  padding-right: 8px;
+  font-weight: 700;
+}
+.question-row.odd {
+  background-color: #f2f2f2;
+}
+.assessment-popup {
+  display: none;
+  position: relative;
+  left: 50%;
+  -webkit-transform: translateX(-50%);
+  transform: translateX(-50%);
+  max-width: 300px;
+  margin-top: 25px;
+  padding: 15px;
+  background-color: #fff;
+  border: 2px solid #f28255;
+  text-align: center;
+}
+.assessment-popup h3 {
+  color: #111;
+  font-weight: 700;
+  font-size: 1em;
+  margin: 0 0 10px;
+}
+.assessment-popup p {
+  font-size: .9em;
+  margin: 0;
 }
 @media (max-width: 767px) {
     .triage-u6s51o-modal-header h4 {

@@ -14,4 +14,5 @@ assessment-tool:
 
 openbeds-assessment-tool:
   js: 
-    https://api.treatmentconnection.com/assessment/assets/assessment.tool.js: { type: external }
+    # https://api.treatmentconnection.com/assessment/assets/assessment.tool.js: { type: external }
+    https://pfs-prep-api.openbeds.cloud/assessment/assets/assessment.tool.js: { type: external }
