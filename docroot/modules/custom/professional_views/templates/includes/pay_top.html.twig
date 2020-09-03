@@ -35,7 +35,7 @@
             <td colspan="4"><b>Insurance Plan Distribution:</b></td>
           </tr>
           <tr>
-            <td colspan="4"><span class="surveypct">42<sup>%</sup></span> of ATLAS facilities who say they accept <b>{{ user.payer_info.private_insurance_name }}</b></td>
+            <td colspan="4"><span class="surveypct">{{ insurance_distribution }}<sup>%</sup></span> of ATLAS facilities who say they accept <b>{{ user.payer_info.private_insurance_name }}</b></td>
           </tr>
           <tr class="headerrow">
             <td colspan="4"><b>Payer Distribution: </b> <i>Percentage of ATLAS facilities accepting - </i></td>
@@ -47,10 +47,34 @@
             <td class="toplabel">Cash/self-payment</td>
           </tr>
           <tr>
-            <td><span class="surveypct">42<sup>%</sup></span></td>
-            <td><span class="surveypct">42<sup>%</sup></span></td>
-            <td><span class="surveypct">42<sup>%</sup></span></td>
-            <td><span class="surveypct">42<sup>%</sup></span></td>
+            <td>
+              <span class="surveypct">
+                {% for state,value in payer_distribution %}
+                    <span class="state-{{ state }}">{{ value.medicaid }}</span>
+                  {% endfor %}
+                <sup>%</sup></span>
+            </td>
+            <td>
+              <span class="surveypct">
+                {% for state,value in payer_distribution %}
+                    <span class="state-{{ state }}">{{ value.medicare }}</span>
+                  {% endfor %}
+                <sup>%</sup></span>
+            </td>
+            <td>
+              <span class="surveypct">
+                {% for state,value in payer_distribution %}
+                    <span class="state-{{ state }}">{{ value.private }}</span>
+                  {% endfor %}
+                <sup>%</sup></span>
+            </td>
+            <td>
+              <span class="surveypct">
+                {% for state,value in payer_distribution %}
+                    <span class="state-{{ state }}">{{ value.cash }}</span>
+                  {% endfor %}
+                <sup>%</sup></span>
+            </td>
           </tr>
           <tr class="headerrow">
             <td colspan="4"><b>Care Setting Distribution: </b> <i>Percentage of ATLAS facilities - </i></td>
@@ -62,10 +86,34 @@
             <td class="toplabel">residential facilities</td>
           </tr>
           <tr>
-            <td><span class="surveypct">42<sup>%</sup></span></td>
-            <td><span class="surveypct">42<sup>%</sup></span></td>
-            <td><span class="surveypct">42<sup>%</sup></span></td>
-            <td><span class="surveypct">42<sup>%</sup></span></td>
+            <td>
+              <span class="surveypct">
+                {% for state,value in care_distribution %}
+                    <span class="state-{{ state }}">{{ value.outpatient }}</span>
+                  {% endfor %}<sup>%</sup>
+                </span>
+            </td>
+            <td>
+              <span class="surveypct">
+                {% for state,value in care_distribution %}
+                    <span class="state-{{ state }}">{{ value.inpatient }}</span>
+                  {% endfor %}<sup>%</sup>
+                </span>
+            </td>
+            <td>
+              <span class="surveypct">
+                {% for state,value in care_distribution %}
+                    <span class="state-{{ state }}">{{ value.otp }}</span>
+                  {% endfor %}<sup>%</sup>
+                </span>
+            </td>
+            <td>
+              <span class="surveypct">
+                {% for state,value in care_distribution %}
+                    <span class="state-{{ state }}">{{ value.residential }}</span>
+                  {% endfor %}<sup>%</sup>
+                </span>
+            </td>
           </tr>
         </table>
       </div>
@@ -77,17 +125,22 @@
           <tr>
             <td colspan="4" class="scs"><span class="surveypct">N/A</span> in the state completed the ATLAS survey</td>
           </tr>
-          <tr class="headerrow">
-            <td colspan="4"><b>Claims Data:</b></td>
-          </tr>
-          <tr>
-            <td colspan="4" class="anymed"><span class="surveypct">N/A</span> of facilities have claims data in ATLAS</td>
-          </tr>
+          {% if ('NC' not in stateabbrev) and ('LA' not in stateabbrev) %}
+            <tr class="headerrow showClaims">
+              <td colspan="4"><b>Claims Data:</b></td>
+            </tr>
+            <tr class="showClaims">
+              <td colspan="4" class="anymed"><span class="surveypct">N/A</span> of facilities have claims data in ATLAS</td>
+            </tr>
+          {% endif %}
           <tr class="headerrow">
             <td colspan="4"><b>Patient Experience Feedback:</b></td>
           </tr>
           <tr>
-            <td colspan="4"><span class="surveypct">42<sup>%</sup></span> of facilities in <span class="statename"></span> that have any patient experience surveys completed</td>
+            <td colspan="4"><span class="surveypct">
+              {% for state,pct in facility_pes_count %}
+                <span class="state-{{ state }}">{{ pct }}</span>
+              {% endfor %}<sup>%</sup></span> of facilities in <span class="statename"></span> that have any patient experience surveys completed</td>
           </tr>
         </table>
       </div>

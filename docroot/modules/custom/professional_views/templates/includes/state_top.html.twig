@@ -33,10 +33,34 @@
             <td class="toplabel">Cash/self-payment</td>
           </tr>
           <tr>
-            <td><span class="surveypct">42<sup>%</sup></span></td>
-            <td><span class="surveypct">42<sup>%</sup></span></td>
-            <td><span class="surveypct">42<sup>%</sup></span></td>
-            <td><span class="surveypct">42<sup>%</sup></span></td>
+            <td>
+              <span class="surveypct">
+                {% for state in payer_distribution %}
+                    {{ state.medicaid }}<sup>%</sup>
+                  {% endfor %}
+                </span>
+            </td>
+            <td>
+              <span class="surveypct">
+                {% for state in payer_distribution %}
+                    {{ state.medicare }}<sup>%</sup>
+                  {% endfor %}
+                </span>
+            </td>
+            <td>
+              <span class="surveypct">
+                {% for state in payer_distribution %}
+                    {{ state.private }}<sup>%</sup>
+                  {% endfor %}
+                </span>
+            </td>
+            <td>
+              <span class="surveypct">
+                {% for state in payer_distribution %}
+                    {{ state.cash }}<sup>%</sup>
+                  {% endfor %}
+                </span>
+            </td>
           </tr>
           <tr class="headerrow">
             <td colspan="4">
@@ -50,10 +74,34 @@
             <td class="toplabel">residential facilities</td>
           </tr>
           <tr>
-            <td><span class="surveypct">42<sup>%</sup></span></td>
-            <td><span class="surveypct">42<sup>%</sup></span></td>
-            <td><span class="surveypct">42<sup>%</sup></span></td>
-            <td><span class="surveypct">42<sup>%</sup></span></td>
+            <td>
+              <span class="surveypct">
+                {% for state in care_distribution %}
+                    {{ state.outpatient }}<sup>%</sup>
+                  {% endfor %}
+                </span>
+            </td>
+            <td>
+              <span class="surveypct">
+                {% for state in care_distribution %}
+                    {{ state.inpatient }}<sup>%</sup>
+                  {% endfor %}
+                </span>
+            </td>
+            <td>
+              <span class="surveypct">
+                {% for state in care_distribution %}
+                    {{ state.otp }}<sup>%</sup>
+                  {% endfor %}
+                </span>
+            </td>
+            <td>
+              <span class="surveypct">
+                {% for state in care_distribution %}
+                    {{ state.residential }}<sup>%</sup>
+                  {% endfor %}
+                </span>
+            </td>
           </tr>
         </table>
         <!--end table-->
@@ -85,7 +133,11 @@
             <td colspan="4"><b>Patient Experience Feedback:</b></td>
           </tr>
           <tr>
-            <td colspan="4"><span class="surveypct">42<sup>%</sup></span> of facilities in Delaware that have any patient experience surveys completed</td>
+            <td colspan="4">
+              {% for pct in facility_pes_count %}
+                <span class="surveypct">{{ pct }}<sup>%</sup></span>
+              {% endfor %} of facilities in Delaware that have any patient experience surveys completed
+            </td>
           </tr>
         </table>
         <!--end table-->

@@ -38,6 +38,7 @@ facility-only:
       css/components/reviews.css: {}
       css/components/facility-only.css: {}
   js:
+    js/components/pagination.js: {}
     js/components/facility-only.js: {}
 compare-only:
   css:
@@ -82,4 +83,5 @@ proffacil-only:
     js/components/consumerFacility.js: {}
     js/components/jquery.waypoints.min.js: {}
     js/components/sticky.js: {}
+    js/components/pagination.js: {}
     js/components/proffacil-only.js: {}

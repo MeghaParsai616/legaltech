@@ -837,40 +837,56 @@
                 <div class="mb-5 col-12 col-md-12 col-lg-12" id="reviews">
                   {% for key, value in pes %}
                   	<div{{ attributes.addClass('card') }}>
-					  {% if '1' in pes[key].publish_review.value %}
-					    <p class="col-12">{{ pes[key].text_review_edited.value }}</p>
-					  {% endif %}
-					  {% set rating = pes[key].facility_rating.value %}
-					  {% if rating < '11' %}
-						<div class="col-12 text-right">
-							<span class="toplabel">rated facility as: <span class="reviewpct"><strong>{{ rating }}</strong>/10</span></span>
-						</div>
-					    <div class="col-12 text-right">
-					        <div class="br-wrapper br-theme-bars-1to10 float-right">
-					            <div class="br-widget mb-4">
-					            	{% for i in 1..10 %}
-									    {% if i < rating %}
-									    	<span data-rating-value="{{ i }}" data-rating-text="{{ i }}" class="br-selected"></span>
-									    {% elseif i == rating %}
-									    	<span data-rating-value="{{ i }}" data-rating-text="{{ i }}" class="br-selected br-current"></span>
-									    {% elseif i > rating %}
-									    	<span data-rating-value="{{ i }}" data-rating-text="{{ i }}"></span>
-									    {% endif %}
-									{% endfor %}
-					            </div>
-					        </div>
-					    </div>
-					  {% endif %}
-            <div class="col-12 d-flex justify-content-between">
-              <div>
-                <a title="flag this review"><i class="fas fa-flag"></i></a>
-              </div>
-              <div class="text-right text-dark">
-                <span>{{ pes[key].date_submitted.value|date('F j, Y') }}</span>
-              </div>
-            </div>
-					</div>
-				  {% endfor %}
+          					  {% if '1' in pes[key].publish_review.value %}
+          					    <p class="col-12">{{ pes[key].text_review_edited.value }}</p>
+          					  {% endif %}
+          					  {% set rating = pes[key].facility_rating.value %}
+          					  {% if rating < '11' %}
+          						<div class="col-12 text-right">
+          							<span class="toplabel">rated facility as: <span class="reviewpct"><strong>{{ rating }}</strong>/10</span></span>
+          						</div>
+          					    <div class="col-12 text-right">
+          					        <div class="br-wrapper br-theme-bars-1to10 float-right">
+          					            <div class="br-widget mb-4">
+          					            	{% for i in 1..10 %}
+          									    {% if i < rating %}
+          									    	<span data-rating-value="{{ i }}" data-rating-text="{{ i }}" class="br-selected"></span>
+          									    {% elseif i == rating %}
+          									    	<span data-rating-value="{{ i }}" data-rating-text="{{ i }}" class="br-selected br-current"></span>
+          									    {% elseif i > rating %}
+          									    	<span data-rating-value="{{ i }}" data-rating-text="{{ i }}"></span>
+          									    {% endif %}
+          									{% endfor %}
+          					            </div>
+          					        </div>
+          					    </div>
+          					  {% endif %}
+                      <div class="col-12 d-flex justify-content-between">
+                        <div>
+                          <a title="flag this review"><i class="fas fa-flag"></i></a>
+                        </div>
+                        <div class="text-right text-dark">
+                          <span>{{ pes[key].date_submitted.value|date('F j, Y') }}</span>
+                        </div>
+                      </div>
+          					</div>
+          				  {% endfor %}
+                </div>
+                <div class="mb-5 col-12 col-md-12 col-lg-12" id="pagination" style="display:none;">
+                  <nav aria-label="Patient Feedback Pagination">
+                    <ul class="pagination">
+                      <li class="page-item">
+                        <button class="page-link" aria-label="Previous" data-page="prev">
+                          <span aria-hidden="true">&laquo;</span>
+                        </button>
+                      </li>
+                      <li class="page-item">
+                        <button class="page-link" aria-label="Next" data-page="next">
+                          <span aria-hidden="true">&raquo;</span>
+                        </button>
+                      </li>
+                    </ul>
+                  </nav>
                 </div>
               </div>
             </div>

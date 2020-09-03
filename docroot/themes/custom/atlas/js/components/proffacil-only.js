@@ -79,6 +79,7 @@
 			});//end on state select change
 		}else{
 			var state = $('.administrative-area').text().trim();
+			fillStateName(state);
 			fillSHQC(state);
 			fillStateClaims(state);
 			fillBG(state);
@@ -134,30 +135,6 @@
 		$('[class*="state-"]').hide();
 		//now show the right ones
 		$('.state-'+currentState).show();
-		//fill in the full state name
-		switch(currentState){
-			case 'DE':
-				var statename = 'Delaware';
-				break;
-			case 'LA':
-				var statename = 'Louisiana';
-				break;
-			case 'MA':
-				var statename = 'Massachusetts';
-				break;
-			case 'NC':
-				var statename = 'North Carolina';
-				break;
-			case 'NY':
-				var statename = 'New York';
-				break;
-			case 'WV':
-				var statename = 'West Virginia';
-				break;
-			default:
-				var statename = 'this state';
-		}//end switch on state abbreviation
-		$('.statename').text(statename);
 		//show/hide claims
 		if((currentState == 'NC') || (currentState == 'LA')){
 			$('.showClaims').hide();
@@ -167,6 +144,7 @@
 			$('.pesCol').addClass('col-md-6');
 		}
 		//fill in other stuff
+		fillStateName(currentState);
 		fillSHQC(currentState);
 		fillStateClaims(currentState);
 		fillBG(currentState);
@@ -192,9 +170,17 @@
 		$.each(bgData[state], function(i, val){
 			if(val != 'N/A'){
 				var pct = Math.round(val*100);
-				$('.'+i+' .surveypct').html(pct+'<sup>%</sup>');
+				if(i == 'scs' && $('.facility-top').length){
+					$('.'+i+'.surveypct').html(pct+'<sup>%</sup>');
+				}else{
+					$('.'+i+' .surveypct').html(pct+'<sup>%</sup>');
+				}
 			}else{
-				$('.'+i+' .surveypct').html(val);
+				if(i == 'scs' && $('.facility-top').length){
+					$('.'+i+'.surveypct').html(val);
+				}else{
+					$('.'+i+' .surveypct').html(val);
+				}
 			}
 		});//end each bgData
 	}
@@ -211,6 +197,33 @@
 				}
 			}
 		});//end each stateClaims
+	}
+
+	function fillStateName(state){
+		//fill in the full state name
+		switch(state){
+			case 'DE':
+				var statename = 'Delaware';
+				break;
+			case 'LA':
+				var statename = 'Louisiana';
+				break;
+			case 'MA':
+				var statename = 'Massachusetts';
+				break;
+			case 'NC':
+				var statename = 'North Carolina';
+				break;
+			case 'NY':
+				var statename = 'New York';
+				break;
+			case 'WV':
+				var statename = 'West Virginia';
+				break;
+			default:
+				var statename = 'this state';
+		}//end switch on state abbreviation
+		$('.statename').text(statename);
 	}
 
 }(jQuery));

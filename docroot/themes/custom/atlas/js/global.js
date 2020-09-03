@@ -15,6 +15,16 @@
   //add compare badge (fake for now)
   //$('.secondarynav > li:first-child').append('<span class="badge badge-pill">3</span>')
 
+  //browser update
+  var $buoop = {required:{e:80,f:76,o:67,s:12,c:81},insecure:true,api:2020.09 }; 
+  function $buo_f(){ 
+   var e = document.createElement("script"); 
+   e.src = "//browser-update.org/update.min.js"; 
+   document.body.appendChild(e);
+  };
+  try {document.addEventListener("DOMContentLoaded", $buo_f,false)}
+  catch(e){window.attachEvent("onload", $buo_f)}
+
 }(jQuery));
 
 /* Handle cookies for Compare View

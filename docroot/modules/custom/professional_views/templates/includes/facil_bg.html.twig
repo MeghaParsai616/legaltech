@@ -8,7 +8,7 @@
           </h2>
           <div class="col-md-5 mb-3 text-right font-italic d-flex align-items-end justify-content-end">Data last updated 01/31/2020</div>
         </div>
-        <div class="row" id="claims">
+        <div class="row" id="background">
           <div class="col-12 accordion">
             <div class="card">
               <div class="col-12">
@@ -57,16 +57,32 @@
                       <div class="col-12 answ">
                         <div class="row">
                           <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol">
-                            <div class="w-100 surveypct">42<sup>%</sup></div>
+                            <div class="w-100 surveypct">
+                              {% for state in payer_distribution %}
+                                {{ state.medicaid }}<sup>%</sup>
+                              {% endfor %}
+                            </div>
                           </div>
                           <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol">
-                            <div class="w-100 surveypct">42<sup>%</sup></div>
+                            <div class="w-100 surveypct">
+                              {% for state in payer_distribution %}
+                                {{ state.medicare }}<sup>%</sup>
+                              {% endfor %}
+                            </div>
                           </div>
                           <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol">
-                            <div class="w-100 surveypct">42<sup>%</sup></div>
+                            <div class="w-100 surveypct">
+                              {% for state in payer_distribution %}
+                                {{ state.private }}<sup>%</sup>
+                              {% endfor %}
+                            </div>
                           </div>
                           <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol">
-                            <div class="w-100 surveypct">42<sup>%</sup></div>
+                            <div class="w-100 surveypct">
+                              {% for state in payer_distribution %}
+                                {{ state.cash }}<sup>%</sup>
+                              {% endfor %}
+                            </div>
                           </div>
                         </div>
                       </div>

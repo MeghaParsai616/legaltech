@@ -928,7 +928,7 @@
                                     <!--PLACEHOLDER- SOME OF THESE GET ICONS (NO CIRCLE) HERE-->
                                   </div>
                                   <div class="col-12 col-md-8 pb-3 pb-md-0 answ d-flex align-items-center">
-                                    {% if '3' in oralnaltrexoneoud %}
+                                    {% if oralnaltrexoneoud is empty %}
                                       Different Location
                                     {% else %}
                                       {{ oralnaltrexoneoud }}
@@ -974,7 +974,7 @@
                               <div class="col-3 col-md-4 col-lg-3">
                                 <div class="row h-100">
                                   <div class="col-12 col-md-8 offset-md-4 answ d-flex align-items-center">
-                                    {% if '3' in injectablenaltrexoneoud %}
+                                    {% if injectablenaltrexoneoud is empty %}
                                       Different Location
                                     {% else %}
                                       {{ injectablenaltrexoneoud }}

@@ -20,7 +20,11 @@ function professional_views_theme($existing, $type, $theme, $path) {
         'pes_state_averages' => NULL,
         'pes_state_rating' => NULL,
         'pes_state_info' => NULL,
-        'facility_pes_info' => NULL
+        'facility_pes_info' => NULL,
+        'insurance_distribution' => NULL,
+        'payer_distribution' => NULL,
+        'care_distribution' => NULL,
+        'facility_pes_count' => NULL
       ],
     ],
     'professional_payer_template' => [
@@ -237,6 +241,7 @@ function template_preprocess_professional_facility_template(&$variables) {
             $bigIcons[$key] = $eks;
           }//end check if value in field
         }else{
+          //try getting the actual value rather than the name
           $currField = $variables['facility']->$key->getSetting('allowed_values')[$variables['facility']->$key->value];
           if(!is_null($currField)){
             if($currField == 'Yes' || $currField == 'Onsite'){
