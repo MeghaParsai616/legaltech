@@ -20,6 +20,7 @@
   background-color: #f9f9f9;
   padding: 15px 30px 5px;
   font-size: 13px;
+  border-bottom: 1px solid #d1d1d1;
 }
 .triage-u6s51o-table-results-right {
   display: none;
@@ -172,7 +173,6 @@ hr {
 .triage-u6s51o-table-logo-right {
   display: inline-block;
   padding: 10px 10px 0;
-  border-top: 1px solid #d1d1d1;
   width: 100%;
 }
 .triage-u6s51o-tri-logo {
@@ -215,6 +215,7 @@ hr {
   font-size: 16px;
   color: inherit;
   font-weight: 700;
+  margin-right: 120px;
 }
 .triage-u6s51o-result-panel-subheader {
   background-color: #f9f9f9;
