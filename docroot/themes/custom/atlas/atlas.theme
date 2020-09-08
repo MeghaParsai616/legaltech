@@ -87,3 +87,17 @@ function atlas_theme_suggestions_input_alter(&$suggestions, array $variables) {
     }
   }
 }
+
+function atlas_theme_suggestions_form_alter(array &$suggestions, array $variables) {
+    $suggestions[] = 'form__' . str_replace('-','_', $variables['element']['#id']);
+}
+function pfe_theme($existing, $type, $theme, $path) {
+
+  return [
+    'form__user-login-form' => [
+      '#theme' => 'form--user-login-form',
+      'render element' => 'form',
+    ],
+  ];
+
+}

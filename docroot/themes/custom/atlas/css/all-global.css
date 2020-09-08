@@ -619,6 +619,57 @@ li.pager__item.pager__item--last a, li.pager__item.pager__item--next a,
   }
 }
 
+ul.sp-list li, ol.sp-list li {
+  line-height: 30px;
+}
+
+.sp-list li{
+  list-style: none;
+  color: #5C5D5F;
+  border-bottom: none;
+  font-size: 1rem;
+}
+
+.sp-list li ul {
+  font-size: 1rem;
+}
+
+ul.sp-list li::before {
+  content: "\2022";
+  color: #0d867d;
+  font-weight: bold;
+  display: inline-block;
+  width: 1rem;
+  margin-left: -1rem;
+}
+
+ul.sp-list li ul li:before {
+  color: #60c5b7;
+  content: '\25AA';
+}
+
+ol.sp-list {
+  list-style: none;
+  counter-reset: my-awesome-counter;
+  padding-inline-start: 25px;
+}
+
+ol.sp-list li {
+  counter-increment: my-awesome-counter;
+}
+
+ol.sp-list li::before {
+  content: counter(my-awesome-counter) ". ";
+  color: #0C867D;
+  font-weight: 600;
+  font-size: 1.2rem;
+  display: inline-block;
+  width: 1.2rem;
+  margin-left: -2rem;
+  margin-right: .7rem;
+  text-align: right;
+}
+
 @media screen and (min-width: 768px) {
   .w-md-25 {
     width: 25% !important;

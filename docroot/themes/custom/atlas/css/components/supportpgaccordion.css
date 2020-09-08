@@ -418,3 +418,18 @@
 .pes-form .form-item.js-form-type-checkbox input[type="checkbox"]:focus + label::before {
     outline: rgb(59, 153, 252) auto 5px;
 }
+
+.user-login-form label {
+  font-weight: bold;
+  margin-bottom: 0;
+}
+.user-login-form .description {
+  font-size: 85%;
+  color: rgba(0,0,0,0.8);
+}
+.user-login-form #edit-name--description {
+  margin-bottom: 2rem;
+}
+.user-login-form #edit-submit {
+  margin-top: 2rem;
+}
