@@ -18,9 +18,11 @@
 }
 .triage-u6s51o-table-subheader {
   background-color: #f9f9f9;
-  border-bottom: 1px solid #ddd;
   padding: 15px 30px 5px;
   font-size: 13px;
+}
+.triage-u6s51o-table-results-right {
+  display: none;
 }
 .triage-u6s51o-form {
   margin-bottom: 32px;
@@ -162,14 +164,26 @@ hr {
 .triage-u6s51o-next-btn:focus {
   box-shadow: 6px 9px 15px -8px gray;
 }
-.triage-u6s51o-table-logo-left,
+/*.triage-u6s51o-table-logo-left,
 .triage-u6s51o-table-results-right,
 .triage-u6s51o-table-logo-right {
   display: none;
+}*/
+.triage-u6s51o-table-logo-right {
+  display: inline-block;
+  padding: 10px 10px 0;
+  border-top: 1px solid #d1d1d1;
+  width: 100%;
+}
+.triage-u6s51o-tri-logo {
+  max-width: 30%;
+  -ms-interpolation-mode: bicubic;
+  float: right;
 }
 .triage-u6s51o-navigation {
   text-align: right;
   margin: 10px;
+  display: none;
 }
 .triage-u6s51o-next-btn:disabled, .triage-u6s51o-submit-btn:disabled {
   opacity: .5;
@@ -312,7 +326,7 @@ table tbody tr:first-child td {
   font-size: 12px;
   font-weight: normal;
   padding-bottom: 10px;
-  display: none;
+  /*display: none;*/
 }
 .triage-u6s51o-result-disclaimer ~ .triage-u6s51o-navigation {
     display: none;
@@ -601,6 +615,22 @@ table tbody tr:first-child td {
   font-size: .9em;
   margin: 0;
 }
+
+@media (min-width: 813px) {
+  a[href^="tel:"],
+  a[href^="tel:"]:hover,
+  a[href^="tel:"]:focus {
+    pointer-events: none;
+    color: rgba(0,0,0,0.87);
+    text-decoration: none;
+  }
+  .triage-u6s51o-result-panel-body a[href^="tel:"],
+  .triage-u6s51o-result-panel-body a[href^="tel:"]:hover,
+  .triage-u6s51o-result-panel-body a[href^="tel:"]:focus {
+    color: #5C5D5F;
+  }
+}
+
 @media (max-width: 767px) {
     .triage-u6s51o-modal-header h4 {
         font-size: 12px;

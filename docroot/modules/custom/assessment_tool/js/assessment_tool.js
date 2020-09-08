@@ -9,9 +9,6 @@
   	//renderTheTool(document.getElementById('assessment'));
   	formReset();
 
-  	$('#assessment').click('.triage-u6s51o-main-container > .triage-u6s51o-navigation > button', function(){
-  		$('#assessmentSub').text("Choosing the right treatment increases success. Take this anonymous assessment to receive guidance about the level of care that's right for you or a loved one.");
-  	});
   });
 
   	function formReset() {
@@ -61,10 +58,18 @@
                 $('.select2-search__field').attr('placeholder','Substances').width('auto');
               }
               if($node.find('.triage-u6s51o-result-panel').length){
-              	$('#assessmentSub').text('Use your assessment results to make an informed choice about addiction treatment.');
+              	$('#assessment-title').text('Assessment Results');
               	if($node.find('#atna-print-button').length === 0){
               		formCompleted();
               	}
+              }
+              if($node.find('.assessment-popup').length){
+                $.each($('.assessment-popup p'), function(){
+                  var popupText = $(this).text();
+                  if(popupText.indexOf('nearest hospital') >= 0){
+                    $(this).html('Call <a href="tel:911" class="phone">911</a> or go to your nearest hospital');
+                  }
+                });
               }
             });
           }
@@ -85,7 +90,7 @@
         console.log("formcomplete");
         var resultHeader = $(".triage-u6s51o-result-panel-header");
         var resultRepeat = $(".triage-u6s51o-navigation button");
-        resultHeader.append('<button id="atna-print-button" class="btn btn-success" data-category="ATNA Results" data-action="Print Results">Print</button>');
+        resultHeader.append('<button id="atna-print-button" class="btn btn-success" data-category="ATNA Results" data-action="Print Results">Save Results</button>');
         resultHeader.on("click", "button", function() {
           window.print();
         });
@@ -93,7 +98,11 @@
         if(typeCheck.indexOf('early') === -1 ){
         	$('.triage-u6s51o-result-panel-body').append('<div class="mt-2 text-right"><button id="find-treatment" class="btn btn-success">Find Treatment Now</button></div>');
         }
-
+        $('.triage-u6s51o-result-panel-body > p:first-child').text('Based on your responses, seek further evaluation at programs that provide the following treatment types and additional services.');
+        var helpText = $('.triage-u6s51o-result-panel-body .triage-u6s51o-table + p b').text().toLowerCase();
+        if(helpText.indexOf('1-800-273-talk') >= 0){
+          $('.triage-u6s51o-result-panel-body .triage-u6s51o-table + p b').html('Please seek help immediately for your medical issues. Please call the National Suicide Prevention Lifeline at <a href="tel:1-800-273-8255" class="phone">1-800-273-TALK</a> (8255) to speak with a counselor now or begin immediate assessment at a Hospital Inpatient program.');
+        }
       }
 
       $('#assessment').on('click', '#find-treatment', function(e){
