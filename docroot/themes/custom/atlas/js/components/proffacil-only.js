@@ -4,7 +4,7 @@
 	});
 	$('.infodot').on('show.bs.tooltip', function(){
 		//only show one tooltip at a time
-		$('.tooltip').not(this).hide();
+		$('.tooltip').not(this).tooltip('hide');
 	});
 
 	//allow dismissal when clicking outside the tooltip
