@@ -1,6 +1,9 @@
 .comparecol {
   border-left: 1px solid #60C5B7;
 }
+.label-row .comparecol {
+  border-left: none;
+}
 
 .comparecol .flex-grow-1.align-self-center {
   font-size: 0.88rem;
@@ -27,6 +30,9 @@ span.multilevel {
 [id^=qualityCare] .tier1:hover {
   background: #196b660d;
 }
+[id^=qualityCare] .tier1.label-row:hover {
+  background: transparent;
+}
 
 .toStick .tier1:hover {
   background: none;
@@ -35,6 +41,9 @@ span.multilevel {
 .row.tier1 > div {
   padding-top: .2rem;
   padding-bottom: .3rem;
+}
+.row.tier1.label-row > div {
+  padding: 0;
 }
 
 .tier1 .quest {
@@ -81,7 +90,8 @@ span.multilevel {
   width: 30px;
 }
 
-.details-wrapper .small.toplabel {
+.details-wrapper .small.toplabel,
+.card-header .small.toplabel {
   color: #0C867D;
   text-transform: none;
   font-weight: 600;
@@ -89,7 +99,7 @@ span.multilevel {
 
 .stuck {
   position: fixed;
-  top: 108px;
+  top: 121px;
   z-index: 200;
   width: 1110px;
 }
@@ -103,7 +113,8 @@ span.multilevel {
     border-left: 1px solid #bce3de;
   }
 
-  .comparecol:first-of-type {
+  .comparecol:first-of-type,
+  .label-row .comparecol {
     border-left: none;
   }
 

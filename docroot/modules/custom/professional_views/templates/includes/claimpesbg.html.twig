@@ -1,17 +1,4 @@
-{% if stateabbrev is not empty %}
-  {% if ('NC' not in stateabbrev) and ('LA' not in stateabbrev) %}
-    {% set showClaims = 'true' %}
-  {% else %}
-    {% set showClaims = 'false' %}
-  {% endif %}
-{% else %}
-  {% if ('NC' not in user.payer_info.private_insurance_states|keys) and ('LA' not in user.payer_info.private_insurance_states|keys) %}
-    {% set showClaims = 'true' %}
-  {% else %}
-    {% set showClaims = 'hide' %}
-  {% endif %}
-{% endif %}
-<div class="row bg-white contentblock pes borderBottom">
+<div class="row bg-white contentblock pes borderBottom" id="jt-cd">
     <div class="container">
       <div class="row mb-lg-3">
         {% if ('true' in showClaims) or ('hide' in showClaims) %}  
@@ -102,7 +89,7 @@
                 </div>
               </div>
             </div>
-            <div class="col-12 small pt-3">Note: These measures were calculated by state Medicaid agencies based on Medicaid claims at in-state facilities operated by organizations providing substance use disorder (SUD) treatment.</div>
+            <div class="col-12 small pt-3">Note: These measures were calculated by state Medicaid agencies based on Medicaid claims at in-state facilities operated by organizations providing substance use disorder (SUD) treatment. N/A indicates where Medicaid data are not available for a specific measure.</div>
           </div>
         {% endif %}
         {% if 'false' in showClaims %}
@@ -803,7 +790,7 @@
     </div><!--end container-->
   </div><!--end PES contentblock-->
 
-  <div class="row bg-white contentblock borderBottom">
+  <div class="row bg-white contentblock borderBottom" id="jt-bd">
   <div class="container">
     <div class="row justify-content-center">
       <div class="col-md-12">

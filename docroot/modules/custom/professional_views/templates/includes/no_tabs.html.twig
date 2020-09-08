@@ -306,8 +306,31 @@
     </div><!--end internal row-->
   </div><!--end container-->
 </div><!--end top area-->
+<!--begin toc-->
+<div class="row bg-white contentblock borderBottom">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-12">
+        <div class="card tableofcontents">
+          <div class="card-header">
+            Table of Contents
+          </div>
+          <div class="card-body">
+            <ul class="list-group list-group-flush">
+              <li class="list-group-item"><a href="#jt-shqc">Signs of High-Quality Care</a></li>
+              <li class="list-group-item"><a href="#jt-cd">Claims Data</a></li>
+              <li class="list-group-item"><a href="#jt-pr">Patient Reviews</a></li>
+              <li class="list-group-item"><a href="#jt-bd">Background Data</a></li>
+              <!--<li class="list-group-item"><a href="#jt-dd">Data Download</a></li>-->
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!--end toc-->
 <!--begin quality measures-->
-<div class="row bg-white borderBottom">
+<div class="row bg-white borderBottom" id="jt-shqc">
   <div class="container">
     <div class="row contentblock justify-content-center">
       <div class="col-md-12">
@@ -321,19 +344,19 @@
             <div class="row">
               <div class="col-md-12 input-group mb-4 text-right colSelect">
                 <div class="custom-control custom-checkbox form-check">
-                  <input type="checkbox" class="custom-control-input" id="showInpatient" checked />
+                  <input type="checkbox" class="custom-control-input loc-box" id="showInpatient" checked />
                   <label class="custom-control-label" for="showInpatient">Inpatient</label>
                 </div>
                 <div class="custom-control custom-checkbox form-check">
-                  <input type="checkbox" class="custom-control-input" id="showOutpatient" checked />
+                  <input type="checkbox" class="custom-control-input loc-box" id="showOutpatient" checked />
                   <label class="custom-control-label" for="showOutpatient">Outpatient</label>
                 </div>
                 <div class="custom-control custom-checkbox form-check">
-                  <input type="checkbox" class="custom-control-input" id="showOTP" checked />
+                  <input type="checkbox" class="custom-control-input loc-box" id="showOTP" checked />
                   <label class="custom-control-label" for="showOTP">OTP</label>
                 </div>
                 <div class="custom-control custom-checkbox form-check">
-                  <input type="checkbox" class="custom-control-input" id="showResidential" checked />
+                  <input type="checkbox" class="custom-control-input loc-box" id="showResidential" checked />
                   <label class="custom-control-label" for="showResidential">Residential</label>
                 </div>
                 <div class="custom-control custom-checkbox form-check">
@@ -383,23 +406,23 @@
                           <div class="col answ align-self-center">
                             <div class="row">
                               <div class="col col-sm pr-1 pl-1 pl-md-2 mt-1 d-flex align-content-end flex-wrap comparecol loccol showInpatient">
-                                <div class="d-none d-md-block w-100 small toplabel text-uppercase">Inpatient:</div>
+                                <div class="d-none d-md-block w-100 small toplabel text-uppercase">Inpatient Facilities:</div>
                                 <div class="w-100 small toplabel d-md-none text-uppercase">IP</div>
                               </div>
                               <div class="col col-sm pr-1 pl-1 pl-md-2 mt-1 d-flex align-content-end flex-wrap comparecol loccol showOutpatient">
-                                <div class="d-none d-md-block w-100 small toplabel text-uppercase">outpatient:</div>
+                                <div class="d-none d-md-block w-100 small toplabel text-uppercase">outpatient Facilities:</div>
                                 <div class="w-100 small toplabel d-md-none text-uppercase">OP</div>
                               </div>
                               <div class="col col-sm pr-1 pl-1 pl-md-2 mt-1 d-flex align-content-end flex-wrap comparecol loccol showOTP">
-                                <div class="d-none d-md-block w-100 small toplabel text-uppercase">OTP:</div>
+                                <div class="d-none d-md-block w-100 small toplabel text-uppercase">Opioid Treatment Programs (OTPs):</div>
                                 <div class="w-100 small toplabel d-md-none text-uppercase">OTP</div>
                               </div>
                               <div class="col col-sm pr-1 pl-1 pl-md-2 mt-1 d-flex align-content-end flex-wrap comparecol loccol showResidential">
-                                <div class="d-none d-md-block w-100 small toplabel text-uppercase">Residential:</div>
+                                <div class="d-none d-md-block w-100 small toplabel text-uppercase">Residential Facilities:</div>
                                 <div class="w-100 small toplabel d-md-none text-uppercase">Res</div>
                               </div>
                               <div class="col col-sm pr-1 pl-1 pl-md-3 mt-1 d-flex align-content-end flex-wrap comparecol statecol showState">
-                                <div class="d-none d-md-block w-100 small toplabel text-uppercase">state:</div>
+                                <div class="d-none d-md-block w-100 small toplabel text-uppercase">state Overall:</div>
                                 <div class="w-100 small toplabel d-md-none text-uppercase">State</div>
                               </div>
                               <div class="col col-sm pr-1 pl-1 pl-md-3 mt-1 d-flex align-content-end flex-wrap comparecol statecol showMedicaid">
@@ -602,7 +625,6 @@
                                 <div class="col answ align-self-center pe{{ row.pct }}">
                                   <div class="row">
                                     <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showInpatient">
-                                      <div class="w-100 small toplabel">onsite:</div>
                                       <div class="w-100 surveypct"><sup>%</sup></div>
                                     </div>
                                     <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOutpatient">
@@ -641,6 +663,26 @@
                 </div>
                 <div class="row pl-md-5">
                   <div id="collapseAccess" class="col-12">
+                    <div class="row tier1 label-row">
+                      <div class="col-sm-12 col-md-3 quest align-self-center"></div>
+                      <div class="col flex-grow-1">
+                        <div class="row h-100">
+                          <div class="col-3 col-md-4 col-lg-3">
+                            <div class="row h-100">
+                              <div class="pb-2 pb-md-0 col-12 col-md-4 answ d-flex align-items-center justify-content-md-end"></div>
+                              <div class="col-12 col-md-8 pb-3 pb-md-0 answ d-flex align-items-center"></div>
+                            </div>
+                          </div>
+                          <div class="col answ align-self-center">
+                            <div class="row">
+                              <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol">
+                                <div class="w-100 small toplabel">onsite:</div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
                     <div class="row tier1">
                       <div class="col-sm-12 col-md-3 quest align-self-center">
                         <span>Offers FDA-approved medication for <b>opioid use disorder</b>:</span> <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>ATLAS displays information on whether methdadone, buprenorphine, and naltrexone are available through the facility. Methadone and buprenorphine are displayed as available through the facility if these medications are available for both withdrawal management (detox or detoxification) and maintenance (long-term use) OR maintenance only. ATLAS does not display these medications as available through the facility if they are offered for withdrawal management only, since this does not align with proven best practices in addiction treatment. Learn more about Medication for Opioid Use Disorder here: <a href='/sites/default/files/mat_quick_facts_for_patients.pdf' target='_blank'>Medications for Addiction Treatment (MAT) Quick Facts for Patients</a>."><i class="fa fa-info-circle" aria-hidden="true"></i></a>
@@ -710,7 +752,6 @@
                               <div class="col answ align-self-center amm">
                                 <div class="row">
                                   <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showInpatient">
-                                    <div class="w-100 small toplabel">onsite:</div>
                                     <div class="w-100 surveypct"><sup>%</sup></div>
                                   </div>
                                   <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOutpatient">
@@ -755,7 +796,6 @@
                               <div class="col answ align-self-center ambn">
                                 <div class="row">
                                   <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showInpatient">
-                                    <div class="w-100 small toplabel">onsite:</div>
                                     <div class="w-100 surveypct"><sup>%</sup></div>
                                   </div>
                                   <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOutpatient">
@@ -800,7 +840,6 @@
                               <div class="col answ align-self-center ambwn">
                                 <div class="row">
                                   <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showInpatient">
-                                    <div class="w-100 small toplabel">onsite:</div>
                                     <div class="w-100 surveypct"><sup>%</sup></div>
                                   </div>
                                   <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOutpatient">
@@ -845,7 +884,6 @@
                               <div class="col answ align-self-center ambij">
                                 <div class="row">
                                   <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showInpatient">
-                                    <div class="w-100 small toplabel">onsite:</div>
                                     <div class="w-100 surveypct"><sup>%</sup></div>
                                   </div>
                                   <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOutpatient">
@@ -890,7 +928,6 @@
                               <div class="col answ align-self-center ambim">
                                 <div class="row">
                                   <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showInpatient">
-                                    <div class="w-100 small toplabel">onsite:</div>
                                     <div class="w-100 surveypct"><sup>%</sup></div>
                                   </div>
                                   <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOutpatient">
@@ -939,7 +976,6 @@
                               <div class="col answ align-self-center amoon">
                                 <div class="row">
                                   <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showInpatient">
-                                    <div class="w-100 small toplabel">onsite:</div>
                                     <div class="w-100 surveypct"><sup>%</sup></div>
                                   </div>
                                   <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOutpatient">
@@ -985,7 +1021,6 @@
                               <div class="col answ align-self-center amin">
                                 <div class="row">
                                   <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showInpatient">
-                                    <div class="w-100 small toplabel">onsite:</div>
                                     <div class="w-100 surveypct"><sup>%</sup></div>
                                   </div>
                                   <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOutpatient">
@@ -1113,7 +1148,6 @@
                                 <div class="col answ align-self-center {{ pctclass }}">
                                   <div class="row">
                                     <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showInpatient">
-                                      <div class="w-100 small toplabel">onsite:</div>
                                       <div class="w-100 surveypct"><sup>%</sup></div>
                                     </div>
                                     <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOutpatient">
@@ -1139,6 +1173,26 @@
                         {% endfor %}
                       </div>
                     </div><!--end ntraining-->
+                    <div class="row tier1 label-row">
+                      <div class="col-sm-12 col-md-3 quest align-self-center"></div>
+                      <div class="col flex-grow-1">
+                        <div class="row h-100">
+                          <div class="col-3 col-md-4 col-lg-3">
+                            <div class="row h-100">
+                              <div class="pb-2 pb-md-0 col-12 col-md-4 answ d-flex align-items-center justify-content-md-end"></div>
+                              <div class="col-12 col-md-8 pb-3 pb-md-0 answ d-flex align-items-center"></div>
+                            </div>
+                          </div>
+                          <div class="col answ align-self-center">
+                            <div class="row">
+                              <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol">
+                                <div class="w-100 small toplabel">onsite:</div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
                     <div class="row tier1">
                       <div class="col-sm-12 col-md-3 quest align-self-center">
                         <span>Offers FDA-approved medication for <strong>alcohol use disorder</strong></span> <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>The use of FDA-approved medications, prescribed by a clinician, for alcohol use disorder as part of an individual's addiction treatment plan. These medications manage cravings, prevent relapse, and block the effects of alcohol."><i class="fa fa-info-circle" aria-hidden="true"></i></a>
@@ -1208,7 +1262,6 @@
                               <div class="col answ align-self-center amac">
                                 <div class="row">
                                   <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showInpatient">
-                                    <div class="w-100 small toplabel">onsite:</div>
                                     <div class="w-100 surveypct"><sup>%</sup></div>
                                   </div>
                                   <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOutpatient">
@@ -1257,7 +1310,6 @@
                               <div class="col answ align-self-center amaon">
                                 <div class="row">
                                   <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showInpatient">
-                                    <div class="w-100 small toplabel">onsite:</div>
                                     <div class="w-100 surveypct"><sup>%</sup></div>
                                   </div>
                                   <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOutpatient">
@@ -1302,7 +1354,6 @@
                               <div class="col answ align-self-center amain">
                                 <div class="row">
                                   <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showInpatient">
-                                    <div class="w-100 small toplabel">onsite:</div>
                                     <div class="w-100 surveypct"><sup>%</sup></div>
                                   </div>
                                   <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOutpatient">
@@ -1347,7 +1398,6 @@
                               <div class="col answ align-self-center amd">
                                 <div class="row">
                                   <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showInpatient">
-                                    <div class="w-100 small toplabel">onsite:</div>
                                     <div class="w-100 surveypct"><sup>%</sup></div>
                                   </div>
                                   <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOutpatient">
@@ -1445,7 +1495,6 @@
                                 <div class="col answ align-self-center {{ therapy['class'] }}">
                                   <div class="row">
                                     <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showInpatient">
-                                      <div class="w-100 small toplabel">onsite:</div>
                                       <div class="w-100 surveypct"><sup>%</sup></div>
                                     </div>
                                     <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOutpatient">
@@ -1585,7 +1634,6 @@
                                 <div class="col answ align-self-center lt{{ row.pct }}">
                                   <div class="row">
                                     <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showInpatient">
-                                      <div class="w-100 small toplabel">onsite:</div>
                                       <div class="w-100 surveypct"><sup>%</sup></div>
                                     </div>
                                     <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOutpatient">
@@ -1702,6 +1750,26 @@
                 </div>
                 <div class="row pl-md-5">
                   <div id="collapseCarecoord" class="col-12">
+                    <div class="row tier1 label-row">
+                      <div class="col-sm-12 col-md-3 quest align-self-center"></div>
+                      <div class="col flex-grow-1">
+                        <div class="row h-100">
+                          <div class="col-3 col-md-4 col-lg-3">
+                            <div class="row h-100">
+                              <div class="pb-2 pb-md-0 col-12 col-md-4 answ d-flex align-items-center justify-content-md-end"></div>
+                              <div class="col-12 col-md-8 pb-3 pb-md-0 answ d-flex align-items-center"></div>
+                            </div>
+                          </div>
+                          <div class="col answ align-self-center">
+                            <div class="row">
+                              <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol">
+                                <div class="w-100 small toplabel">onsite:</div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
                     <div class="row tier1">
                       <div class="col-sm-12 col-md-3 quest align-self-center">
                         <span>Offers <strong>mental health</strong> care</span> <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>Health services that cover diagnosis and treatment of mental health conditions (also called illness or mental disorders) to improve emotional, psychological, and social well-being."><i class="fa fa-info-circle" aria-hidden="true"></i></a>
@@ -1717,7 +1785,7 @@
                                 {% if 'question' in bigIcons['offers_mh_care_fac'] %}
                                   {{ dna|raw }}
                                 {% elseif ('check' in bigIcons['offers_mh_care_fac']) or ('minus' in bigIcons['offers_mh_care_fac']) %}
-                                  <span>{{ facility.offers_mh_care_fac.getSetting('allowed_values')[facility.offers_mh_care_fac.value] }}</span>
+                                  <span style="min-height:3.5rem;">{{ facility.offers_mh_care_fac.getSetting('allowed_values')[facility.offers_mh_care_fac.value] }}</span><br />
                                 {% endif %}
                                 <a class="small ml-auto mt-auto align-self-end" data-toggle="collapse" data-target="#mhcare"></a>
                               </div>
@@ -1810,6 +1878,26 @@
                         </div>
                       </div>
                     </div><!--end mhcare-->
+                    <div class="row tier1 label-row">
+                      <div class="col-sm-12 col-md-3 quest align-self-center"></div>
+                      <div class="col flex-grow-1">
+                        <div class="row h-100">
+                          <div class="col-3 col-md-4 col-lg-3">
+                            <div class="row h-100">
+                              <div class="pb-2 pb-md-0 col-12 col-md-4 answ d-flex align-items-center justify-content-md-end"></div>
+                              <div class="col-12 col-md-8 pb-3 pb-md-0 answ d-flex align-items-center"></div>
+                            </div>
+                          </div>
+                          <div class="col answ align-self-center">
+                            <div class="row">
+                              <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol">
+                                <div class="w-100 small toplabel">onsite:</div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
                     <div class="row tier1">
                       <div class="col-sm-12 col-md-3 quest align-self-center">
                         <span>Offers <strong>primary health</strong> care</span> <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>Health services that help people prevent and treat common illnesses and promote general well-being. "><i class="fa fa-info-circle" aria-hidden="true"></i></a>
@@ -1825,7 +1913,7 @@
                                 {% if 'question' in bigIcons['offers_ph_care_fac'] %}
                                   {{ dna|raw }}
                                 {% elseif ('check' in bigIcons['offers_ph_care_fac']) or ('minus' in bigIcons['offers_ph_care_fac']) %}
-                                  <span>{{ facility.offers_ph_care_fac.getSetting('allowed_values')[facility.offers_ph_care_fac.value] }}</span>
+                                  <span style="min-height:3.5rem;">{{ facility.offers_ph_care_fac.getSetting('allowed_values')[facility.offers_ph_care_fac.value] }}</span>
                                 {% endif %}
                                 {% set phstaffing = false %}
                                 {% set offerstesting = false %}
@@ -1983,7 +2071,6 @@
                                 <div class="col answ align-self-center {{ service['class'] }}">
                                   <div class="row">
                                     <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showInpatient">
-                                      <div class="w-100 small toplabel">onsite:</div>
                                       <div class="w-100 surveypct"><sup>%</sup></div>
                                     </div>
                                     <div class="col col-sm pr-1 pl-1 pl-lg-3 mt-1 d-flex align-content-end flex-wrap comparecol showOutpatient">

@@ -50,13 +50,61 @@
 	$('.colSelect input').prop('checked',true);
 	$('.colSelect input').change(function(){
 		var whichCol = this.id;
-		console.log('changed '+whichCol);
-		if(this.checked){
-			console.log(whichCol + ' is checked; show them');
-			$('.'+whichCol).removeClass('d-none').addClass('d-flex');
+		if($(this).hasClass('loc-box')){
+			var modifyLabel = true;
 		}else{
-			console.log(whichCol + ' is unchecked; hide them');
+			var modifyLabel = false;
+		}
+		if(this.checked){
+			$('.'+whichCol).removeClass('d-none').addClass('d-flex');
+			if(modifyLabel){
+				var extraCols = $('.toStick .loc + div').attr('class').split('-').pop();
+				var labelCols = 12-(+extraCols);
+				var locCount = $('.loc-box:checked').length;
+				switch(locCount){
+					case 1:
+						$('.toStick .loc').removeClass('d-none').addClass('col-4');
+						$('.toStick .loc + div').removeClass('col-12').addClass('col-8');
+						break;
+					case 2:
+						$('.toStick .loc').removeClass('col-4').addClass('col-6');
+						$('.toStick .loc + div').removeClass('col-8').addClass('col-6');
+						break;
+					case 3:
+						$('.toStick .loc').removeClass('col-6').addClass('col-7');
+						$('.toStick .loc + div').removeClass('col-6').addClass('col-5');
+						break;
+					case 4:
+						$('.toStick .loc').removeClass('col-7').addClass('col-8');
+						$('.toStick .loc + div').removeClass('col-5').addClass('col-4');
+						break;
+				}//end switch on loc count
+			}
+		}else{
 			$('.'+whichCol).removeClass('d-flex').addClass('d-none');
+			if(modifyLabel){
+				var extraCols = $('.toStick .loc + div').attr('class').split('-').pop();
+				var labelCols = 12-(+extraCols);
+				var locCount = $('.loc-box:checked').length;
+				switch(locCount){
+					case 0:
+						$('.toStick .loc').removeClass('col-4').addClass('d-none');
+						$('.toStick .loc + div').removeClass('col-8').addClass('col-12');
+						break;
+					case 1:
+						$('.toStick .loc').removeClass('col-6').addClass('col-4');
+						$('.toStick .loc + div').removeClass('col-6').addClass('col-8');
+						break;
+					case 2:
+						$('.toStick .loc').removeClass('col-7').addClass('col-6');
+						$('.toStick .loc + div').removeClass('col-8').addClass('col-6');
+						break;
+					case 3:
+						$('.toStick .loc').removeClass('col-8').addClass('col-7');
+						$('.toStick .loc + div').removeClass('col-4').addClass('col-8');
+						break;
+				}//end switch on loc count
+			}
 		}
 	});//end colSelect change
 
@@ -109,7 +157,7 @@
 	//waypoints
 	var sticky = new Waypoint.Sticky({
         element: $(".toStick"),
-        offset: 108,
+        offset: 121,
       });
       //console.log($('#endqualitymeasures').scrollTop)
 
@@ -123,9 +171,22 @@
           }
         },
         {
-          offset: 108,
+          offset: 349,
         }
       );
+
+      $('#qualityCare .collapse, .linearGradBottom .collapse').on('hidden.bs.collapse shown.bs.collapse', function () {
+      	Waypoint.refreshAll();
+	  });//end collapse shown/hidden
+
+	  /* Do TOC Stuff */
+	  $('.tableofcontents a').click(function(){
+	  	event.preventDefault();
+	  	console.log($($.attr(this, 'href')).offset().top-121);
+	    $('html, body').animate({
+	        scrollTop: $($.attr(this, 'href')).offset().top-121
+	    }, 500);
+	  });//end toc click
 
       /* Show the appropriate state based on Payer dropdown selection */
       function showPayerState(){
