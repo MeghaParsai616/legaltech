@@ -559,10 +559,10 @@ footer .list-group-item a, footer .list-group-item a:hover, footer .list-group-i
   background: none;
 }
 
-.pager__items {
+.pager__items, .pagination {
   padding: 0;
 }
-li.pager__item {
+li.pager__item, li.page-item {
   display: inline-block;
   list-style: none;
   padding-left: 1rem;
@@ -571,18 +571,35 @@ li.pager__item {
   padding-left: 0;
 }
 
-li.pager__item.is-active a {
+li.pager__item.is-active a,
+li.page-item.active .page-link {
   color: #0C867D;
   font-weight: 800;
 }
  
-li.pager__item a {
+li.pager__item a,
+li.page-item .page-link {
 color: #949598;
 }
 
 li.pager__item.pager__item--last a, li.pager__item.pager__item--next a,
-.pager__item.pager__item--first a, .pager__item.pager__item--previous {
+.pager__item.pager__item--first a, .pager__item.pager__item--previous,
+li.page-item:first-child .page-link, li.page-item:last-child .page-link {
   color: #3F63AC;
+}
+
+.page-link {
+  border: none;
+}
+.page-item.active .page-link {
+  background-color: transparent;
+}
+.page-link:hover {
+  background-color: transparent;
+  text-decoration: underline;
+}
+.page-item.disabled {
+  opacity: 0.5;
 }
 
 /* MEDIA QUERIES */
