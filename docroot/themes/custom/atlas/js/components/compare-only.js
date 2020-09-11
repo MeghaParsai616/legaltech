@@ -16,6 +16,7 @@
         }
     });//end on click document
     
+    /*
     console.log('$(window).width()', $(window).width())
 	//still need responsive actions so window resize doesn't result in both sticky
     if ($(window).width() < 768) {
@@ -53,4 +54,5 @@
             offset: '-95%'
         })
     }
+    */
 }(jQuery));
