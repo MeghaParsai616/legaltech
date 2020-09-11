@@ -115,9 +115,9 @@ function atlas_preprocess_node(&$vars){
 
     $fids = array();
     //todo: make an array of the fids and settings from the URI params
-    array_push($fids, ['1','fac']);
-    array_push($fids, ['6','fac']);
-    array_push($fids, ['37','fac']);
+    array_push($fids, ['3','fac']);
+    array_push($fids, ['5','op']);
+    array_push($fids, ['5','res']);
 
     //check facilities and load the info
     $facStorage = \Drupal::entityTypeManager()->getStorage('facility_entity');
@@ -134,27 +134,31 @@ function atlas_preprocess_node(&$vars){
         //now check if it's attested
         $attestedCheck = array();
         $attestedCheck = \Drupal::entityQuery('facility_entity')
+          ->condition('id', $fids[$i][0])
+          ->condition('status', '1')
           ->condition('attested', '1')
           ->execute();
+        //load 'er up
+        $facility = $facStorage->load($fids[$i][0]);
         if(!empty($attestedCheck)){
-          //it's attested, load 'er up
-          $facility = $facStorage->load($fids[$i][0]);
           //get the facility data
           $vars['f'.($i+1)] = facilData($facility, $fids[$i][1]);
         }else{
           //not attested, fill in "Data Not Available"
-          $vars['f'.($i+1)] = facilNotAvailable();
+          $vars['f'.($i+1)] = facilNotAvailable($facility, 'attested');
         }//end check for attested
       }else{
         $vars['f'.($i+1)]['valid'] = false;
         //there's a wrong id or it's unpublished
-        $vars['f'.($i+1)] = facilNotAvailable();
-        $vars['f'.($i+1).'_pes'] = pesNotAvailable();
+        $facility = array();
+        $vars['f'.($i+1)] = facilNotAvailable($facility, 'exist');
+        //$vars['f'.($i+1).'_pes'] = pesNotAvailable();
       }//end check for existence/published
     }//end for each fid
 
-    //kint($vars);
+    //kint($facility->behavioral_therapy_at_loc->value);
     //ksm($facility->no_beds_interim_services->entity->id());
+
   }
 }//end preprocess node
 
@@ -227,80 +231,134 @@ function facilData($facil, $loc){
   foreach($facil->naloxone_training_offered as $type){
     array_push($data['naloxonetraining'], $type->entity->name->value);
   }
+  if(isset($data['naloxonetraining'])){
+    $data['trainingicon'] = 'fas fa-check-circle';
+  }else{
+    $data['trainingicon'] = 'fas fa-times-circle';
+  }
   $data['aud'] = determineBigIcon($facil->meds_for_aud->value, '2');
   $data['acamprosate'] = determineBigIcon($facil->acamprosate->value, '2');
   $data['audonaltrexone'] = determineBigIcon($facil->oral_naltrexone_aud->value, '2');
   $data['audinaltrexone'] = determineBigIcon($facil->injectable_naltrexone_aud->value, '2');
   $data['disulfiram'] = determineBigIcon($facil->disulfiram->value, '2');
-  if($loc == 'op'){
-    $data['medsmh'] = determineBigIcon($facil->meds_offered_for_mh_op->value, '1');
-    $data['therapylist'] = determineSmallIcon($facil->behavioral_therapies_op, 'behavioral_therapies_op', 'abbrev');
-    $data['individual'] = determineBigIcon($facil->individual_counseling_op->value, '1');
-    $data['trackssix'] = determineBigIcon($facil->tracks_six_factors_op->value, '1');
-    $data['trackasam'] = determineSmallIcon($facil->track_asam_measures_op, 'track_asam_measures_op', 'abbrev');
-    $data['labtests'] = determineBigIcon($facil->lab_tests_track_progress_op->value, '1');
-    $data['mhcare'] = determineBigIcon($facil->offers_mh_care_op->value, '3');
-    $data['mhstaff'] = array();
-    foreach($facil->mh_staffing_op as $type){
-      array_push($data['mhstaff'], $type->entity->name->value);
-    }
-    $data['mhmeds'] = determineBigIcon($facil->meds_offered_for_mh_ip->value, '1');
-    $data['phcare'] = determineBigIcon($facil->offers_ph_care_ip->value, '3');
-    $data['phstaff'] = array();
-    foreach($facil->ph_staffing_op as $type){
-      array_push($data['phstaff'], $type->entity->name->value);
-    }
-    $data['offerstesting'] = array();
-    foreach($facil->offers_testing_op as $type){
-      array_push($data['offerstesting'], $type->entity->name->value);
-    }
+  $data['btherapy'] = determineBigIcon($facil->offers_behavioral_therapy->value, '1');
+  $data['support'] = determineBigIcon($facil->recovery_support_services->value, '1');
+  $data['sservices'] = determineSmallIcon($facil->support_services, 'support_services', 'num');
 
-  }elseif($loc == 'ip'){
-    $data['medsmh'] = determineBigIcon($facil->meds_offered_for_mh_ip->value, '1');
-    $data['therapylist'] = determineSmallIcon($facil->behavioral_therapies_ip, 'behavioral_therapies_ip', 'abbrev');
-    $data['individual'] = determineBigIcon($facil->individual_counseling_ip->value, '1');
-    $data['trackssix'] = determineBigIcon($facil->tracks_six_factors_ip->value, '1');
-    $data['trackasam'] = determineSmallIcon($facil->track_asam_measures_ip, 'track_asam_measures_ip', 'abbrev');
-    $data['labtests'] = determineBigIcon($facil->lab_tests_track_progress_ip->value, '1');
-    $data['mhcare'] = determineBigIcon($facil->offers_mh_care_ip->value, '3');
-    $data['mhstaff'] = array();
-    foreach($facil->mh_staffing_ip as $type){
-      array_push($data['mhstaff'], $type->entity->name->value);
-    }
-    $data['mhmeds'] = determineBigIcon($facil->meds_offered_for_mh_op->value, '1');
-    $data['phcare'] = determineBigIcon($facil->offers_ph_care_op->value, '3');
-    $data['phstaff'] = array();
-    foreach($facil->ph_staffing_ip as $type){
-      array_push($data['phstaff'], $type->entity->name->value);
-    }
-    $data['offerstesting'] = array();
-    foreach($facil->offers_testing_ip as $type){
-      array_push($data['offerstesting'], $type->entity->name->value);
-    }
+  $btq = $facil->behavioral_therapy_at_loc->value;
+  $tq = $facil->tracking_questions_at_loc->value;
+  $mhq = $facil->mental_health_questions_at_loc->value;
+  $phq = $facil->ph_questions_at_loc->value;
 
-  }elseif($loc == 'res'){
-    $data['medsmh'] = determineBigIcon($facil->meds_offered_for_mh_res->value, '1');
-    $data['therapylist'] = determineSmallIcon($facil->behavioral_therapies_res, 'behavioral_therapies_res', 'abbrev');
-    $data['individual'] = determineBigIcon($facil->individual_counseling_res->value, '1');
-    $data['trackssix'] = determineBigIcon($facil->tracks_six_factors_res->value, '1');
-    $data['trackasam'] = determineSmallIcon($facil->track_asam_measures_res, 'track_asam_measures_res', 'abbrev');
-    $data['labtests'] = determineBigIcon($facil->lab_tests_track_progress_res->value, '1');
-    $data['mhcare'] = determineBigIcon($facil->offers_mh_care_res->value, '3');
-    $data['mhstaff'] = array();
-    foreach($facil->mh_staffing_res as $type){
-      array_push($data['mhstaff'], $type->entity->name->value);
+  if($btq == '1' || $tq == '1' || $mhq == '1' || $phq == '1'){
+    if($btq == '1'){
+      if($loc == 'op'){
+        $data['therapylist'] = determineSmallIcon($facil->behavioral_therapies_op, 'behavioral_therapies_op', 'abbrev');
+        $data['individual'] = determineBigIcon($facil->individual_counseling_op->value, '1');
+      }elseif($loc == 'ip'){
+        $data['therapylist'] = determineSmallIcon($facil->behavioral_therapies_ip, 'behavioral_therapies_ip', 'abbrev');
+        $data['individual'] = determineBigIcon($facil->individual_counseling_ip->value, '1');
+      }elseif($loc == 'res'){
+        $data['therapylist'] = determineSmallIcon($facil->behavioral_therapies_res, 'behavioral_therapies_res', 'abbrev');
+        $data['individual'] = determineBigIcon($facil->individual_counseling_res->value, '1');
+      }
+    }else{
+      $data['therapylist'] = determineSmallIcon($facil->behavioral_therapies_fac, 'behavioral_therapies_fac', 'abbrev');
+      $data['individual'] = determineBigIcon($facil->individual_counseling_fac->value, '1');
     }
-    $data['mhmeds'] = determineBigIcon($facil->meds_offered_for_mh_res->value, '1');
-    $data['phcare'] = determineBigIcon($facil->offers_ph_care_res->value, '3');
-    $data['phstaff'] = array();
-    foreach($facil->ph_staffing_res as $type){
-      array_push($data['phstaff'], $type->entity->name->value);
+    if($tq == '1'){
+      if($loc == 'op'){
+        $data['trackssix'] = determineBigIcon($facil->tracks_six_factors_op->value, '1');
+        $data['trackasam'] = determineSmallIcon($facil->track_asam_measures_op, 'track_asam_measures_op', 'abbrev');
+        $data['labtests'] = determineBigIcon($facil->lab_tests_track_progress_op->value, '1');
+      }elseif($loc == 'ip'){
+        $data['trackssix'] = determineBigIcon($facil->tracks_six_factors_ip->value, '1');
+        $data['trackasam'] = determineSmallIcon($facil->track_asam_measures_ip, 'track_asam_measures_ip', 'abbrev');
+        $data['labtests'] = determineBigIcon($facil->lab_tests_track_progress_ip->value, '1');
+      }elseif($loc == 'res'){
+        $data['trackssix'] = determineBigIcon($facil->tracks_six_factors_res->value, '1');
+        $data['trackasam'] = determineSmallIcon($facil->track_asam_measures_res, 'track_asam_measures_res', 'abbrev');
+        $data['labtests'] = determineBigIcon($facil->lab_tests_track_progress_res->value, '1');
+      }
+    }else{
+      $data['trackssix'] = determineBigIcon($facil->tracks_six_factors_fac->value, '1');
+      $data['trackasam'] = determineSmallIcon($facil->track_asam_measures_fac, 'track_asam_measures_fac', 'abbrev');
+      $data['labtests'] = determineBigIcon($facil->lab_tests_track_progress_fac->value, '1');
     }
-    $data['offerstesting'] = array();
-    foreach($facil->offers_testing_res as $type){
-      array_push($data['offerstesting'], $type->entity->name->value);
+    if($mhq == '1'){
+      if($loc == 'op'){
+        $data['medsmh'] = determineBigIcon($facil->meds_offered_for_mh_op->value, '1');
+        $data['mhcare'] = determineBigIcon($facil->offers_mh_care_op->value, '3');
+        $data['mhstaff'] = array();
+        foreach($facil->mh_staffing_op as $type){
+          array_push($data['mhstaff'], $type->entity->name->value);
+        }
+      }elseif($loc == 'ip'){
+        $data['medsmh'] = determineBigIcon($facil->meds_offered_for_mh_ip->value, '1');
+        $data['mhcare'] = determineBigIcon($facil->offers_mh_care_ip->value, '3');
+        $data['mhstaff'] = array();
+        foreach($facil->mh_staffing_ip as $type){
+          array_push($data['mhstaff'], $type->entity->name->value);
+        }
+      }elseif($loc == 'res'){
+        $data['medsmh'] = determineBigIcon($facil->meds_offered_for_mh_res->value, '1');
+        $data['mhcare'] = determineBigIcon($facil->offers_mh_care_res->value, '3');
+        $data['mhstaff'] = array();
+        foreach($facil->mh_staffing_res as $type){
+          array_push($data['mhstaff'], $type->entity->name->value);
+        }
+      }
+    }else{
+      $data['medsmh'] = determineBigIcon($facil->meds_offered_for_mh_fac->value, '1');
+      $data['mhcare'] = determineBigIcon($facil->offers_mh_care_fac->value, '3');
+      $data['mhstaff'] = array();
+      foreach($facil->mh_staffing_fac as $type){
+        array_push($data['mhstaff'], $type->entity->name->value);
+      }
     }
-
+    if($phq == '1'){
+      if($loc == 'op'){
+        $data['phcare'] = determineBigIcon($facil->offers_ph_care_ip->value, '3');
+        $data['phstaff'] = array();
+        foreach($facil->ph_staffing_op as $type){
+          array_push($data['phstaff'], $type->entity->name->value);
+        }
+        $data['offerstesting'] = array();
+        foreach($facil->offers_testing_op as $type){
+          array_push($data['offerstesting'], $type->entity->name->value);
+        }
+      }elseif($loc == 'ip'){
+        $data['phcare'] = determineBigIcon($facil->offers_ph_care_op->value, '3');
+        $data['phstaff'] = array();
+        foreach($facil->ph_staffing_ip as $type){
+          array_push($data['phstaff'], $type->entity->name->value);
+        }
+        $data['offerstesting'] = array();
+        foreach($facil->offers_testing_ip as $type){
+          array_push($data['offerstesting'], $type->entity->name->value);
+        }
+      }elseif($loc == 'res'){
+        $data['phcare'] = determineBigIcon($facil->offers_ph_care_res->value, '3');
+        $data['phstaff'] = array();
+        foreach($facil->ph_staffing_res as $type){
+          array_push($data['phstaff'], $type->entity->name->value);
+        }
+        $data['offerstesting'] = array();
+        foreach($facil->offers_testing_res as $type){
+          array_push($data['offerstesting'], $type->entity->name->value);
+        }
+      }
+    }else{
+      $data['phcare'] = determineBigIcon($facil->offers_ph_care_fac->value, '3');
+      $data['phstaff'] = array();
+      foreach($facil->ph_staffing_fac as $type){
+        array_push($data['phstaff'], $type->entity->name->value);
+      }
+      $data['offerstesting'] = array();
+      foreach($facil->offers_testing_fac as $type){
+        array_push($data['offerstesting'], $type->entity->name->value);
+      }
+    }
   }else{
     //default to fac
     $data['medsmh'] = determineBigIcon($facil->meds_offered_for_mh_fac->value, '1');
@@ -324,30 +382,77 @@ function facilData($facil, $loc){
     foreach($facil->offers_testing_fac as $type){
       array_push($data['offerstesting'], $type->entity->name->value);
     }
-
-    
-
   }
-  $data['btherapy'] = determineBigIcon($facil->offers_behavioral_therapy->value, '1');
-  $data['support'] = determineBigIcon($facil->recovery_support_services->value, '1');
-  $data['sservices'] = determineSmallIcon($facil->support_services, 'support_services', 'num');
-
-  
-  
-  
-
-
 
   return $data;
 }//end facilData
 
-function facilNotAvailable(){
+function facilNotAvailable($facil, $reason){
   $data = array();
-  $data['id'] = '<span class="nodata">Data Not Available</span>';
-  $data['name'] = '<span class="nodata">Data Not Available</span>';
-  $data['address'] = '<span class="nodata">Data Not Available</span>';
-  $data['phone'] = '<span class="nodata">Data Not Available</span>';
-  $data['url'] = '<span class="nodata">Data Not Available</span>';
+  if($reason == 'exist'){
+    $data['id'] = '';
+    $data['name'] = 'Facility Not Found';
+    $data['address']['address_line1'] = '';
+    $data['address']['address_line2'] = '';
+    $data['address']['locality'] = '';
+    $data['address']['administrative_area'] = '';
+    $data['address']['postal_code'] = '';
+  }else{
+    $data['id'] = $facil->id();
+    $data['name'] = $facil->label();
+    $data['address'] = $facil->get('facility_address')->first();
+    $data['phone'] = $facil->get('facility_phone')->value;
+    $data['url'] = $facil->get('facility_webpage')->value;
+  }
+  $data['data_shown'] = '<span class="nodata">Data Not Available</span>';
+  $data['settings'] = array();
+  $data['substances'] = array();
+  $data['age'] = array();
+  $data['special'] = array();
+  $data['lgbtq'] = array();
+  $data['payment'] = array();
+  $data['insurance'] = array();
+  $data['sameday']['icon'] = 'fas fa-question-circle';
+  $data['otherways']['icon'] = 'fas fa-question-circle';
+  $data['interim'] = determineSmallIcon(null, 'no_beds_interim_services', 'num');
+  $data['intake']['icon'] = 'fas fa-question-circle';
+  $data['intakelist'] = determineSmallIcon(null, 'intake_asam_measures', 'num');
+  $data['oud']['icon'] = 'fas fa-question-circle';
+  $data['oud']['label'] = '<span class="nodata">Data Not Available</span>';
+  $data['methadone']['label'] = '<span class="nodata">Data Not Available</span>';
+  $data['bwithn']['label'] = '<span class="nodata">Data Not Available</span>';
+  $data['bwithoutn']['label'] = '<span class="nodata">Data Not Available</span>';
+  $data['binjection']['label'] = '<span class="nodata">Data Not Available</span>';
+  $data['bimplant']['label'] = '<span class="nodata">Data Not Available</span>';
+  $data['oudonaltrexone']['label'] = '<span class="nodata">Data Not Available</span>';
+  $data['oudinaltrexone']['label'] = '<span class="nodata">Data Not Available</span>';
+  $data['naloxoneonsite']['icon'] = 'fas fa-question-circle';
+  $data['naloxonetraining'] = array();
+  $data['trainingicon'] = 'fas fa-question-circle';
+  $data['aud']['icon'] = 'fas fa-question-circle';
+  $data['aud']['label'] = '<span class="nodata">Data Not Available</span>';
+  $data['acamprosate']['label'] = '<span class="nodata">Data Not Available</span>';
+  $data['audonaltrexone']['label'] = '<span class="nodata">Data Not Available</span>';
+  $data['audinaltrexone']['label'] = '<span class="nodata">Data Not Available</span>';
+  $data['disulfiram']['label'] = '<span class="nodata">Data Not Available</span>';
+  $data['medsmh']['icon'] = 'fas fa-question-circle';
+  $data['medsmh']['label'] = '<span class="nodata">Data Not Available</span>';
+  $data['therapylist'] = determineSmallIcon(null, 'behavioral_therapies_fac', 'abbrev');
+  $data['individual']['icon'] = 'fas fa-question-circle';
+  $data['trackssix']['icon'] = 'fas fa-question-circle';
+  $data['trackasam'] = determineSmallIcon(null, 'track_asam_measures_fac', 'abbrev');
+  $data['labtests']['icon'] = 'fas fa-question-circle';
+  $data['mhcare']['icon'] = 'fas fa-question-circle';
+  $data['mhcare']['label'] = '<span class="nodata">Data Not Available</span>';
+  $data['mhstaff'] = array();
+  $data['phcare']['icon'] = 'fas fa-question-circle';
+  $data['phcare']['label'] = '<span class="nodata">Data Not Available</span>';
+  $data['phstaff'] = array();
+  $data['offerstesting'] = array();
+  $data['btherapy']['icon'] = 'fas fa-question-circle';
+  $data['support']['icon'] = 'fas fa-question-circle';
+  $data['sservices'] = determineSmallIcon(null, 'support_services', 'num');
+
 
   return $data;
 }//end facilNotAvailable
@@ -407,6 +512,7 @@ function determineBigIcon($val, $type){
 function determineSmallIcon($facilTerms, $vid, $type){
   $check = 'fa fa-check';
   $eks = 'fa fa-times';
+  $dna = 'fa fa-question';
   $icons = array();
   //handle terms with different locs differently
   if ($type == 'abbrev') {
@@ -419,10 +525,13 @@ function determineSmallIcon($facilTerms, $vid, $type){
     }
     //get facility's terms
     $positiveTerms = array();
-    foreach($facilTerms as $term){
-      $abbrev = createAcronym($term->entity->name->value);
-      array_push($positiveTerms, $abbrev);
+    if(isset($facilTerms)){
+      foreach($facilTerms as $term){
+        $abbrev = createAcronym($term->entity->name->value);
+        array_push($positiveTerms, $abbrev);
+      }
     }
+    
   }else{
     //get all terms
     $terms =\Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadTree($vid);
@@ -432,8 +541,10 @@ function determineSmallIcon($facilTerms, $vid, $type){
     }
     //get facility's terms
     $positiveTerms = array();
-    foreach($facilTerms as $term){
-      array_push($positiveTerms, $term->entity->id());
+    if(isset($facilTerms)){
+      foreach($facilTerms as $term){
+        array_push($positiveTerms, $term->entity->id());
+      }
     }
   }
   
@@ -443,8 +554,14 @@ function determineSmallIcon($facilTerms, $vid, $type){
   foreach($positiveTerms as $term){
     $icons[$term] = $check;
   }
-  foreach($negativeTerms as $term){
-    $icons[$term] = $eks;
+  if(isset($facilTerms)){
+    foreach($negativeTerms as $term){
+      $icons[$term] = $eks;
+    }
+  }else{
+    foreach($negativeTerms as $term){
+      $icons[$term] = $dna;
+    }
   }
   return $icons;
 }//end determineSmallIcon

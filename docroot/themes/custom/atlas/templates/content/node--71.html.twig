@@ -127,19 +127,34 @@
 			<div class="col flex-grow-1">
 				<div class="row">
 					<div class="col comparecol">
-						<p class="facilityaddress">{{ f1.address.address_line1 }},
-							<br/>{{ f1.address.locality }}, {{ f1.address.administrative_area }} {{ f1.address.postal_code }}
-						</p>
+						{% if f1.address.address_line1 is not empty %}
+							<p class="facilityaddress">{{ f1.address.address_line1 }}
+								{% if f1.address.address_line2 is not empty %}
+									<br>{{ f1.address.address_line2 }}
+								{% endif %},
+								<br/>{{ f1.address.locality }}, {{ f1.address.administrative_area }} {{ f1.address.postal_code }}
+							</p>
+						{% endif %}
 					</div>
 					<div class="col comparecol">
-						<p class="facilityaddress">{{ f2.address.address_line1 }},
-							<br/>{{ f2.address.locality }}, {{ f2.address.administrative_area }} {{ f2.address.postal_code }}
-						</p>
+						{% if f2.address.address_line1 is not empty %}
+							<p class="facilityaddress">{{ f2.address.address_line1 }}
+								{% if f2.address.address_line2 is not empty %}
+									<br>{{ f2.address.address_line2 }}
+								{% endif %},
+								<br/>{{ f2.address.locality }}, {{ f2.address.administrative_area }} {{ f2.address.postal_code }}
+							</p>
+						{% endif %}
 					</div>
 					<div class="col comparecol">
-						<p class="facilityaddress">{{ f3.address.address_line1 }},
-							<br/>{{ f3.address.locality }}, {{ f3.address.administrative_area }} {{ f3.address.postal_code }}
-						</p>
+						{% if f3.address.address_line1 is not empty %}
+							<p class="facilityaddress">{{ f3.address.address_line1 }}
+								{% if f3.address.address_line2 is not empty %}
+									<br>{{ f3.address.address_line2 }}
+								{% endif %},
+								<br/>{{ f3.address.locality }}, {{ f3.address.administrative_area }} {{ f3.address.postal_code }}
+							</p>
+						{% endif %}
 					</div>
 				</div>
 			</div>
@@ -208,9 +223,9 @@
 						</div>
 					</div>
 					<div class="row">
-						<div class="col comparecol">{{ f1.data_shown }}</div>
-						<div class="col comparecol">{{ f2.data_shown }}</div>
-						<div class="col comparecol">{{ f3.data_shown }}</div>
+						<div class="col comparecol">{{ f1.data_shown|raw }}</div>
+						<div class="col comparecol">{{ f2.data_shown|raw }}</div>
+						<div class="col comparecol">{{ f3.data_shown|raw }}</div>
 					</div>
 				</div>
 			</div>
@@ -617,15 +632,33 @@
 												<div class="col flex-grow-1">
 													<div class="row h-100">
 														<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-															<div class="indicator align-self-center"> <i class="{{ f1.sameday.icon }}"></i> </div>
+															<div class="indicator align-self-center">
+																{% if f1.sameday is not empty %}
+																	<i class="{{ f1.sameday.icon }}"></i>
+																{% else %}
+																	N/A
+																{% endif %}
+															</div>
 															<div class="pl-2"> <span class="flex-grow-1"></span> </div>
 														</div>
 														<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-															<div class="indicator align-self-center"> <i class="{{ f2.sameday.icon }}"></i> </div>
+															<div class="indicator align-self-center">
+																{% if f2.sameday is not empty %}
+																	<i class="{{ f2.sameday.icon }}"></i>
+																{% else %}
+																	N/A
+																{% endif %}
+															</div>
 															<div class="flex-grow-1"> <span></span> </div>
 														</div>
 														<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-															<div class="indicator align-self-center"> <i class="{{ f3.sameday.icon }}"></i> </div>
+															<div class="indicator align-self-center">
+																{% if f3.sameday is not empty %}
+																	<i class="{{ f3.sameday.icon }}"></i>
+																{% else %}
+																	N/A
+																{% endif %}
+															</div>
 															<div class="flex-grow-1"> <span></span> </div>
 														</div>
 													</div>
@@ -639,15 +672,33 @@
 												<div class="col flex-grow-1">
 													<div class="row h-100">
 														<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-															<div class="indicator align-self-center"> <i class="{{ f1.otherways.icon }}"></i> </div>
+															<div class="indicator align-self-center">
+																{% if f1.otherways is not empty %}
+																	<i class="{{ f1.otherways.icon }}"></i>
+																{% else %}
+																	N/A
+																{% endif %}
+															</div>
 															<div> <span class="flex-grow-1"></span> </div>
 														</div>
 														<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-															<div class="indicator align-self-center"> <i class="{{ f2.otherways.icon }}"></i> </div>
+															<div class="indicator align-self-center">
+																{% if f2.otherways is not empty %}
+																	<i class="{{ f2.otherways.icon }}"></i>
+																{% else %}
+																	N/A
+																{% endif %}
+															</div>
 															<div class="flex-grow-1"> <span></span> </div>
 														</div>
 														<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-															<div class="indicator align-self-center"> <i class="{{ f3.otherways.icon }}"></i> </div>
+															<div class="indicator align-self-center">
+																{% if f3.otherways is not empty %}
+																	<i class="{{ f3.otherways.icon }}"></i>
+																{% else %}
+																	N/A
+																{% endif %}
+															</div>
 															<div class="flex-grow-1"> <span></span> </div>
 														</div>
 													</div>
@@ -954,15 +1005,15 @@
 												<div class="row h-100">
 													<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 														<div class="indicator align-self-center"> <i class="{{ f1.oud.icon }}"></i> </div>
-														<div class="flex-grow-1 pl-2 align-self-center"> <span>{{ f1.oud.label }}</span> </div>
+														<div class="flex-grow-1 pl-2 align-self-center"> <span>{{ f1.oud.label|raw }}</span> </div>
 													</div>
 													<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 														<div class="indicator align-self-center"> <i class="{{ f2.oud.icon }}"></i> </div>
-														<div class="flex-grow-1 pl-2 align-self-center"> <span>{{ f2.oud.label }}</span> </div>
+														<div class="flex-grow-1 pl-2 align-self-center"> <span>{{ f2.oud.label|raw }}</span> </div>
 													</div>
 													<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 														<div class="indicator align-self-center"> <i class="{{ f3.oud.icon }}"></i> </div>
-														<div class="flex-grow-1 pl-2 align-self-center"> <span>{{ f3.oud.label }}</span> </div>
+														<div class="flex-grow-1 pl-2 align-self-center"> <span>{{ f3.oud.label|raw }}</span> </div>
 													</div>
 												</div>
 											</div>
@@ -977,15 +1028,15 @@
 														<div class="row h-100">
 															<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 																<div class="indicator align-self-center"></div>
-																<div class="flex-grow-1 pl-2 align-self-center"> <span>{{ f1.methadone.label }}</span> </div>
+																<div class="flex-grow-1 pl-2 align-self-center"> <span>{{ f1.methadone.label|raw }}</span> </div>
 															</div>
 															<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 																<div class="indicator align-self-center"></div>
-																<div class="flex-grow-1 pl-2 align-self-center"> <span>{{ f2.methadone.label }}</span> </div>
+																<div class="flex-grow-1 pl-2 align-self-center"> <span>{{ f2.methadone.label|raw }}</span> </div>
 															</div>
 															<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 																<div class="indicator align-self-center"></div>
-																<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f3.methadone.label }}</span> </div>
+																<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f3.methadone.label|raw }}</span> </div>
 															</div>
 														</div>
 													</div>
@@ -998,15 +1049,15 @@
 														<div class="row h-100">
 															<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 																<div class="indicator align-self-center"></div>
-																<div class="flex-grow-1 pl-2 align-self-center"> <span>{{ f1.bwithn.label }}</span> </div>
+																<div class="flex-grow-1 pl-2 align-self-center"> <span>{{ f1.bwithn.label|raw }}</span> </div>
 															</div>
 															<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 																<div class="indicator align-self-center"></div>
-																<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f2.bwithn.label }}</span> </div>
+																<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f2.bwithn.label|raw }}</span> </div>
 															</div>
 															<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 																<div class="indicator align-self-center"></div>
-																<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f3.bwithn.label }}</span> </div>
+																<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f3.bwithn.label|raw }}</span> </div>
 															</div>
 														</div>
 													</div>
@@ -1019,15 +1070,15 @@
 														<div class="row h-100">
 															<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 																<div class="indicator align-self-center"></div>
-																<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f1.bwithoutn.label }}</span> </div>
+																<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f1.bwithoutn.label|raw }}</span> </div>
 															</div>
 															<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 																<div class="indicator align-self-center"></div>
-																<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f2.bwithoutn.label }}</span> </div>
+																<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f2.bwithoutn.label|raw }}</span> </div>
 															</div>
 															<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 																<div class="indicator align-self-center"></div>
-																<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f3.bwithoutn.label }}</span> </div>
+																<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f3.bwithoutn.label|raw }}</span> </div>
 															</div>
 														</div>
 													</div>
@@ -1040,15 +1091,15 @@
 														<div class="row h-100">
 															<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 																<div class="indicator align-self-center"></div>
-																<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f1.binjection.label }}</span> </div>
+																<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f1.binjection.label|raw }}</span> </div>
 															</div>
 															<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 																<div class="indicator align-self-center"></div>
-																<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f2.binjection.label }}</span> </div>
+																<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f2.binjection.label|raw }}</span> </div>
 															</div>
 															<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 																<div class="indicator align-self-center"></div>
-																<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f3.binjection.label }}</span> </div>
+																<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f3.binjection.label|raw }}</span> </div>
 															</div>
 														</div>
 													</div>
@@ -1061,15 +1112,15 @@
 														<div class="row h-100">
 															<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 																<div class="indicator align-self-center"></div>
-																<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f1.bimplant.label }}</span> </div>
+																<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f1.bimplant.label|raw }}</span> </div>
 															</div>
 															<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 																<div class="indicator align-self-center"></div>
-																<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f2.bimplant.label }}</span> </div>
+																<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f2.bimplant.label|raw }}</span> </div>
 															</div>
 															<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 																<div class="indicator align-self-center"></div>
-																<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f3.bimplant.label }}</span> </div>
+																<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f3.bimplant.label|raw }}</span> </div>
 															</div>
 														</div>
 													</div>
@@ -1082,15 +1133,15 @@
 														<div class="row h-100">
 															<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 																<div class="indicator align-self-center"></div>
-																<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f1.oudonaltrexone.label }}</span> </div>
+																<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f1.oudonaltrexone.label|raw }}</span> </div>
 															</div>
 															<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 																<div class="indicator align-self-center"></div>
-																<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f2.oudonaltrexone.label }}</span> </div>
+																<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f2.oudonaltrexone.label|raw }}</span> </div>
 															</div>
 															<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 																<div class="indicator align-self-center"></div>
-																<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f3.oudonaltrexone.label }}</span> </div>
+																<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f3.oudonaltrexone.label|raw }}</span> </div>
 															</div>
 														</div>
 													</div>
@@ -1103,15 +1154,15 @@
 														<div class="row h-100">
 															<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 																<div class="indicator align-self-center"></div>
-																<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f1.oudinaltrexone.label }}</span> </div>
+																<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f1.oudinaltrexone.label|raw }}</span> </div>
 															</div>
 															<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 																<div class="indicator align-self-center"></div>
-																<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f2.oudinaltrexone.label }}</span> </div>
+																<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f2.oudinaltrexone.label|raw }}</span> </div>
 															</div>
 															<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 																<div class="indicator align-self-center"></div>
-																<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f3.oudinaltrexone.label }}</span> </div>
+																<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f3.oudinaltrexone.label|raw }}</span> </div>
 															</div>
 														</div>
 													</div>
@@ -1139,21 +1190,6 @@
 												</div>
 											</div>
 										</div>
-										{% if f1.naloxonetraining is not empty %}
-											{% set trainingicon1 = 'fas fa-check-circle' %}
-										{% else %}
-											{% set trainingicon1 = 'fas fa-times-circle' %}
-										{% endif %}
-										{% if f2.naloxonetraining is not empty %}
-											{% set trainingicon2 = 'fas fa-check-circle' %}
-										{% else %}
-											{% set trainingicon2 = 'fas fa-times-circle' %}
-										{% endif %}
-										{% if f3.naloxonetraining is not empty %}
-											{% set trainingicon3 = 'fas fa-check-circle' %}
-										{% else %}
-											{% set trainingicon3 = 'fas fa-times-circle' %}
-										{% endif %}
 										<div class="row tier1">
 											<div class="col-10 col-md-3 quest pt-lg-2"> <span>Offers Naloxone training</span> </div>
 											<div class="col-2 col-md-1 answ pl-0 d-flex">
@@ -1162,7 +1198,7 @@
 											<div class="col flex-grow-1">
 												<div class="row h-100">
 													<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-														<div class="indicator align-self-center"><i class="{{ trainingicon1 }}"></i></div>
+														<div class="indicator align-self-center"><i class="{{ f1.trainingicon }}"></i></div>
 														<div class="flex-grow-1 pl-2 align-self-center">
 															<span>
 																{% if f1.naloxonetraining is not empty %}
@@ -1175,7 +1211,7 @@
 														</div>
 													</div>
 													<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-														<div class="indicator align-self-center"><i class="{{ trainingicon2 }}"></i></div>
+														<div class="indicator align-self-center"><i class="{{ f2.trainingicon }}"></i></div>
 														<div class="flex-grow-1 pl-2 align-self-center">
 															<span>
 																{% if f2.naloxonetraining is not empty %}
@@ -1188,7 +1224,7 @@
 														</div>
 													</div>
 													<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-														<div class="indicator align-self-center"><i class="{{ trainingicon3 }}"></i></div>
+														<div class="indicator align-self-center"><i class="{{ f3.trainingicon }}"></i></div>
 														<div class="flex-grow-1 pl-2 align-self-center">
 															<span>
 																{% if f3.naloxonetraining is not empty %}
@@ -1212,15 +1248,15 @@
 												<div class="row h-100">
 													<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 														<div class="indicator align-self-center"> <i class="{{ f1.aud.icon }}"></i> </div>
-														<div class="flex-grow-1 pl-2 align-self-center"> <span>{{ f1.aud.label }}</span> </div>
+														<div class="flex-grow-1 pl-2 align-self-center"> <span>{{ f1.aud.label|raw }}</span> </div>
 													</div>
 													<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 														<div class="indicator align-self-center"> <i class="{{ f2.aud.icon }}"></i> </div>
-														<div class="flex-grow-1 pl-2 align-self-center"> <span>{{ f2.aud.label }}</span> </div>
+														<div class="flex-grow-1 pl-2 align-self-center"> <span>{{ f2.aud.label|raw }}</span> </div>
 													</div>
 													<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 														<div class="indicator align-self-center"> <i class="{{ f3.aud.icon }}"></i> </div>
-														<div class="flex-grow-1 pl-2 align-self-center"> <span>{{ f3.aud.label }}</span> </div>
+														<div class="flex-grow-1 pl-2 align-self-center"> <span>{{ f3.aud.label|raw }}</span> </div>
 													</div>
 												</div>
 											</div>
@@ -1238,15 +1274,15 @@
 														<div class="row h-100">
 															<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 																<div class="indicator align-self-center"></div>
-																<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f1.acamprosate.label }}</span> </div>
+																<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f1.acamprosate.label|raw }}</span> </div>
 															</div>
 															<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 																<div class="indicator align-self-center"></div>
-																<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f2.acamprosate.label }}</span> </div>
+																<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f2.acamprosate.label|raw }}</span> </div>
 															</div>
 															<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 																<div class="indicator align-self-center"></div>
-																<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f3.acamprosate.label }}</span> </div>
+																<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f3.acamprosate.label|raw }}</span> </div>
 															</div>
 														</div>
 													</div>
@@ -1259,15 +1295,15 @@
 														<div class="row h-100">
 															<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 																<div class="indicator align-self-center"></div>
-																<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f1.audonaltrexone.label }}</span> </div>
+																<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f1.audonaltrexone.label|raw }}</span> </div>
 															</div>
 															<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 																<div class="indicator align-self-center"></div>
-																<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f2.audonaltrexone.label }}</span> </div>
+																<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f2.audonaltrexone.label|raw }}</span> </div>
 															</div>
 															<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 																<div class="indicator align-self-center"></div>
-																<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f3.audonaltrexone.label }}</span> </div>
+																<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f3.audonaltrexone.label|raw }}</span> </div>
 															</div>
 														</div>
 													</div>
@@ -1280,15 +1316,15 @@
 														<div class="row h-100">
 															<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 																<div class="indicator align-self-center"></div>
-																<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f1.audinaltrexone.label }}</span> </div>
+																<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f1.audinaltrexone.label|raw }}</span> </div>
 															</div>
 															<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 																<div class="indicator align-self-center"></div>
-																<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f2.audinaltrexone.label }}</span> </div>
+																<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f2.audinaltrexone.label|raw }}</span> </div>
 															</div>
 															<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 																<div class="indicator align-self-center"></div>
-																<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f3.audinaltrexone.label }}</span> </div>
+																<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f3.audinaltrexone.label|raw }}</span> </div>
 															</div>
 														</div>
 													</div>
@@ -1301,15 +1337,15 @@
 														<div class="row h-100">
 															<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 																<div class="indicator align-self-center"></div>
-																<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f1.disulfiram.label }}</span> </div>
+																<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f1.disulfiram.label|raw }}</span> </div>
 															</div>
 															<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 																<div class="indicator align-self-center"></div>
-																<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f2.disulfiram.label }}</span> </div>
+																<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f2.disulfiram.label|raw }}</span> </div>
 															</div>
 															<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 																<div class="indicator align-self-center"></div>
-																<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f3.disulfiram.label }}</span> </div>
+																<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f3.disulfiram.label|raw }}</span> </div>
 															</div>
 														</div>
 													</div>
@@ -1807,15 +1843,15 @@
 												<div class="row h-100">
 													<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 														<div class="indicator align-self-center"> <i class="{{ f1.mhcare.icon }}"></i> </div>
-														<div class="flex-grow-1 pl-2 align-self-center"> <span>{{ f1.mhcare.label }}</span> </div>
+														<div class="flex-grow-1 pl-2 align-self-center"> <span>{{ f1.mhcare.label|raw }}</span> </div>
 													</div>
 													<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 														<div class="indicator align-self-center"> <i class="{{ f2.mhcare.icon }}"></i> </div>
-														<div class="flex-grow-1 pl-2 align-self-center"> <span>{{ f2.mhcare.label }}</span> </div>
+														<div class="flex-grow-1 pl-2 align-self-center"> <span>{{ f2.mhcare.label|raw }}</span> </div>
 													</div>
 													<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 														<div class="indicator align-self-center"> <i class="{{ f3.mhcare.icon }}"></i> </div>
-														<div class="flex-grow-1 pl-2 align-self-center"> <span>{{ f3.mhcare.label }}</span> </div>
+														<div class="flex-grow-1 pl-2 align-self-center"> <span>{{ f3.mhcare.label|raw }}</span> </div>
 													</div>
 												</div>
 											</div>
@@ -1884,15 +1920,15 @@
 														<div class="row h-100">
 															<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 																<div class="indicator align-self-center"> </div>
-																<div class="flex-grow-1 pl-2 align-self-center"> <span>{{ f1.mhmeds.label }}</span> </div>
+																<div class="flex-grow-1 pl-2 align-self-center"> <span>{{ f1.medsmh.label|raw }}</span> </div>
 															</div>
 															<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 																<div class="indicator align-self-center"> </div>
-																<div class="flex-grow-1 pl-2 align-self-center"> <span>{{ f2.mhmeds.label }}</span> </div>
+																<div class="flex-grow-1 pl-2 align-self-center"> <span>{{ f2.medsmh.label|raw }}</span> </div>
 															</div>
 															<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 																<div class="indicator align-self-center"> </div>
-																<div class="flex-grow-1 pl-2 align-self-center"> <span>{{ f3.mhmeds.label }}</span> </div>
+																<div class="flex-grow-1 pl-2 align-self-center"> <span>{{ f3.medsmh.label|raw }}</span> </div>
 															</div>
 														</div>
 													</div>
@@ -1909,15 +1945,15 @@
 												<div class="row h-100">
 													<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 														<div class="indicator align-self-center"> <i class="{{ f1.phcare.icon }}"></i> </div>
-														<div class="flex-grow-1 pl-2 align-self-center"> <span>{{ f1.phcare.label }}</span> </div>
+														<div class="flex-grow-1 pl-2 align-self-center"> <span>{{ f1.phcare.label|raw }}</span> </div>
 													</div>
 													<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 														<div class="indicator align-self-center"> <i class="{{ f2.phcare.icon }}"></i> </div>
-														<div class="flex-grow-1 pl-2 align-self-center"> <span>{{ f2.phcare.label }}</span> </div>
+														<div class="flex-grow-1 pl-2 align-self-center"> <span>{{ f2.phcare.label|raw }}</span> </div>
 													</div>
 													<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 														<div class="indicator align-self-center"> <i class="{{ f3.phcare.icon }}"></i> </div>
-														<div class="flex-grow-1 pl-2 align-self-center"> <span>{{ f3.phcare.label }}</span> </div>
+														<div class="flex-grow-1 pl-2 align-self-center"> <span>{{ f3.phcare.label|raw }}</span> </div>
 													</div>
 												</div>
 											</div>
