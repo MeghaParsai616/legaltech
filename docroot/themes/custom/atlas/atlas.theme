@@ -117,7 +117,7 @@ function atlas_preprocess_node(&$vars){
     //todo: make an array of the fids and settings from the URI params
     array_push($fids, ['3','fac']);
     array_push($fids, ['5','op']);
-    array_push($fids, ['5','res']);
+    array_push($fids, ['1','fac']);
 
     //check facilities and load the info
     $facStorage = \Drupal::entityTypeManager()->getStorage('facility_entity');
