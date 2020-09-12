@@ -15,39 +15,24 @@
     }
     $('#modalTable').append('<tr><td><a href="/facility/'+fid+'">'+name+'</td><td><span class="d-none">'+loc+'</span> '+fullloc+'</td><td><a class="set-session" data-fid="'+fid+'" data-loc="'+loc+'" data-action="remove"><i class="fas fa-trash text-danger"></i></a></td></tr>')
     $('#compareModal').modal('show');
-    var newurl = buildCompare();
-    $('.secondarynav > li:first-child a').attr('href', newurl);
-    var comparecount = $('#modalTable tr').length;
-    $('.secondarynav > li:first-child').append('<span class="badge badge-pill">'+comparecount+'</span>');
-    if(comparecount > 0){
-      $('.secondarynav > li:first-child').hide();
-    }
+    manageCompareLink();
 	});
 
   $('#compareModal').on('click', '[data-action="remove"]', function(){
     $(this).closest('tr').remove();
-    var compareurl = buildCompare();
-    $('.secondarynav > li:first-child a').attr('href', compareurl);
+    manageCompareLink();
   });
 
   $('.build-compare').click(function(){
     var newurl = buildCompare();
-    $('.secondarynav > li:first-child a').attr('href', newurl);
+    manageCompareLink();
     //console.log(newurl);
     window.location.href = newurl;
   });
 
-  //add compare badge
-  var comparecount = $('#modalTable tr').length;
-  var compareurl = buildCompare();
-  if(comparecount == 0){
-    $('.secondarynav > li:first-child').hide();
-  }
-  $('.secondarynav > li:first-child').append('<span class="badge badge-pill">'+comparecount+'</span>');
-  $('.secondarynav > li:first-child a').attr('href', compareurl);
+  manageCompareLink();
 
     $(document).on('click', '.set-session', function(e) {
-      console.log('inside click set session');
       e.preventDefault();
       var selectButton = $(this);
       var sbData = selectButton.data();
@@ -82,6 +67,22 @@
     });
     var newurl = window.location.origin+'/compare-facilities?'+params;
     return newurl;
+  }
+
+  function manageCompareLink(){
+    var comparecount = $('#modalTable tr').length;
+    if(comparecount == 0){
+      $('.secondarynav > li:first-child').hide();
+    }else{
+      $('.secondarynav > li:first-child').show();
+    }
+    if($('.secondarynav .badge-pill').length){
+      $('.secondarynav .badge-pill').text(comparecount);
+    }else{
+      $('.secondarynav > li:first-child').append('<span class="badge badge-pill">'+comparecount+'</span>');
+    }
+    var compareurl = buildCompare();
+    $('.secondarynav > li:first-child a').attr('href', compareurl);
   }
 
 })(jQuery, Drupal);

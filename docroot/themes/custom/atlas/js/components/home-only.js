@@ -12,7 +12,7 @@
       //get location stuff
       var location = $('#homeLocation').val().trim();
       var distance = $('#homeSelectDist').val();
-      var builtURL = 'https://treatmentatlas.org/facility-search?';
+      var builtURL = window.location.origin+'facility-search?';
       if(location != ''){
         builtURL = builtURL+'latlon[distance][from]='+distance+'&latlon[value]='+location+'&f[0]=at:1'+extraParams;
       }else{
@@ -50,9 +50,9 @@
   function buildParams(){
     var builtParams = '';
     var params = [];
-    $('input[name="sf"]:checked').each(function() {
+    /*$('input[name="sf"]:checked').each(function() {
        params.push('sf:'+this.value);
-    });
+    });*/
     var pi = $('.combobox-selected > input').val();
     if(pi != null){
       params.push('pi:'+pi);
