@@ -1,0 +1,23 @@
+custom.routes.session_test:
+  path: '/session-test'
+  defaults:
+    _controller: '\Drupal\compare_session\Controller\CompareSessionController::sessionTest'
+    _title: 'Session Test'
+  requirements:
+    _permission: 'access content'
+
+custom.routes.set_compare:
+  path: '/set-compare'
+  defaults:
+    _controller: '\Drupal\compare_session\Controller\CompareSessionController::setCompare'
+    _title: 'Set Compare session vars'
+  requirements:
+    _permission: 'access content'
+
+custom.routes.set_trigger:
+  path: '/set-trigger'
+  defaults:
+    _controller: '\Drupal\compare_session\Controller\CompareSessionController::setTrigger'
+    _title: 'Trigger Settting of session vars'
+  requirements:
+    _permission: 'access content'

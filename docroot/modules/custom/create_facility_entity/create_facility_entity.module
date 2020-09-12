@@ -34,6 +34,8 @@ function template_preprocess_facility_entity(&$variables) {
   $variables['label'] = $entity->label();
   //provide the alias
   $variables['url'] = $entity->toUrl()->toString();
+  //provide the fid
+  $variables['fid'] = $entity->id();
 
   //check if it's attested
   if($variables['content']['attested'][0]['#markup'] == 'On'){

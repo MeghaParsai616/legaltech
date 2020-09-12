@@ -1090,3 +1090,7 @@ body.user-logged-in.toolbar-horizontal.toolbar-tray-open .secondarynav {
 .tooltip.show {
   opacity: 1;
 }
+
+.d-flex.d-none {
+  display: none !important;
+}

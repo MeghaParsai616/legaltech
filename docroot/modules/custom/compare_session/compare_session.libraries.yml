@@ -1,0 +1,7 @@
+set-trigger:
+  version: 1.x
+  js:
+    js/set_trigger.js: {}
+  dependencies:
+    - core/jquery
+    - core/drupal

@@ -10,6 +10,7 @@ use Drupal\Core\Link;
 use Drupal\Component\Utility\Html;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Routing;
+use Drupal\Core\TempStore\PrivateTempStoreFactory;
 
 /**
  * Implements hook_preprocess_HOOK() for HTML document templates.
@@ -29,6 +30,8 @@ function atlas_preprocess_html(&$variables) {
     ],
   ];
   $variables['page']['#attached']['html_head'][] = [$http_equiv, 'http-equiv'];
+
+  $variables['compare'] = \Drupal::service('tempstore.private')->get('compare_session')->get('facilities');
 
 }
 
@@ -112,59 +115,75 @@ function atlas_preprocess_node(&$vars){
     array_push($vars['#cache']['contexts'], 'url.query_args');
     //get the params
     $uri = \Drupal::request()->getRequestUri();
+    $uriparts = parse_url($uri);
+    parse_str($uriparts['query'], $params);
 
-    $fids = array();
-    //todo: make an array of the fids and settings from the URI params
-    array_push($fids, ['3','fac']);
-    array_push($fids, ['5','op']);
-    array_push($fids, ['1','fac']);
+    if(count($params) < 2){
+      $vars['threshold'] = false;
+    }else{
+      $vars['threshold'] = true;
 
-    //check facilities and load the info
-    $facStorage = \Drupal::entityTypeManager()->getStorage('facility_entity');
-    $fNum = count($fids);
-    for ($i = 0; $i < $fNum; $i++) {
-      //first, check the status and existence of the param ids
-      $validCheck = array();
-      $validCheck = \Drupal::entityQuery('facility_entity')
-        ->condition('id', $fids[$i][0])
-        ->condition('status', '1')
-        ->execute();
-      if(!empty($validCheck)){
-        $vars['f'.($i+1)]['valid'] = true;
-        //now check if it's attested
-        $attestedCheck = array();
-        $attestedCheck = \Drupal::entityQuery('facility_entity')
+      if(count($params) == 2){
+        $vars['removable'] = 'd-none';
+      }else{
+        $vars['removable'] = '';
+      }
+
+      $fids = array();
+      //todo: make an array of the fids and settings from the URI params
+      for ($i = 0; $i < count($params); $i++) {
+        $pieces = explode('-', $params['fac'.$i]);
+        array_push($fids, [$pieces[0],$pieces[1]]);
+      }
+
+      //check facilities and load the info
+      $facStorage = \Drupal::entityTypeManager()->getStorage('facility_entity');
+      $fNum = count($fids);
+      for ($i = 0; $i < $fNum; $i++) {
+        //first, check the status and existence of the param ids
+        $validCheck = array();
+        $validCheck = \Drupal::entityQuery('facility_entity')
           ->condition('id', $fids[$i][0])
           ->condition('status', '1')
-          ->condition('attested', '1')
           ->execute();
-        //load 'er up
-        $facility = $facStorage->load($fids[$i][0]);
-        if(!empty($attestedCheck)){
-          //get the facility data
-          $vars['f'.($i+1)] = facilData($facility, $fids[$i][1]);
+        if(!empty($validCheck)){
+          $vars['f'.($i+1)]['valid'] = true;
+          //now check if it's attested
+          $attestedCheck = array();
+          $attestedCheck = \Drupal::entityQuery('facility_entity')
+            ->condition('id', $fids[$i][0])
+            ->condition('status', '1')
+            ->condition('attested', '1')
+            ->execute();
+          //load 'er up
+          $facility = $facStorage->load($fids[$i][0]);
+          if(!empty($attestedCheck)){
+            //get the facility data
+            $vars['f'.($i+1)] = facilData($facility, $fids[$i][1]);
+          }else{
+            //not attested, fill in "Data Not Available"
+            $vars['f'.($i+1)] = facilNotAvailable($facility, 'attested');
+          }//end check for attested
         }else{
-          //not attested, fill in "Data Not Available"
-          $vars['f'.($i+1)] = facilNotAvailable($facility, 'attested');
-        }//end check for attested
-      }else{
-        $vars['f'.($i+1)]['valid'] = false;
-        //there's a wrong id or it's unpublished
-        $facility = array();
-        $vars['f'.($i+1)] = facilNotAvailable($facility, 'exist');
-        //$vars['f'.($i+1).'_pes'] = pesNotAvailable();
-      }//end check for existence/published
-    }//end for each fid
+          $vars['f'.($i+1)]['valid'] = false;
+          //there's a wrong id or it's unpublished
+          $facility = array();
+          $vars['f'.($i+1)] = facilNotAvailable($facility, 'exist');
+          //$vars['f'.($i+1).'_pes'] = pesNotAvailable();
+        }//end check for existence/published
+      }//end for each fid
+    }//end check for enough facilities
 
     //kint($facility->behavioral_therapy_at_loc->value);
     //ksm($facility->no_beds_interim_services->entity->id());
 
-  }
+  }//end check for compare node
 }//end preprocess node
 
 function facilData($facil, $loc){
   $data = array();
   $data['id'] = $facil->id();
+  $data['loc'] = $loc;
   $data['name'] = $facil->label();
   $data['address'] = $facil->get('facility_address')->first();
   $data['phone'] = $facil->get('facility_phone')->value;

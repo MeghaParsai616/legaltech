@@ -1,0 +1,24 @@
+<?php
+
+/**
+ * Implements hook_theme().
+ */
+function compare_session_theme($existing, $type, $theme, $path) {
+  return [
+    'session_test_template' => [
+      'variables' => [
+        'facilities' => NULL,
+      ],
+    ],
+    'set_compare_template' => [
+      'variables' => [
+        'request' => NULL,
+      ],
+    ],
+    'set_trigger_template' => [
+      'variables' => [
+        'facilities' => NULL,
+      ],
+    ],
+  ];
+}

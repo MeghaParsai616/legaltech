@@ -1,0 +1,29 @@
+<h2>Twig file says: Set Trigger Template</h2>
+
+<p>
+  <button class="set-session" id="fid1" data-fid="6" data-loc="op" data-action="add">Add</button>
+</p>
+
+<p>
+  <button class="set-session" id="fid1" data-fid="6" data-loc="res" data-action="remove">Remove</button>
+</p>
+
+<p>initials - {{ initials }}</p>
+
+<div>Keys:</div>
+<ol>
+  {% for key, value in _context  %}
+    <li>{{ key }}</li>
+  {% endfor %}
+</ol>
+
+<p>
+  <div>Secondary Keys:</div>
+  <ul>
+    {% for key, value in pes_flag_assoc %}
+      <li>{{ key }} - {{ value }}</li>
+    {% endfor %}
+  </ul>
+</p>
+
+{{ attach_library ('compare_session/set-trigger') }}

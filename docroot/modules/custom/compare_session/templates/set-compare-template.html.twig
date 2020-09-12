@@ -1,0 +1,20 @@
+<h2>Twig file says: Set Compare Template</h2>
+
+<p>request - {{ request.content }}</p>
+
+<div>Keys:</div>
+<ol>
+  {% for key, value in _context  %}
+    <li>{{ key }}</li>
+  {% endfor %}
+</ol>
+
+<p>
+  <div>Secondary Keys:</div>
+  <ul>
+    {% for key, value in pes_flag_assoc %}
+      <li>{{ key }} - {{ value }}</li>
+    {% endfor %}
+  </ul>
+</p>
+

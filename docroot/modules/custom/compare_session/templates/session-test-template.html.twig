@@ -1,0 +1,20 @@
+<h2>Twig file says: Session Test Template</h2>
+
+<p>facilities - {{ facilities[0].fid }}, {{ facilities.loc }}</p>
+
+<div>Keys:</div>
+<ol>
+  {% for key, value in _context  %}
+    <li>{{ key }}</li>
+  {% endfor %}
+</ol>
+
+<p>
+  <div>Secondary Keys:</div>
+  <ul>
+    {% for key, value in facilities %}
+      <li>{{ key }}</li>
+    {% endfor %}
+  </ul>
+</p>
+

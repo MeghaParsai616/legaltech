@@ -106,15 +106,15 @@
               {% else %}
                 <p><i class="fas fa-question-circle"></i> Quality {{ dna|raw }}</p>
               {% endif %}
-              <!--<div class="row">
+              <div class="row">
                   <div class="col col-md-12 d-flex justify-content-start mb-3 mb-md-0">
-                    <button class="small btn btn-warning" type="button" id="addToCompare" data-fid="{{ fid }}">
+                    <button class="small btn btn-warning compare-modal set-session" data-fid="{{ fid }}" data-loc="" data-action="add" type="button" id="addToCompare">
                         <div class="text-center small align-self-center">
                             <i class="fas fa-plus"></i> Add to Compare
                         </div>
                     </button>
                   </div>
-              </div>-->
+              </div>
               <!--end row-->
             </div>
             <!--end col-8-->
@@ -588,6 +588,3 @@
   </div><!--end PES contentblock-->
 
 </article>
-{% if tabs is not empty %}
-  {% include '@atlas/includes/loc_modal.html.twig' %}
-{% endif %}

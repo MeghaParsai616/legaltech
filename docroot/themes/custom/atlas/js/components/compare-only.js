@@ -15,6 +15,22 @@
             $('.infodot').tooltip('hide');
         }
     });//end on click document
+
+    $('#compareremoval [data-action="remove"]').click(function(){
+        $(this).closest('.comparecol').remove();
+        var remaining = $('#compareremoval .comparecol:not(.d-none)');
+        var params = '';
+        var count = 0;
+        $.each(remaining, function(){
+          var fid = $(this).find('a').data('fid');
+          var loc = $(this).find('a').data('loc');
+          params += 'fac'+count+'='+ fid + '-' + loc + '&';
+          count++;
+        });
+        var newurl = window.location.origin+'/compare-facilities?'+params;
+        //console.log(newurl);
+        window.location.href = newurl;
+    });//end click remove
     
     /*
     console.log('$(window).width()', $(window).width())

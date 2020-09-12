@@ -1,0 +1,41 @@
+<div class="modal" tabindex="-1" role="dialog" id="compareModal">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Add to Compare</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p>
+          <strong>Facilities Selected for Comparison:</strong><br>
+          <em>Only the first three facilities you selected will be shown in your compare view.</em>
+          <table class="table table-striped" id="modalTable">
+            {% for val in compare %}
+              {% if 'op' in val.loc %}
+                {% set fullloc = 'Outpatient program data' %}
+              {% elseif 'ip' in val.loc %}
+                {% set fullloc = 'Inpatient program data' %}
+              {% elseif 'res' in val.loc %}
+                {% set fullloc = 'Residential program data' %}
+              {% elseif 'fac' in val.loc %}
+                {% set fullloc = 'Facility-level data' %}
+              {% endif %}
+              <tr>
+                <td><a href="/facility/{{ val.fid }}">{{ val.name }}</td>
+                <td><span class="d-none">{{ val.loc }}</span> {{ fullloc }}</td>
+                <td><a class="set-session" data-fid="{{ val.fid }}" data-loc="{{ val.loc }}" data-action="remove"><i class="fas fa-trash text-danger"></i></a></td>
+              </tr>
+            {% endfor %}
+          </table>
+          <!--<button class="set-session" id="fid2" data-fid="8" data-loc="fac" data-action="add">Add</button><br>
+          <button class="set-session" id="fid1" data-fid="6" data-loc="op" data-action="remove">Remove</button>-->
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary build-compare">Go to Compare</button>
+      </div>
+    </div>
+  </div>
+</div>
