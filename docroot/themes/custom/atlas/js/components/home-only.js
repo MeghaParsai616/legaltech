@@ -12,7 +12,7 @@
       //get location stuff
       var location = $('#homeLocation').val().trim();
       var distance = $('#homeSelectDist').val();
-      var builtURL = window.location.origin+'facility-search?';
+      var builtURL = window.location.origin+'/facility-search?';
       if(location != ''){
         builtURL = builtURL+'latlon[distance][from]='+distance+'&latlon[value]='+location+'&f[0]=at:1'+extraParams;
       }else{
