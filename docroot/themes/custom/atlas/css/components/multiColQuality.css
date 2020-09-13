@@ -66,6 +66,10 @@ span.multilevel {
     padding-left: 6rem;
     line-height: 1.1rem;
   }
+  #comparefacilfeatures + div [id^=qualityCare] .details-wrapper .quest {
+    padding-left: 3rem;
+    line-height: 1.1rem;
+  }
 }
 
 .details-wrapper:before {

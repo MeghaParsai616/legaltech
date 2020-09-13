@@ -10,7 +10,6 @@ use Drupal\Core\Link;
 use Drupal\Component\Utility\Html;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Routing;
-use Drupal\Core\TempStore\PrivateTempStoreFactory;
 
 /**
  * Implements hook_preprocess_HOOK() for HTML document templates.
@@ -31,7 +30,8 @@ function atlas_preprocess_html(&$variables) {
   ];
   $variables['page']['#attached']['html_head'][] = [$http_equiv, 'http-equiv'];
 
-  $variables['compare'] = \Drupal::service('tempstore.private')->get('compare_session')->get('facilities');
+  //$session = \Drupal::request()->getSession();
+  //$variables['compare'] = (array)$session->get('facilities');
 
 }
 
@@ -164,12 +164,39 @@ function atlas_preprocess_node(&$vars){
             //not attested, fill in "Data Not Available"
             $vars['f'.($i+1)] = facilNotAvailable($facility, 'attested');
           }//end check for attested
+          /* PES time: */
+          //get the case id to link up pes
+          $caseid = $facility->get('case_id')->value;
+          //get the pes entities
+          $storage = \Drupal::entityTypeManager()->getStorage('pes');
+          //get the count of matching pes
+          $count_query = \Drupal::entityQuery('pes')
+            ->condition('status', '1')
+            ->condition('facility_id', $caseid)
+            ->condition('facility_rating', 0, '>=');
+          $valid_pes = $count_query->count()->execute();
+          //check for threshold
+          if($valid_pes > 19){
+            //there are at least 20 that meet the criteria; get them
+            $query = \Drupal::entityQuery('pes')
+              ->condition('status', '1')
+              ->condition('facility_id', $caseid)
+              ->condition('facility_rating', 0, '>=');
+            $related_pes = $query->execute();
+            $load_pes = $storage->loadMultiple($related_pes);
+            //fill in values
+            $vars['p'.($i+1)] = pesData($load_pes,$valid_pes);
+            $vars['p'.($i+1)]['count'] = $valid_pes;
+          }else{
+            $vars['p'.($i+1)] = pesNotAvailable();
+            $vars['p'.($i+1)]['count'] = $valid_pes;
+          }//end check for enough pes
         }else{
           $vars['f'.($i+1)]['valid'] = false;
           //there's a wrong id or it's unpublished
           $facility = array();
           $vars['f'.($i+1)] = facilNotAvailable($facility, 'exist');
-          //$vars['f'.($i+1).'_pes'] = pesNotAvailable();
+          $vars['p'.($i+1)] = pesNotAvailable();
         }//end check for existence/published
       }//end for each fid
     }//end check for enough facilities
@@ -232,9 +259,18 @@ function facilData($facil, $loc){
     array_push($data['insurance'], '<span class="nodata">Data Not Available</span>');
   }
   //1 is for yes/no ones, 2 is for 3 option ones and 3 is for 4 option ones
-  $data['sameday'] = determineBigIcon($facil->offers_same_day_appointments->value, '1');
-  $data['otherways'] = determineBigIcon($facil->helps_if_no_beds->value, '1');
-  $data['interim'] = determineSmallIcon($facil->no_beds_interim_services, 'no_beds_interim_services', 'num');
+  if(checkForSubstring($data['settings'],'Outpatient') == true || checkForSubstring($data['settings'],'OTP') == true){
+    $data['sameday'] = determineBigIcon($facil->offers_same_day_appointments->value, '1');
+  }else{
+    $data['sameday'] = '';
+  }
+  if(checkForSubstring($data['settings'],'Residential') == true || checkForSubstring($data['settings'],'Inpatient') == true){
+    $data['otherways'] = determineBigIcon($facil->helps_if_no_beds->value, '1');
+    $data['interim'] = determineSmallIcon($facil->no_beds_interim_services, 'no_beds_interim_services', 'num');
+  }else{
+    $data['otherways'] = '';
+    $data['interim'] = determineSmallIcon(null, 'no_beds_interim_services', 'num');
+  }
   $data['intake'] = determineBigIcon($facil->examines_six_factors_intake->value, '1');
   $data['intakelist'] = determineSmallIcon($facil->intake_asam_measures, 'intake_asam_measures', 'num');
   $data['oud'] = determineBigIcon($facil->meds_for_oud->value, '2');
@@ -250,7 +286,7 @@ function facilData($facil, $loc){
   foreach($facil->naloxone_training_offered as $type){
     array_push($data['naloxonetraining'], $type->entity->name->value);
   }
-  if(isset($data['naloxonetraining'])){
+  if(count($data['naloxonetraining']) > 0){
     $data['trainingicon'] = 'fas fa-check-circle';
   }else{
     $data['trainingicon'] = 'fas fa-times-circle';
@@ -406,6 +442,32 @@ function facilData($facil, $loc){
   return $data;
 }//end facilData
 
+function pesData($pes, $count){
+  $data = array();
+  $data['respect'] = pesAverages($pes, 'staff_showed_respect', 4);
+  $data['immediate'] = pesAverages($pes, 'treatment_right_away', 4);
+  $data['deal'] = pesAverages($pes, 'ability_to_deal', 5);
+  $data['helped'] = pesAverages($pes, 'extent_helped', 4);
+  $data['services'] = pesAverages($pes, 'info_on_services', 2);
+  $data['family'] = pesAverages($pes, 'talked_including_family', 2);
+  $data['rating'] = facilRatings($pes, $count);
+
+  return $data;
+}//end pesData
+
+function pesNotAvailable(){
+  $data = array();
+  $data['respect'] = ['1'=>'N/A','2'=>'N/A','3'=>'N/A','4'=>'N/A'];
+  $data['immediate'] = ['1'=>'N/A','2'=>'N/A','3'=>'N/A','4'=>'N/A'];
+  $data['deal'] = ['1'=>'N/A','2'=>'N/A','3'=>'N/A','4'=>'N/A','5'=>'N/A'];
+  $data['helped'] = ['1'=>'N/A','2'=>'N/A','3'=>'N/A','4'=>'N/A'];
+  $data['services'] = ['1'=>'N/A','2'=>'N/A'];
+  $data['family'] = ['1'=>'N/A','2'=>'N/A'];
+  $data['rating'] = ['high'=>'N/A','med'=>'N/A','low'=>'N/A','avg'=>'N/A'];
+
+  return $data;
+}
+
 function facilNotAvailable($facil, $reason){
   $data = array();
   if($reason == 'exist'){
@@ -432,9 +494,12 @@ function facilNotAvailable($facil, $reason){
   $data['payment'] = array();
   $data['insurance'] = array();
   $data['sameday']['icon'] = 'fas fa-question-circle';
+  $data['sameday']['label'] = '<span class="nodata">Data Not Available</span>';
   $data['otherways']['icon'] = 'fas fa-question-circle';
+  $data['otherways']['label'] = '<span class="nodata">Data Not Available</span>';
   $data['interim'] = determineSmallIcon(null, 'no_beds_interim_services', 'num');
   $data['intake']['icon'] = 'fas fa-question-circle';
+  $data['intake']['label'] = '<span class="nodata">Data Not Available</span>';
   $data['intakelist'] = determineSmallIcon(null, 'intake_asam_measures', 'num');
   $data['oud']['icon'] = 'fas fa-question-circle';
   $data['oud']['label'] = '<span class="nodata">Data Not Available</span>';
@@ -446,6 +511,7 @@ function facilNotAvailable($facil, $reason){
   $data['oudonaltrexone']['label'] = '<span class="nodata">Data Not Available</span>';
   $data['oudinaltrexone']['label'] = '<span class="nodata">Data Not Available</span>';
   $data['naloxoneonsite']['icon'] = 'fas fa-question-circle';
+  $data['naloxoneonsite']['label'] = '<span class="nodata">Data Not Available</span>';
   $data['naloxonetraining'] = array();
   $data['trainingicon'] = 'fas fa-question-circle';
   $data['aud']['icon'] = 'fas fa-question-circle';
@@ -458,10 +524,14 @@ function facilNotAvailable($facil, $reason){
   $data['medsmh']['label'] = '<span class="nodata">Data Not Available</span>';
   $data['therapylist'] = determineSmallIcon(null, 'behavioral_therapies_fac', 'abbrev');
   $data['individual']['icon'] = 'fas fa-question-circle';
+  $data['individual']['label'] = '<span class="nodata">Data Not Available</span>';
   $data['trackssix']['icon'] = 'fas fa-question-circle';
+  $data['trackssix']['label'] = '<span class="nodata">Data Not Available</span>';
   $data['trackasam'] = determineSmallIcon(null, 'track_asam_measures_fac', 'abbrev');
   $data['labtests']['icon'] = 'fas fa-question-circle';
+  $data['labtests']['label'] = '<span class="nodata">Data Not Available</span>';
   $data['mhcare']['icon'] = 'fas fa-question-circle';
+  $data['mhcare']['label'] = '<span class="nodata">Data Not Available</span>';
   $data['mhcare']['label'] = '<span class="nodata">Data Not Available</span>';
   $data['mhstaff'] = array();
   $data['phcare']['icon'] = 'fas fa-question-circle';
@@ -469,7 +539,9 @@ function facilNotAvailable($facil, $reason){
   $data['phstaff'] = array();
   $data['offerstesting'] = array();
   $data['btherapy']['icon'] = 'fas fa-question-circle';
+  $data['btherapy']['label'] = '<span class="nodata">Data Not Available</span>';
   $data['support']['icon'] = 'fas fa-question-circle';
+  $data['support']['label'] = '<span class="nodata">Data Not Available</span>';
   $data['sservices'] = determineSmallIcon(null, 'support_services', 'num');
 
 
@@ -596,3 +668,79 @@ function createAcronym($string) {
 
     return strtolower($output);
 }
+
+function checkForSubstring($arr,$string){
+  $result = false;
+  foreach($arr as $i => $term) {
+    if (strpos($term, $string) !== FALSE){
+      $result = true;
+      break;
+    }
+  }
+  return $result;
+}//end checkForSubstring
+
+function pesAverages($peses, $field, $optno){
+  //build an array of the values for this field
+  $temp = array();
+  foreach($peses as $pes){
+    $curr = $pes->get($field)->value;
+    //we only want the ones that are not -7
+    if($curr >= 0){
+      $temp[] = $curr;
+    }
+  }
+  //get the number to divide by
+  $denominator = count($temp);
+  //find out how many of each
+  $counts = array_count_values($temp);
+  //make sure any 77s are at the end of the array since we don't care about them
+  ksort($counts);
+  //build up percentage array
+  $percentages = array();
+  for ($i = 1; $i <= $optno; $i++) {
+    if(array_key_exists($i,$counts)){
+      $percentages[$i] = round($counts[$i]/$denominator*100).'<sup>%</sup>';
+    }else{
+      $percentages[$i] = '0<sup>%</sup>';
+    }
+  }
+  //send it on back!
+  return $percentages;
+}
+
+function facilRatings($peses, $denominator){
+  $temp = array(
+    'high' => 0,
+    'med' => 0,
+    'low' => 0,
+    'avg' => 0
+  );
+  foreach($peses as $pes){
+    $curr = $pes->get('facility_rating')->value;
+    //sort the ratings into the three categories
+    if($curr == 9 || $curr == 10){
+      $temp['high'] += 1;
+    }elseif($curr == 7 || $curr == 8){
+      $temp['med'] += 1;
+    }elseif($curr <= 6){
+      $temp['low'] += 1;
+    }
+    //get a running total for the average
+    if($curr < 11){
+      $temp['avg'] = $temp['avg']+$curr;
+    }
+  }
+  //get the percentages/average
+  $high = round(($temp['high']/$denominator)*100).'<sup>%</sup>';
+  $med = round(($temp['med']/$denominator)*100).'<sup>%</sup>';
+  $low = round(($temp['low']/$denominator)*100).'<sup>%</sup>';
+  $avg = round($temp['avg']/$denominator);
+
+  $temp['high'] = $high;
+  $temp['med'] = $med;
+  $temp['low'] = $low;
+  $temp['avg'] = $avg;
+
+  return $temp;
+}//end facilityRatings

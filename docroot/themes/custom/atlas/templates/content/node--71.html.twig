@@ -193,19 +193,19 @@
 				<div class="col flex-grow-1">
 					<div class="row">
 						<div class="col comparecol  pb-2">
-							<p><a href="tel:{{ f1.phone }}" class="text-light facilityphone">{{ f1.phone }}</a></p>
+							<p class="text-light" style="font-weight:bold;font-size:1.3em;">{{ f1.phone }}</p>
 							<p class="m-0">
 								<a class="text-light facilitylink" href="{{ f1.url }}" target="_blank">{{ f1.url }}</a>
 							</p>
 						</div>
 						<div class="col comparecol  pb-2">
-							<p><a href="tel:{{ f2.phone }}" class="text-light facilityphone">{{ f2.phone }}</a></p>
+							<p class="text-light" style="font-weight:bold;font-size:1.3em;">{{ f2.phone }}</p>
 							<p class="m-0">
 								<a class="text-light facilitylink" href="{{ f2.url }}" target="_blank">{{ f2.url }}</a>
 							</p>
 						</div>
 						<div class="col comparecol {{ removable }} pb-2">
-							<p><a href="tel:{{ f3.phone }}" class="text-light facilityphone">{{ f3.phone }}</a></p>
+							<p class="text-light" style="font-weight:bold;font-size:1.3em;">{{ f3.phone }}</p>
 							<p class="m-0">
 								<a class="text-light facilitylink" href="{{ f3.url }}" target="_blank">{{ f3.url }}</a>
 							</p>
@@ -243,7 +243,7 @@
 					</div>
 				</div>
 				<div class="row d-flex">
-					<div class="col-sm-12 col-md-2 text-left text-md-right pt-4 pt-md-0"> <span class="tablelabel">Treatment Settings Offered:</span> </div>
+					<div class="col-sm-12 col-md-2 text-left text-md-right pt-4 pt-md-0"> <span class="tablelabel">Treatment Types Offered:</span> </div>
 					<div class="col flex-grow-1">
 						<div class="row facilityfeaturescolhead d-md-none d-lg-none d-xl-none mt-2">
 							<div class="col comparecol mt-auto">
@@ -652,7 +652,11 @@
 																		N/A
 																	{% endif %}
 																</div>
-																<div class="pl-2"> <span class="flex-grow-1"></span> </div>
+																<div class="flex-grow-1 pl-2 align-self-center"><span>
+																	{% if 'question' in f1.sameday.icon %}
+																		{{ f1.sameday.label|raw }}
+																	{% endif %}
+																</span></div>
 															</div>
 															<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 																<div class="indicator align-self-center">
@@ -662,7 +666,11 @@
 																		N/A
 																	{% endif %}
 																</div>
-																<div class="flex-grow-1"> <span></span> </div>
+																<div class="flex-grow-1 pl-2 align-self-center"><span>
+																	{% if 'question' in f2.sameday.icon %}
+																		{{ f2.sameday.label|raw }}
+																	{% endif %}
+																</span></div>
 															</div>
 															<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
 																<div class="indicator align-self-center">
@@ -672,7 +680,11 @@
 																		N/A
 																	{% endif %}
 																</div>
-																<div class="flex-grow-1"> <span></span> </div>
+																<div class="flex-grow-1 pl-2 align-self-center"><span>
+																	{% if 'question' in f3.sameday.icon %}
+																		{{ f3.sameday.label|raw }}
+																	{% endif %}
+																</span></div>
 															</div>
 														</div>
 													</div>
@@ -692,7 +704,11 @@
 																		N/A
 																	{% endif %}
 																</div>
-																<div> <span class="flex-grow-1"></span> </div>
+																<div class="flex-grow-1 pl-2 align-self-center"><span>
+																	{% if 'question' in f1.otherways.icon %}
+																		{{ f1.otherways.label|raw }}
+																	{% endif %}
+																</span></div>
 															</div>
 															<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 																<div class="indicator align-self-center">
@@ -702,7 +718,11 @@
 																		N/A
 																	{% endif %}
 																</div>
-																<div class="flex-grow-1"> <span></span> </div>
+																<div class="flex-grow-1 pl-2 align-self-center"><span>
+																	{% if 'question' in f2.otherways.icon %}
+																		{{ f2.otherways.label|raw }}
+																	{% endif %}
+																</span></div>
 															</div>
 															<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
 																<div class="indicator align-self-center">
@@ -712,7 +732,11 @@
 																		N/A
 																	{% endif %}
 																</div>
-																<div class="flex-grow-1"> <span></span> </div>
+																<div class="flex-grow-1 pl-2 align-self-center"><span>
+																	{% if 'question' in f3.otherways.icon %}
+																		{{ f3.otherways.label|raw }}
+																	{% endif %}
+																</span></div>
 															</div>
 														</div>
 													</div>
@@ -730,7 +754,7 @@
 																<div class="row h-100">
 																	<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 																		<div class="indicator align-self-center"><i class="{{ f1.interim.2045 }}"></i></div>
-																		<div class="flex-grow-1 pl-2 align-self-center"> </div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
 																	</div>
 																	<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 																		<div class="indicator align-self-center"><i class="{{ f2.interim.2045 }}"></i></div>
@@ -772,15 +796,15 @@
 																<div class="row h-100">
 																	<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 																		<div class="indicator align-self-center"><i class="{{ f1.interim.2047 }}"></i></div>
-																		<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																		<div class="flex-grow-1 pl-2 align-self-center"> </div>
 																	</div>
 																	<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 																		<div class="indicator align-self-center"><i class="{{ f2.interim.2047 }}"></i></div>
-																		<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																		<div class="flex-grow-1 pl-2 align-self-center"> </div>
 																	</div>
 																	<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
 																		<div class="indicator align-self-center"><i class="{{ f3.interim.2047 }}"></i></div>
-																		<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																		<div class="flex-grow-1 pl-2 align-self-center"> </div>
 																	</div>
 																</div>
 															</div>
@@ -793,15 +817,15 @@
 																<div class="row h-100">
 																	<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 																		<div class="indicator align-self-center"><i class="{{ f1.interim.2048 }}"></i></div>
-																		<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																		<div class="flex-grow-1 pl-2 align-self-center"> </div>
 																	</div>
 																	<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 																		<div class="indicator align-self-center"><i class="{{ f2.interim.2048 }}"></i></div>
-																		<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																		<div class="flex-grow-1 pl-2 align-self-center"> </div>
 																	</div>
 																	<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
 																		<div class="indicator align-self-center"><i class="{{ f3.interim.2048 }}"></i></div>
-																		<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																		<div class="flex-grow-1 pl-2 align-self-center"> </div>
 																	</div>
 																</div>
 															</div>
@@ -840,15 +864,27 @@
 														<div class="row h-100">
 															<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 																<div class="indicator align-self-center"> <i class="{{ f1.intake.icon }}"></i> </div>
-																<div> <span class="flex-grow-1"></span> </div>
+																<div class="flex-grow-1 pl-2 align-self-center"><span>
+																	{% if 'question' in f1.intake.icon %}
+																		{{ f1.intake.label|raw }}
+																	{% endif %}
+																</span></div>
 															</div>
 															<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 																<div class="indicator align-self-center"> <i class="{{ f2.intake.icon }}"></i> </div>
-																<div class="flex-grow-1"> <span></span> </div>
+																<div class="flex-grow-1 pl-2 align-self-center"><span>
+																	{% if 'question' in f2.intake.icon %}
+																		{{ f2.intake.label|raw }}
+																	{% endif %}
+																</span></div>
 															</div>
 															<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
 																<div class="indicator align-self-center"> <i class="{{ f3.intake.icon }}"></i> </div>
-																<div class="flex-grow-1"> <span></span> </div>
+																<div class="flex-grow-1 pl-2 align-self-center"><span>
+																	{% if 'question' in f3.intake.icon %}
+																		{{ f3.intake.label|raw }}
+																	{% endif %}
+																</span></div>
 															</div>
 														</div>
 													</div>
@@ -860,7 +896,7 @@
 													<div class="col-md-12">
 														<div class="row details-wrapper">
 															<div class="col-md-4 quest">
-																<div>Intoxication and/or withdrawal potential <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>The examination of an individual's past and current experience of substance use and withdrawal."><i class="fa fa-info-circle" aria-hidden="true"></i></a> </div>
+																<div>Intoxication and/or withdrawal potential <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>The examination of an individual’s past and current experience of substance use and withdrawal."><i class="fa fa-info-circle" aria-hidden="true"></i></a> </div>
 															</div>
 															<div class="col flex-grow-1">
 																<div class="row h-100">
@@ -881,7 +917,7 @@
 														</div>
 														<div class="row details-wrapper">
 															<div class="col-md-4 quest">
-																<div>General health<a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>The examination of an individual's health history and current physical condition."><i class="fa fa-info-circle" aria-hidden="true"></i></a></div>
+																<div>General health<a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>The examination of an individual’s health history and current physical condition."><i class="fa fa-info-circle" aria-hidden="true"></i></a></div>
 															</div>
 															<div class="col flex-grow-1">
 																<div class="row h-100">
@@ -1098,7 +1134,7 @@
 													</div>
 													<div class="row details-wrapper">
 														<div class="col-md-4 quest">
-															<div>Buprenorphine injection (e.g., Sublocade®) <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button><p>A newer treatment option approved by the FDA in 2002 for the treatment of opioid use disorder. It's the first medication to treat opioid dependency that is permitted to be prescribed or dispensed in a general physician's office, unlike methadone. Buprenorphine reduces the effects of withdrawal and produces less euphoria. Treatment happens in three phases: induction, stabilization, and maintenance. It can be administered as a film (placed on the cheek), implant, or tablet.</p><p>NOTE: While withdrawal management may be necessary for some people, treating withdrawal is not the same thing as treating addiction and should always include a follow-up treatment plan. For this reason, we differentiate facilities if they only offer medications for withdrawal management but not for ongoing treatment.</p>"><i class="fa fa-info-circle" aria-hidden="true"></i></a> </div>
+															<div>Buprenorphine injection <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button><p>A newer treatment option approved by the FDA in 2002 for the treatment of opioid use disorder. It's the first medication to treat opioid dependency that is permitted to be prescribed or dispensed in a general physician's office, unlike methadone. Buprenorphine reduces the effects of withdrawal and produces less euphoria. Treatment happens in three phases: induction, stabilization, and maintenance. It can be administered as a film (placed on the cheek), implant, or tablet.</p><p>NOTE: While withdrawal management may be necessary for some people, treating withdrawal is not the same thing as treating addiction and should always include a follow-up treatment plan. For this reason, we differentiate facilities if they only offer medications for withdrawal management but not for ongoing treatment.</p>"><i class="fa fa-info-circle" aria-hidden="true"></i></a> </div>
 														</div>
 														<div class="col flex-grow-1">
 															<div class="row h-100">
@@ -1140,7 +1176,7 @@
 													</div>
 													<div class="row details-wrapper">
 														<div class="col-md-4 quest">
-															<div>Oral Naltrexone (e.g., Depade®, Revia®) <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>A medication used to treat both opioid and alcohol use disorders. It works by attaching to drug receptors in the brain without activating them; essentially blocking them. As a result, opioids and alcohol cannot attach to the brain receptors and have no effect. Unlike other medications for opioid use disorder, Naltrexone does not curb cravings and cannot be used for withdrawal management. It can be taken as an oral tablet or a monthly injection."><i class="fa fa-info-circle" aria-hidden="true"></i></a> </div>
+															<div>Oral Naltrexone (e.g., Depade<sup>&reg;</sup>, Revia<sup>&reg;</sup>) <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>A medication used to treat both opioid and alcohol use disorders. It works by attaching to drug receptors in the brain without activating them; essentially blocking them. As a result, opioids and alcohol cannot attach to the brain receptors and have no effect. Unlike other medications for opioid use disorder, Naltrexone does not curb cravings and cannot be used for withdrawal management. It can be taken as an oral tablet or a monthly injection."><i class="fa fa-info-circle" aria-hidden="true"></i></a> </div>
 														</div>
 														<div class="col flex-grow-1">
 															<div class="row h-100">
@@ -1190,15 +1226,27 @@
 													<div class="row h-100">
 														<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 															<div class="indicator align-self-center"> <i class="{{ f1.naloxoneonsite.icon }}"></i> </div>
-															<div> <span class="flex-grow-1 pl-2 align-self-center"></span> </div>
+															<div class="flex-grow-1 pl-2 align-self-center"><span>
+																{% if 'question' in f1.naloxoneonsite.icon %}
+																	{{ f1.naloxoneonsite.label|raw }}
+																{% endif %}
+															</span> </div>
 														</div>
 														<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 															<div class="indicator align-self-center"> <i class="{{ f2.naloxoneonsite.icon }}"></i> </div>
-															<div class="flex-grow-1 pl-2 align-self-center"> <span></span> </div>
+															<div class="flex-grow-1 pl-2 align-self-center"> <span>
+																{% if 'question' in f2.naloxoneonsite.icon %}
+																	{{ f2.naloxoneonsite.label|raw }}
+																{% endif %}
+															</span> </div>
 														</div>
 														<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
 															<div class="indicator align-self-center"> <i class="{{ f3.naloxoneonsite.icon }}"></i> </div>
-															<div class="flex-grow-1 pl-2 align-self-center"> <span></span> </div>
+															<div class="flex-grow-1 pl-2 align-self-center"> <span>
+																{% if 'question' in f3.naloxoneonsite.icon %}
+																	{{ f3.naloxoneonsite.label|raw }}
+																{% endif %}
+															</span> </div>
 														</div>
 													</div>
 												</div>
@@ -1220,6 +1268,9 @@
 																		  {% if not loop.last %}, {% endif %}
 																		{% endfor %}
 																	{% endif %}
+																	{% if 'question' in f1.trainingicon %}
+																		<span class="nodata">Data Not Available</span>
+																	{% endif %}
 																</span>
 															</div>
 														</div>
@@ -1233,6 +1284,9 @@
 																		  {% if not loop.last %}, {% endif %}
 																		{% endfor %}
 																	{% endif %}
+																	{% if 'question' in f2.trainingicon %}
+																		<span class="nodata">Data Not Available</span>
+																	{% endif %}
 																</span>
 															</div>
 														</div>
@@ -1245,6 +1299,9 @@
 																		  {{ term -}}
 																		  {% if not loop.last %}, {% endif %}
 																		{% endfor %}
+																	{% endif %}
+																	{% if 'question' in f3.trainingicon %}
+																		<span class="nodata">Data Not Available</span>
 																	{% endif %}
 																</span>
 															</div>
@@ -1374,15 +1431,27 @@
 													<div class="row h-100">
 														<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 															<div class="indicator align-self-center"> <i class="{{ f1.medsmh.icon }}"></i> </div>
-															<div class="flex-grow-1 pl-2 align-self-center"> <span></span> </div>
+															<div class="flex-grow-1 pl-2 align-self-center"> <span>
+																{% if 'question' in f1.medsmh.icon %}
+																	{{ f1.medsmh.label|raw }}
+																{% endif %}
+															</span> </div>
 														</div>
 														<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 															<div class="indicator align-self-center"> <i class="{{ f2.medsmh.icon }}"></i> </div>
-															<div class="flex-grow-1 pl-2 align-self-center"> <span></span> </div>
+															<div class="flex-grow-1 pl-2 align-self-center"> <span>
+																{% if 'question' in f2.medsmh.icon %}
+																	{{ f2.medsmh.label|raw }}
+																{% endif %}
+															</span> </div>
 														</div>
 														<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
 															<div class="indicator align-self-center"> <i class="{{ f3.medsmh.icon }}"></i> </div>
-															<div class="flex-grow-1 pl-2 align-self-center"> <span></span> </div>
+															<div class="flex-grow-1 pl-2 align-self-center"> <span>
+																{% if 'question' in f3.medsmh.icon %}
+																	{{ f3.medsmh.label|raw }}
+																{% endif %}
+															</span> </div>
 														</div>
 													</div>
 												</div>
@@ -1417,15 +1486,27 @@
 													<div class="row h-100">
 														<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 															<div class="indicator align-self-center"> <i class="{{ f1.btherapy.icon }}"></i> </div>
-															<div></div>
+															<div class="flex-grow-1 pl-2 align-self-center"> <span>
+																{% if 'question' in f1.btherapy.icon %}
+																	{{ f1.btherapy.label|raw }}
+																{% endif %}
+															</span> </div>
 														</div>
 														<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 															<div class="indicator align-self-center"> <i class="{{ f2.btherapy.icon }}"></i> </div>
-															<div></div>
+															<div class="flex-grow-1 pl-2 align-self-center"> <span>
+																{% if 'question' in f2.btherapy.icon %}
+																	{{ f2.btherapy.label|raw }}
+																{% endif %}
+															</span> </div>
 														</div>
 														<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
 															<div class="indicator align-self-center"> <i class="{{ f3.btherapy.icon }}"></i> </div>
-															<div class="flex-grow-1  pl-2 align-self-center"></div>
+															<div class="flex-grow-1 pl-2 align-self-center"> <span>
+																{% if 'question' in f3.btherapy.icon %}
+																	{{ f3.btherapy.label|raw }}
+																{% endif %}
+															</span> </div>
 														</div>
 													</div>
 												</div>
@@ -1443,7 +1524,7 @@
 															<div class="row h-100">
 																<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 																	<div class="indicator align-self-center"><i class="{{ f1.therapylist.cbht }}"></i></div>
-																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																	<div class="flex-grow-1  pl-2 align-self-center"></div>
 																</div>
 																<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 																	<div class="indicator align-self-center"><i class="{{ f2.therapylist.cbht }}"></i></div>
@@ -1521,7 +1602,7 @@
 													</div>
 													<div class="row details-wrapper">
 														<div class="col-md-4 quest">
-															<div>Matrix Model <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>With this therapy, individuals learn about issues that are important to addiction and relapse, get guidance and support from a trained therapist, and learn about self-help programs."><i class="fa fa-info-circle" aria-hidden="true"></i></a> </div>
+															<div>Matrix Model <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>This therapy addresses substance misuse problems and other problems, such as behavioral disorders, child mistreatment, depression, family conflict, and unemployment."><i class="fa fa-info-circle" aria-hidden="true"></i></a> </div>
 														</div>
 														<div class="col flex-grow-1">
 															<div class="row h-100">
@@ -1614,15 +1695,27 @@
 													<div class="row h-100">
 														<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 															<div class="indicator align-self-center"> <i class="{{ f1.individual.icon }}"></i> </div>
-															<div></div>
+															<div class="flex-grow-1 pl-2 align-self-center"> <span>
+																{% if 'question' in f1.individual.icon %}
+																	{{ f1.individual.label|raw }}
+																{% endif %}
+															</span> </div>
 														</div>
 														<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 															<div class="indicator align-self-center"> <i class="{{ f2.individual.icon }}"></i> </div>
-															<div></div>
+															<div class="flex-grow-1 pl-2 align-self-center"> <span>
+																{% if 'question' in f2.individual.icon %}
+																	{{ f2.individual.label|raw }}
+																{% endif %}
+															</span> </div>
 														</div>
 														<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
 															<div class="indicator align-self-center"> <i class="{{ f3.individual.icon }}"></i> </div>
-															<div class="flex-grow-1"></div>
+															<div class="flex-grow-1 pl-2 align-self-center"> <span>
+																{% if 'question' in f3.individual.icon %}
+																	{{ f3.individual.label|raw }}
+																{% endif %}
+															</span> </div>
 														</div>
 													</div>
 												</div>
@@ -1658,15 +1751,27 @@
 													<div class="row h-100">
 														<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 															<div class="indicator align-self-center"> <i class="{{ f1.trackssix.icon }}"></i> </div>
-															<div></div>
+															<div class="flex-grow-1 pl-2 align-self-center"> <span>
+																{% if 'question' in f1.trackssix.icon %}
+																	{{ f1.trackssix.label|raw }}
+																{% endif %}
+															</span> </div>
 														</div>
 														<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 															<div class="indicator align-self-center"> <i class="{{ f2.trackssix.icon }}"></i> </div>
-															<div class="flex-grow-1"></div>
+															<div class="flex-grow-1 pl-2 align-self-center"> <span>
+																{% if 'question' in f2.trackssix.icon %}
+																	{{ f2.trackssix.label|raw }}
+																{% endif %}
+															</span> </div>
 														</div>
 														<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
 															<div class="indicator align-self-center"> <i class="{{ f3.trackssix.icon }}"></i> </div>
-															<div class="flex-grow-1"></div>
+															<div class="flex-grow-1 pl-2 align-self-center"> <span>
+																{% if 'question' in f3.trackssix.icon %}
+																	{{ f3.trackssix.label|raw }}
+																{% endif %}
+															</span> </div>
 														</div>
 													</div>
 												</div>
@@ -1678,7 +1783,7 @@
 												<div class="col-md-12">
 													<div class="row details-wrapper">
 														<div class="col-md-4 quest">
-															<div>Intoxication and/or withdrawal potential <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>The examination of an individual's past and current experience of substance use and withdrawal."><i class="fa fa-info-circle" aria-hidden="true"></i></a> </div>
+															<div>Intoxication and/or withdrawal potential <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>The examination of an individual’s past and current experience of substance use and withdrawal."><i class="fa fa-info-circle" aria-hidden="true"></i></a> </div>
 														</div>
 														<div class="col flex-grow-1">
 															<div class="row h-100">
@@ -1805,7 +1910,7 @@
 												</div>
 											</div>
 											<div class="row tier1">
-												<div class="col-11 col-md-3 quest"> <span>Uses lab tests to track patient progress</span> <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>Lab (or drug) tests are designed to measure whether a substance has been used within a particular window of time. Drug testing should be used to monitor recent substance use in all addiction treatment settings. Evidence suggests that drug testing assists with monitoring adherence and abstinence in treatment and can improve patient outcomes. Drug tests should not be used to remove or eject people from treatment programs."><i class="fa fa-info-circle" aria-hidden="true"></i></a> </div>
+												<div class="col-11 col-md-3 quest"> <span>Uses lab tests to track patient progress</span> <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>Lab (or drug) tests are designed to measure whether a substance has been used within a particular window of time. Drug testing should be used to monitor recent substance use in all addiction treatment types. Evidence suggests that drug testing assists with monitoring adherence and abstinence in treatment and can improve patient outcomes. Drug tests should not be used to remove or eject people from treatment programs."><i class="fa fa-info-circle" aria-hidden="true"></i></a> </div>
 												<div class="col-1 answ pl-0 d-flex">
 													<!--placeholder-->
 												</div>
@@ -1813,15 +1918,27 @@
 													<div class="row h-100">
 														<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 															<div class="indicator align-self-center"> <i class="{{ f1.labtests.icon }}"></i> </div>
-															<div></div>
+															<div class="flex-grow-1 pl-2 align-self-center"> <span>
+																{% if 'question' in f1.labtests.icon %}
+																	{{ f1.labtests.label|raw }}
+																{% endif %}
+															</span> </div>
 														</div>
 														<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 															<div class="indicator align-self-center"> <i class="{{ f2.labtests.icon }}"></i> </div>
-															<div class="flex-grow-1"></div>
+															<div class="flex-grow-1 pl-2 align-self-center"> <span>
+																{% if 'question' in f2.labtests.icon %}
+																	{{ f2.labtests.label|raw }}
+																{% endif %}
+															</span> </div>
 														</div>
 														<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
 															<div class="indicator align-self-center"> <i class="{{ f3.labtests.icon }}"></i> </div>
-															<div class="flex-grow-1"></div>
+															<div class="flex-grow-1 pl-2 align-self-center"> <span>
+																{% if 'question' in f3.labtests.icon %}
+																	{{ f3.labtests.label|raw }}
+																{% endif %}
+															</span> </div>
 														</div>
 													</div>
 												</div>
@@ -2031,7 +2148,7 @@
 													</div>
 													<div class="row details-wrapper">
 														<div class="col-sm-12 col-md-4 quest">
-															<div>Offers testing for <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>These lab tests are procedures in which a healthcare provider takes a sample of an individual’s blood, urine, or other bodily fluid or tissue to get information about their health. Lab tests can help diagnose, screen, or monitor a specific health condition."><i class="fa fa-info-circle" aria-hidden="true"></i></a>:</div>
+															<div>Offers testing for <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>These lab tests are procedures in which a healthcare provider takes a sample of an individual's blood, urine, or other bodily fluid or tissue to get information about their health. Lab tests can help diagnose, screen, or monitor a specific health condition."><i class="fa fa-info-circle" aria-hidden="true"></i></a>:</div>
 														</div>
 														<div class="col flex-grow-1">
 															<div class="row h-100">
@@ -2115,15 +2232,27 @@
 													<div class="row h-100">
 														<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 															<div class="indicator align-self-center"> <i class="{{ f1.support.icon }}"></i> </div>
-															<div></div>
+															<div class="flex-grow-1 pl-2 align-self-center"> <span>
+																{% if 'question' in f1.support.icon %}
+																	{{ f1.support.label|raw }}
+																{% endif %}
+															</span> </div>
 														</div>
 														<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 															<div class="indicator align-self-center"> <i class="{{ f2.support.icon }}"></i> </div>
-															<div class="flex-grow-1"></div>
+															<div class="flex-grow-1 pl-2 align-self-center"> <span>
+																{% if 'question' in f2.support.icon %}
+																	{{ f2.support.label|raw }}
+																{% endif %}
+															</span> </div>
 														</div>
 														<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
 															<div class="indicator align-self-center"> <i class="{{ f2.support.icon }}"></i> </div>
-															<div class="flex-grow-1"></div>
+															<div class="flex-grow-1 pl-2 align-self-center"> <span>
+																{% if 'question' in f3.support.icon %}
+																	{{ f3.support.label|raw }}
+																{% endif %}
+															</span> </div>
 														</div>
 													</div>
 												</div>
@@ -2421,14 +2550,714 @@
 		<div class="container">
 			<div class="row">
 				<div class="col-md-12">
-					<h2 class="mb-4">Patient Feedback</h2> </div>
+					<h2 class="mb-4">Patient Reviews</h2>
+				</div>
 			</div>
-			<div class="col-12">
-	          Patient reviews include multiple choice questions and one narrative question. Reviews are published once 20 responses have been submitted for the facility. <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>This requirement helps protect the privacy of patients and increase measure reliability."><i class="fa fa-info-circle" aria-hidden="true"></i></a>
+			<div class="col-12 text-right">
+	          Patient reviews are published once 20 responses have been submitted for the facility. <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>This requirement helps protect the privacy of patients and increase measure reliability."><i class="fa fa-info-circle" aria-hidden="true"></i></a>
 	        </div>
-			<div class="col-12">
-				<p class="mt-2 nodata">These facilities have not reached the 20 submission minimum threshold to display patient feedback.</p>
-			</div>
+	        {% if p1.count < 20 and p2.count < 20 and p3.count < 20 %}
+				<div class="col-12">
+					<p class="mt-2 nodata">These facilities have not reached the 20 submission minimum threshold to display patient feedback.</p>
+				</div>
+			{% else %}
+				<div class="accordion evalaccordion" id="patientexp">
+					<div class="card">
+						<div class="card-header true" id="headingEight">
+							<h4 class="mb-0">
+								<button class="btn" type="button" data-toggle="collapse" data-target="#collapseEightpatientexp" aria-expanded="true" aria-controls="collapseEight">
+									<div class="row">
+										<div class="col-12 col-md-4 mb-3">
+											<div class="toplabel w-100 pt-3"></div>
+										</div>
+										<div class="col flex-grow-1 py-2 patExpColhead">
+											<div class="row h-100">
+												<div class="col answ facility toplabel d-flex justify-content-between align-self-stretch">
+													<span class="align-self-end">{{ f1.name }}</span>
+												</div>
+												<div class="col answ facility toplabel d-flex justify-content-between align-self-stretch">
+													<span class="align-self-end">{{ f2.name }}</span>
+												</div>
+												<div class="col answ facility toplabel d-flex justify-content-between align-self-stretch {{ removable }}">
+													<span class="align-self-end">{{ f3.name }}</span>
+												</div>
+											</div>
+										</div>
+										<div class="col-12">
+											<div class="row mt-2">
+												<div class="col-sm-12 col-md-4 quest">
+													<div class="surveyanswer">Number of survey responses</div>
+												</div>
+												<div class="col flex-grow-1">
+													<div class="row h-100">
+														<div class="col answ facility d-flex justify-content-between align-self-stretch">
+															<span class="surveypct mt-auto">
+																{% if p1.count == 0 %}
+																	N/A
+																{% else %}
+																	{{ p1.count }}
+																{% endif %}
+															</span>
+														</div>
+														<div class="col answ facility d-flex justify-content-between align-self-stretch">
+															<span class="surveypct mt-auto">
+																{% if p2.count == 0 %}
+																	N/A
+																{% else %}
+																	{{ p2.count }}
+																{% endif %}
+															</span>
+														</div>
+														<div class="col answ facility d-flex justify-content-between align-self-stretch {{ removable }}">
+															<span class="surveypct mt-auto">
+																{% if p3.count == 0 %}
+																	N/A
+																{% else %}
+																	{{ p3.count }}
+																{% endif %}
+															</span>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</button>
+							</h4> </div>
+						<!--end card header-->
+						<!--end collapse-->
+					</div>
+					<!--end card-->
+					<div class="row small instructions">
+						<div class="col col-md-6">click sections to expand</div>
+					</div>
+					<!--Rebecca, use this first card as a template for the other patient exp cards for this page view-->
+					<div class="card">
+						<div class="card-header pb-1 true" id="headingOne">
+							<h4 class="mb-0">
+								<button class="btn" type="button" data-toggle="collapse" data-target="#collapseOnepatientexp" aria-expanded="false" aria-controls="collapseOne">
+									<div class="row">
+										<div class="col-12 mb-3">
+											<span>How much have you been helped by the treatment you got here? </span>
+										</div>
+										<div class="col-12 col-md-4 mb-3">
+											<div class="toplabel w-100 pt-3">Respondents were helped...</div>
+										</div>
+										<div class="col flex-grow-1 py-2 patExpColhead">
+											<div class="row h-100">
+												<div class="col answ facility toplabel d-flex justify-content-between align-self-stretch">
+													<span class="align-self-end">{{ f1.name }}</span>
+												</div>
+												<div class="col answ facility toplabel d-flex justify-content-between align-self-stretch">
+													<span class="align-self-end">{{ f2.name }}</span>
+												</div>
+												<div class="col answ facility toplabel d-flex justify-content-between align-self-stretch {{ removable }}">
+													<span class="align-self-end">{{ f3.name }}</span>
+												</div>
+											</div>
+										</div>
+										<div class="col-12">
+											<div class="row pt-2">
+												<div class="col-sm-12 col-md-4 quest">
+													<div class="surveyanswer">“A lot”</div>
+												</div>
+												<div class="col flex-grow-1">
+													<div class="row h-100">
+														<div class="col answ facility d-flex justify-content-between align-self-stretch">
+															<span class="surveypct mt-auto">{{ p1.helped.4|raw }}</span>
+														</div>
+														<div class="col answ facility d-flex justify-content-between align-self-stretch">
+															<span class="surveypct mt-auto">{{ p2.helped.4|raw }}</span>
+														</div>
+														<div class="col answ facility d-flex justify-content-between align-self-stretch {{ removable }}">
+															<span class="surveypct mt-auto">{{ p3.helped.4|raw }}</span>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+									<!--end row -->
+								</button>
+							</h4> </div>
+						<!--end card header-->
+						<div id="collapseOnepatientexp" class="collapse" aria-labelledby="headingOne">
+							<div class="card-body mb-3">
+								<div class="row internalrow d-flex align-items-baseline py-1">
+									<div class="col-sm-12 col-md-4 quest">
+										<div class="surveyanswer">“Somewhat”</div>
+									</div>
+									<div class="col flex-grow-1">
+										<div class="row h-100">
+											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p1.helped.3|raw }}</span> </div>
+											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p2.helped.3|raw }}</span> </div>
+											<div class="col answ facility d-flex justify-content-between align-self-stretch {{ removable }}"> <span class="surveypct mt-auto">{{ p3.helped.3|raw }}</span> </div>
+										</div>
+									</div>
+								</div>
+								<div class="row internalrow d-flex align-items-baseline py-1">
+									<div class="col-sm-12 col-md-4 quest">
+										<div class="surveyanswer">“A little”</div>
+									</div>
+									<div class="col flex-grow-1">
+										<div class="row h-100">
+											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p1.helped.2|raw }}</span> </div>
+											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p2.helped.2|raw }}</span> </div>
+											<div class="col answ facility d-flex justify-content-between align-self-stretch {{ removable }}"> <span class="surveypct mt-auto">{{ p3.helped.2|raw }}</span> </div>
+										</div>
+									</div>
+								</div>
+								<div class="row internalrow d-flex align-items-baseline py-1">
+									<div class="col-sm-12 col-md-4 quest">
+										<div class="surveyanswer">“Not at all”</div>
+									</div>
+									<div class="col flex-grow-1">
+										<div class="row h-100">
+											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p1.helped.1|raw }}</span> </div>
+											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p2.helped.1|raw }}</span> </div>
+											<div class="col answ facility d-flex justify-content-between align-self-stretch {{ removable }}"> <span class="surveypct mt-auto">{{ p3.helped.1|raw }}</span> </div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<!--end collapse-->
+					</div>
+					<!--end card-->
+					<div class="card">
+						<div class="card-header pb-1 true" id="headingTwo">
+							<h4 class="mb-0">
+								<button class="btn" type="button" data-toggle="collapse" data-target="#collapseTwopatientexp" aria-expanded="false" aria-controls="collapseTwo">
+									<div class="row d-flex">
+										<div class="col-12">
+											<div class="row d-flex">
+												<div class="col-12 mb-3">
+													<span>Using any number from 0 to 10, where 0 is the worst treatment program possible and 10 is the best treatment program possible, what number would you use to rate this treatment program? </span>
+												</div>
+												<div class="col-12 col-md-4 mb-3">
+													<div class="toplabel w-100 pt-3"></div>
+												</div>
+												<div class="col flex-grow-1 py-2 patExpColhead">
+													<div class="row h-100">
+														<div class="col answ facility toplabel d-flex justify-content-between align-self-stretch">
+															<span class="align-self-end">{{ f1.name }}</span>
+														</div>
+														<div class="col answ facility toplabel d-flex justify-content-between align-self-stretch">
+															<span class="align-self-end">{{ f2.name }}</span>
+														</div>
+														<div class="col answ facility toplabel d-flex justify-content-between align-self-stretch {{ removable }}">
+															<span class="align-self-end">{{ f3.name }}</span>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+										<div class="col-12">
+											<div class="row pt-2">
+												<div class="col-sm-12 col-md-4">
+													<div class="row">
+														<div class="col-12 surveyanswer" >Average rating:</div>
+													</div>
+												</div>
+												<div class="col flex-grow-1">
+													<div class="row">
+														<div class="col answ facility d-flex justify-content-between align-self-stretch">
+															<span class="surveypct">{{ p1.rating.avg|raw }}</span>
+														</div>
+														<div class="col answ facility d-flex justify-content-between align-self-stretch">
+															<span class="surveypct">{{ p2.rating.avg|raw }}</span>
+														</div>
+														<div class="col answ facility d-flex justify-content-between align-self-stretch {{ removable }}">
+															<span class="surveypct">{{ p3.rating.avg|raw }}</span>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+									<!--end row -->
+								</button>
+							</h4> </div>
+						<!--end card header-->
+						<div id="collapseTwopatientexp" class="collapse" aria-labelledby="headingTwo">
+							<div class="card-body mb-3">
+								<div class="row internalrow d-flex flex-row pt-2">
+									<div class="col-6 mt-auto">
+										<div class="row">
+											<div class="col-12  mb-2 toplabel">Respondents gave ratings of...</div>
+										</div>
+									</div>
+									<div class="col-3 mt-auto facility"></div>
+									<div class="col-3 mt-auto stateavg"></div>
+								</div>
+								<div class="row internalrow d-flex align-items-baseline py-1">
+									<div class="col-sm-12 col-md-4 quest">
+										<div class="surveyanswer">9-10</div>
+									</div>
+									<div class="col flex-grow-1">
+										<div class="row h-100">
+											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p1.rating.high|raw }}</span> </div>
+											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p2.rating.high|raw }}</span> </div>
+											<div class="col answ facility d-flex justify-content-between align-self-stretch {{ removable }}"> <span class="surveypct mt-auto">{{ p3.rating.high|raw }}</span> </div>
+										</div>
+									</div>
+								</div>
+								<div class="row internalrow d-flex align-items-baseline py-1">
+									<div class="col-sm-12 col-md-4 quest">
+										<div class="surveyanswer">7-8</div>
+									</div>
+									<div class="col flex-grow-1">
+										<div class="row h-100">
+											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p1.rating.med|raw }}</span> </div>
+											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p2.rating.med|raw }}</span> </div>
+											<div class="col answ facility d-flex justify-content-between align-self-stretch {{ removable }}"> <span class="surveypct mt-auto">{{ p3.rating.med|raw }}</span> </div>
+										</div>
+									</div>
+								</div>
+								<div class="row internalrow d-flex align-items-baseline py-1">
+									<div class="col-sm-12 col-md-4 quest">
+										<div class="surveyanswer">6 or lower</div>
+									</div>
+									<div class="col flex-grow-1">
+										<div class="row h-100">
+											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p1.rating.low|raw }}</span> </div>
+											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p2.rating.low|raw }}</span> </div>
+											<div class="col answ facility d-flex justify-content-between align-self-stretch {{ removable }}"> <span class="surveypct mt-auto">{{ p3.rating.low|raw }}</span> </div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<!--end collapse-->
+					</div>
+					<!--end card-->
+					<div class="card">
+						<div class="card-header pb-1 true" id="headingThree">
+							<h4 class="mb-0">
+								<button class="btn" type="button" data-toggle="collapse" data-target="#collapseThreepatientexp" aria-expanded="false" aria-controls="collapseThreepatientexp">
+									<div class="row">
+										<div class="col-12 mb-3">
+											<span>Compared to when you entered this treatment program, how would you rate your ability to deal with daily problems now?</span>
+										</div>
+										<div class="col-12 col-md-4 mb-3">
+											<div class="toplabel w-100 pt-3">Respondents rated their ability...</div>
+										</div>
+										<div class="col flex-grow-1 py-2 patExpColhead">
+											<div class="row h-100">
+												<div class="col answ facility toplabel d-flex justify-content-between align-self-stretch">
+													<span class="align-self-end">{{ f1.name }}</span>
+												</div>
+												<div class="col answ facility toplabel d-flex justify-content-between align-self-stretch">
+													<span class="align-self-end">{{ f2.name }}</span>
+												</div>
+												<div class="col answ facility toplabel d-flex justify-content-between align-self-stretch {{ removable }}">
+													<span class="align-self-end">{{ f3.name }}</span>
+												</div>
+											</div>
+										</div>
+										<div class="col-12">
+											<div class="row pt-2">
+												<div class="col-sm-12 col-md-4 quest">
+													<div class="surveyanswer">Much better</div>
+												</div>
+												<div class="col flex-grow-1">
+													<div class="row h-100">
+														<div class="col answ facility d-flex justify-content-between align-self-stretch">
+															<span class="surveypct mt-auto">{{ p1.deal.5|raw }}</span>
+														</div>
+														<div class="col answ facility d-flex justify-content-between align-self-stretch">
+															<span class="surveypct mt-auto">{{ p2.deal.5|raw }}</span>
+														</div>
+														<div class="col answ facility d-flex justify-content-between align-self-stretch {{ removable }}">
+															<span class="surveypct mt-auto">{{ p3.deal.5|raw }}</span>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+									<!--end row -->
+								</button>
+							</h4> </div>
+						<!--end card header-->
+						<div id="collapseThreepatientexp" class="collapse" aria-labelledby="headingThree">
+							<div class="card-body mb-3">
+								<div class="row internalrow d-flex align-items-baseline py-1">
+									<div class="col-sm-12 col-md-4 quest">
+										<div class="surveyanswer">A little better</div>
+									</div>
+									<div class="col flex-grow-1">
+										<div class="row h-100">
+											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p1.deal.4|raw }}</span> </div>
+											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p2.deal.4|raw }}</span> </div>
+											<div class="col answ facility d-flex justify-content-between align-self-stretch {{ removable }}"> <span class="surveypct mt-auto">{{ p3.deal.4|raw }}</span> </div>
+										</div>
+									</div>
+								</div>
+								<div class="row internalrow d-flex align-items-baseline py-1">
+									<div class="col-sm-12 col-md-4 quest">
+										<div class="surveyanswer">About the same</div>
+									</div>
+									<div class="col flex-grow-1">
+										<div class="row h-100">
+											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p1.deal.3|raw }}</span> </div>
+											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p2.deal.3|raw }}</span> </div>
+											<div class="col answ facility d-flex justify-content-between align-self-stretch {{ removable }}"> <span class="surveypct mt-auto">{{ p3.deal.3|raw }}</span> </div>
+										</div>
+									</div>
+								</div>
+								<div class="row internalrow d-flex align-items-baseline py-1">
+									<div class="col-sm-12 col-md-4 quest">
+										<div class="surveyanswer">A little worse</div>
+									</div>
+									<div class="col flex-grow-1">
+										<div class="row h-100">
+											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p1.deal.2|raw }}</span> </div>
+											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p2.deal.2|raw }}</span> </div>
+											<div class="col answ facility d-flex justify-content-between align-self-stretch {{ removable }}"> <span class="surveypct mt-auto">{{ p3.deal.2|raw }}</span> </div>
+										</div>
+									</div>
+								</div>
+								<div class="row internalrow d-flex align-items-baseline py-1">
+									<div class="col-sm-12 col-md-4 quest">
+										<div class="surveyanswer">Much worse</div>
+									</div>
+									<div class="col flex-grow-1">
+										<div class="row h-100">
+											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p1.deal.1|raw }}</span> </div>
+											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p2.deal.1|raw }}</span> </div>
+											<div class="col answ facility d-flex justify-content-between align-self-stretch {{ removable }}"> <span class="surveypct mt-auto">{{ p3.deal.1|raw }}</span> </div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<!--end collapse-->
+					</div>
+					<!--end card-->
+					<div class="card">
+						<div class="card-header pb-1 true" id="headingFour">
+							<h4 class="mb-0">
+								<button class="btn" type="button" data-toggle="collapse" data-target="#collapseFourpatientexp" aria-expanded="false" aria-controls="collapseOne">
+									<div class="row">
+										<div class="col-12 mb-3">
+											<span>Have staff in this treatment program talked with you about including your family or friends in your counseling or treatment?</span>
+										</div>
+										<div class="col-12 col-md-4 mb-3">
+											<div class="toplabel w-100 pt-3">Respondents said...</div>
+										</div>
+										<div class="col flex-grow-1 py-2 patExpColhead">
+											<div class="row h-100">
+												<div class="col answ facility toplabel d-flex justify-content-between align-self-stretch">
+													<span class="align-self-end">{{ f1.name }}</span>
+												</div>
+												<div class="col answ facility toplabel d-flex justify-content-between align-self-stretch">
+													<span class="align-self-end">{{ f2.name }}</span>
+												</div>
+												<div class="col answ facility toplabel d-flex justify-content-between align-self-stretch {{ removable }}">
+													<span class="align-self-end">{{ f3.name }}</span>
+												</div>
+											</div>
+										</div>
+										<div class="col-12">
+											<div class="row pt-2">
+												<div class="col-sm-12 col-md-4 quest">
+													<div class="surveyanswer">"Yes"</div>
+												</div>
+												<div class="col flex-grow-1">
+													<div class="row h-100">
+														<div class="col answ facility d-flex justify-content-between align-self-stretch">
+															<span class="surveypct mt-auto">{{ p1.family.1|raw }}</span>
+														</div>
+														<div class="col answ facility d-flex justify-content-between align-self-stretch">
+															<span class="surveypct mt-auto">{{ p2.family.1|raw }}</span>
+														</div>
+														<div class="col answ facility d-flex justify-content-between align-self-stretch {{ removable }}">
+															<span class="surveypct mt-auto">{{ p3.family.1|raw }}</span>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+									<!--end row -->
+								</button>
+							</h4> </div>
+						<!--end card header-->
+						<div id="collapseFourpatientexp" class="collapse" aria-labelledby="headingFour">
+							<div class="card-body mb-3">
+								<div class="row internalrow d-flex align-items-baseline py-1">
+									<div class="col-sm-12 col-md-4 quest">
+										<div class="surveyanswer">"No"</div>
+									</div>
+									<div class="col flex-grow-1">
+										<div class="row h-100">
+											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p1.family.2|raw }}</span> </div>
+											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p2.family.2|raw }}</span> </div>
+											<div class="col answ facility d-flex justify-content-between align-self-stretch {{ removable }}"> <span class="surveypct mt-auto">{{ p3.family.2|raw }}</span> </div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<!--end collapse-->
+					</div>
+					<!--end card-->
+					<div class="card">
+						<div class="card-header pb-1 true" id="headingFive">
+							<h4 class="mb-0">
+								<button class="btn" type="button" data-toggle="collapse" data-target="#collapseFivepatientexp" aria-expanded="false" aria-controls="collapseFive">
+									<div class="row">
+										<div class="col-12 mb-3">
+											<span>When you needed treatment right away, how often did you see someone from this treatment program as soon as you wanted?</span>
+										</div>
+										<div class="col-12 col-md-4 mb-3">
+											<div class="toplabel w-100 pt-3">Respondents said they were able to get immediate treatment....</div>
+										</div>
+										<div class="col flex-grow-1 py-2 patExpColhead">
+											<div class="row h-100">
+												<div class="col answ facility toplabel d-flex justify-content-between align-self-stretch">
+													<span class="align-self-end">{{ f1.name }}</span>
+												</div>
+												<div class="col answ facility toplabel d-flex justify-content-between align-self-stretch">
+													<span class="align-self-end">{{ f2.name }}</span>
+												</div>
+												<div class="col answ facility toplabel d-flex justify-content-between align-self-stretch {{ removable }}">
+													<span class="align-self-end">{{ f3.name }}</span>
+												</div>
+											</div>
+										</div>
+										<div class="col-12">
+											<div class="row pt-2">
+												<div class="col-sm-12 col-md-4 quest">
+													<div class="surveyanswer">"Always"</div>
+												</div>
+												<div class="col flex-grow-1">
+													<div class="row h-100">
+														<div class="col answ facility d-flex justify-content-between align-self-stretch">
+															<span class="surveypct mt-auto">{{ p1.immediate.4|raw }}</span>
+														</div>
+														<div class="col answ facility d-flex justify-content-between align-self-stretch">
+															<span class="surveypct mt-auto">{{ p2.immediate.4|raw }}</span>
+														</div>
+														<div class="col answ facility d-flex justify-content-between align-self-stretch {{ removable }}">
+															<span class="surveypct mt-auto">{{ p3.immediate.4|raw }}</span>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+									<!--end row -->
+								</button>
+							</h4> </div>
+						<!--end card header-->
+						<div id="collapseFivepatientexp" class="collapse" aria-labelledby="headingFive">
+							<div class="card-body mb-3">
+								<div class="row internalrow d-flex align-items-baseline py-1">
+									<div class="col-sm-12 col-md-4 quest">
+										<div class="surveyanswer">Usually</div>
+									</div>
+									<div class="col flex-grow-1">
+										<div class="row h-100">
+											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p1.immediate.3|raw }}</span> </div>
+											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p2.immediate.3|raw }}</span> </div>
+											<div class="col answ facility d-flex justify-content-between align-self-stretch {{ removable }}"> <span class="surveypct mt-auto">{{ p3.immediate.3|raw }}</span> </div>
+										</div>
+									</div>
+								</div>
+								<div class="row internalrow d-flex align-items-baseline py-1">
+									<div class="col-sm-12 col-md-4 quest">
+										<div class="surveyanswer">"Sometimes"</div>
+									</div>
+									<div class="col flex-grow-1">
+										<div class="row h-100">
+											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p1.immediate.2|raw }}</span> </div>
+											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p2.immediate.2|raw }}</span> </div>
+											<div class="col answ facility d-flex justify-content-between align-self-stretch {{ removable }}"> <span class="surveypct mt-auto">{{ p3.immediate.2|raw }}</span> </div>
+										</div>
+									</div>
+								</div>
+								<div class="row internalrow d-flex align-items-baseline py-1">
+									<div class="col-sm-12 col-md-4 quest">
+										<div class="surveyanswer">"Never"</div>
+									</div>
+									<div class="col flex-grow-1">
+										<div class="row h-100">
+											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p1.immediate.1|raw }}</span> </div>
+											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p2.immediate.1|raw }}</span> </div>
+											<div class="col answ facility d-flex justify-content-between align-self-stretch {{ removable }}"> <span class="surveypct mt-auto">{{ p3.immediate.1|raw }}</span> </div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<!--end collapse-->
+					</div>
+					<!--end card-->
+					<div class="card">
+						<div class="card-header pb-1 true" id="headingSix">
+							<h4 class="mb-0">
+								<button class="btn" type="button" data-toggle="collapse" data-target="#collapseSixpatientexp" aria-expanded="false" aria-controls="collapseSixpatientexp">
+									<div class="row">
+										<div class="col-12 mb-3">
+											<span>During your treatment, how often did treatment staff show respect for what you had to say?</span>
+										</div>
+										<div class="col-12 col-md-4 mb-3">
+											<div class="toplabel w-100 pt-3">Respondents said staff showed respect...</div>
+										</div>
+										<div class="col flex-grow-1 py-2 patExpColhead">
+											<div class="row h-100">
+												<div class="col answ facility toplabel d-flex justify-content-between align-self-stretch">
+													<span class="align-self-end">{{ f1.name }}</span>
+												</div>
+												<div class="col answ facility toplabel d-flex justify-content-between align-self-stretch">
+													<span class="align-self-end">{{ f2.name }}</span>
+												</div>
+												<div class="col answ facility toplabel d-flex justify-content-between align-self-stretch {{ removable }}">
+													<span class="align-self-end">{{ f3.name }}</span>
+												</div>
+											</div>
+										</div>
+										<div class="col-12">
+											<div class="row pt-2">
+												<div class="col-sm-12 col-md-4 quest">
+													<div class="surveyanswer">"Always"</div>
+												</div>
+												<div class="col flex-grow-1">
+													<div class="row h-100">
+														<div class="col answ facility d-flex justify-content-between align-self-stretch">
+															<span class="surveypct mt-auto">{{ p1.respect.4|raw }}</span>
+														</div>
+														<div class="col answ facility d-flex justify-content-between align-self-stretch">
+															<span class="surveypct mt-auto">{{ p2.respect.4|raw }}</span>
+														</div>
+														<div class="col answ facility d-flex justify-content-between align-self-stretch {{ removable }}">
+															<span class="surveypct mt-auto">{{ p3.respect.4|raw }}</span>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+									<!--end row -->
+								</button>
+							</h4> </div>
+						<!--end card header-->
+						<div id="collapseSixpatientexp" class="collapse" aria-labelledby="headingSix">
+							<div class="card-body mb-3">
+								<div class="row internalrow d-flex align-items-baseline py-1">
+									<div class="col-sm-12 col-md-4 quest">
+										<div class="surveyanswer">"Usually"</div>
+									</div>
+									<div class="col flex-grow-1">
+										<div class="row h-100">
+											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p1.respect.3|raw }}</span> </div>
+											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p2.respect.3|raw }}</span> </div>
+											<div class="col answ facility d-flex justify-content-between align-self-stretch {{ removable }}"> <span class="surveypct mt-auto">{{ p3.respect.3|raw }}</span> </div>
+										</div>
+									</div>
+								</div>
+								<div class="row internalrow d-flex align-items-baseline py-1">
+									<div class="col-sm-12 col-md-4 quest">
+										<div class="surveyanswer">"Sometimes"</div>
+									</div>
+									<div class="col flex-grow-1">
+										<div class="row h-100">
+											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p1.respect.2|raw }}</span> </div>
+											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p2.respect.2|raw }}</span> </div>
+											<div class="col answ facility d-flex justify-content-between align-self-stretch {{ removable }}"> <span class="surveypct mt-auto">{{ p3.respect.2|raw }}</span> </div>
+										</div>
+									</div>
+								</div>
+								<div class="row internalrow d-flex align-items-baseline py-1">
+									<div class="col-sm-12 col-md-4 quest">
+										<div class="surveyanswer">"Never"</div>
+									</div>
+									<div class="col flex-grow-1">
+										<div class="row h-100">
+											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p1.respect.1|raw }}</span> </div>
+											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p2.respect.1|raw }}</span> </div>
+											<div class="col answ facility d-flex justify-content-between align-self-stretch {{ removable }}"> <span class="surveypct mt-auto">{{ p3.respect.1|raw }}</span> </div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<!--end collapse-->
+					</div>
+					<!--end card-->
+					<div class="card">
+						<div class="card-header pb-1 true" id="headingSeven">
+							<h4 class="mb-0">
+								<button class="btn" type="button" data-toggle="collapse" data-target="#collapseSevenpatientexp" aria-expanded="false" aria-controls="collapseSevenpatientexp">
+									<div class="row">
+										<div class="col-12 mb-3">
+											<span>During your treatment, were you given information about different kinds of treatment services and programs that are available?</span>
+										</div>
+										<div class="col-12 col-md-4 mb-3">
+											<div class="toplabel w-100 pt-3">Respondents said...</div>
+										</div>
+										<div class="col flex-grow-1 py-2 patExpColhead">
+											<div class="row h-100">
+												<div class="col answ facility toplabel d-flex justify-content-between align-self-stretch">
+													<span class="align-self-end">{{ f1.name }}</span>
+												</div>
+												<div class="col answ facility toplabel d-flex justify-content-between align-self-stretch">
+													<span class="align-self-end">{{ f2.name }}</span>
+												</div>
+												<div class="col answ facility toplabel d-flex justify-content-between align-self-stretch {{ removable }}">
+													<span class="align-self-end">{{ f3.name }}</span>
+												</div>
+											</div>
+										</div>
+										<div class="col-12">
+											<div class="row pt-2">
+												<div class="col-sm-12 col-md-4 quest">
+													<div class="surveyanswer">"Yes"</div>
+												</div>
+												<div class="col flex-grow-1">
+													<div class="row h-100">
+														<div class="col answ facility d-flex justify-content-between align-self-stretch">
+															<span class="surveypct mt-auto">{{ p1.services.1|raw }}</span>
+														</div>
+														<div class="col answ facility d-flex justify-content-between align-self-stretch">
+															<span class="surveypct mt-auto">{{ p2.services.1|raw }}</span>
+														</div>
+														<div class="col answ facility d-flex justify-content-between align-self-stretch {{ removable }}">
+															<span class="surveypct mt-auto">{{ p3.services.1|raw }}</span>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+									<!--end row -->
+								</button>
+							</h4> </div>
+						<!--end card header-->
+						<div id="collapseSevenpatientexp" class="collapse" aria-labelledby="headingSeven">
+							<div class="card-body mb-3">
+								<div class="row internalrow d-flex align-items-baseline py-1">
+									<div class="col-sm-12 col-md-4 quest">
+										<div class="surveyanswer">"No"</div>
+									</div>
+									<div class="col flex-grow-1">
+										<div class="row h-100">
+											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p1.services.2|raw }}</span> </div>
+											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p2.services.2|raw }}</span> </div>
+											<div class="col answ facility d-flex justify-content-between align-self-stretch {{ removable }}"> <span class="surveypct mt-auto">{{ p3.services.2|raw }}</span> </div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<!--end collapse-->
+					</div>
+					<!--end card-->
+				</div>
+				<!--end eval accordion-->
+			{% endif %}
 		</div>
 	  </div>
 	</div>

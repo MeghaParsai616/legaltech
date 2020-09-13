@@ -1,73 +1,145 @@
 (function ($, Drupal) {
+
+  /*on load, make sure we're up to date with the session */
+  var get = JSON.parse(localStorage.getItem('session_facilities'));
+  //update modal
+  updateCompareModal(get);
+  //update compare link
+  updateCompareLink(get);
+
+  /* Sessions for Compare */
+  $(document).on('click', '.set-session', function(e) {
+    e.preventDefault();
+    var selectButton = $(this);
+    setSession(selectButton,'no');
+  });//end on click set-session
+
+  function setSession(selectButton,reload){
+    var sbData = selectButton.data();
+    var fid = sbData.fid;
+    var loc = sbData.loc;
+    var action = sbData.action;
+    var dataSubmit = { "fid":fid, "loc":loc, "action":action };
+    $.ajax({
+      url: '/set-compare',
+      dataType: 'json',
+      type: 'post',
+      contentType: 'application/json',
+      data: JSON.stringify(dataSubmit),
+      processData: false,
+      success: function(data) {
+        var sessionData = JSON.parse(data);
+        localStorage.setItem('session_facilities', JSON.stringify(sessionData));
+        processSetSession(reload);
+      }
+    });//end ajax
+  }
+
+  function processSetSession(reload) {
+    //console.log('in processSetSession');
+    //console.log(session_facilities);
+    var get = JSON.parse(localStorage.getItem('session_facilities'));
+    //var fid1 = get[0].fid;
+    //console.log(get);
+    //update modal
+    if(reload == 'yes'){
+      var link = buildCompareLink(get);
+      window.location.href = link;
+    }
+    updateCompareModal(get);
+    //update compare link
+    updateCompareLink(get);
+  }
+
+  function updateCompareModal(data){
+    $('#modalTable').empty().hide();
+    if(data.length > 0){
+      //go through the items
+      for(var i = 0, len = data.length; i < len; ++i) {
+        var fid = data[i].fid;
+        var loc = data[i].loc;
+        var name = data[i].name;
+        //assign human-readable data label
+        if(loc == 'op'){
+          var fullloc = 'Outpatient program only';
+        }else if(loc == 'ip'){
+          var fullloc = 'Inpatient program only';
+        }else if(loc == 'res'){
+          var fullloc = 'Residential program only';
+        }else if(loc == 'fac'){
+          var fullloc = 'Facility level data';
+        }
+        //build and add the row
+        $('#modalTable').append('<tr><td><a href="/facility/'+fid+'">'+name+'</td><td><span class="d-none">'+loc+'</span> '+fullloc+'</td><td><a class="set-session" data-fid="'+fid+'" data-loc="'+loc+'" data-action="remove"><i class="fas fa-trash text-danger"></i></a></td></tr>');
+      }//end loop over elements
+      $('#modalTable').show();
+    }//end check for facilities
+  }//end updateCompareModal
+
+  function updateCompareLink(data){
+    if(data.length > 0){
+      //first, build the link
+      var link = buildCompareLink(data);
+      //now stick it in and make sure the link is visible
+      $('.compare-link').attr('href', link).show();
+      //update badge number
+      $('.secondarynav .badge').text(data.length);
+    }else{
+      //put no link just in case and hide it
+      $('.compare-link').attr('href', '#').hide();
+      //update badge number
+      $('.secondarynav .badge').text('');
+    }
+  }//end updateCompareLink
+
+  function buildCompareLink(data){
+    var baseurl = window.location.origin+'/compare-facilities?';
+    var params = '';
+    //go over them but we're only gonna do the first three
+    if(data.length > 3){
+      var len = 3;
+    }else{
+      var len = data.length;
+    }
+    for(var i = 0, len; i < len; ++i) {
+      var fid = data[i].fid;
+      var loc = data[i].loc;
+      var count = i;
+      params += 'fac'+count+'='+fid+'-'+loc;
+      if(i < 2){
+        params += '&';
+      }
+    }//end for each of the first three facilities
+
+    return baseurl+params;
+  }//end buildCompareLink
+
+
+  //handle removal from compare modal table
+  $('#compareModal').on('click', '[data-action="remove"]', function(){
+    //remove the row
+    $(this).closest('tr').remove();
+  });
+
+  //handle removal from compare page
+  $('#compareremoval [data-action="remove"]').click(function(e){
+    e.preventDefault();
+    var selectButton = $(this);
+    setSession(selectButton,'yes');
+  });
+
 	//watch for add to compare
 	$('.compare-modal').on('click', function(){
-    var fid = $(this).data('fid');
-    var loc = $(this).data('loc');
-    var name = $('.facilitytitle').text();
-    if(loc == 'op'){
-      var fullloc = 'Outpatient program only';
-    }else if(loc == 'ip'){
-      var fullloc = 'Inpatient program only';
-    }else if(loc == 'res'){
-      var fullloc = 'Residential program only';
-    }else if(loc == 'fac'){
-      var fullloc = 'Facility level data';
-    }
-    $('#modalTable').append('<tr><td><a href="/facility/'+fid+'">'+name+'</td><td><span class="d-none">'+loc+'</span> '+fullloc+'</td><td><a class="set-session" data-fid="'+fid+'" data-loc="'+loc+'" data-action="remove"><i class="fas fa-trash text-danger"></i></a></td></tr>')
     $('#compareModal').modal('show');
-    manageCompareLink();
 	});
 
-  $('#compareModal').on('click', '[data-action="remove"]', function(){
-    $(this).closest('tr').remove();
-    manageCompareLink();
-  });
 
-  $('.build-compare').click(function(){
-    var newurl = buildCompare();
-    manageCompareLink();
-    //console.log(newurl);
-    window.location.href = newurl;
-  });
 
+  /*
+  var test = JSON.parse(localStorage.getItem('session_facilities'));
+  console.log(test);
   manageCompareLink();
 
-    $(document).on('click', '.set-session', function(e) {
-      e.preventDefault();
-      var selectButton = $(this);
-      var sbData = selectButton.data();
-      var fid = sbData.fid;
-      var loc = sbData.loc;
-      var action = sbData.action;
-      var dataSubmit = { "fid":fid, "loc":loc, "action":action };
-      console.log('dataSubmit:');
-      console.log(dataSubmit);
-      $.ajax({
-        url: '/set-compare',
-        dataType: 'json',
-        type: 'post',
-        contentType: 'application/json',
-        data: JSON.stringify(dataSubmit),
-        processData: false,
-        success: function(data) {
-          console.log('success!');
-        }
-      });
-    });
-
-  function buildCompare(){
-    var firstThree = $('#modalTable tr').slice(0,4);
-    var params = '';
-    var count = 0;
-    $.each(firstThree, function(){
-      var fid = $(this).find('td:first-child a').attr('href').split('/').pop();
-      var loc = $(this).find('td:nth-child(2) span').text();
-      params += 'fac'+count+'='+ + fid + '-' + loc + '&';
-      count++;
-    });
-    var newurl = window.location.origin+'/compare-facilities?'+params;
-    return newurl;
-  }
 
   function manageCompareLink(){
     var comparecount = $('#modalTable tr').length;
@@ -83,6 +155,6 @@
     }
     var compareurl = buildCompare();
     $('.secondarynav > li:first-child a').attr('href', compareurl);
-  }
+  }  */
 
 })(jQuery, Drupal);

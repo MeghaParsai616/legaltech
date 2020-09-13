@@ -1,6 +1,16 @@
 <h2>Twig file says: Session Test Template</h2>
 
-<p>facilities - {{ facilities[0].fid }}, {{ facilities.loc }}</p>
+<p>
+  <div>facilities:</div>
+  {% set compare_url = '?facs=' %}
+  {% for facility in facilities %}
+    <div>fid - {{ facility.fid }} || loc - {{ facility.loc }} || name - {{ facility.name }}</div>
+    {% set compare_url = compare_url ~ facility.fid ~ facility.loc %}
+    {% if not loop.last %}{% set compare_url = compare_url ~ '&' %}{% endif %}
+  {% endfor %}
+</p>
+
+<p>url: {{ compare_url }}</p>
 
 <div>Keys:</div>
 <ol>
