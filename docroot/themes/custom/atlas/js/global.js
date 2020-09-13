@@ -6,6 +6,10 @@
   updateCompareModal(get);
   //update compare link
   updateCompareLink(get);
+  //handle tags on search page if needed
+  if($('#selectedCompare').length){
+    updateSearchTags(get);
+  }
 
   /* Sessions for Compare */
   $(document).on('click', '.set-session', function(e) {
@@ -36,23 +40,29 @@
   }
 
   function processSetSession(reload) {
-    //console.log('in processSetSession');
-    //console.log(session_facilities);
     var get = JSON.parse(localStorage.getItem('session_facilities'));
-    //var fid1 = get[0].fid;
-    //console.log(get);
     //update modal
     if(reload == 'yes'){
       var link = buildCompareLink(get);
       window.location.href = link;
     }
     updateCompareModal(get);
+    
     //update compare link
     updateCompareLink(get);
+
+    //handle tags on search page if needed
+    if($('#selectedCompare').length){
+      updateSearchTags(get);
+    }
   }
 
   function updateCompareModal(data){
-    $('#modalTable').empty().hide();
+    $('#modalTable tbody').empty();
+    $('#modalTable').hide();
+    $('#nofacils').show();
+    $('#loc-selection').hide();
+    $('#loc-selection fieldset').empty();
     if(data != null && data.length > 0){
       //go through the items
       for(var i = 0, len = data.length; i < len; ++i) {
@@ -70,8 +80,9 @@
           var fullloc = 'Facility level data';
         }
         //build and add the row
-        $('#modalTable').append('<tr><td><a href="/facility/'+fid+'">'+name+'</td><td><span class="d-none">'+loc+'</span> '+fullloc+'</td><td><a class="set-session" data-fid="'+fid+'" data-loc="'+loc+'" data-action="remove"><i class="fas fa-trash text-danger"></i></a></td></tr>');
+        $('#modalTable tbody').append('<tr><td><a href="/facility/'+fid+'">'+name+'</td><td><span class="d-none">'+loc+'</span> '+fullloc+'</td><td><a class="set-session" data-fid="'+fid+'" data-loc="'+loc+'" data-action="remove"><i class="fas fa-trash text-danger"></i></a></td></tr>');
       }//end loop over elements
+      $('#nofacils').hide();
       $('#modalTable').show();
     }//end check for facilities
   }//end updateCompareModal
@@ -118,11 +129,46 @@
     return baseurl+params;
   }//end buildCompareLink
 
+  //handle search page tags
+  function updateSearchTags(data){
+    //empty the container
+    $('.compare-tags').empty();
+    //take off any pins
+    $('.tocompare').removeClass('tocompare');
+    if(data != null && data.length > 0){
+      //go through the items
+      for(var i = 0, len = data.length; i < len; ++i) {
+        var fid = data[i].fid;
+        var loc = data[i].loc;
+        var name = data[i].name;
+        //build and add the tag
+        $('.compare-tags').append('<div class="btn btn-secondary text-left set-session" title="click to remove" data-fid="'+fid+'" data-loc="'+loc+'" data-action="remove"><span class="small"><span>'+name+' <i class="fas fa-times"></i></span></span></div>');
+        //add the pin if it's on this page
+        $.each($('.fac-name'), function(){
+          var currName = $(this).text();
+          console.log('currName: '+currName);
+          if(currName.indexOf(name) !== -1){
+            //found a match; put the pin on
+            $(this).closest('.search-item').addClass('tocompare');
+          }
+        });//end each facility name
+      }//end loop over elements
+    }else{
+      //add the no selections message
+      $('.compare-tags').append('<div class="btn btn-secondary placeholder"><span class="small"><span>select a facility to compare</span></span></div>');
+    }//end check for facilities
+  }//end updateSearchTags
+
 
   //handle removal from compare modal table
   $('#compareModal').on('click', '[data-action="remove"]', function(){
     //remove the row
     $(this).closest('tr').remove();
+    //was it the last one?
+    if($('#modalTable tr').length == 0){
+      $('#modalTable').hide();
+      $('#nofacils').show();
+    }
   });
 
   //handle removal from compare page
@@ -134,8 +180,37 @@
 
 	//watch for add to compare
 	$('.compare-modal').on('click', function(){
+    $('#loc-selection').hide();
+    $('#loc-selection fieldset').empty();
+    //do we need to make a loc choice?
+    if($(this).data('action') == 'choose'){
+      console.log('oboy it is a choose one');
+      //fill in the radios
+      var locstring = $(this).data('loc');
+      console.log('locstring: '+locstring);
+      if(locstring.indexOf('Inpatient') !== -1){
+        $('#loc-selection fieldset').append('<div class="custom-control custom-radio"><input type="radio" id="ip" name="locchoice" class="custom-control-input"><label class="custom-control-label" for="ip">Inpatient program</label></div>');
+      }
+      if(locstring.indexOf('Outpatient') !== -1){
+        $('#loc-selection fieldset').append('<div class="custom-control custom-radio"><input type="radio" id="op" name="locchoice" class="custom-control-input"><label class="custom-control-label" for="op">Outpatient program</label></div>');
+      }
+      if(locstring.indexOf('Residential') !== -1){
+        $('#loc-selection fieldset').append('<div class="custom-control custom-radio"><input type="radio" id="res" name="locchoice" class="custom-control-input"><label class="custom-control-label" for="res">Residential program</label></div>');
+      }
+      //put the fid in
+      $('#loc-selection button').data('fid',$(this).data('fid'));
+      //show the choice section
+      $('#loc-selection').show();
+    }//end if action is choose
     $('#compareModal').modal('show');
 	});
+
+  //handle loc choice
+  $('#loc-selection').on('click', 'input', function(){
+    var loc = $('[name="locchoice"]:checked').attr('id');
+    //update button
+    $('#loc-selection button').data('loc',loc);
+  });//end on select loc
 
 
 

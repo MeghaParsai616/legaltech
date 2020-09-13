@@ -62,10 +62,22 @@
 	color: #5C5D5F;
 	margin-bottom: 0.5rem;
 }
+#selectedCompare .btn-secondary {
+	cursor: pointer;
+}
+#selectedCompare .btn-secondary.placeholder {
+	opacity: 0.8;
+	background-color: #ddd;
+	border-color: transparent;
+	cursor: default;
+}
 
 #appliedfilterbank .btn-secondary:hover,
 #selectedCompare .btn-secondary:hover {
 	box-shadow: 4px 7px 10px -3px #adadad;
+}
+#selectedCompare .btn-secondary.placeholder:hover {
+	box-shadow: none;
 }
 
 #appliedfilterbank .btn-secondary:hover .fa-times,
@@ -973,4 +985,7 @@ a.linkclass:not([href]):not([tabindex]):hover, a.linkclass:not([href]):not([tabi
 	display: block;
 	font-size: 1.75rem;
 	margin-right: 5px;
+}
+.compare-tags .set-session + .set-session {
+	margin-left: 5px;
 }

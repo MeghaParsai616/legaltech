@@ -49,6 +49,23 @@
 
   {{ exposed }}
   {{ attachment_before }}
+  <div class="col-12">
+    <div class="row mt-3" id="selectedCompare">
+      <span class="col-12 col-md-6 small" style="text-transform: uppercase">
+        <i class="fas fa-thumbtack" style="color: #f26624;"></i> 
+        Selected Facilities to Compare:
+      </span>
+      <a class="col-12 col-md-6 mb-2 mb-md-0 text-right small set-session" href="#" data-action="clear">clear selections</a>
+      <div class="col-12 col-md-9 pb-2 compare-tags"></div>
+      <div class="col-12 col-md-3 pb-2">
+        <a href="#" class="compare-link btn btn-success float-right">
+          <span class="small">
+            <span>Go to Comparison</span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </div><!--end selected facilities section-->
   <div class="col-12 col-md-8 pl-4 pl-md-5">
     {% if rows -%}
       <div class="d-flex flex-column justify-content-center py-2 mb-0" id="search-results">

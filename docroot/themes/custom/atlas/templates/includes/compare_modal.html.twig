@@ -1,5 +1,5 @@
 <div class="modal" tabindex="-1" role="dialog" id="compareModal">
-  <div class="modal-dialog">
+  <div class="modal-dialog modal-lg">
     <div class="modal-content">
       <div class="modal-header">
         <h5 class="modal-title">Add to Compare</h5>
@@ -12,7 +12,13 @@
           <strong>Facilities Selected for Comparison:</strong><br>
           <em>Only the first three facilities you selected will be shown in your compare view.</em>
         </p>
-        <table class="table table-striped" id="modalTable"></table>
+        <p id="nofacils">You need to select at least two facilities before viewing your comparison.</p>
+        <div id="loc-selection" class="mb-2" style="display:none;">
+          <p>Which treatment setting would you like to see data for?</p>
+          <fieldset class="mb-2"></fieldset>
+          <button class="btn btn-success text-white set-session" data-action="add" data-fid="" data-loc="fac" type="button">Add to Compare</button>
+        </div>
+        <table class="table table-striped" id="modalTable"><tbody></tbody></table>
       </div>
       <div class="modal-footer">
         <a href="#" class="btn btn-primary compare-link">Go to Compare</a>
