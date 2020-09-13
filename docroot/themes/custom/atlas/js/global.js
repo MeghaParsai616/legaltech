@@ -53,7 +53,7 @@
 
   function updateCompareModal(data){
     $('#modalTable').empty().hide();
-    if(data.length > 0){
+    if(data != null && data.length > 0){
       //go through the items
       for(var i = 0, len = data.length; i < len; ++i) {
         var fid = data[i].fid;
@@ -77,7 +77,7 @@
   }//end updateCompareModal
 
   function updateCompareLink(data){
-    if(data.length > 0){
+    if(data != null && data.length > 0){
       //first, build the link
       var link = buildCompareLink(data);
       //now stick it in and make sure the link is visible
@@ -96,10 +96,14 @@
     var baseurl = window.location.origin+'/compare-facilities?';
     var params = '';
     //go over them but we're only gonna do the first three
-    if(data.length > 3){
-      var len = 3;
+    if(data != null){
+      if(data.length > 3){
+        var len = 3;
+      }else{
+        var len = data.length;
+      }
     }else{
-      var len = data.length;
+      var len = 0;
     }
     for(var i = 0, len; i < len; ++i) {
       var fid = data[i].fid;
