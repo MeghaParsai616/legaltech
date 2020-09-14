@@ -197,3 +197,7 @@ body.user-logged-in.toolbar-horizontal.toolbar-tray-open .desktoptostick.stuck {
     width: 2.5rem;
   }
 }
+
+#facilityinfocomparetable .row.d-flex > div {
+  font-size: 12px;
+}
