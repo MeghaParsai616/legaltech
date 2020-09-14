@@ -103,15 +103,41 @@ span.multilevel {
 
 .stuck {
   position: fixed;
-  top: 121px;
+  top: 111px;
   z-index: 200;
-  width: 1110px;
+  width: 100%;
+  margin-left: -15px;
+  margin-right: -15px;
+}
+body.user-logged-in.toolbar-horizontal.toolbar-tray-open .desktoptostick.stuck {
+  top: 200px;
+}
+@media (min-width: 576px) {
+  .stuck {
+      max-width: 540px;
+  }
+}
+@media (min-width: 768px) {
+  .stuck {
+      max-width: 690px;
+      margin-left: 0;
+      margin-right: 0;
+      top: 116px;
+  }
+}
+@media (min-width: 992px) {
+  .stuck {
+      max-width: 930px;
+      top: 121px;
+  }
+}
+@media (min-width: 1200px) {
+  .stuck {
+      max-width: 1110px;
+  }
 }
 
 @media (max-width: 768px) {
-  .desktoptostick .comparecolhead {
-    display: none;
-  }
 
   .comparecol {
     border-left: 1px solid #bce3de;

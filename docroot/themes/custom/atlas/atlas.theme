@@ -259,18 +259,34 @@ function facilData($facil, $loc){
     array_push($data['insurance'], '<span class="nodata">Data Not Available</span>');
   }
   //1 is for yes/no ones, 2 is for 3 option ones and 3 is for 4 option ones
-  if(checkForSubstring($data['settings'],'Outpatient') == true || checkForSubstring($data['settings'],'OTP') == true){
-    $data['sameday'] = determineBigIcon($facil->offers_same_day_appointments->value, '1');
+  if($loc != 'fac'){
+    if($loc == 'op'){
+      //op only so ip and res is not applicable
+      $data['sameday'] = determineBigIcon($facil->offers_same_day_appointments->value, '1');
+      $data['otherways'] = '';
+      $data['interim'] = determineSmallIcon(null, 'no_beds_interim_services', 'na');//pass na as type; it will fall into num
+    }else{
+      //only the ip and res stuff is applicable; not op
+      $data['sameday'] = '';
+      $data['otherways'] = determineBigIcon($facil->helps_if_no_beds->value, '1');
+      $data['interim'] = determineSmallIcon($facil->no_beds_interim_services, 'no_beds_interim_services', 'num');
+    }
   }else{
-    $data['sameday'] = '';
+    //no specific view so check which settings they have
+    if(checkForSubstring($data['settings'],'Outpatient') == true || checkForSubstring($data['settings'],'OTP') == true){
+      $data['sameday'] = determineBigIcon($facil->offers_same_day_appointments->value, '1');
+    }else{
+      $data['sameday'] = '';
+    }
+    if(checkForSubstring($data['settings'],'Residential') == true || checkForSubstring($data['settings'],'Inpatient') == true){
+      $data['otherways'] = determineBigIcon($facil->helps_if_no_beds->value, '1');
+      $data['interim'] = determineSmallIcon($facil->no_beds_interim_services, 'no_beds_interim_services', 'num');
+    }else{
+      $data['otherways'] = '';
+      $data['interim'] = determineSmallIcon(null, 'no_beds_interim_services', 'na');//pass na as type; it will fall into num
+    }
   }
-  if(checkForSubstring($data['settings'],'Residential') == true || checkForSubstring($data['settings'],'Inpatient') == true){
-    $data['otherways'] = determineBigIcon($facil->helps_if_no_beds->value, '1');
-    $data['interim'] = determineSmallIcon($facil->no_beds_interim_services, 'no_beds_interim_services', 'num');
-  }else{
-    $data['otherways'] = '';
-    $data['interim'] = determineSmallIcon(null, 'no_beds_interim_services', 'num');
-  }
+
   $data['intake'] = determineBigIcon($facil->examines_six_factors_intake->value, '1');
   $data['intakelist'] = determineSmallIcon($facil->intake_asam_measures, 'intake_asam_measures', 'num');
   $data['oud'] = determineBigIcon($facil->meds_for_oud->value, '2');
@@ -651,7 +667,11 @@ function determineSmallIcon($facilTerms, $vid, $type){
     }
   }else{
     foreach($negativeTerms as $term){
-      $icons[$term] = $dna;
+      if($type == 'na'){
+        $icons[$term] = '';
+      }else{
+        $icons[$term] = $dna;
+      }
     }
   }
   return $icons;

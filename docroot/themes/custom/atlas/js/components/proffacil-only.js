@@ -163,7 +163,7 @@
 
       var waypoint2 = $("#endqualitymeasures").waypoint(
         function (direction) {
-          console.log("Direction: " + direction);
+          //console.log("Direction: " + direction);
           if (direction == "down") {
             $(".toStick").removeClass("stuck");
           } else {
@@ -175,7 +175,7 @@
         }
       );
 
-      $('#qualityCare .collapse, .linearGradBottom .collapse').on('hidden.bs.collapse shown.bs.collapse', function () {
+      $('[id^=qualityCare] .collapse, .linearGradBottom .collapse').on('hidden.bs.collapse shown.bs.collapse', function () {
       	Waypoint.refreshAll();
 	  });//end collapse shown/hidden
 

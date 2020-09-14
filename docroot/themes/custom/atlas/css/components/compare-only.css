@@ -62,11 +62,11 @@ h4.facilitycomparetitle {
   .groupsserved {
     padding-left: 0;
   }
-
+/*
   .mobiletostick.stuck {
     position: relative;
     top: 0;
-  }
+  }*/
 }
 
 .facility .surveypct {
@@ -101,6 +101,12 @@ h4.facilitycomparetitle {
     padding-top: .7rem;
     padding-bottom: .4rem;
   }
+/*
+  .mobiletostick.stuck {
+    position: relative;
+    top: 0;
+  }
+  */
 }
 
 @media (min-width: 768px) {
@@ -131,5 +137,63 @@ h4.facilitycomparetitle {
 
   #patientexp .col.answ {
     padding-top: .4rem;
+  }
+}
+
+.stuck .comparecolhead {
+    margin-top: 0;
+}
+.stuck .comparecolhead .flex-grow-1 {
+    border-bottom: 2px solid #60C5B7;
+}
+.desktoptostick {
+  background-color: #fff;
+}
+
+body.user-logged-in.toolbar-horizontal.toolbar-tray-open .desktoptostick.stuck {
+  top: 200px;
+}
+.desktoptostick .comparecolhead .comparecol {
+  padding-left: 15px;
+}
+/*.mobiletostick.stuck {
+    position: fixed;
+    z-index: 200;
+    transition: 300ms all;
+}
+.mobiletostick.stuck.experiencepadding {
+    padding: 0 30px 0 50px;
+}
+.mobiletostick.stuck.qualitypadding {
+    padding-left: 30px;
+}
+.mobiletostick:not(.stuck) {
+    top: 0 !important;
+    width: auto !important;
+}*/
+.comparecolhead {
+  word-break: break-word;
+  hyphens: auto;
+}
+.answ.position-relative > a.small:after {
+  position: absolute;
+  right: 5px;
+}
+[id^=qualityCare] .details-wrapper .quest {
+  padding-left: 15px;
+}
+[id^=qualityCare] .details-wrapper:before {
+  width: 0;
+}
+@media (min-width: 768px) {
+  .answ.position-relative > a.small:after {
+    position: static;
+    right: auto;
+  }
+  [id^=qualityCare] .details-wrapper .quest {
+    padding-left: 3rem;
+  }
+  [id^=qualityCare] .details-wrapper:before {
+    width: 2.5rem;
   }
 }

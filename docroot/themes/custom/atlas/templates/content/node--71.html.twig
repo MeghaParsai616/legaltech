@@ -123,13 +123,13 @@
 					<div class="col flex-grow-1">
 						<div class="row d-flex align-items-stretch">
 							<div class="col comparecol d-flex align-items-end">
-								<h4 class="facilitycomparetitle align-self-end pb-2">{{ f1.name }}</h4>
+								<h4 class="facilitycomparetitle align-self-end pb-2"><a href="/facility/{{ f1.id }}">{{ f1.name }}</a></h4>
 							</div>
 							<div class="col comparecol d-flex align-items-end">
-								<h4 class="facilitycomparetitle align-self-end pb-2">{{ f2.name }}</h4>
+								<h4 class="facilitycomparetitle align-self-end pb-2"><a href="/facility/{{ f2.id }}">{{ f2.name }}</a></h4>
 							</div>
 							<div class="col comparecol d-flex align-items-end {{ removable }}">
-								<h4 class="facilitycomparetitle align-self-end pb-2">{{ f3.name }}</h4>
+								<h4 class="facilitycomparetitle align-self-end pb-2"><a href="/facility/{{ f3.id }}">{{ f3.name }}</a></h4>
 							</div>
 						</div>
 					</div>
@@ -243,7 +243,7 @@
 					</div>
 				</div>
 				<div class="row d-flex">
-					<div class="col-sm-12 col-md-2 text-left text-md-right pt-4 pt-md-0"> <span class="tablelabel">Treatment Types Offered:</span> </div>
+					<div class="col-sm-12 col-md-2 text-left text-md-right pt-4 pt-md-0"> <span class="tablelabel">Treatment Types Offered <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>The intensity of a treatment program, or different levels of care, involves different types of clinical services. The level of care should be based on the individual’s needs.<br><ul><li>Outpatient: A program that provides regular counseling or medication support (or both) while the patient lives on their own.</li><li>Intensive Outpatient: A more intensive program than standard outpatient programs. Typically, these programs include 9 or more hours of service a week.</li><li>Opioid Treatment Programs (or OTPs): Programs certified to offer methadone, an FDA-approved opioid medication for addiction treatment, to people with opioid use disorder.</li><li>Intensive Inpatient: Care that is provided 24/7 at a hospital that typically lasts for days. Treatment often includes managing withdrawal, also known as “detox.”</li><li>Residential: Care that is provided in a setting where the patient lives for an extended period of time. Typically, this can last for one month to a year or longer. The program may offer low-intensity or high-intensity treatment.</li></ul>"><i class="fa fa-info-circle" aria-hidden="true"></i></a>:</span> </div>
 					<div class="col flex-grow-1">
 						<div class="row facilityfeaturescolhead d-md-none d-lg-none d-xl-none mt-2">
 							<div class="col comparecol mt-auto">
@@ -386,112 +386,10 @@
 						</div>
 					</div>
 				</div>
-				<div class="row d-flex">
-					<div class="col-sm-12 col-md-2 text-left text-md-right pt-4 pt-md-0"> <span class="tablelabel">Special Groups Served:</span> </div>
-					<div class="col flex-grow-1">
-						<div class="row facilityfeaturescolhead d-md-none d-lg-none d-xl-none mt-2">
-							<div class="col comparecol mt-auto">
-								<div class="facilitycomparetitle  pb-2">{{ f1.name }}</div>
-							</div>
-							<div class="col comparecol mt-auto">
-								<div class="facilitycomparetitle  pb-2">{{ f2.name }}</div>
-							</div>
-							<div class="col comparecol mt-auto {{ removable }}">
-								<div class="facilitycomparetitle  pb-2">{{ f3.name }}</div>
-							</div>
-						</div>
-						<div class="row">
-							<div class="col comparecol">
-								{% if f1.special is not empty %}
-									Persons who are:
-									<ul class="groupsserved">
-										{% for term in f1.special %}
-										  <li>{{ term -}}</li>
-										{% endfor %}
-									</ul>
-								{% else %}
-									<span class="nodata">Data Not Available</span>
-								{% endif %}
-							</div>
-							<div class="col comparecol" style="position: relative">
-								{% if f2.special is not empty %}
-									Persons who are:
-									<ul class="groupsserved">
-										{% for term in f2.special %}
-										  <li>{{ term -}}</li>
-										{% endfor %}
-									</ul>
-								{% else %}
-									<span class="nodata">Data Not Available</span>
-								{% endif %}
-							</div>
-							<div class="col comparecol {{ removable }}" style="position: relative">
-								{% if f3.special is not empty %}
-									Persons who are:
-									<ul class="groupsserved">
-										{% for term in f3.special %}
-										  <li>{{ term -}}</li>
-										{% endfor %}
-									</ul>
-								{% else %}
-									<span class="nodata">Data Not Available</span>
-								{% endif %}
-							</div>
-						</div>
-					</div>
-				</div>
-				<div class="row d-flex">
-					<div class="col-sm-12 col-md-2 text-left text-md-right pt-4 pt-md-0"> <span class="tablelabel ">LGBTQ+ Welcoming:</span> </div>
-					<div class="col flex-grow-1">
-						<div class="row facilityfeaturescolhead d-md-none d-lg-none d-xl-none mt-2">
-							<div class="col comparecol mt-auto">
-								<div class="facilitycomparetitle  pb-2">{{ f1.name }}</div>
-							</div>
-							<div class="col comparecol mt-auto">
-								<div class="facilitycomparetitle  pb-2">{{ f2.name }}</div>
-							</div>
-							<div class="col comparecol mt-auto {{ removable }}">
-								<div class="facilitycomparetitle  pb-2">{{ f3.name }}</div>
-							</div>
-						</div>
-						<div class="row">
-							<div class="col comparecol">
-								{% if f1.lgbtq is not empty %}
-									{% for term in f1.lgbtq %}
-									  {{ term -}}
-									  {% if not loop.last %}, {% endif %}
-									{% endfor %}
-								{% else %}
-									<span class="nodata">Data Not Available</span>
-								{% endif %}
-							</div>
-							<div class="col comparecol">
-								{% if f2.lgbtq is not empty %}
-									{% for term in f2.lgbtq %}
-									  {{ term -}}
-									  {% if not loop.last %}, {% endif %}
-									{% endfor %}
-								{% else %}
-									<span class="nodata">Data Not Available</span>
-								{% endif %}
-							</div>
-							<div class="col comparecol {{ removable }}">
-								{% if f3.lgbtq is not empty %}
-									{% for term in f3.lgbtq %}
-									  {{ term -}}
-									  {% if not loop.last %}, {% endif %}
-									{% endfor %}
-								{% else %}
-									<span class="nodata">Data Not Available</span>
-								{% endif %}
-							</div>
-						</div>
-					</div>
-				</div>
 			</div>
 		</div>
 		<div class="container">
-			<div class="row mt-4">
+			<div class="row">
 				<div class="col-12 mb-2"> <b class="facility_header">Insurance and Payment Options:</b> </div>
 			</div>
 			<div id="facilityinfocomparetable" class="mb-4 facility_geninfo">
@@ -600,17 +498,21 @@
 	</div>
 	<div class="row bg-white borderBottom contentblock">
 		<div class="container">
-			<div class="row contentblock justify-content-center ">
+			<div class="row justify-content-center ">
 				<div class="col-md-12">
 					<div class="row">
-						<h2 class="col mb-5">Signs of High-Quality Care</h2> </div>
-					<div class="d-none d-md-block">
+						<h2 class="col-12">Signs of High-Quality Care</h2>
+						<div class="col-12 mb-5">
+	                      <p>This section indicates whether facilities offer services that align with the <a href="/national-principles-care">Shatterproof National Principles of Care</a> &copy; <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button><p><i class='fas fa-check-circle'></i> = Available / Meets Standards</p><p><i class='fas fa-minus-circle'></i> = Service is not available at this facility's physical location but is available through another affiliated site.</p><p><i class='fas fa-times-circle'></i> = Service is not available</p><p><i class='fas fa-question-circle'></i> = Data are not available for the facility.</p>"><i class="fa fa-info-circle" aria-hidden="true"></i></a>.</p>
+	                    </div>
+					</div>
+					<div id="desktoptostick" class="desktoptostick col-12">
 						<div class="row comparecolhead pl-md-5">
 							<div class="col-11 col-md-3 quest"></div>
 							<div class="col-1 answ pl-0"></div>
 							<div class="col flex-grow-1">
 								<div class="row h-100">
-									<div class="col answ comparecol d-flex align-items-end"> <span class="row align-self-end">
+									<div class="col answ comparecol d-flex align-items-end"> <span class="align-self-end mt-auto">
 											{{ f1.name }}
 										</span> </div>
 									<div class="col answ comparecol d-flex align-items-end"> <span class="align-self-end mt-auto">{{ f2.name }}</span> </div>
@@ -690,8 +592,8 @@
 													</div>
 												</div>
 												<div class="row tier1">
-													<div class="col-11 col-md-3 quest"> <span>Helps patients in other ways if inpatient/residential beds are not available</span> </div>
-													<div class="col-1 answ pl-0 d-flex">
+													<div class="col-12 col-md-3 quest"> <span>Helps patients in other ways if inpatient/residential beds are not available</span> </div>
+													<div class="col-12 col-md-1 answ pl-0 d-flex position-relative">
 														<a class="small align-self-end" data-toggle="collapse" data-target="#fastOneHidden"></a>
 													</div>
 													<div class="col flex-grow-1">
@@ -753,15 +655,33 @@
 															<div class="col flex-grow-1">
 																<div class="row h-100">
 																	<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																		<div class="indicator align-self-center"><i class="{{ f1.interim.2045 }}"></i></div>
+																		<div class="indicator align-self-center">
+																			{% if f1.interim.2045 is not empty %}
+																				<i class="{{ f1.interim.2045 }}"></i>
+																			{% else %}
+																				N/A
+																			{% endif %}
+																		</div>
 																		<div class="flex-grow-1 pl-2 align-self-center"></div>
 																	</div>
 																	<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																		<div class="indicator align-self-center"><i class="{{ f2.interim.2045 }}"></i></div>
+																		<div class="indicator align-self-center">
+																			{% if f2.interim.2045 is not empty %}
+																				<i class="{{ f2.interim.2045 }}"></i>
+																			{% else %}
+																				N/A
+																			{% endif %}
+																		</div>
 																		<div class="flex-grow-1 pl-2 align-self-center"> </div>
 																	</div>
 																	<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
-																		<div class="indicator align-self-center"><i class="{{ f3.interim.2045 }}"></i></div>
+																		<div class="indicator align-self-center">
+																			{% if f3.interim.2045 is not empty %}
+																				<i class="{{ f3.interim.2045 }}"></i>
+																			{% else %}
+																				N/A
+																			{% endif %}
+																		</div>
 																		<div class="flex-grow-1  pl-2 align-self-center"> </div>
 																	</div>
 																</div>
@@ -774,15 +694,33 @@
 															<div class="col flex-grow-1">
 																<div class="row h-100">
 																	<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																		<div class="indicator align-self-center"><i class="{{ f1.interim.2046 }}"></i></div>
+																		<div class="indicator align-self-center">
+																			{% if f1.interim.2046 is not empty %}
+																				<i class="{{ f1.interim.2046 }}"></i>
+																			{% else %}
+																				N/A
+																			{% endif %}
+																		</div>
 																		<div class="flex-grow-1 pl-2 align-self-center"> </div>
 																	</div>
 																	<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																		<div class="indicator align-self-center"><i class="{{ f2.interim.2046 }}"></i></div>
+																		<div class="indicator align-self-center">
+																			{% if f2.interim.2046 is not empty %}
+																				<i class="{{ f2.interim.2046 }}"></i>
+																			{% else %}
+																				N/A
+																			{% endif %}
+																		</div>
 																		<div class="flex-grow-1  pl-2 align-self-center"> </div>
 																	</div>
 																	<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
-																		<div class="indicator align-self-center"><i class="{{ f3.interim.2046 }}"></i></div>
+																		<div class="indicator align-self-center">
+																			{% if f3.interim.2046 is not empty %}
+																				<i class="{{ f3.interim.2046 }}"></i>
+																			{% else %}
+																				N/A
+																			{% endif %}
+																		</div>
 																		<div class="flex-grow-1  pl-2 align-self-center"> </div>
 																	</div>
 																</div>
@@ -795,15 +733,33 @@
 															<div class="col flex-grow-1">
 																<div class="row h-100">
 																	<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																		<div class="indicator align-self-center"><i class="{{ f1.interim.2047 }}"></i></div>
+																		<div class="indicator align-self-center">
+																			{% if f1.interim.2047 is not empty %}
+																				<i class="{{ f1.interim.2047 }}"></i>
+																			{% else %}
+																				N/A
+																			{% endif %}
+																		</div>
 																		<div class="flex-grow-1 pl-2 align-self-center"> </div>
 																	</div>
 																	<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																		<div class="indicator align-self-center"><i class="{{ f2.interim.2047 }}"></i></div>
+																		<div class="indicator align-self-center">
+																			{% if f2.interim.2047 is not empty %}
+																				<i class="{{ f2.interim.2047 }}"></i>
+																			{% else %}
+																				N/A
+																			{% endif %}
+																		</div>
 																		<div class="flex-grow-1 pl-2 align-self-center"> </div>
 																	</div>
 																	<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
-																		<div class="indicator align-self-center"><i class="{{ f3.interim.2047 }}"></i></div>
+																		<div class="indicator align-self-center">
+																			{% if f3.interim.2047 is not empty %}
+																				<i class="{{ f3.interim.2047 }}"></i>
+																			{% else %}
+																				N/A
+																			{% endif %}
+																		</div>
 																		<div class="flex-grow-1 pl-2 align-self-center"> </div>
 																	</div>
 																</div>
@@ -816,15 +772,33 @@
 															<div class="col flex-grow-1">
 																<div class="row h-100">
 																	<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																		<div class="indicator align-self-center"><i class="{{ f1.interim.2048 }}"></i></div>
+																		<div class="indicator align-self-center">
+																			{% if f1.interim.2048 is not empty %}
+																				<i class="{{ f1.interim.2048 }}"></i>
+																			{% else %}
+																				N/A
+																			{% endif %}
+																		</div>
 																		<div class="flex-grow-1 pl-2 align-self-center"> </div>
 																	</div>
 																	<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																		<div class="indicator align-self-center"><i class="{{ f2.interim.2048 }}"></i></div>
+																		<div class="indicator align-self-center">
+																			{% if f2.interim.2048 is not empty %}
+																				<i class="{{ f2.interim.2048 }}"></i>
+																			{% else %}
+																				N/A
+																			{% endif %}
+																		</div>
 																		<div class="flex-grow-1 pl-2 align-self-center"> </div>
 																	</div>
 																	<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
-																		<div class="indicator align-self-center"><i class="{{ f3.interim.2048 }}"></i></div>
+																		<div class="indicator align-self-center">
+																			{% if f3.interim.2048 is not empty %}
+																				<i class="{{ f3.interim.2048 }}"></i>
+																			{% else %}
+																				N/A
+																			{% endif %}
+																		</div>
 																		<div class="flex-grow-1 pl-2 align-self-center"> </div>
 																	</div>
 																</div>
@@ -856,8 +830,8 @@
 										<div id="collapseTwo" class="col-12">
 											<div class="card-body">
 												<div class="row tier1">
-													<div class="col-11 col-md-3 quest"> <span>Examines all of the 6 critical factors during the intake process to develop the patient's treatment plan</span> <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button><p>Intake is a process that occurs when a person begins treatment and the care team collects information from them to help develop a treatment plan.</p><p>The American Society of Addiction Medicine (ASAM) has identified 6 factors to assess an individual and develop an addiction treatment plan that meets their needs. A facility must address all 6 factors in order to receive a checkmark. It is critical for facilities to ask not just about substance use, but also mental health, physical health, social supports, and other factors that should make it easier to help with recovery.</p>"><i class="fa fa-info-circle" aria-hidden="true"></i></a> </div>
-													<div class="col-1 answ pl-0 d-flex">
+													<div class="col-12 col-md-3 quest"> <span>Examines all of the 6 critical factors during the intake process to develop the patient's treatment plan</span> <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button><p>Intake is a process that occurs when a person begins treatment and the care team collects information from them to help develop a treatment plan.</p><p>The American Society of Addiction Medicine (ASAM) has identified 6 factors to assess an individual and develop an addiction treatment plan that meets their needs. A facility must address all 6 factors in order to receive a checkmark. It is critical for facilities to ask not just about substance use, but also mental health, physical health, social supports, and other factors that should make it easier to help with recovery.</p>"><i class="fa fa-info-circle" aria-hidden="true"></i></a> </div>
+													<div class="col-12 col-md-1 answ pl-0 d-flex position-relative">
 														<a class="small align-self-end" data-toggle="collapse" data-target="#personalOneHidden"></a>
 													</div>
 													<div class="col flex-grow-1">
@@ -917,7 +891,7 @@
 														</div>
 														<div class="row details-wrapper">
 															<div class="col-md-4 quest">
-																<div>General health<a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>The examination of an individual’s health history and current physical condition."><i class="fa fa-info-circle" aria-hidden="true"></i></a></div>
+																<div>General health <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>The examination of an individual’s health history and current physical condition."><i class="fa fa-info-circle" aria-hidden="true"></i></a></div>
 															</div>
 															<div class="col flex-grow-1">
 																<div class="row h-100">
@@ -938,7 +912,7 @@
 														</div>
 														<div class="row details-wrapper">
 															<div class="col-md-4 quest">
-																<div>Mental health<a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>The examination of an individual's thoughts, emotions, and mental health."><i class="fa fa-info-circle" aria-hidden="true"></i></a></div>
+																<div>Mental health <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>The examination of an individual's thoughts, emotions, and mental health."><i class="fa fa-info-circle" aria-hidden="true"></i></a></div>
 															</div>
 															<div class="col flex-grow-1">
 																<div class="row h-100">
@@ -1046,8 +1020,8 @@
 										<div id="collapseSix" class="col-12">
 											<!--all but the first of the 'tier1' rows have 'pt-2 pt-md-0'-->
 											<div class="row tier1">
-												<div class="col-10 col-md-3 quest pt-lg-2"> <span>Offers FDA-approved medication for <strong>opioid use disorder</strong>:</span> <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>ATLAS displays information on whether methdadone, buprenorphine, and naltrexone are available through the facility. Methadone and buprenorphine are displayed as available through the facility if these medications are available for both withdrawal management (detox or detoxification) and maintenance (long-term use) OR maintenance only. ATLAS does not display these medications as available through the facility if they are offered for withdrawal management only, since this does not align with proven best practices in addiction treatment. Learn more about Medication for Opioid Use Disorder here: <a href='/sites/default/files/mat_quick_facts_for_patients.pdf' target='_blank'>Medications for Addiction Treatment (MAT) Quick Facts for Patients</a>."><i class="fa fa-info-circle" aria-hidden="true"></i></a> </div>
-												<div class="col-2 col-md-1 answ pl-0 d-flex">
+												<div class="col-11 col-md-3 quest pt-lg-2"> <span>Offers FDA-approved medication for <strong>opioid use disorder</strong>:</span> <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>ATLAS displays information on whether methdadone, buprenorphine, and naltrexone are available through the facility. Methadone and buprenorphine are displayed as available through the facility if these medications are available for both withdrawal management (detox or detoxification) and maintenance (long-term use) OR maintenance only. ATLAS does not display these medications as available through the facility if they are offered for withdrawal management only, since this does not align with proven best practices in addiction treatment. Learn more about Medication for Opioid Use Disorder here: <a href='/sites/default/files/mat_quick_facts_for_patients.pdf' target='_blank'>Medications for Addiction Treatment (MAT) Quick Facts for Patients</a>."><i class="fa fa-info-circle" aria-hidden="true"></i></a> </div>
+												<div class="col-12 col-md-1 answ pl-0 d-flex position-relative">
 													<a class="small align-self-end" data-toggle="collapse" data-target="#medicineOneHidden"></a>
 												</div>
 												<div class="col flex-grow-1">
@@ -1310,8 +1284,8 @@
 												</div>
 											</div>
 											<div class="row tier1 pt-2 pt-md-0">
-												<div class="col-10 col-md-3 quest pt-lg-2"> <span>Offers FDA-approved medication for <strong>alcohol use disorder</strong>:</span> </div>
-												<div class="col-2 col-md-1 answ pl-0 d-flex">
+												<div class="col-12 col-md-3 quest pt-lg-2"> <span>Offers FDA-approved medication for <strong>alcohol use disorder</strong>:</span> </div>
+												<div class="col-12 col-md-1 answ pl-0 d-flex position-relative">
 													<a class="small align-self-end" data-toggle="collapse" data-target="#medicineThreeHidden"></a>
 												</div>
 												<div class="col flex-grow-1">
@@ -1478,8 +1452,8 @@
 									<div class="row pl-md-5">
 										<div class="col-12">
 											<div class="row tier1">
-												<div class="col-11 col-md-3 quest"> <span>Offers behavioral therapy that has been shown to help people with addiction</span> <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>Behavioral therapies are therapies that treat mental health disorders and substance use disorders. They also are used to treat other health conditions. These types of therapies are focused on helping an individual identify and change their behaviors to improve how they’re feeling."><i class="fa fa-info-circle" aria-hidden="true"></i></a> </div>
-												<div class="col-1 answ pl-0 d-flex">
+												<div class="col-12 col-md-3 quest"> <span>Offers behavioral therapy that has been shown to help people with addiction</span> <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>Behavioral therapies are therapies that treat mental health disorders and substance use disorders. They also are used to treat other health conditions. These types of therapies are focused on helping an individual identify and change their behaviors to improve how they’re feeling."><i class="fa fa-info-circle" aria-hidden="true"></i></a> </div>
+												<div class="col-12 col-md-1 answ pl-0 d-flex position-relative">
 													<a class="small align-self-end" data-toggle="collapse" data-target="#behaviorOneHidden"></a>
 												</div>
 												<div class="col flex-grow-1">
@@ -1743,8 +1717,8 @@
 									<div class="row pl-md-5">
 										<div id="collapseSix" class="col-12">
 											<div class="row tier1">
-												<div class="col-11 col-md-3 quest"> <span>Tracks patient progress over time on all 6 critical factors</span> <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>The continued outpatient treatment an individual receives after leaving an addiction treatment program. This may include medication; ongoing therapy and counseling; follow-up meetings with a healthcare professional; peer support; and/or additional education, such as anger management or job skills training. The American Society of Addiction Medicine (ASAM) has identified six factors on which to assess an individual and track their progress."><i class="fa fa-info-circle" aria-hidden="true"></i></a> </div>
-												<div class="col-1 answ pl-0 d-flex">
+												<div class="col-12 col-md-3 quest"> <span>Tracks patient progress over time on all 6 critical factors</span> <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>The continued outpatient treatment an individual receives after leaving an addiction treatment program. This may include medication; ongoing therapy and counseling; follow-up meetings with a healthcare professional; peer support; and/or additional education, such as anger management or job skills training. The American Society of Addiction Medicine (ASAM) has identified six factors on which to assess an individual and track their progress."><i class="fa fa-info-circle" aria-hidden="true"></i></a> </div>
+												<div class="col-12 col-md-1 answ pl-0 d-flex position-relative">
 													<a class="small align-self-end" data-toggle="collapse" data-target="#monitorOneHidden"></a>
 												</div>
 												<div class="col flex-grow-1">
@@ -1965,8 +1939,8 @@
 									<div class="row pl-md-5">
 										<div id="collapseSix" class="col-12">
 											<div class="row tier1">
-												<div class="col-11 col-md-3 quest"> <span>Offers <strong>mental health</strong> care</span> <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>Health services that cover diagnosis and treatment of mental health conditions (also called illness or mental disorders) to improve emotional, psychological, and social well-being."><i class="fa fa-info-circle" aria-hidden="true"></i></a> </div>
-												<div class="col-1 answ pl-0 d-flex">
+												<div class="col-12 col-md-3 quest"> <span>Offers <strong>mental health</strong> care</span> <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>Health services that cover diagnosis and treatment of mental health conditions (also called illness or mental disorders) to improve emotional, psychological, and social well-being."><i class="fa fa-info-circle" aria-hidden="true"></i></a> </div>
+												<div class="col-12 col-md-1 answ pl-0 d-flex position-relative">
 													<a class="small align-self-end" data-toggle="collapse" data-target="#carecoordTwoHidden"></a>
 												</div>
 												<div class="col flex-grow-1">
@@ -2067,8 +2041,8 @@
 											</div>
 											<!--end careccordTwo collapse -->
 											<div class="row tier1">
-												<div class="col-11 col-md-3 quest"> <span>Offers <strong>primary health</strong> care</span> <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>Health services that help people prevent and treat common illnesses and promote general well-being. "><i class="fa fa-info-circle" aria-hidden="true"></i></a> </div>
-												<div class="col-1 answ pl-0 d-flex">
+												<div class="col-12 col-md-3 quest"> <span>Offers <strong>primary health</strong> care</span> <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>Health services that help people prevent and treat common illnesses and promote general well-being. "><i class="fa fa-info-circle" aria-hidden="true"></i></a> </div>
+												<div class="col-12 col-md-1 answ pl-0 d-flex position-relative">
 													<a class="small align-self-end" data-toggle="collapse" data-target="#carecoordOneHidden"></a>
 												</div>
 												<div class="col flex-grow-1">
@@ -2224,8 +2198,8 @@
 									<div class="row pl-md-5">
 										<div id="collapseSix" class="col-12">
 											<div class="row tier1">
-												<div class="col-11 col-md-3 quest"> <span>Offers recovery support services:</span> <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>Recovery support services help people with mental health and substance use disorders manage these conditions and maintain a healthy and fulfilling life. These services may include peer recovery support (such as mutual aid groups) and community services (such as housing, childcare assistance, transportation assistance, and more) that can provide continuing emotional and practical support for recovery."><i class="fa fa-info-circle" aria-hidden="true"></i></a> </div>
-												<div class="col-1 answ pl-0 d-flex">
+												<div class="col-12 col-md-3 quest"> <span>Offers recovery support services:</span> <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>Recovery support services help people with mental health and substance use disorders manage these conditions and maintain a healthy and fulfilling life. These services may include peer recovery support (such as mutual aid groups) and community services (such as housing, childcare assistance, transportation assistance, and more) that can provide continuing emotional and practical support for recovery."><i class="fa fa-info-circle" aria-hidden="true"></i></a> </div>
+												<div class="col-12 col-md-1 answ pl-0 d-flex position-relative">
 													<a class="small align-self-end" data-toggle="collapse" data-target="#collapseSupportServices"></a>
 												</div>
 												<div class="col flex-grow-1">
@@ -2541,11 +2515,13 @@
 									</div>
 								</div>
 							</div>
-						</div> <span id="endqualitymeasures"></span> </div>
+						</div>
+					</div>
 				</div>
 			</div>
 		</div>
 	</div>
+	<div id="endqualitymeasures"></div>
 	<div class="row bg-white borderBottom contentblock">
 		<div class="container">
 			<div class="row">
@@ -2553,7 +2529,7 @@
 					<h2 class="mb-4">Patient Reviews</h2>
 				</div>
 			</div>
-			<div class="col-12 text-right">
+			<div class="col-12">
 	          Patient reviews are published once 20 responses have been submitted for the facility. <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>This requirement helps protect the privacy of patients and increase measure reliability."><i class="fa fa-info-circle" aria-hidden="true"></i></a>
 	        </div>
 	        {% if p1.count < 20 and p2.count < 20 and p3.count < 20 %}
@@ -2629,7 +2605,7 @@
 					</div>
 					<!--end card-->
 					<div class="row small instructions">
-						<div class="col col-md-6">click sections to expand</div>
+						<div class="col col-md-6" style="color:#3F63AC;">click sections to expand</div>
 					</div>
 					<!--Rebecca, use this first card as a template for the other patient exp cards for this page view-->
 					<div class="card">

@@ -1001,8 +1001,10 @@ main {
   }
 }
 
-body.user-logged-in .secondarynav {
-  top: 39px;
+@media (max-width: 975px) {
+  body.user-logged-in.toolbar-horizontal.toolbar-tray-open .secondarynav {
+    top: 39px;
+  }
 }
 body.user-logged-in.toolbar-horizontal.toolbar-tray-open .secondarynav {
   top: 79px;

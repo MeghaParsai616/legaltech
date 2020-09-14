@@ -17,43 +17,37 @@
         }
     });//end on click document
 
-    /*
-    console.log('$(window).width()', $(window).width())
-	//still need responsive actions so window resize doesn't result in both sticky
-    if ($(window).width() < 768) {
-        var Mobilesticky = new Waypoint.Sticky({
-                //			console.log("sticking")
-                element: $('.mobiletostick'),
-                offset: 108
-            })
-            //  console.log($('#endqualitymeasures').scrollTop)
-        var waypoint2 = $('#endqualitymeasures').waypoint(function(direction) {
-            console.log('Direction: ' + direction)
-            if (direction == 'down') {
-                $('.mobiletostick').removeClass('stuck')
-            } else {
-                $('.mobiletostick').addClass('stuck')
-            }
-        }, {
-            offset: '-95%'
-        })
-    } else {
-        var desktopsticky = new Waypoint.Sticky({
-                //			console.log("sticking")
-                element: $('.desktoptostick'),
-                offset: 108
-            })
-            //  console.log($('#endqualitymeasures').scrollTop)
-        var waypoint2 = $('#endqualitymeasures').waypoint(function(direction) {
-            console.log('Direction: ' + direction)
-            if (direction == 'down') {
-                $('.desktoptostick').removeClass('stuck')
-            } else {
-                $('.desktoptostick').addClass('stuck')
-            }
-        }, {
-            offset: '-95%'
-        })
+    /* Sticky Headers for Signs of High-quality Care */
+    //find where the header stuff ends since the Drupal menu may be present or not
+    var start = $('header').outerHeight(true);
+    if($('#toolbar-bar').length){
+        if($('#toolbar-item-administration-tray').length){
+            var drupalbars = $('#toolbar-bar').outerHeight(true) + $('#toolbar-item-administration-tray').outerHeight(true);
+        }else{
+            var drupalbars = $('#toolbar-bar').outerHeight(true);
+        }
+        start += drupalbars;
     }
-    */
+
+    var desktopsticky = new Waypoint.Sticky({
+        element: $('.desktoptostick'),
+        offset: start
+    });
+    //console.log($('#endqualitymeasures').scrollTop)
+    var waypoint2 = $("#endqualitymeasures").waypoint(function(direction) {
+        //console.log("Direction: " + direction);
+        if (direction == "down") {
+            $(".desktoptostick").removeClass("stuck");
+        } else {
+            $(".desktoptostick").addClass("stuck");
+        }
+    }, {
+          offset: 300,
+        }
+    );
+
+    $('[id^=qualityCare] .collapse, .linearGradBottom .collapse').on('hidden.bs.collapse shown.bs.collapse', function () {
+        Waypoint.refreshAll();
+      });//end collapse shown/hidden
+
 }(jQuery));

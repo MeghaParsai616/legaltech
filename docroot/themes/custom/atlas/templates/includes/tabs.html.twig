@@ -664,8 +664,13 @@
                                                     <div class="col-6 col-md-7 col-lg-7 quest">
                                                       <span>Offers medication for mental health</span>
                                                     </div>
-                                                    {% set medsofferedformh = attribute(content, 'meds_offered_for_mh_' ~ key) %}
-                                                    {% set medsofferedformhicon = bigIcons['meds_offered_for_mh_' ~ key] %}
+                                                    {% if mhq == true %}
+                                                      {% set medsofferedformh = attribute(content, 'meds_offered_for_mh_' ~ key) %}
+                                                      {% set medsofferedformhicon = bigIcons['meds_offered_for_mh_' ~ key] %}
+                                                    {% else %}
+                                                      {% set medsofferedformh = attribute(content, 'meds_offered_for_mh_fac') %}
+                                                      {% set medsofferedformhicon = bigIcons['meds_offered_for_mh_fac'] %}
+                                                    {% endif %}
                                                     <div class="col-2 col-md-1 answ">
                                                       <span><i class="{{ medsofferedformhicon }}"></i></span>
                                                     </div>
@@ -928,12 +933,10 @@
                                                       {% set offersmhcare = attribute(content, 'offers_mh_care_' ~ key) %}
                                                       {% set offersmhcareicon = bigIcons['offers_mh_care_' ~ key] %}
                                                       {% set mhstaffing = attribute(content, 'mh_staffing_' ~ key) %}
-                                                      {% set medsofferedformh = attribute(content, 'meds_offered_for_mh_' ~ key) %}
                                                     {% else %}
                                                       {% set offersmhcare = attribute(content, 'offers_mh_care_fac') %}
                                                       {% set offersmhcareicon = bigIcons['offers_mh_care_fac'] %}
                                                       {% set mhstaffing = attribute(content, 'mh_staffing_fac') %}
-                                                      {% set medsofferedformh = attribute(content, 'meds_offered_for_mh_fac') %}
                                                     {% endif %}
                                                     <div class="col-2 col-md-1 answ">
                                                       <span><i class="{{ offersmhcareicon }}"></i></span>
