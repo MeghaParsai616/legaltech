@@ -17,6 +17,7 @@
   display: none;
 }
 .triage-u6s51o-table-subheader {
+  display: none !important;
   background-color: #f9f9f9;
   padding: 15px 30px 5px;
   font-size: 13px;
@@ -171,14 +172,19 @@ hr {
   display: none;
 }*/
 .triage-u6s51o-table-logo-right {
-  display: inline-block;
+  display: flex;
   padding: 10px 10px 0;
   width: 100%;
+  align-items: center;
+}
+.triage-u6s51o-table-logo-right p {
+  margin-bottom: 0;
+  margin-left: auto;
+  color: #999;
 }
 .triage-u6s51o-tri-logo {
-  max-width: 30%;
+  max-width: 230px;
   -ms-interpolation-mode: bicubic;
-  float: right;
 }
 .triage-u6s51o-navigation {
   text-align: right;
@@ -323,7 +329,6 @@ table tbody tr:first-child td {
     display: none;
 }
 .triage-u6s51o-result-disclaimer {
-  color: #a94442;
   font-size: 12px;
   font-weight: normal;
   padding-bottom: 10px;
@@ -615,6 +620,15 @@ table tbody tr:first-child td {
 .assessment-popup p {
   font-size: .9em;
   margin: 0;
+}
+
+.btn-lg {
+  font-size: 1.5rem !important;
+  padding: 1.25rem;
+}
+
+.triage-u6s51o-result-response .triage-u6s51o-result-panel-header button {
+  display: none;
 }
 
 @media (min-width: 813px) {

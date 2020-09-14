@@ -35,7 +35,6 @@
             }
           }
         });
-        //todo: on fwd and back, check if current chunk is 1 and if so, check status of inputs to manage next button
       }
 
       // This MutationObserver will monitor the div we're using to
@@ -71,6 +70,9 @@
                   }
                 });
               }
+              if($node.find('.triage-u6s51o-table-logo-right').length){
+                $('.triage-u6s51o-table-logo-right').prepend('<p>Developed by:</p>');
+              }
             });
           }
         });
@@ -87,23 +89,34 @@
       observer.observe(theAssessment, config);
 
       function formCompleted() {
-        console.log("formcomplete");
-        var resultHeader = $(".triage-u6s51o-result-panel-header");
+        //console.log("formcomplete");
+        var resultHeader = $(".triage-u6s51o-result-panel-header").first();
         var resultRepeat = $(".triage-u6s51o-navigation button");
         resultHeader.append('<button id="atna-print-button" class="btn btn-success" data-category="ATNA Results" data-action="Print Results">Save Results</button>');
-        resultHeader.on("click", "button", function() {
+        /*resultHeader.on("click", "button", function() {
           window.print();
-        });
+        });*/
         var typeCheck = document.querySelectorAll('.triage-u6s51o-recommend-type')[0].innerText.toLowerCase().trim();
         if(typeCheck.indexOf('early') === -1 ){
-        	$('.triage-u6s51o-result-panel-body').append('<div class="mt-2 text-right"><button id="find-treatment" class="btn btn-success">Find Treatment Now</button></div>');
+        	$('.triage-u6s51o-result-panel-body').first().append('<div class="mt-3 text-center"><button id="find-treatment" class="btn btn-success btn-lg">Find Treatment Now</button></div>');
         }
         $('.triage-u6s51o-result-panel-body > p:first-child').text('Based on your responses, seek further evaluation at programs that provide the following treatment types and additional services.');
         var helpText = $('.triage-u6s51o-result-panel-body .triage-u6s51o-table + p b').text().toLowerCase();
         if(helpText.indexOf('1-800-273-talk') >= 0){
           $('.triage-u6s51o-result-panel-body .triage-u6s51o-table + p b').html('Please seek help immediately for your medical issues. Please call the National Suicide Prevention Lifeline at <a href="tel:1-800-273-8255" class="phone">1-800-273-TALK</a> (8255) to speak with a counselor now or begin immediate assessment at a Hospital Inpatient program.');
         }
-      }
+
+        if($('.triage-u6s51o-main-container').hasClass('third-person')){
+          $('.triage-u6s51o-result-response .first-person').hide();
+        }else{
+          $('.triage-u6s51o-result-response .third-person').hide();
+        }
+
+        $('#atna-print-button').on('click', function() {
+          $('#find-treatment').hide();
+          generatePDF();
+        });
+      }//end formCompleted
 
       $('#assessment').on('click', '#find-treatment', function(e){
       	showFind(e);
@@ -187,6 +200,48 @@
           $('#triage-u6s51o-next-btn + div').removeClass('triage-u6s51o-hidden');
         }
       }//end handleSelectNext
+
+
+      function generatePDF() {
+        var pageBreak = '<div style="page-break-after: always;"></div>';
+        var pageHeader = '<h3 style="height:100px;">Addiction Treatment Needs Assessment</h3>';
+        var quizResults = $(".triage-u6s51o-result-panel-body").first().html();
+        var quizAnswers = $(".triage-u6s51o-result-response").first().html();
+
+        var htmlPDF = document.createElement("div");
+        htmlPDF.setAttribute('id', 'pdfResults');
+
+        // page 1.
+        var today = new Date();
+        var dd = String(today.getDate()).padStart(2, '0');
+        var mm = String(today.getMonth() + 1).padStart(2, '0');
+        var yyyy = today.getFullYear();
+        today = mm + '/' + dd + '/' + yyyy;
+        quizResults = pageHeader + '<div style="display: flex; justify-content: space-between;"><h4>Results</h4><span>' + today + '</span></div>' + quizResults;
+        $(quizResults).appendTo(htmlPDF);
+        $(pageBreak).appendTo(htmlPDF);
+
+        // page 2.
+        quizAnswers = pageHeader + quizAnswers;
+        $(quizAnswers).appendTo(htmlPDF);
+        $(pageBreak).appendTo(htmlPDF);
+
+        var opt = {
+          margin: 0.3,
+          filename: "treatmentatlas.pdf",
+          image: { type: "jpeg", quality: 0.98 },
+          html2canvas: { scale: 2 },
+          jsPDF: { unit: "in", format: "A4", orientation: "portrait" },
+        };
+
+        html2pdf()
+          .from(htmlPDF)
+          .set(opt)
+          .toPdf()
+          .save();
+
+        $('#find-treatment').show();
+      }
 
 
 

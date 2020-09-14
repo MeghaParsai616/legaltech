@@ -3,6 +3,7 @@ assessment-tool:
   js: 
     js/assessment_tool.js: {}
     js/select2.min.js: {}
+    js/html2pdf.bundle.min.js: {}
   css:
     theme:
       css/assessment_tool.css: {}
