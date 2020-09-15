@@ -1,0 +1,10 @@
+name: 'facility_edits'
+type: module
+description: 'Facility edits submission and workflow'
+core: 8.x
+package: 'Custom'
+
+dependencies:
+  - webform
+  - webform_ui
+  - webform_views

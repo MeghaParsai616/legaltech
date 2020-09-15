@@ -1,0 +1,23 @@
+<h2>Review flagged PES submission</h2>
+
+<h5>I am flagging this narrative review because it:</h5>
+
+<ul>
+  {% for reason in pes_flag_reasons %}
+    <li>{{ reason.value }}</li>
+  {% endfor %}
+</ul>
+
+<h5>Based upon your selection(s) above, please describe how the patient feedback you flagged violates these specific conditions of the ATLAS Terms of Service. Please be as detailed as possible.</h5>
+
+{{ pes_flag_assoc.describe_violation }}
+
+<h5>Is there anything else you would like to share with us?</h5>
+
+{{ pes_flag_assoc.anything_else }}
+
+<h5>Review in Question:</h5>
+
+<div>{{ flagged_review }}</div>
+
+<a href="/admin/structure/pes/{{ pes_flag_assoc.pes_id }}/edit" target=_blank">Edit the PES submission</a>

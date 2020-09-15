@@ -1,0 +1,50 @@
+<?php
+/**
+ * Implements hook_theme().
+ */
+function facility_edits_theme($existing, $type, $theme, $path) {
+  return [
+    'facility_edits_review_template' => [
+      'variables' => [
+        'user' => NULL,
+        'facility_arr' => NULL,
+        'facility_addr' => NULL,
+        'facility_ins' => NULL,
+      ],
+    ],
+  ];
+}
+
+/**
+ * Implements hook_webform_options_alter()
+ */
+/*
+function facility_edits_webform_options_alter(array &$options, array &$element, $options_id = NULL) {
+  if (isset($element['#webform_key']) && $element['#webform_key'] === 'parent_organization') {
+    $options = [
+      'jobcode1234' => 'CEO',
+      'jobcode1235' => 'Board Member',
+      'jobcode1236' => 'Team Leader',
+      'jobcode1237' => 'Web Developer',
+      'jobcode1238' => 'Project Manager',
+    ];
+  }
+}
+ */
+
+/**
+ * Alter webform options by id.
+ *
+ * @param array $options
+ *   An associative array of options.
+ * @param array $element
+ *   The webform element that the options is for.
+ */
+function hook_webform_options_parent_organization_alter(array &$options, array &$element) {
+  $options = [
+    'four' => t('Four'),
+    'five' => t('Five'),
+    'six' => t('Six'),
+  ];
+}
+

@@ -1,0 +1,62 @@
+<h2>Review facility edits</h2>
+
+<p>
+  <div>Facility Name</div>
+  <div>{{ facility_arr.facility_name }}</div>
+</p>
+
+<p>
+  <div>Facility Address</div>
+  <div>{{ facility_addr.address }}</div>
+  {% if facility_addr.address_2 is not empty %}
+    <div>{{ facility_addr.address_2 }}</div>
+  {% endif %}
+  <div>{{ facility_addr.city }}, {{ facility_addr.state_province }} {{ facility_addr.postal_code }}</div>
+</p>
+
+<p>
+  <div>Facility Website URL</div>
+  <div>{{ facility_arr.website_url }}</div>
+</p>
+
+<p>
+  <div>Facility Phone Number</div>
+  <div>{{ facility_arr.phone_number }}</div>
+</p>
+
+<p>
+  <div>Facility Hours</div>
+  <div>Monday: {{ facility_arr.monday_hours }}</div>
+  <div>Tuesday: {{ facility_arr.tuesday_hours }}</div>
+  <div>Wednesday: {{ facility_arr.wednesday_hours }}</div>
+  <div>Thursday: {{ facility_arr.thursday_hours }}</div>
+  <div>Friday: {{ facility_arr.friday_hours }}</div>
+  <div>Satruday: {{ facility_arr.saturday_hours }}</div>
+  <div>Sunday: {{ facility_arr.sunday_hours }}</div>
+</p>
+
+<p>
+  <div>Mission Statement</div>
+  <div>{{ facility_arr.mission_statement }}</div>
+</p>
+
+<p>
+  <div>Parent Organization</div>
+  <div>{{ facility_arr.parent_organization }}</div>
+</p>
+
+<p>
+  <div>Sliding Fee Scale Available</div>
+  <div>{{ facility_arr.sliding_fee_scale_available }}</div>
+</p>
+
+<p>
+  <div>Private Insurance Accepted</div>
+  <ul>
+    {% for insurance in facility_ins %}
+      <li>{{ insurance }}</li>
+    {% endfor %}
+  </ul>
+</p>
+
+<a href="/admin/structure/facility_entity/{{ facility_arr.facility_id }}/edit" target="_blank">Edit the Facility data</a>

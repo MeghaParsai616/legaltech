@@ -1,0 +1,10 @@
+custom.routes.facility-edits-review:
+  path: '/facility-edits-review/{id}'
+  defaults:
+    _controller: '\Drupal\facility_edits\Controller\FacilityEditsController::facilityEditsReview'
+    type: ''
+    id: 0
+    _title: 'Facility edit submissions review page'
+  requirements:
+    _permission: 'access content'
+

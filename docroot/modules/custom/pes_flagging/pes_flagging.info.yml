@@ -1,0 +1,10 @@
+name: 'pes_flagging'
+type: module
+description: 'PES flagging and unpublish reviews'
+core: 8.x
+package: 'Custom'
+
+dependencies:
+  - webform
+  - webform_ui
+  - webform_views

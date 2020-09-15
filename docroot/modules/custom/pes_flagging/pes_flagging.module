@@ -1,0 +1,16 @@
+<?php
+/**
+ * Implements hook_theme().
+ */
+function pes_flagging_theme($existing, $type, $theme, $path) {
+  return [
+    'pes_flagging_review_template' => [
+      'variables' => [
+        'user' => NULL,
+        'pes_flag_assoc' => NULL,
+        'pes_flag_reasons' => NULL,
+        'flagged_review' => NULL,
+      ],
+    ]
+  ];
+}

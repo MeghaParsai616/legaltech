@@ -1,0 +1,9 @@
+custom.routes.pes-flagging-review:
+  path: '/pes-flagging-review/{id}'
+  defaults:
+    _controller: '\Drupal\pes_flagging\Controller\PesFlaggingController::pesFlaggingReview'
+    type: ''
+    id: 0
+    _title: 'Pes Flagging Review page'
+  requirements:
+    _permission: 'access content'
