@@ -85,3 +85,7 @@ proffacil-only:
     js/components/sticky.js: {}
     js/components/pagination.js: {}
     js/components/proffacil-only.js: {}
+webform:
+  css:
+    theme:
+      css/components/webform.css: {}

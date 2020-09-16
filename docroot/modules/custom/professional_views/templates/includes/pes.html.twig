@@ -863,7 +863,7 @@
           					  {% endif %}
                       <div class="col-12 d-flex justify-content-between">
                         <div>
-                          <a title="flag this review"><i class="fas fa-flag"></i></a>
+                          <a href="/pes-flagging?pes_id={{ pes[key].id.value }}" title="flag this review"><i class="fas fa-flag"></i></a>
                         </div>
                         <div class="text-right text-dark">
                           <span>{{ pes[key].date_submitted.value|date('F j, Y') }}</span>
