@@ -66,10 +66,13 @@
 	cursor: pointer;
 }
 #selectedCompare .btn-secondary.placeholder {
-	opacity: 0.8;
-	background-color: #ddd;
+	/*opacity: 0.8;
+	background-color: #ddd;*/
 	border-color: transparent;
 	cursor: default;
+	font-style: italic;
+	text-align: left;
+	line-height: 1rem;
 }
 
 #appliedfilterbank .btn-secondary:hover,

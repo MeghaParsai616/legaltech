@@ -71,16 +71,16 @@
         var name = data[i].name;
         //assign human-readable data label
         if(loc == 'op'){
-          var fullloc = 'Outpatient program only';
+          var fullloc = 'Outpatient Treatment Only';
         }else if(loc == 'ip'){
-          var fullloc = 'Inpatient program only';
+          var fullloc = 'Inpatient Treatment Only';
         }else if(loc == 'res'){
-          var fullloc = 'Residential program only';
+          var fullloc = 'Residential Treatment Only';
         }else if(loc == 'fac'){
-          var fullloc = 'Facility level data';
+          var fullloc = 'All Facility Treatment Types';
         }
         //build and add the row
-        $('#modalTable tbody').append('<tr><td><a href="/facility/'+fid+'">'+name+'</td><td><span class="d-none">'+loc+'</span> '+fullloc+'</td><td><a class="set-session" data-fid="'+fid+'" data-loc="'+loc+'" data-action="remove"><i class="fas fa-trash text-danger"></i></a></td></tr>');
+        $('#modalTable tbody').append('<tr><td><a href="/facility/'+fid+'" target="_blank">'+name+'</td><td><span class="d-none">'+loc+'</span> '+fullloc+'</td><td><a class="set-session" data-fid="'+fid+'" data-loc="'+loc+'" data-action="remove"><i class="fas fa-trash text-danger"></i></a></td></tr>');
       }//end loop over elements
       $('#nofacils').hide();
       $('#modalTable').show();
@@ -155,7 +155,7 @@
       }//end loop over elements
     }else{
       //add the no selections message
-      $('.compare-tags').append('<div class="btn btn-secondary placeholder"><span class="small"><span>select a facility to compare</span></span></div>');
+      $('.compare-tags').append('<div class="btn btn-secondary placeholder"><span class="small"><span>You have not yet added facilities to Compare. Select facilities below using the Add to Compare button.</span></span></div>');
     }//end check for facilities
   }//end updateSearchTags
 
@@ -182,12 +182,11 @@
 	$('.compare-modal').on('click', function(){
     $('#loc-selection').hide();
     $('#loc-selection fieldset').empty();
+    $('.modal-footer .compare-link').show();
     //do we need to make a loc choice?
     if($(this).data('action') == 'choose'){
-      console.log('oboy it is a choose one');
       //fill in the radios
       var locstring = $(this).data('loc');
-      console.log('locstring: '+locstring);
       if(locstring.indexOf('Inpatient') !== -1){
         $('#loc-selection fieldset').append('<div class="custom-control custom-radio"><input type="radio" id="ip" name="locchoice" class="custom-control-input"><label class="custom-control-label" for="ip">Inpatient program</label></div>');
       }
@@ -199,8 +198,9 @@
       }
       //put the fid in
       $('#loc-selection button').data('fid',$(this).data('fid'));
-      //show the choice section
+      //show the choice section and hide the Go To Compare button
       $('#loc-selection').show();
+      $('.modal-footer .compare-link').hide();
     }//end if action is choose
     $('#compareModal').modal('show');
 	});
@@ -211,6 +211,12 @@
     //update button
     $('#loc-selection button').data('loc',loc);
   });//end on select loc
+
+  //handle add loc choice
+  $('#loc-selection button').click(function(){
+    //show the Go to Compare button again
+    $('.modal-footer .compare-link').show();
+  })
 
 
 

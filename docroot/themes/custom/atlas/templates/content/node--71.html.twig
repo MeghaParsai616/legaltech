@@ -79,7 +79,7 @@
 			<div class="row d-flex">
 				<div class="col-12">
 					<h1 class="text-center">No comparisons available.</h1>
-					<p class="text-center">You need to select at least two facilities before viewing your comparison. You can select up to three facilities total.</p>
+					<p class="text-center">You need to select at least two facilities to view in Compare. Facilities may be added to Compare via the Search Results page or through their profiles. You can compare up to three facilities total at one time.</p>
 				</div>
 			</div>
 		</div>
@@ -123,13 +123,13 @@
 					<div class="col flex-grow-1">
 						<div class="row d-flex align-items-stretch">
 							<div class="col comparecol d-flex align-items-end">
-								<h4 class="facilitycomparetitle align-self-end pb-2"><a href="/facility/{{ f1.id }}">{{ f1.name }}</a></h4>
+								<h4 class="facilitycomparetitle align-self-end pb-2"><a href="/facility/{{ f1.id }}" target="_blank">{{ f1.name }}</a></h4>
 							</div>
 							<div class="col comparecol d-flex align-items-end">
-								<h4 class="facilitycomparetitle align-self-end pb-2"><a href="/facility/{{ f2.id }}">{{ f2.name }}</a></h4>
+								<h4 class="facilitycomparetitle align-self-end pb-2"><a href="/facility/{{ f2.id }}" target="_blank">{{ f2.name }}</a></h4>
 							</div>
 							<div class="col comparecol d-flex align-items-end {{ removable }}">
-								<h4 class="facilitycomparetitle align-self-end pb-2"><a href="/facility/{{ f3.id }}">{{ f3.name }}</a></h4>
+								<h4 class="facilitycomparetitle align-self-end pb-2"><a href="/facility/{{ f3.id }}" target="_blank">{{ f3.name }}</a></h4>
 							</div>
 						</div>
 					</div>
@@ -222,7 +222,7 @@
 			</div>
 			<div id="facilityinfocomparetable" class="facility_geninfo mb-4">
 				<div class="row d-flex">
-					<div class="col-sm-12 col-md-2 text-left text-md-right"> <span class="tablelabel">Data Shown in Comparison:</span> </div>
+					<div class="col-sm-12 col-md-2 text-left text-md-right"> <span class="tablelabel">Displaying Treatment Quality Data for:</span> </div>
 					<div class="col flex-grow-1">
 						<div class="row facilityfeaturescolhead d-md-none d-lg-none d-xl-none mt-2">
 							<div class="col comparecol mt-auto">
@@ -1020,7 +1020,7 @@
 										<div id="collapseSix" class="col-12">
 											<!--all but the first of the 'tier1' rows have 'pt-2 pt-md-0'-->
 											<div class="row tier1">
-												<div class="col-11 col-md-3 quest pt-lg-2"> <span>Offers FDA-approved medication for <strong>opioid use disorder</strong>:</span> <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>ATLAS displays information on whether methdadone, buprenorphine, and naltrexone are available through the facility. Methadone and buprenorphine are displayed as available through the facility if these medications are available for both withdrawal management (detox or detoxification) and maintenance (long-term use) OR maintenance only. ATLAS does not display these medications as available through the facility if they are offered for withdrawal management only, since this does not align with proven best practices in addiction treatment. Learn more about Medication for Opioid Use Disorder here: <a href='/sites/default/files/mat_quick_facts_for_patients.pdf' target='_blank'>Medications for Addiction Treatment (MAT) Quick Facts for Patients</a>."><i class="fa fa-info-circle" aria-hidden="true"></i></a> </div>
+												<div class="col-11 col-md-3 quest pt-lg-2"> <span>Offers FDA-approved medication for <strong>opioid use disorder</strong></span> <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>ATLAS displays information on whether methdadone, buprenorphine, and naltrexone are available through the facility. Methadone and buprenorphine are displayed as available through the facility if these medications are available for both withdrawal management (detox or detoxification) and maintenance (long-term use) OR maintenance only. ATLAS does not display these medications as available through the facility if they are offered for withdrawal management only, since this does not align with proven best practices in addiction treatment. Learn more about Medication for Opioid Use Disorder here: <a href='/sites/default/files/mat_quick_facts_for_patients.pdf' target='_blank'>Medications for Addiction Treatment (MAT) Quick Facts for Patients</a>."><i class="fa fa-info-circle" aria-hidden="true"></i></a> </div>
 												<div class="col-12 col-md-1 answ pl-0 d-flex position-relative">
 													<a class="small align-self-end" data-toggle="collapse" data-target="#medicineOneHidden"></a>
 												</div>
@@ -1194,7 +1194,7 @@
 											</div>
 											<!--end first opioid collapse in meds-->
 											<div class="row tier1 pt-2 pt-md-0">
-												<div class="col-10 col-md-3 quest pt-lg-2"> <span>Provides Naloxone (e.g., Narcan, Evzio) access to patients at risk for overdose:</span> <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>A safe, FDA-approved medication proven to reverse an opioid overdose in minutes. It comes in a nasal spray or as an injection. Naloxone is an opioid antagonist. That means it binds to the same receptors as the opioid, displacing the opioid in the process and temporarily undoing its harmful effects. For example, it can help someone start breathing again. Naloxone must be introduced to the body relatively quickly, and its effects wear off in 20 to 90 minutes."><i class="fa fa-info-circle" aria-hidden="true"></i></a> </div>
+												<div class="col-10 col-md-3 quest pt-lg-2"> <span>Provides Naloxone (e.g., Narcan, Evzio) access to patients at risk for overdose</span> <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>A safe, FDA-approved medication proven to reverse an opioid overdose in minutes. It comes in a nasal spray or as an injection. Naloxone is an opioid antagonist. That means it binds to the same receptors as the opioid, displacing the opioid in the process and temporarily undoing its harmful effects. For example, it can help someone start breathing again. Naloxone must be introduced to the body relatively quickly, and its effects wear off in 20 to 90 minutes."><i class="fa fa-info-circle" aria-hidden="true"></i></a> </div>
 												<div class="col-2 col-md-1 answ pl-0 d-flex"></div>
 												<div class="col flex-grow-1">
 													<div class="row h-100">
@@ -1284,7 +1284,7 @@
 												</div>
 											</div>
 											<div class="row tier1 pt-2 pt-md-0">
-												<div class="col-12 col-md-3 quest pt-lg-2"> <span>Offers FDA-approved medication for <strong>alcohol use disorder</strong>:</span> </div>
+												<div class="col-12 col-md-3 quest pt-lg-2"> <span>Offers FDA-approved medication for <strong>alcohol use disorder</strong></span> </div>
 												<div class="col-12 col-md-1 answ pl-0 d-flex position-relative">
 													<a class="small align-self-end" data-toggle="collapse" data-target="#medicineThreeHidden"></a>
 												</div>
@@ -1397,7 +1397,7 @@
 												</div>
 											</div>
 											<div class="row tier1 pt-2 pt-md-0">
-												<div class="col-10 col-md-3 quest pt-lg-2"> <span>Offers medication for mental health:</span> </div>
+												<div class="col-10 col-md-3 quest pt-lg-2"> <span>Offers medication for mental health</span> </div>
 												<div class="col-2 col-md-1 answ pl-0 d-flex">
 													<!--placeholder-->
 												</div>
@@ -2221,7 +2221,7 @@
 															</span> </div>
 														</div>
 														<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
-															<div class="indicator align-self-center"> <i class="{{ f2.support.icon }}"></i> </div>
+															<div class="indicator align-self-center"> <i class="{{ f3.support.icon }}"></i> </div>
 															<div class="flex-grow-1 pl-2 align-self-center"> <span>
 																{% if 'question' in f3.support.icon %}
 																	{{ f3.support.label|raw }}
@@ -2534,7 +2534,7 @@
 	        </div>
 	        {% if p1.count < 20 and p2.count < 20 and p3.count < 20 %}
 				<div class="col-12">
-					<p class="mt-2 nodata">These facilities have not reached the 20 submission minimum threshold to display patient feedback.</p>
+					<p class="mt-2 nodata">These facilities have not reached the 20 submission minimum threshold to display patient reviews.</p>
 				</div>
 			{% else %}
 				<div class="accordion evalaccordion" id="patientexp">

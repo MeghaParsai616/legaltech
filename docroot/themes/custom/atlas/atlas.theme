@@ -216,13 +216,13 @@ function facilData($facil, $loc){
   $data['phone'] = $facil->get('facility_phone')->value;
   $data['url'] = $facil->get('facility_webpage')->value;
   if($loc == 'fac'){
-    $data['data_shown'] = 'Facility-level data';
+    $data['data_shown'] = 'All Facility Treatment Types';
   }elseif($loc == 'ip'){
-    $data['data_shown'] = 'Inpatient program only';
+    $data['data_shown'] = 'Inpatient Treatment Only';
   }elseif($loc == 'op'){
-    $data['data_shown'] = 'Outpatient program only';
+    $data['data_shown'] = 'Outpatient Treatment Only';
   }elseif($loc == 'res'){
-    $data['data_shown'] = 'Residential program only';
+    $data['data_shown'] = 'Residential Treatment Only';
   }else{
     $data['data_shown'] = '<span class="nodata">Data Not Available</span>';
   }
@@ -473,13 +473,13 @@ function pesData($pes, $count){
 
 function pesNotAvailable(){
   $data = array();
-  $data['respect'] = ['1'=>'N/A','2'=>'N/A','3'=>'N/A','4'=>'N/A'];
-  $data['immediate'] = ['1'=>'N/A','2'=>'N/A','3'=>'N/A','4'=>'N/A'];
-  $data['deal'] = ['1'=>'N/A','2'=>'N/A','3'=>'N/A','4'=>'N/A','5'=>'N/A'];
-  $data['helped'] = ['1'=>'N/A','2'=>'N/A','3'=>'N/A','4'=>'N/A'];
-  $data['services'] = ['1'=>'N/A','2'=>'N/A'];
-  $data['family'] = ['1'=>'N/A','2'=>'N/A'];
-  $data['rating'] = ['high'=>'N/A','med'=>'N/A','low'=>'N/A','avg'=>'N/A'];
+  $data['respect'] = ['1'=>'Pending Data','2'=>'Pending Data','3'=>'Pending Data','4'=>'Pending Data'];
+  $data['immediate'] = ['1'=>'Pending Data','2'=>'Pending Data','3'=>'Pending Data','4'=>'Pending Data'];
+  $data['deal'] = ['1'=>'Pending Data','2'=>'Pending Data','3'=>'Pending Data','4'=>'Pending Data','5'=>'Pending Data'];
+  $data['helped'] = ['1'=>'Pending Data','2'=>'Pending Data','3'=>'Pending Data','4'=>'Pending Data'];
+  $data['services'] = ['1'=>'Pending Data','2'=>'Pending Data'];
+  $data['family'] = ['1'=>'Pending Data','2'=>'Pending Data'];
+  $data['rating'] = ['high'=>'Pending Data','med'=>'Pending Data','low'=>'Pending Data','avg'=>'Pending Data'];
 
   return $data;
 }
