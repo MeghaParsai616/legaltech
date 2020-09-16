@@ -389,7 +389,7 @@ function facilData($facil, $loc){
     }
     if($phq == '1'){
       if($loc == 'op'){
-        $data['phcare'] = determineBigIcon($facil->offers_ph_care_ip->value, '3');
+        $data['phcare'] = determineBigIcon($facil->offers_ph_care_op->value, '3');
         $data['phstaff'] = array();
         foreach($facil->ph_staffing_op as $type){
           array_push($data['phstaff'], $type->entity->name->value);
@@ -399,7 +399,7 @@ function facilData($facil, $loc){
           array_push($data['offerstesting'], $type->entity->name->value);
         }
       }elseif($loc == 'ip'){
-        $data['phcare'] = determineBigIcon($facil->offers_ph_care_op->value, '3');
+        $data['phcare'] = determineBigIcon($facil->offers_ph_care_ip->value, '3');
         $data['phstaff'] = array();
         foreach($facil->ph_staffing_ip as $type){
           array_push($data['phstaff'], $type->entity->name->value);
