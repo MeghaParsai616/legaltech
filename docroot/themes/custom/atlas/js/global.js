@@ -28,11 +28,11 @@
       if(action == 'add'){
         //we're adding a new one so let's see how many are checked
         var count = 0;
-        $.each(get,function(){
-          if($(this).active == 'yes'){
+        for(var i = 0, len = get.length; i < len; ++i) {
+          if(get[i].active == 'yes'){
             count++;
           }
-        });//end each facility item
+        };//end each facility item
         if(count > 2){
           var active = 'no';
         }else{
@@ -116,13 +116,15 @@
     if(data != null && data.length > 0){
       //first, build the link
       var link = buildCompareLink(data);
-      //now stick it in and make sure the link is visible
+      //now stick it in and make sure the links are visible
       $('.compare-link').attr('href', link).show();
+      $('.secondarynav .compare-modal').show();
       //update badge number
       $('.secondarynav .badge').text(data.length);
     }else{
-      //put no link just in case and hide it
+      //put no link just in case and hide them
       $('.compare-link').attr('href', '#').hide();
+      $('.secondarynav .compare-modal').hide();
       //update badge number
       $('.secondarynav .badge').text('');
     }
