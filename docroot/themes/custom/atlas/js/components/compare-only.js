@@ -2,11 +2,12 @@
 
     /* Tooltip Things */
     $('.infodot').tooltip({
-        trigger: 'click'
+        trigger: 'click',
+        placement: 'auto'
     });
     $('.infodot').on('show.bs.tooltip', function(){
         //only show one tooltip at a time
-        $('.tooltip').not(this).hide();
+        $('.infodot').not(this).tooltip('hide');
     });
 
     //allow dismissal when clicking outside the tooltip

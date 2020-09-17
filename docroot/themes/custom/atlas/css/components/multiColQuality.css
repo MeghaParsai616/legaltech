@@ -141,6 +141,8 @@ body.user-logged-in.toolbar-horizontal.toolbar-tray-open .desktoptostick.stuck {
 
   .comparecol {
     border-left: 1px solid #bce3de;
+    word-break: break-word;
+    hyphens: auto;
   }
 
   .comparecol:first-of-type,

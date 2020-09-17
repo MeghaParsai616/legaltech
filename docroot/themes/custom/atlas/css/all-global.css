@@ -175,6 +175,9 @@ b, strong {
   border-color: #0C867D;
   background: linear-gradient(to top right, #064f51, #279184);
   transition: all 250ms ease-in;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
 }
 
 .btn-success:hover {

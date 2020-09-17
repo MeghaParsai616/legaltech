@@ -113,7 +113,7 @@
 							<div class="col comparecol mt-auto">
 								<a class="set-session" data-fid="{{ f2.id }}" data-loc="{{ f2.loc }}" data-action="remove"><i class="fas fa-times-circle" title="Remove from compare"></i></a>
 							</div>
-							<div class="col comparecol mt-auto {{ removable }}">
+							<div class="col comparecol mt-auto {{ removable }} d-none d-md-block">
 								<a class="set-session" data-fid="{{ f3.id }}" data-loc="{{ f3.loc }}" data-action="remove"><i class="fas fa-times-circle" title="Remove from compare"></i></a>
 							</div>
 						</div>
@@ -129,7 +129,7 @@
 							<div class="col comparecol d-flex align-items-end">
 								<h4 class="facilitycomparetitle align-self-end pb-2"><a href="/facility/{{ f2.id }}" target="_blank">{{ f2.name }}</a></h4>
 							</div>
-							<div class="col comparecol d-flex align-items-end {{ removable }}">
+							<div class="col comparecol d-none d-md-flex align-items-end {{ removable }}">
 								<h4 class="facilitycomparetitle align-self-end pb-2"><a href="/facility/{{ f3.id }}" target="_blank">{{ f3.name }}</a></h4>
 							</div>
 						</div>
@@ -160,7 +160,7 @@
 								</p>
 							{% endif %}
 						</div>
-						<div class="col comparecol {{ removable }}">
+						<div class="col comparecol {{ removable }} d-none d-md-block">
 							{% if f3.address.address_line1 is not empty %}
 								<p class="facilityaddress">{{ f3.address.address_line1 }}
 									{% if f3.address.address_line2 is not empty %}
@@ -194,19 +194,19 @@
 				<div class="col flex-grow-1">
 					<div class="row">
 						<div class="col comparecol  pb-2">
-							<p class="text-light" style="font-weight:bold;font-size:1.3em;">{{ f1.phone }}</p>
+							<p class="text-light facilityphone">{{ f1.phone }}</p>
 							<p class="m-0">
 								<a class="text-light facilitylink" href="{{ f1.url }}" target="_blank">{{ f1.url }}</a>
 							</p>
 						</div>
 						<div class="col comparecol  pb-2">
-							<p class="text-light" style="font-weight:bold;font-size:1.3em;">{{ f2.phone }}</p>
+							<p class="text-light facilityphone">{{ f2.phone }}</p>
 							<p class="m-0">
 								<a class="text-light facilitylink" href="{{ f2.url }}" target="_blank">{{ f2.url }}</a>
 							</p>
 						</div>
-						<div class="col comparecol {{ removable }} pb-2">
-							<p class="text-light" style="font-weight:bold;font-size:1.3em;">{{ f3.phone }}</p>
+						<div class="col comparecol {{ removable }} d-none d-md-block pb-2">
+							<p class="text-light facilityphone">{{ f3.phone }}</p>
 							<p class="m-0">
 								<a class="text-light facilitylink" href="{{ f3.url }}" target="_blank">{{ f3.url }}</a>
 							</p>
@@ -232,14 +232,14 @@
 							<div class="col comparecol mt-auto">
 								<div class="facilitycomparetitle pb-2">{{ f2.name }}</div>
 							</div>
-							<div class="col comparecol mt-auto {{ removable }}">
+							<div class="col comparecol mt-auto {{ removable }} d-none d-md-block">
 								<div class="facilitycomparetitle pb-2">{{ f3.name }}</div>
 							</div>
 						</div>
 						<div class="row">
 							<div class="col comparecol">{{ f1.data_shown|raw }}</div>
 							<div class="col comparecol">{{ f2.data_shown|raw }}</div>
-							<div class="col comparecol {{ removable }}">{{ f3.data_shown|raw }}</div>
+							<div class="col comparecol {{ removable }} d-none d-md-block">{{ f3.data_shown|raw }}</div>
 						</div>
 					</div>
 				</div>
@@ -253,7 +253,7 @@
 							<div class="col comparecol mt-auto">
 								<div class="facilitycomparetitle pb-2">{{ f2.name }}</div>
 							</div>
-							<div class="col comparecol mt-auto {{ removable }}">
+							<div class="col comparecol mt-auto {{ removable }} d-none d-md-block">
 								<div class="facilitycomparetitle pb-2">{{ f3.name }}</div>
 							</div>
 						</div>
@@ -278,7 +278,7 @@
 									<span class="nodata">Data Not Available</span>
 								{% endif %}
 							</div>
-							<div class="col comparecol {{ removable }}">
+							<div class="col comparecol {{ removable }} d-none d-md-block">
 								{% if f3.settings is not empty %}
 									{% for term in f3.settings %}
 									  {{ term -}}
@@ -301,7 +301,7 @@
 							<div class="col comparecol mt-auto">
 								<div class="facilitycomparetitle pb-2">{{ f2.name }}</div>
 							</div>
-							<div class="col comparecol mt-auto {{ removable }}">
+							<div class="col comparecol mt-auto {{ removable }} d-none d-md-block">
 								<div class="facilitycomparetitle pb-2">{{ f3.name }}</div>
 							</div>
 						</div>
@@ -326,7 +326,7 @@
 									<span class="nodata">Data Not Available</span>
 								{% endif %}
 							</div>
-							<div class="col comparecol {{ removable }}">
+							<div class="col comparecol {{ removable }} d-none d-md-block">
 								{% if f3.substances is not empty %}
 									{% for term in f3.substances %}
 									  {{ term -}}
@@ -349,7 +349,7 @@
 							<div class="col comparecol mt-auto">
 								<div class="facilitycomparetitle  pb-2">{{ f2.name }}</div>
 							</div>
-							<div class="col comparecol mt-auto {{ removable }}">
+							<div class="col comparecol mt-auto {{ removable }} d-none d-md-block">
 								<div class="facilitycomparetitle  pb-2">{{ f3.name }}</div>
 							</div>
 						</div>
@@ -374,7 +374,7 @@
 									<span class="nodata">Data Not Available</span>
 								{% endif %}
 							</div>
-							<div class="col comparecol {{ removable }}">
+							<div class="col comparecol {{ removable }} d-none d-md-block">
 								{% if f3.age is not empty %}
 									{% for term in f3.age %}
 									  {{ term -}}
@@ -400,13 +400,13 @@
 					</div>
 					<div class="col flex-grow-1">
 						<div class="row facilityfeaturescolhead d-md-none d-lg-none d-xl-none mt-2">
-							<div class="col comparecol mt-auto {{ removable }}">
+							<div class="col comparecol mt-auto">
 								<div class="facilitycomparetitle  pb-2">{{ f1.name }}</div>
 							</div>
-							<div class="col comparecol mt-auto {{ removable }}">
+							<div class="col comparecol mt-auto">
 								<div class="facilitycomparetitle  pb-2">{{ f2.name }}</div>
 							</div>
-							<div class="col comparecol mt-auto {{ removable }}">
+							<div class="col comparecol mt-auto {{ removable }} d-none d-md-block">
 								<div class="facilitycomparetitle  pb-2">{{ f3.name }}</div>
 							</div>
 						</div>
@@ -431,7 +431,7 @@
 									<span class="nodata">Data Not Available</span>
 								{% endif %}
 							</div>
-							<div class="col comparecol {{ removable }}">
+							<div class="col comparecol {{ removable }} d-none d-md-block">
 								{% if f3.payment is not empty %}
 									{% for term in f3.payment %}
 									  {{ term -}}
@@ -456,7 +456,7 @@
 							<div class="col comparecol mt-auto">
 								<div class="facilitycomparetitle pb-2">{{ f2.name }}</div>
 							</div>
-							<div class="col comparecol mt-auto {{ removable }}">
+							<div class="col comparecol mt-auto {{ removable }} d-none d-md-block">
 								<div class="facilitycomparetitle pb-2">{{ f3.name }}</div>
 							</div>
 						</div>
@@ -481,7 +481,7 @@
 									<span class="nodata">Data Not Available</span>
 								{% endif %}
 							</div>
-							<div class="col comparecol {{ removable }}">
+							<div class="col comparecol {{ removable }} d-none d-md-block">
 								{% if f3.insurance is not empty %}
 									{% for term in f3.insurance %}
 									  {{ term -}}
@@ -517,7 +517,7 @@
 											{{ f1.name }}
 										</span> </div>
 									<div class="col answ comparecol d-flex align-items-end"> <span class="align-self-end mt-auto">{{ f2.name }}</span> </div>
-									<div class="col answ  comparecol d-flex align-items-end {{ removable }}"> <span class="align-self-end">{{ f3.name }}</span> </div>
+									<div class="col answ  comparecol d-none d-md-flex align-items-end {{ removable }}"> <span class="align-self-end">{{ f3.name }}</span> </div>
 								</div>
 							</div>
 						</div>
@@ -533,7 +533,7 @@
 											<div class="row h-100">
 												<div class="col answ comparecol"></div>
 												<div class="col answ comparecol"></div>
-												<div class="col answ comparecol {{ removable }}"></div>
+												<div class="col answ comparecol {{ removable }} d-none d-md-block"></div>
 											</div>
 										</div>
 									</div>
@@ -577,7 +577,7 @@
 																	{% endif %}
 																</span></div>
 															</div>
-															<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
+															<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 																<div class="indicator align-self-center">
 																	{% if f3.sameday is not empty %}
 																		<i class="{{ f3.sameday.icon }}"></i>
@@ -632,7 +632,7 @@
 																	{% endif %}
 																</span></div>
 															</div>
-															<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
+															<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 																<div class="indicator align-self-center">
 																	{% if f3.otherways is not empty %}
 																		<i class="{{ f3.otherways.icon }}"></i>
@@ -681,7 +681,7 @@
 																		</div>
 																		<div class="flex-grow-1 pl-2 align-self-center"> </div>
 																	</div>
-																	<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
+																	<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 																		<div class="indicator align-self-center">
 																			{% if f3.interim.2045 is not empty %}
 																				<i class="{{ f3.interim.2045 }}"></i>
@@ -720,7 +720,7 @@
 																		</div>
 																		<div class="flex-grow-1  pl-2 align-self-center"> </div>
 																	</div>
-																	<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
+																	<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 																		<div class="indicator align-self-center">
 																			{% if f3.interim.2046 is not empty %}
 																				<i class="{{ f3.interim.2046 }}"></i>
@@ -759,7 +759,7 @@
 																		</div>
 																		<div class="flex-grow-1 pl-2 align-self-center"> </div>
 																	</div>
-																	<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
+																	<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 																		<div class="indicator align-self-center">
 																			{% if f3.interim.2047 is not empty %}
 																				<i class="{{ f3.interim.2047 }}"></i>
@@ -798,7 +798,7 @@
 																		</div>
 																		<div class="flex-grow-1 pl-2 align-self-center"> </div>
 																	</div>
-																	<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
+																	<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 																		<div class="indicator align-self-center">
 																			{% if f3.interim.2048 is not empty %}
 																				<i class="{{ f3.interim.2048 }}"></i>
@@ -829,7 +829,7 @@
 											<div class="row h-100">
 												<div class="col answ  comparecol"></div>
 												<div class="col answ  comparecol"></div>
-												<div class="col answ  comparecol {{ removable }}"></div>
+												<div class="col answ  comparecol {{ removable }} d-none d-md-block"></div>
 											</div>
 										</div>
 									</div>
@@ -859,7 +859,7 @@
 																	{% endif %}
 																</span></div>
 															</div>
-															<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
+															<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 																<div class="indicator align-self-center"> <i class="{{ f3.intake.icon }}"></i> </div>
 																<div class="flex-grow-1 pl-2 align-self-center"><span>
 																	{% if 'question' in f3.intake.icon %}
@@ -889,7 +889,7 @@
 																		<div class="indicator align-self-center"><i class="{{ f2.intakelist.2049 }}"></i></div>
 																		<div class="flex-grow-1 pl-2 align-self-center"> </div>
 																	</div>
-																	<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
+																	<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 																		<div class="indicator align-self-center"><i class="{{ f3.intakelist.2049 }}"></i></div>
 																		<div class="flex-grow-1  pl-2 align-self-center"> </div>
 																	</div>
@@ -910,7 +910,7 @@
 																		<div class="indicator align-self-center"><i class="{{ f2.intakelist.2050 }}"></i></div>
 																		<div class="flex-grow-1  pl-2 align-self-center"> </div>
 																	</div>
-																	<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
+																	<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 																		<div class="indicator align-self-center"><i class="{{ f3.intakelist.2050 }}"></i></div>
 																		<div class="flex-grow-1  pl-2 align-self-center"> </div>
 																	</div>
@@ -931,7 +931,7 @@
 																		<div class="indicator align-self-center"><i class="{{ f2.intakelist.2051 }}"></i></div>
 																		<div class="flex-grow-1  pl-2 align-self-center"> </div>
 																	</div>
-																	<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
+																	<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 																		<div class="indicator align-self-center"><i class="{{ f3.intakelist.2051 }}"></i></div>
 																		<div class="flex-grow-1  pl-2 align-self-center"> </div>
 																	</div>
@@ -952,7 +952,7 @@
 																		<div class="indicator align-self-center"><i class="{{ f2.intakelist.2052 }}"></i></div>
 																		<div class="flex-grow-1  pl-2 align-self-center"> </div>
 																	</div>
-																	<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
+																	<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 																		<div class="indicator align-self-center"><i class="{{ f3.intakelist.2052 }}"></i></div>
 																		<div class="flex-grow-1  pl-2 align-self-center"> </div>
 																	</div>
@@ -973,7 +973,7 @@
 																		<div class="indicator align-self-center"><i class="{{ f2.intakelist.2053 }}"></i></div>
 																		<div class="flex-grow-1  pl-2 align-self-center"> </div>
 																	</div>
-																	<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
+																	<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 																		<div class="indicator align-self-center"><i class="{{ f3.intakelist.2053 }}"></i></div>
 																		<div class="flex-grow-1  pl-2 align-self-center"> </div>
 																	</div>
@@ -994,7 +994,7 @@
 																		<div class="indicator align-self-center"><i class="{{ f2.intakelist.2054 }}"></i></div>
 																		<div class="flex-grow-1  pl-2 align-self-center"> </div>
 																	</div>
-																	<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
+																	<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 																		<div class="indicator align-self-center"><i class="{{ f3.intakelist.2054 }}"></i></div>
 																		<div class="flex-grow-1  pl-2 align-self-center"> </div>
 																	</div>
@@ -1019,7 +1019,7 @@
 											<div class="row h-100">
 												<div class="col answ comparecol"></div>
 												<div class="col answ comparecol"></div>
-												<div class="col answ comparecol {{ removable }}"></div>
+												<div class="col answ comparecol {{ removable }} d-none d-md-block"></div>
 											</div>
 										</div>
 									</div>
@@ -1041,7 +1041,7 @@
 															<div class="indicator align-self-center"> <i class="{{ f2.oud.icon }}"></i> </div>
 															<div class="flex-grow-1 pl-2 align-self-center"> <span>{{ f2.oud.label|raw }}</span> </div>
 														</div>
-														<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
+														<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 															<div class="indicator align-self-center"> <i class="{{ f3.oud.icon }}"></i> </div>
 															<div class="flex-grow-1 pl-2 align-self-center"> <span>{{ f3.oud.label|raw }}</span> </div>
 														</div>
@@ -1064,7 +1064,7 @@
 																	<div class="indicator align-self-center"></div>
 																	<div class="flex-grow-1 pl-2 align-self-center"> <span>{{ f2.methadone.label|raw }}</span> </div>
 																</div>
-																<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
+																<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 																	<div class="indicator align-self-center"></div>
 																	<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f3.methadone.label|raw }}</span> </div>
 																</div>
@@ -1085,7 +1085,7 @@
 																	<div class="indicator align-self-center"></div>
 																	<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f2.bwithn.label|raw }}</span> </div>
 																</div>
-																<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
+																<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 																	<div class="indicator align-self-center"></div>
 																	<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f3.bwithn.label|raw }}</span> </div>
 																</div>
@@ -1106,7 +1106,7 @@
 																	<div class="indicator align-self-center"></div>
 																	<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f2.bwithoutn.label|raw }}</span> </div>
 																</div>
-																<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
+																<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 																	<div class="indicator align-self-center"></div>
 																	<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f3.bwithoutn.label|raw }}</span> </div>
 																</div>
@@ -1127,7 +1127,7 @@
 																	<div class="indicator align-self-center"></div>
 																	<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f2.binjection.label|raw }}</span> </div>
 																</div>
-																<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
+																<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 																	<div class="indicator align-self-center"></div>
 																	<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f3.binjection.label|raw }}</span> </div>
 																</div>
@@ -1148,7 +1148,7 @@
 																	<div class="indicator align-self-center"></div>
 																	<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f2.bimplant.label|raw }}</span> </div>
 																</div>
-																<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
+																<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 																	<div class="indicator align-self-center"></div>
 																	<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f3.bimplant.label|raw }}</span> </div>
 																</div>
@@ -1169,7 +1169,7 @@
 																	<div class="indicator align-self-center"></div>
 																	<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f2.oudonaltrexone.label|raw }}</span> </div>
 																</div>
-																<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
+																<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 																	<div class="indicator align-self-center"></div>
 																	<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f3.oudonaltrexone.label|raw }}</span> </div>
 																</div>
@@ -1190,7 +1190,7 @@
 																	<div class="indicator align-self-center"></div>
 																	<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f2.oudinaltrexone.label|raw }}</span> </div>
 																</div>
-																<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
+																<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 																	<div class="indicator align-self-center"></div>
 																	<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f3.oudinaltrexone.label|raw }}</span> </div>
 																</div>
@@ -1221,7 +1221,7 @@
 																{% endif %}
 															</span> </div>
 														</div>
-														<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
+														<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 															<div class="indicator align-self-center"> <i class="{{ f3.naloxoneonsite.icon }}"></i> </div>
 															<div class="flex-grow-1 pl-2 align-self-center"> <span>
 																{% if 'question' in f3.naloxoneonsite.icon %}
@@ -1271,7 +1271,7 @@
 																</span>
 															</div>
 														</div>
-														<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
+														<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 															<div class="indicator align-self-center"><i class="{{ f3.trainingicon }}"></i></div>
 															<div class="flex-grow-1 pl-2 align-self-center">
 																<span>
@@ -1305,7 +1305,7 @@
 															<div class="indicator align-self-center"> <i class="{{ f2.aud.icon }}"></i> </div>
 															<div class="flex-grow-1 pl-2 align-self-center"> <span>{{ f2.aud.label|raw }}</span> </div>
 														</div>
-														<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
+														<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 															<div class="indicator align-self-center"> <i class="{{ f3.aud.icon }}"></i> </div>
 															<div class="flex-grow-1 pl-2 align-self-center"> <span>{{ f3.aud.label|raw }}</span> </div>
 														</div>
@@ -1331,7 +1331,7 @@
 																	<div class="indicator align-self-center"></div>
 																	<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f2.acamprosate.label|raw }}</span> </div>
 																</div>
-																<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
+																<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 																	<div class="indicator align-self-center"></div>
 																	<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f3.acamprosate.label|raw }}</span> </div>
 																</div>
@@ -1352,7 +1352,7 @@
 																	<div class="indicator align-self-center"></div>
 																	<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f2.audonaltrexone.label|raw }}</span> </div>
 																</div>
-																<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
+																<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 																	<div class="indicator align-self-center"></div>
 																	<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f3.audonaltrexone.label|raw }}</span> </div>
 																</div>
@@ -1373,7 +1373,7 @@
 																	<div class="indicator align-self-center"></div>
 																	<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f2.audinaltrexone.label|raw }}</span> </div>
 																</div>
-																<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
+																<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 																	<div class="indicator align-self-center"></div>
 																	<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f3.audinaltrexone.label|raw }}</span> </div>
 																</div>
@@ -1394,7 +1394,7 @@
 																	<div class="indicator align-self-center"></div>
 																	<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f2.disulfiram.label|raw }}</span> </div>
 																</div>
-																<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
+																<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 																	<div class="indicator align-self-center"></div>
 																	<div class="flex-grow-1  pl-2 align-self-center"> <span>{{ f3.disulfiram.label|raw }}</span> </div>
 																</div>
@@ -1426,7 +1426,7 @@
 																{% endif %}
 															</span> </div>
 														</div>
-														<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
+														<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 															<div class="indicator align-self-center"> <i class="{{ f3.medsmh.icon }}"></i> </div>
 															<div class="flex-grow-1 pl-2 align-self-center"> <span>
 																{% if 'question' in f3.medsmh.icon %}
@@ -1452,7 +1452,7 @@
 											<div class="row h-100">
 												<div class="col answ comparecol"></div>
 												<div class="col answ comparecol"></div>
-												<div class="col answ comparecol {{ removable }}"></div>
+												<div class="col answ comparecol {{ removable }} d-none d-md-block"></div>
 											</div>
 										</div>
 									</div>
@@ -1481,7 +1481,7 @@
 																{% endif %}
 															</span> </div>
 														</div>
-														<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
+														<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 															<div class="indicator align-self-center"> <i class="{{ f3.btherapy.icon }}"></i> </div>
 															<div class="flex-grow-1 pl-2 align-self-center"> <span>
 																{% if 'question' in f3.btherapy.icon %}
@@ -1511,7 +1511,7 @@
 																	<div class="indicator align-self-center"><i class="{{ f2.therapylist.cbht }}"></i></div>
 																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
 																</div>
-																<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
+																<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 																	<div class="indicator align-self-center"><i class="{{ f3.therapylist.cbht }}"></i></div>
 																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
 																</div>
@@ -1532,7 +1532,7 @@
 																	<div class="indicator align-self-center"><i class="{{ f2.therapylist.cra }}"></i></div>
 																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
 																</div>
-																<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
+																<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 																	<div class="indicator align-self-center"><i class="{{ f3.therapylist.cra }}"></i></div>
 																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
 																</div>
@@ -1553,7 +1553,7 @@
 																	<div class="indicator align-self-center"><i class="{{ f2.therapylist.cmmi }}"></i></div>
 																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
 																</div>
-																<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
+																<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 																	<div class="indicator align-self-center"><i class="{{ f3.therapylist.cmmi }}"></i></div>
 																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
 																</div>
@@ -1574,7 +1574,7 @@
 																	<div class="indicator align-self-center"><i class="{{ f2.therapylist.fbt }}"></i></div>
 																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
 																</div>
-																<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
+																<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 																	<div class="indicator align-self-center"><i class="{{ f3.therapylist.fbt }}"></i></div>
 																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
 																</div>
@@ -1595,7 +1595,7 @@
 																	<div class="indicator align-self-center"><i class="{{ f2.therapylist.mm }}"></i></div>
 																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
 																</div>
-																<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
+																<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 																	<div class="indicator align-self-center"><i class="{{ f3.therapylist.mm }}"></i></div>
 																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
 																</div>
@@ -1616,7 +1616,7 @@
 																	<div class="indicator align-self-center"><i class="{{ f2.therapylist.mrp }}"></i></div>
 																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
 																</div>
-																<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
+																<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 																	<div class="indicator align-self-center"><i class="{{ f3.therapylist.mrp }}"></i></div>
 																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
 																</div>
@@ -1637,7 +1637,7 @@
 																	<div class="indicator align-self-center"><i class="{{ f2.therapylist.met }}"></i></div>
 																	<div class="flex-grow-1 pl-2 align-self-center"> </div>
 																</div>
-																<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
+																<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 																	<div class="indicator align-self-center"><i class="{{ f3.therapylist.met }}"></i></div>
 																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
 																</div>
@@ -1658,7 +1658,7 @@
 																	<div class="indicator align-self-center"><i class="{{ f2.therapylist.tft }}"></i></div>
 																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
 																</div>
-																<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
+																<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 																	<div class="indicator align-self-center"><i class="{{ f3.therapylist.tft }}"></i></div>
 																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
 																</div>
@@ -1690,7 +1690,7 @@
 																{% endif %}
 															</span> </div>
 														</div>
-														<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
+														<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 															<div class="indicator align-self-center"> <i class="{{ f3.individual.icon }}"></i> </div>
 															<div class="flex-grow-1 pl-2 align-self-center"> <span>
 																{% if 'question' in f3.individual.icon %}
@@ -1717,7 +1717,7 @@
 											<div class="row h-100">
 												<div class="col answ  comparecol"></div>
 												<div class="col answ  comparecol"></div>
-												<div class="col answ  comparecol {{ removable }}"></div>
+												<div class="col answ  comparecol {{ removable }} d-none d-md-block"></div>
 											</div>
 										</div>
 									</div>
@@ -1746,7 +1746,7 @@
 																{% endif %}
 															</span> </div>
 														</div>
-														<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
+														<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 															<div class="indicator align-self-center"> <i class="{{ f3.trackssix.icon }}"></i> </div>
 															<div class="flex-grow-1 pl-2 align-self-center"> <span>
 																{% if 'question' in f3.trackssix.icon %}
@@ -1776,7 +1776,7 @@
 																	<div class="indicator align-self-center"><i class="{{ f2.trackasam.iawp }}"></i></div>
 																	<div class="flex-grow-1 pl-2 align-self-center"> </div>
 																</div>
-																<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
+																<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 																	<div class="indicator align-self-center"><i class="{{ f3.trackasam.iawp }}"></i></div>
 																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
 																</div>
@@ -1797,7 +1797,7 @@
 																	<div class="indicator align-self-center"><i class="{{ f2.trackasam.gh }}"></i></div>
 																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
 																</div>
-																<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
+																<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 																	<div class="indicator align-self-center"><i class="{{ f3.trackasam.gh }}"></i></div>
 																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
 																</div>
@@ -1818,7 +1818,7 @@
 																	<div class="indicator align-self-center"><i class="{{ f2.trackasam.mh }}"></i></div>
 																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
 																</div>
-																<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
+																<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 																	<div class="indicator align-self-center"><i class="{{ f3.trackasam.mh }}"></i></div>
 																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
 																</div>
@@ -1839,7 +1839,7 @@
 																	<div class="indicator align-self-center"><i class="{{ f2.trackasam.rtc }}"></i></div>
 																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
 																</div>
-																<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
+																<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 																	<div class="indicator align-self-center"><i class="{{ f3.trackasam.rtc }}"></i></div>
 																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
 																</div>
@@ -1860,7 +1860,7 @@
 																	<div class="indicator align-self-center"><i class="{{ f2.trackasam.ptr }}"></i></div>
 																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
 																</div>
-																<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
+																<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 																	<div class="indicator align-self-center"><i class="{{ f3.trackasam.ptr }}"></i></div>
 																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
 																</div>
@@ -1881,7 +1881,7 @@
 																	<div class="indicator align-self-center"><i class="{{ f2.trackasam.rale }}"></i></div>
 																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
 																</div>
-																<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
+																<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 																	<div class="indicator align-self-center"><i class="{{ f3.trackasam.rale }}"></i></div>
 																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
 																</div>
@@ -1913,7 +1913,7 @@
 																{% endif %}
 															</span> </div>
 														</div>
-														<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
+														<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 															<div class="indicator align-self-center"> <i class="{{ f3.labtests.icon }}"></i> </div>
 															<div class="flex-grow-1 pl-2 align-self-center"> <span>
 																{% if 'question' in f3.labtests.icon %}
@@ -1939,7 +1939,7 @@
 											<div class="row h-100">
 												<div class="col answ comparecol"></div>
 												<div class="col answ comparecol"></div>
-												<div class="col answ comparecol {{ removable }}"></div>
+												<div class="col answ comparecol {{ removable }} d-none d-md-block"></div>
 											</div>
 										</div>
 									</div>
@@ -1960,7 +1960,7 @@
 															<div class="indicator align-self-center"> <i class="{{ f2.mhcare.icon }}"></i> </div>
 															<div class="flex-grow-1 pl-2 align-self-center"> <span>{{ f2.mhcare.label|raw }}</span> </div>
 														</div>
-														<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
+														<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 															<div class="indicator align-self-center"> <i class="{{ f3.mhcare.icon }}"></i> </div>
 															<div class="flex-grow-1 pl-2 align-self-center"> <span>{{ f3.mhcare.label|raw }}</span> </div>
 														</div>
@@ -1976,7 +1976,6 @@
 														<div class="col flex-grow-1">
 															<div class="row h-100">
 																<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																	<div class="indicator align-self-center"> <i class="fas fa-minus" style="visibility: hidden">hidden width enforcer</i> </div>
 																	<div class="flex-grow-1 pl-2 align-self-center">
 																		<span>
 																			{% if f1.mhstaff is not empty %}
@@ -1991,7 +1990,6 @@
 																	</div>
 																</div>
 																<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																	<div class="indicator align-self-center"> <i class="fas fa-minus" style="visibility: hidden">hidden width enforcer </i> </div>
 																	<div class="flex-grow-1 pl-2 align-self-center">
 																		<span>
 																			{% if f2.mhstaff is not empty %}
@@ -2005,8 +2003,7 @@
 																		</span>
 																	</div>
 																</div>
-																<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
-																	<div class="indicator align-self-center"> <i class="fas fa-minus" style="visibility: hidden">hidden width enforcer</i> </div>
+																<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 																	<div class="flex-grow-1 pl-2 align-self-center">
 																		<span>
 																			{% if f3.mhstaff is not empty %}
@@ -2037,7 +2034,7 @@
 																	<div class="indicator align-self-center"> </div>
 																	<div class="flex-grow-1 pl-2 align-self-center"> <span>{{ f2.medsmh.label|raw }}</span> </div>
 																</div>
-																<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
+																<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 																	<div class="indicator align-self-center"> </div>
 																	<div class="flex-grow-1 pl-2 align-self-center"> <span>{{ f3.medsmh.label|raw }}</span> </div>
 																</div>
@@ -2062,7 +2059,7 @@
 															<div class="indicator align-self-center"> <i class="{{ f2.phcare.icon }}"></i> </div>
 															<div class="flex-grow-1 pl-2 align-self-center"> <span>{{ f2.phcare.label|raw }}</span> </div>
 														</div>
-														<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
+														<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 															<div class="indicator align-self-center"> <i class="{{ f3.phcare.icon }}"></i> </div>
 															<div class="flex-grow-1 pl-2 align-self-center"> <span>{{ f3.phcare.label|raw }}</span> </div>
 														</div>
@@ -2078,7 +2075,6 @@
 														<div class="col flex-grow-1">
 															<div class="row h-100">
 																<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																	<div class="indicator align-self-center"> <i class="fas fa-minus" style="visibility: hidden">hidden width enforcer</i> </div>
 																	<div class="flex-grow-1 pl-2 align-self-center">
 																		<span>
 																			{% if f1.phstaff is not empty %}
@@ -2093,7 +2089,6 @@
 																	</div>
 																</div>
 																<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																	<div class="indicator align-self-center"> <i class="fas fa-minus" style="visibility: hidden">hidden width enforcer </i> </div>
 																	<div class="flex-grow-1 pl-2 align-self-center">
 																		<span>
 																			{% if f2.phstaff is not empty %}
@@ -2107,9 +2102,8 @@
 																		</span>
 																	</div>
 																</div>
-																<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
+																<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 																	<div class="d-flex justify-content-start">
-																		<div class="indicator align-self-center"> <i class="fas fa-minus" style="visibility: hidden">hidden width enforcer</i> </div>
 																		<div class="flex-grow-1 pl-2 align-self-center">
 																			<span>
 																			{% if f3.phstaff is not empty %}
@@ -2134,7 +2128,6 @@
 														<div class="col flex-grow-1">
 															<div class="row h-100">
 																<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																	<div class="indicator align-self-center"> <i class="fas fa-minus" style="visibility: hidden">hidden width enforcer</i> </div>
 																	<div class="flex-grow-1 pl-2 align-self-center">
 																		<span>
 																			{% if f1.offerstesting is not empty %}
@@ -2149,7 +2142,6 @@
 																	</div>
 																</div>
 																<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																	<div class="indicator align-self-center"> <i class="fas fa-minus" style="visibility: hidden">hidden width enforcer</i> </div>
 																	<div class="flex-grow-1 pl-2 align-self-center">
 																		<span>
 																			{% if f2.offerstesting is not empty %}
@@ -2163,8 +2155,7 @@
 																		</span>
 																	</div>
 																</div>
-																<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
-																	<div class="indicator align-self-center"> <i class="fas fa-minus" style="visibility: hidden">hidden width enforcer</i> </div>
+																<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 																	<div class="flex-grow-1 pl-2 align-self-center">
 																		<span>
 																			{% if f3.offerstesting is not empty %}
@@ -2198,7 +2189,7 @@
 											<div class="row h-100">
 												<div class="col answ comparecol"></div>
 												<div class="col answ comparecol"></div>
-												<div class="col answ comparecol {{ removable }}"></div>
+												<div class="col answ comparecol {{ removable }} d-none d-md-block"></div>
 											</div>
 										</div>
 									</div>
@@ -2227,7 +2218,7 @@
 																{% endif %}
 															</span> </div>
 														</div>
-														<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
+														<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 															<div class="indicator align-self-center"> <i class="{{ f3.support.icon }}"></i> </div>
 															<div class="flex-grow-1 pl-2 align-self-center"> <span>
 																{% if 'question' in f3.support.icon %}
@@ -2257,7 +2248,7 @@
 																	<div class="indicator align-self-center"><i class="{{ f2.sservices.2193 }}"></i></div>
 																	<div class="flex-grow-1 pl-2 align-self-center"> </div>
 																</div>
-																<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
+																<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 																	<div class="indicator align-self-center"><i class="{{ f3.sservices.2193 }}"></i></div>
 																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
 																</div>
@@ -2278,7 +2269,7 @@
 																	<div class="indicator align-self-center"><i class="{{ f2.sservices.2194 }}"></i></div>
 																	<div class="flex-grow-1 pl-2 align-self-center"> </div>
 																</div>
-																<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
+																<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 																	<div class="indicator align-self-center"><i class="{{ f3.sservices.2194 }}"></i></div>
 																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
 																</div>
@@ -2299,7 +2290,7 @@
 																	<div class="indicator align-self-center"><i class="{{ f2.sservices.2195 }}"></i></div>
 																	<div class="flex-grow-1 pl-2 align-self-center"> </div>
 																</div>
-																<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
+																<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 																	<div class="indicator align-self-center"><i class="{{ f3.sservices.2195 }}"></i></div>
 																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
 																</div>
@@ -2320,7 +2311,7 @@
 																	<div class="indicator align-self-center"><i class="{{ f2.sservices.2197 }}"></i></div>
 																	<div class="flex-grow-1 pl-2 align-self-center"> </div>
 																</div>
-																<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
+																<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 																	<div class="indicator align-self-center"><i class="{{ f3.sservices.2197 }}"></i></div>
 																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
 																</div>
@@ -2341,7 +2332,7 @@
 																	<div class="indicator align-self-center"><i class="{{ f2.sservices.2196 }}"></i></div>
 																	<div class="flex-grow-1 pl-2 align-self-center"> </div>
 																</div>
-																<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
+																<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 																	<div class="indicator align-self-center"><i class="{{ f3.sservices.2196 }}"></i></div>
 																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
 																</div>
@@ -2362,7 +2353,7 @@
 																	<div class="indicator align-self-center"><i class="{{ f2.sservices.2198 }}"></i></div>
 																	<div class="flex-grow-1 pl-2 align-self-center"> </div>
 																</div>
-																<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
+																<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 																	<div class="indicator align-self-center"><i class="{{ f3.sservices.2198 }}"></i></div>
 																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
 																</div>
@@ -2383,7 +2374,7 @@
 																	<div class="indicator align-self-center"><i class="{{ f2.sservices.2199 }}"></i></div>
 																	<div class="flex-grow-1 pl-2 align-self-center"> </div>
 																</div>
-																<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
+																<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 																	<div class="indicator align-self-center"><i class="{{ f3.sservices.2199 }}"></i></div>
 																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
 																</div>
@@ -2404,7 +2395,7 @@
 																	<div class="indicator align-self-center"><i class="{{ f2.sservices.2200 }}"></i></div>
 																	<div class="flex-grow-1 pl-2 align-self-center"> </div>
 																</div>
-																<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
+																<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 																	<div class="indicator align-self-center"><i class="{{ f3.sservices.2200 }}"></i></div>
 																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
 																</div>
@@ -2425,7 +2416,7 @@
 																	<div class="indicator align-self-center"><i class="{{ f2.sservices.2201 }}"></i></div>
 																	<div class="flex-grow-1 pl-2 align-self-center"> </div>
 																</div>
-																<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
+																<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 																	<div class="indicator align-self-center"><i class="{{ f3.sservices.2201 }}"></i></div>
 																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
 																</div>
@@ -2446,7 +2437,7 @@
 																	<div class="indicator align-self-center"><i class="{{ f2.sservices.2202 }}"></i></div>
 																	<div class="flex-grow-1 pl-2 align-self-center"> </div>
 																</div>
-																<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
+																<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 																	<div class="indicator align-self-center"><i class="{{ f3.sservices.2202 }}"></i></div>
 																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
 																</div>
@@ -2467,7 +2458,7 @@
 																	<div class="indicator align-self-center"><i class="{{ f2.sservices.2203 }}"></i></div>
 																	<div class="flex-grow-1 pl-2 align-self-center"> </div>
 																</div>
-																<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
+																<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 																	<div class="indicator align-self-center"><i class="{{ f3.sservices.2203 }}"></i></div>
 																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
 																</div>
@@ -2488,7 +2479,7 @@
 																	<div class="indicator align-self-center"><i class="{{ f2.sservices.2204 }}"></i></div>
 																	<div class="flex-grow-1 pl-2 align-self-center"> </div>
 																</div>
-																<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
+																<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 																	<div class="indicator align-self-center"><i class="{{ f3.sservices.2204 }}"></i></div>
 																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
 																</div>
@@ -2509,7 +2500,7 @@
 																	<div class="indicator align-self-center"><i class="{{ f2.sservices.2205 }}"></i></div>
 																	<div class="flex-grow-1 pl-2 align-self-center"> </div>
 																</div>
-																<div class="col answ comparecol d-flex justify-content-between align-self-stretch {{ removable }}">
+																<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 																	<div class="indicator align-self-center"><i class="{{ f3.sservices.2205 }}"></i></div>
 																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
 																</div>
@@ -2561,7 +2552,7 @@
 												<div class="col answ facility toplabel d-flex justify-content-between align-self-stretch">
 													<span class="align-self-end">{{ f2.name }}</span>
 												</div>
-												<div class="col answ facility toplabel d-flex justify-content-between align-self-stretch {{ removable }}">
+												<div class="col answ facility toplabel d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 													<span class="align-self-end">{{ f3.name }}</span>
 												</div>
 											</div>
@@ -2576,7 +2567,7 @@
 														<div class="col answ facility d-flex justify-content-between align-self-stretch">
 															<span class="surveypct mt-auto">
 																{% if p1.count == 0 %}
-																	Pending data
+																	Pending Data
 																{% else %}
 																	{{ p1.count }}
 																{% endif %}
@@ -2585,16 +2576,16 @@
 														<div class="col answ facility d-flex justify-content-between align-self-stretch">
 															<span class="surveypct mt-auto">
 																{% if p2.count == 0 %}
-																	Pending data
+																	Pending Data
 																{% else %}
 																	{{ p2.count }}
 																{% endif %}
 															</span>
 														</div>
-														<div class="col answ facility d-flex justify-content-between align-self-stretch {{ removable }}">
+														<div class="col answ facility d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 															<span class="surveypct mt-auto">
 																{% if p3.count == 0 %}
-																	Pending data
+																	Pending Data
 																{% else %}
 																	{{ p3.count }}
 																{% endif %}
@@ -2634,7 +2625,7 @@
 												<div class="col answ facility toplabel d-flex justify-content-between align-self-stretch">
 													<span class="align-self-end">{{ f2.name }}</span>
 												</div>
-												<div class="col answ facility toplabel d-flex justify-content-between align-self-stretch {{ removable }}">
+												<div class="col answ facility toplabel d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 													<span class="align-self-end">{{ f3.name }}</span>
 												</div>
 											</div>
@@ -2652,7 +2643,7 @@
 														<div class="col answ facility d-flex justify-content-between align-self-stretch">
 															<span class="surveypct mt-auto">{{ p2.helped.4|raw }}</span>
 														</div>
-														<div class="col answ facility d-flex justify-content-between align-self-stretch {{ removable }}">
+														<div class="col answ facility d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 															<span class="surveypct mt-auto">{{ p3.helped.4|raw }}</span>
 														</div>
 													</div>
@@ -2674,7 +2665,7 @@
 										<div class="row h-100">
 											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p1.helped.3|raw }}</span> </div>
 											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p2.helped.3|raw }}</span> </div>
-											<div class="col answ facility d-flex justify-content-between align-self-stretch {{ removable }}"> <span class="surveypct mt-auto">{{ p3.helped.3|raw }}</span> </div>
+											<div class="col answ facility d-none d-md-flex justify-content-between align-self-stretch {{ removable }}"> <span class="surveypct mt-auto">{{ p3.helped.3|raw }}</span> </div>
 										</div>
 									</div>
 								</div>
@@ -2686,7 +2677,7 @@
 										<div class="row h-100">
 											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p1.helped.2|raw }}</span> </div>
 											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p2.helped.2|raw }}</span> </div>
-											<div class="col answ facility d-flex justify-content-between align-self-stretch {{ removable }}"> <span class="surveypct mt-auto">{{ p3.helped.2|raw }}</span> </div>
+											<div class="col answ facility d-none d-md-flex justify-content-between align-self-stretch {{ removable }}"> <span class="surveypct mt-auto">{{ p3.helped.2|raw }}</span> </div>
 										</div>
 									</div>
 								</div>
@@ -2698,7 +2689,7 @@
 										<div class="row h-100">
 											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p1.helped.1|raw }}</span> </div>
 											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p2.helped.1|raw }}</span> </div>
-											<div class="col answ facility d-flex justify-content-between align-self-stretch {{ removable }}"> <span class="surveypct mt-auto">{{ p3.helped.1|raw }}</span> </div>
+											<div class="col answ facility d-none d-md-flex justify-content-between align-self-stretch {{ removable }}"> <span class="surveypct mt-auto">{{ p3.helped.1|raw }}</span> </div>
 										</div>
 									</div>
 								</div>
@@ -2728,7 +2719,7 @@
 														<div class="col answ facility toplabel d-flex justify-content-between align-self-stretch">
 															<span class="align-self-end">{{ f2.name }}</span>
 														</div>
-														<div class="col answ facility toplabel d-flex justify-content-between align-self-stretch {{ removable }}">
+														<div class="col answ facility toplabel d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 															<span class="align-self-end">{{ f3.name }}</span>
 														</div>
 													</div>
@@ -2750,7 +2741,7 @@
 														<div class="col answ facility d-flex justify-content-between align-self-stretch">
 															<span class="surveypct">{{ p2.rating.avg|raw }}</span>
 														</div>
-														<div class="col answ facility d-flex justify-content-between align-self-stretch {{ removable }}">
+														<div class="col answ facility d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 															<span class="surveypct">{{ p3.rating.avg|raw }}</span>
 														</div>
 													</div>
@@ -2781,7 +2772,7 @@
 										<div class="row h-100">
 											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p1.rating.high|raw }}</span> </div>
 											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p2.rating.high|raw }}</span> </div>
-											<div class="col answ facility d-flex justify-content-between align-self-stretch {{ removable }}"> <span class="surveypct mt-auto">{{ p3.rating.high|raw }}</span> </div>
+											<div class="col answ facility d-none d-md-flex justify-content-between align-self-stretch {{ removable }}"> <span class="surveypct mt-auto">{{ p3.rating.high|raw }}</span> </div>
 										</div>
 									</div>
 								</div>
@@ -2793,7 +2784,7 @@
 										<div class="row h-100">
 											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p1.rating.med|raw }}</span> </div>
 											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p2.rating.med|raw }}</span> </div>
-											<div class="col answ facility d-flex justify-content-between align-self-stretch {{ removable }}"> <span class="surveypct mt-auto">{{ p3.rating.med|raw }}</span> </div>
+											<div class="col answ facility d-none d-md-flex justify-content-between align-self-stretch {{ removable }}"> <span class="surveypct mt-auto">{{ p3.rating.med|raw }}</span> </div>
 										</div>
 									</div>
 								</div>
@@ -2805,7 +2796,7 @@
 										<div class="row h-100">
 											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p1.rating.low|raw }}</span> </div>
 											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p2.rating.low|raw }}</span> </div>
-											<div class="col answ facility d-flex justify-content-between align-self-stretch {{ removable }}"> <span class="surveypct mt-auto">{{ p3.rating.low|raw }}</span> </div>
+											<div class="col answ facility d-none d-md-flex justify-content-between align-self-stretch {{ removable }}"> <span class="surveypct mt-auto">{{ p3.rating.low|raw }}</span> </div>
 										</div>
 									</div>
 								</div>
@@ -2833,7 +2824,7 @@
 												<div class="col answ facility toplabel d-flex justify-content-between align-self-stretch">
 													<span class="align-self-end">{{ f2.name }}</span>
 												</div>
-												<div class="col answ facility toplabel d-flex justify-content-between align-self-stretch {{ removable }}">
+												<div class="col answ facility toplabel d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 													<span class="align-self-end">{{ f3.name }}</span>
 												</div>
 											</div>
@@ -2851,7 +2842,7 @@
 														<div class="col answ facility d-flex justify-content-between align-self-stretch">
 															<span class="surveypct mt-auto">{{ p2.deal.5|raw }}</span>
 														</div>
-														<div class="col answ facility d-flex justify-content-between align-self-stretch {{ removable }}">
+														<div class="col answ facility d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 															<span class="surveypct mt-auto">{{ p3.deal.5|raw }}</span>
 														</div>
 													</div>
@@ -2873,7 +2864,7 @@
 										<div class="row h-100">
 											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p1.deal.4|raw }}</span> </div>
 											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p2.deal.4|raw }}</span> </div>
-											<div class="col answ facility d-flex justify-content-between align-self-stretch {{ removable }}"> <span class="surveypct mt-auto">{{ p3.deal.4|raw }}</span> </div>
+											<div class="col answ facility d-none d-md-flex justify-content-between align-self-stretch {{ removable }}"> <span class="surveypct mt-auto">{{ p3.deal.4|raw }}</span> </div>
 										</div>
 									</div>
 								</div>
@@ -2885,7 +2876,7 @@
 										<div class="row h-100">
 											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p1.deal.3|raw }}</span> </div>
 											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p2.deal.3|raw }}</span> </div>
-											<div class="col answ facility d-flex justify-content-between align-self-stretch {{ removable }}"> <span class="surveypct mt-auto">{{ p3.deal.3|raw }}</span> </div>
+											<div class="col answ facility d-none d-md-flex justify-content-between align-self-stretch {{ removable }}"> <span class="surveypct mt-auto">{{ p3.deal.3|raw }}</span> </div>
 										</div>
 									</div>
 								</div>
@@ -2897,7 +2888,7 @@
 										<div class="row h-100">
 											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p1.deal.2|raw }}</span> </div>
 											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p2.deal.2|raw }}</span> </div>
-											<div class="col answ facility d-flex justify-content-between align-self-stretch {{ removable }}"> <span class="surveypct mt-auto">{{ p3.deal.2|raw }}</span> </div>
+											<div class="col answ facility d-none d-md-flex justify-content-between align-self-stretch {{ removable }}"> <span class="surveypct mt-auto">{{ p3.deal.2|raw }}</span> </div>
 										</div>
 									</div>
 								</div>
@@ -2909,7 +2900,7 @@
 										<div class="row h-100">
 											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p1.deal.1|raw }}</span> </div>
 											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p2.deal.1|raw }}</span> </div>
-											<div class="col answ facility d-flex justify-content-between align-self-stretch {{ removable }}"> <span class="surveypct mt-auto">{{ p3.deal.1|raw }}</span> </div>
+											<div class="col answ facility d-none d-md-flex justify-content-between align-self-stretch {{ removable }}"> <span class="surveypct mt-auto">{{ p3.deal.1|raw }}</span> </div>
 										</div>
 									</div>
 								</div>
@@ -2937,7 +2928,7 @@
 												<div class="col answ facility toplabel d-flex justify-content-between align-self-stretch">
 													<span class="align-self-end">{{ f2.name }}</span>
 												</div>
-												<div class="col answ facility toplabel d-flex justify-content-between align-self-stretch {{ removable }}">
+												<div class="col answ facility toplabel d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 													<span class="align-self-end">{{ f3.name }}</span>
 												</div>
 											</div>
@@ -2955,7 +2946,7 @@
 														<div class="col answ facility d-flex justify-content-between align-self-stretch">
 															<span class="surveypct mt-auto">{{ p2.family.1|raw }}</span>
 														</div>
-														<div class="col answ facility d-flex justify-content-between align-self-stretch {{ removable }}">
+														<div class="col answ facility d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 															<span class="surveypct mt-auto">{{ p3.family.1|raw }}</span>
 														</div>
 													</div>
@@ -2977,7 +2968,7 @@
 										<div class="row h-100">
 											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p1.family.2|raw }}</span> </div>
 											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p2.family.2|raw }}</span> </div>
-											<div class="col answ facility d-flex justify-content-between align-self-stretch {{ removable }}"> <span class="surveypct mt-auto">{{ p3.family.2|raw }}</span> </div>
+											<div class="col answ facility d-none d-md-flex justify-content-between align-self-stretch {{ removable }}"> <span class="surveypct mt-auto">{{ p3.family.2|raw }}</span> </div>
 										</div>
 									</div>
 								</div>
@@ -3005,7 +2996,7 @@
 												<div class="col answ facility toplabel d-flex justify-content-between align-self-stretch">
 													<span class="align-self-end">{{ f2.name }}</span>
 												</div>
-												<div class="col answ facility toplabel d-flex justify-content-between align-self-stretch {{ removable }}">
+												<div class="col answ facility toplabel d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 													<span class="align-self-end">{{ f3.name }}</span>
 												</div>
 											</div>
@@ -3023,7 +3014,7 @@
 														<div class="col answ facility d-flex justify-content-between align-self-stretch">
 															<span class="surveypct mt-auto">{{ p2.immediate.4|raw }}</span>
 														</div>
-														<div class="col answ facility d-flex justify-content-between align-self-stretch {{ removable }}">
+														<div class="col answ facility d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 															<span class="surveypct mt-auto">{{ p3.immediate.4|raw }}</span>
 														</div>
 													</div>
@@ -3045,7 +3036,7 @@
 										<div class="row h-100">
 											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p1.immediate.3|raw }}</span> </div>
 											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p2.immediate.3|raw }}</span> </div>
-											<div class="col answ facility d-flex justify-content-between align-self-stretch {{ removable }}"> <span class="surveypct mt-auto">{{ p3.immediate.3|raw }}</span> </div>
+											<div class="col answ facility d-none d-md-flex justify-content-between align-self-stretch {{ removable }}"> <span class="surveypct mt-auto">{{ p3.immediate.3|raw }}</span> </div>
 										</div>
 									</div>
 								</div>
@@ -3057,7 +3048,7 @@
 										<div class="row h-100">
 											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p1.immediate.2|raw }}</span> </div>
 											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p2.immediate.2|raw }}</span> </div>
-											<div class="col answ facility d-flex justify-content-between align-self-stretch {{ removable }}"> <span class="surveypct mt-auto">{{ p3.immediate.2|raw }}</span> </div>
+											<div class="col answ facility d-none d-md-flex justify-content-between align-self-stretch {{ removable }}"> <span class="surveypct mt-auto">{{ p3.immediate.2|raw }}</span> </div>
 										</div>
 									</div>
 								</div>
@@ -3069,7 +3060,7 @@
 										<div class="row h-100">
 											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p1.immediate.1|raw }}</span> </div>
 											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p2.immediate.1|raw }}</span> </div>
-											<div class="col answ facility d-flex justify-content-between align-self-stretch {{ removable }}"> <span class="surveypct mt-auto">{{ p3.immediate.1|raw }}</span> </div>
+											<div class="col answ facility d-none d-md-flex justify-content-between align-self-stretch {{ removable }}"> <span class="surveypct mt-auto">{{ p3.immediate.1|raw }}</span> </div>
 										</div>
 									</div>
 								</div>
@@ -3097,7 +3088,7 @@
 												<div class="col answ facility toplabel d-flex justify-content-between align-self-stretch">
 													<span class="align-self-end">{{ f2.name }}</span>
 												</div>
-												<div class="col answ facility toplabel d-flex justify-content-between align-self-stretch {{ removable }}">
+												<div class="col answ facility toplabel d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 													<span class="align-self-end">{{ f3.name }}</span>
 												</div>
 											</div>
@@ -3115,7 +3106,7 @@
 														<div class="col answ facility d-flex justify-content-between align-self-stretch">
 															<span class="surveypct mt-auto">{{ p2.respect.4|raw }}</span>
 														</div>
-														<div class="col answ facility d-flex justify-content-between align-self-stretch {{ removable }}">
+														<div class="col answ facility d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 															<span class="surveypct mt-auto">{{ p3.respect.4|raw }}</span>
 														</div>
 													</div>
@@ -3137,7 +3128,7 @@
 										<div class="row h-100">
 											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p1.respect.3|raw }}</span> </div>
 											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p2.respect.3|raw }}</span> </div>
-											<div class="col answ facility d-flex justify-content-between align-self-stretch {{ removable }}"> <span class="surveypct mt-auto">{{ p3.respect.3|raw }}</span> </div>
+											<div class="col answ facility d-none d-md-flex justify-content-between align-self-stretch {{ removable }}"> <span class="surveypct mt-auto">{{ p3.respect.3|raw }}</span> </div>
 										</div>
 									</div>
 								</div>
@@ -3149,7 +3140,7 @@
 										<div class="row h-100">
 											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p1.respect.2|raw }}</span> </div>
 											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p2.respect.2|raw }}</span> </div>
-											<div class="col answ facility d-flex justify-content-between align-self-stretch {{ removable }}"> <span class="surveypct mt-auto">{{ p3.respect.2|raw }}</span> </div>
+											<div class="col answ facility d-none d-md-flex justify-content-between align-self-stretch {{ removable }}"> <span class="surveypct mt-auto">{{ p3.respect.2|raw }}</span> </div>
 										</div>
 									</div>
 								</div>
@@ -3161,7 +3152,7 @@
 										<div class="row h-100">
 											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p1.respect.1|raw }}</span> </div>
 											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p2.respect.1|raw }}</span> </div>
-											<div class="col answ facility d-flex justify-content-between align-self-stretch {{ removable }}"> <span class="surveypct mt-auto">{{ p3.respect.1|raw }}</span> </div>
+											<div class="col answ facility d-none d-md-flex justify-content-between align-self-stretch {{ removable }}"> <span class="surveypct mt-auto">{{ p3.respect.1|raw }}</span> </div>
 										</div>
 									</div>
 								</div>
@@ -3189,7 +3180,7 @@
 												<div class="col answ facility toplabel d-flex justify-content-between align-self-stretch">
 													<span class="align-self-end">{{ f2.name }}</span>
 												</div>
-												<div class="col answ facility toplabel d-flex justify-content-between align-self-stretch {{ removable }}">
+												<div class="col answ facility toplabel d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 													<span class="align-self-end">{{ f3.name }}</span>
 												</div>
 											</div>
@@ -3207,7 +3198,7 @@
 														<div class="col answ facility d-flex justify-content-between align-self-stretch">
 															<span class="surveypct mt-auto">{{ p2.services.1|raw }}</span>
 														</div>
-														<div class="col answ facility d-flex justify-content-between align-self-stretch {{ removable }}">
+														<div class="col answ facility d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 															<span class="surveypct mt-auto">{{ p3.services.1|raw }}</span>
 														</div>
 													</div>
@@ -3229,7 +3220,7 @@
 										<div class="row h-100">
 											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p1.services.2|raw }}</span> </div>
 											<div class="col answ facility d-flex justify-content-between align-self-stretch"> <span class="surveypct mt-auto">{{ p2.services.2|raw }}</span> </div>
-											<div class="col answ facility d-flex justify-content-between align-self-stretch {{ removable }}"> <span class="surveypct mt-auto">{{ p3.services.2|raw }}</span> </div>
+											<div class="col answ facility d-none d-md-flex justify-content-between align-self-stretch {{ removable }}"> <span class="surveypct mt-auto">{{ p3.services.2|raw }}</span> </div>
 										</div>
 									</div>
 								</div>

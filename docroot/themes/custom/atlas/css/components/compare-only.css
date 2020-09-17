@@ -49,6 +49,8 @@ h4.facilitycomparetitle {
 @media (max-width: 768px) {
   h4.facilitycomparetitle {
     font-size: 1rem;
+    word-break: break-word;
+    hyphens: auto;
   }
 
   .facilityaddress,
@@ -156,6 +158,10 @@ body.user-logged-in.toolbar-horizontal.toolbar-tray-open .desktoptostick.stuck {
 .desktoptostick .comparecolhead .comparecol {
   padding-left: 15px;
 }
+.desktoptostick .comparecolhead .comparecol:first-child {
+  border-left: 10px solid #fff;
+  padding-left: 18px;
+}
 /*.mobiletostick.stuck {
     position: fixed;
     z-index: 200;
@@ -185,6 +191,10 @@ body.user-logged-in.toolbar-horizontal.toolbar-tray-open .desktoptostick.stuck {
 [id^=qualityCare] .details-wrapper:before {
   width: 0;
 }
+.desktoptostick {
+  padding-left: 0;
+  padding-right: 0;
+}
 @media (min-width: 768px) {
   .answ.position-relative > a.small:after {
     position: static;
@@ -195,6 +205,14 @@ body.user-logged-in.toolbar-horizontal.toolbar-tray-open .desktoptostick.stuck {
   }
   [id^=qualityCare] .details-wrapper:before {
     width: 2.5rem;
+  }
+  .desktoptostick .comparecolhead .comparecol:first-child {
+    border-left: 1px solid #60C5B7;
+    padding-left: 15px;
+  }
+  .desktoptostick {
+    padding-left: 15px;
+    padding-right: 15px;
   }
 }
 

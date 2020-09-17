@@ -289,7 +289,7 @@
   $('#loc-selection button').click(function(){
     //show the Go to Compare button again
     $('.modal-footer .compare-link').show();
-  })
+  });
 
 
 
