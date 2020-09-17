@@ -23,7 +23,30 @@
     var fid = sbData.fid;
     var loc = sbData.loc;
     var action = sbData.action;
-    var dataSubmit = { "fid":fid, "loc":loc, "action":action };
+    var get = JSON.parse(localStorage.getItem('session_facilities'));
+    if(get != null && get.length > 0){
+      if(action == 'add'){
+        //we're adding a new one so let's see how many are checked
+        var count = 0;
+        $.each(get,function(){
+          if($(this).active == 'yes'){
+            count++;
+          }
+        });//end each facility item
+        if(count > 2){
+          var active = 'no';
+        }else{
+          var active = 'yes';
+        }
+      }
+    }else{
+      var active = 'yes';
+    }
+    var dataSubmit = { "fid":fid, "loc":loc, "action":action, "active":active };
+    sendAjax(dataSubmit,reload);
+  }
+
+  function sendAjax(dataSubmit,reload){
     $.ajax({
       url: '/set-compare',
       dataType: 'json',
@@ -69,6 +92,7 @@
         var fid = data[i].fid;
         var loc = data[i].loc;
         var name = data[i].name;
+        var active = data[i].actve;
         //assign human-readable data label
         if(loc == 'op'){
           var fullloc = 'Outpatient Treatment Only';
@@ -80,9 +104,10 @@
           var fullloc = 'All Facility Treatment Types';
         }
         //build and add the row
-        $('#modalTable tbody').append('<tr><td><a href="/facility/'+fid+'" target="_blank">'+name+'</td><td><span class="d-none">'+loc+'</span> '+fullloc+'</td><td><a class="set-session" data-fid="'+fid+'" data-loc="'+loc+'" data-action="remove"><i class="fas fa-trash text-danger"></i></a></td></tr>');
+        $('#modalTable tbody').append('<tr><td><div class="custom-control custom-checkbox"><input type="checkbox" class="custom-control-input" id="active-'+fid+'"><label class="custom-control-label" for="active-'+fid+'"></label></div></td><td><a href="/facility/'+fid+'" target="_blank">'+name+'</td><td><span class="d-none">'+loc+'</span> '+fullloc+'</td><td><a class="set-session" data-fid="'+fid+'" data-loc="'+loc+'" data-action="remove"><i class="fas fa-trash text-danger"></i></a></td></tr>');
       }//end loop over elements
       $('#nofacils').hide();
+      manageCheckboxes(data);
       $('#modalTable').show();
     }//end check for facilities
   }//end updateCompareModal
@@ -106,23 +131,18 @@
   function buildCompareLink(data){
     var baseurl = window.location.origin+'/compare-facilities?';
     var params = '';
-    //go over them but we're only gonna do the first three
-    if(data != null){
-      if(data.length > 3){
-        var len = 3;
-      }else{
-        var len = data.length;
-      }
-    }else{
-      var len = 0;
-    }
-    for(var i = 0, len; i < len; ++i) {
+    //go over them but we're only gonna do the checked ones
+    var count = 0;
+    for(var i = 0, len = data.length; i < len; ++i) {
       var fid = data[i].fid;
       var loc = data[i].loc;
-      var count = i;
-      params += 'fac'+count+'='+fid+'-'+loc;
-      if(i < 2){
-        params += '&';
+      var active = data[i].active;
+      if(active == 'yes' && count < 3){
+        params += 'fac'+count+'='+fid+'-'+loc;
+        if(count < 2){
+          params += '&';
+        }
+        count++;
       }
     }//end for each of the first three facilities
 
@@ -135,6 +155,9 @@
     $('.compare-tags').empty();
     //take off any pins
     $('.tocompare').removeClass('tocompare');
+    //reset the buttons
+    $('#search-results .set-session').html('<span class="small">Add to Compare</span>');
+    $('#search-results .set-session').data('action', 'add');
     if(data != null && data.length > 0){
       //go through the items
       for(var i = 0, len = data.length; i < len; ++i) {
@@ -143,13 +166,15 @@
         var name = data[i].name;
         //build and add the tag
         $('.compare-tags').append('<div class="btn btn-secondary text-left set-session" title="click to remove" data-fid="'+fid+'" data-loc="'+loc+'" data-action="remove"><span class="small"><span>'+name+' <i class="fas fa-times"></i></span></span></div>');
-        //add the pin if it's on this page
-        $.each($('.fac-name'), function(){
-          var currName = $(this).text();
-          console.log('currName: '+currName);
-          if(currName.indexOf(name) !== -1){
+        //add the pin if it's on this page and change the button text
+        $.each($('#search-results .set-session'), function(){
+          var currFid = $(this).data('fid');
+          if(currFid == fid){
             //found a match; put the pin on
             $(this).closest('.search-item').addClass('tocompare');
+            //update button
+            $(this).html('<span class="small">Remove from Compare</span>');
+            $(this).data('action', 'remove');
           }
         });//end each facility name
       }//end loop over elements
@@ -159,8 +184,37 @@
     }//end check for facilities
   }//end updateSearchTags
 
+  //handle checking modal checkboxes
+  function manageCheckboxes(data){
+    for(var i = 0, len = data.length; i < len; ++i){
+      var fid = data[i].fid;
+      var active = data[i].active;
+      if(active == 'yes'){
+        $('#compareModal #active-'+fid).prop('checked',true);
+      }
+    }
+    enforceThree();
+  }//end manageCheckboxes
 
-  //handle removal from compare modal table
+  //make sure only three are selected
+  function enforceThree(){
+    //check how many selected checkboxes
+    var selected = $('#compareModal [type="checkbox"]:checked').length;
+    if(selected >= 3){
+      //they already have three, disable the others
+      $('#compareModal [type="checkbox"]:not(:checked)').each(function(){
+        $(this).prop('disabled', true);
+      });//end each unchecked checkbox
+    }else{
+      //less than three selected; make sure they are all enabled
+      $('#compareModal [type="checkbox"]').each(function(){
+        $(this).prop('disabled', false);
+      });
+    }
+  }//end enforceThree
+
+
+  //handle removal from compare modal table via remove button
   $('#compareModal').on('click', '[data-action="remove"]', function(){
     //remove the row
     $(this).closest('tr').remove();
@@ -171,6 +225,22 @@
     }
   });
 
+  //handle update from compare modal table via checkbox
+  $('#compareModal').on('change', '[type="checkbox"]', function(){
+    if($(this).is(':checked')){
+      var active = 'yes';
+    }else{
+      var active = 'no';
+    }
+    var action = 'update';
+    var $temp = $(this).closest('tr').find('.set-session');
+    var fid = $temp.data('fid');
+    var loc = $temp.data('loc');
+    var dataSubmit = { "fid":fid, "loc":loc, "action":action, "active":active };
+    sendAjax(dataSubmit,'no');
+  });//end modal checkbox change
+
+
   //handle removal from compare page
   $('#compareremoval [data-action="remove"]').click(function(e){
     e.preventDefault();
@@ -179,7 +249,8 @@
   });
 
 	//watch for add to compare
-	$('.compare-modal').on('click', function(){
+	$('.compare-modal').on('click', function(e){
+    e.preventDefault();
     $('#loc-selection').hide();
     $('#loc-selection fieldset').empty();
     $('.modal-footer .compare-link').show();

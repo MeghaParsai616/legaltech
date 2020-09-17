@@ -90,12 +90,13 @@
 	  <div class="row bg-white">
 		<div class="container mt-5">
 			<div class="row d-flex">
-				<div class="col-12">
+				<div class="col-12 col-md-7">
 					<h2 class="compareTitle">Compare Facilities</h2>
 				</div>
-				<!--<div class="col-5">
-					<a href="/facility-search?f%5B0%5D=at%3A1" class="mt-auto mb-0 float-right btn btn-success">Return to Search</a>
-				</div>-->
+				<div class="col-12 col-md-5">
+					<a href="#" class="mt-auto mb-0 float-right btn btn-success compare-modal">Select Facilities for Compare</a>
+					<!--<a href="/facility-search?f%5B0%5D=at%3A1" class="mt-auto mb-0 float-right btn btn-success">Return to Search</a>-->
+				</div>
 			</div>
 		</div>
 	  </div>
@@ -550,13 +551,14 @@
 																<div class="indicator align-self-center">
 																	{% if f1.sameday is not empty %}
 																		<i class="{{ f1.sameday.icon }}"></i>
-																	{% else %}
-																		N/A
 																	{% endif %}
 																</div>
 																<div class="flex-grow-1 pl-2 align-self-center"><span>
 																	{% if 'question' in f1.sameday.icon %}
 																		{{ f1.sameday.label|raw }}
+																	{% endif %}
+																	{% if f1.sameday is empty %}
+																		Not Applicable <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>These measures are not applicable to this treatment type."><i class="fa fa-info-circle" aria-hidden="true"></i></a>
 																	{% endif %}
 																</span></div>
 															</div>
@@ -564,13 +566,14 @@
 																<div class="indicator align-self-center">
 																	{% if f2.sameday is not empty %}
 																		<i class="{{ f2.sameday.icon }}"></i>
-																	{% else %}
-																		N/A
 																	{% endif %}
 																</div>
 																<div class="flex-grow-1 pl-2 align-self-center"><span>
 																	{% if 'question' in f2.sameday.icon %}
 																		{{ f2.sameday.label|raw }}
+																	{% endif %}
+																	{% if f2.sameday is empty %}
+																		Not Applicable <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>These measures are not applicable to this treatment type."><i class="fa fa-info-circle" aria-hidden="true"></i></a>
 																	{% endif %}
 																</span></div>
 															</div>
@@ -578,13 +581,14 @@
 																<div class="indicator align-self-center">
 																	{% if f3.sameday is not empty %}
 																		<i class="{{ f3.sameday.icon }}"></i>
-																	{% else %}
-																		N/A
 																	{% endif %}
 																</div>
 																<div class="flex-grow-1 pl-2 align-self-center"><span>
 																	{% if 'question' in f3.sameday.icon %}
 																		{{ f3.sameday.label|raw }}
+																	{% endif %}
+																	{% if f3.sameday is empty %}
+																		Not Applicable <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>These measures are not applicable to this treatment type."><i class="fa fa-info-circle" aria-hidden="true"></i></a>
 																	{% endif %}
 																</span></div>
 															</div>
@@ -602,13 +606,14 @@
 																<div class="indicator align-self-center">
 																	{% if f1.otherways is not empty %}
 																		<i class="{{ f1.otherways.icon }}"></i>
-																	{% else %}
-																		N/A
 																	{% endif %}
 																</div>
 																<div class="flex-grow-1 pl-2 align-self-center"><span>
 																	{% if 'question' in f1.otherways.icon %}
 																		{{ f1.otherways.label|raw }}
+																	{% endif %}
+																	{% if f1.otherways is empty %}
+																		Not Applicable <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>These measures are not applicable to this treatment type."><i class="fa fa-info-circle" aria-hidden="true"></i></a>
 																	{% endif %}
 																</span></div>
 															</div>
@@ -616,13 +621,14 @@
 																<div class="indicator align-self-center">
 																	{% if f2.otherways is not empty %}
 																		<i class="{{ f2.otherways.icon }}"></i>
-																	{% else %}
-																		N/A
 																	{% endif %}
 																</div>
 																<div class="flex-grow-1 pl-2 align-self-center"><span>
 																	{% if 'question' in f2.otherways.icon %}
 																		{{ f2.otherways.label|raw }}
+																	{% endif %}
+																	{% if f2.otherways is empty %}
+																		Not Applicable <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>These measures are not applicable to this treatment type."><i class="fa fa-info-circle" aria-hidden="true"></i></a>
 																	{% endif %}
 																</span></div>
 															</div>
@@ -630,13 +636,14 @@
 																<div class="indicator align-self-center">
 																	{% if f3.otherways is not empty %}
 																		<i class="{{ f3.otherways.icon }}"></i>
-																	{% else %}
-																		N/A
 																	{% endif %}
 																</div>
 																<div class="flex-grow-1 pl-2 align-self-center"><span>
 																	{% if 'question' in f3.otherways.icon %}
 																		{{ f3.otherways.label|raw }}
+																	{% endif %}
+																	{% if f3.otherways is empty %}
+																		Not Applicable <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>These measures are not applicable to this treatment type."><i class="fa fa-info-circle" aria-hidden="true"></i></a>
 																	{% endif %}
 																</span></div>
 															</div>
@@ -1284,7 +1291,7 @@
 												</div>
 											</div>
 											<div class="row tier1 pt-2 pt-md-0">
-												<div class="col-12 col-md-3 quest pt-lg-2"> <span>Offers FDA-approved medication for <strong>alcohol use disorder</strong></span> </div>
+												<div class="col-12 col-md-3 quest pt-lg-2"> <span>Offers FDA-approved medication for <strong>alcohol use disorder</strong></span> <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>The use of FDA-approved medications, prescribed by a clinician, for alcohol use disorder as part of an individual's addiction treatment plan. These medications manage cravings, prevent relapse, and block the effects of alcohol."><i class="fa fa-info-circle" aria-hidden="true"></i></a></div>
 												<div class="col-12 col-md-1 answ pl-0 d-flex position-relative">
 													<a class="small align-self-end" data-toggle="collapse" data-target="#medicineThreeHidden"></a>
 												</div>
@@ -2198,7 +2205,7 @@
 									<div class="row pl-md-5">
 										<div id="collapseSix" class="col-12">
 											<div class="row tier1">
-												<div class="col-12 col-md-3 quest"> <span>Offers recovery support services:</span> <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>Recovery support services help people with mental health and substance use disorders manage these conditions and maintain a healthy and fulfilling life. These services may include peer recovery support (such as mutual aid groups) and community services (such as housing, childcare assistance, transportation assistance, and more) that can provide continuing emotional and practical support for recovery."><i class="fa fa-info-circle" aria-hidden="true"></i></a> </div>
+												<div class="col-12 col-md-3 quest"> <span>Offers recovery support services</span> <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>Recovery support services help people with mental health and substance use disorders manage these conditions and maintain a healthy and fulfilling life. These services may include peer recovery support (such as mutual aid groups) and community services (such as housing, childcare assistance, transportation assistance, and more) that can provide continuing emotional and practical support for recovery."><i class="fa fa-info-circle" aria-hidden="true"></i></a> </div>
 												<div class="col-12 col-md-1 answ pl-0 d-flex position-relative">
 													<a class="small align-self-end" data-toggle="collapse" data-target="#collapseSupportServices"></a>
 												</div>
@@ -2233,7 +2240,7 @@
 											</div>
 											<div class="row mb-3 collapse" id="collapseSupportServices">
 												<div class="col-md-12">
-													<p class="mt-3">This facility offers the following services:</p>
+													<p class="mt-3">This facility offers the following services</p>
 												</div>
 												<div class="col-md-12">
 													<div class="row details-wrapper">
@@ -2569,7 +2576,7 @@
 														<div class="col answ facility d-flex justify-content-between align-self-stretch">
 															<span class="surveypct mt-auto">
 																{% if p1.count == 0 %}
-																	N/A
+																	Pending data
 																{% else %}
 																	{{ p1.count }}
 																{% endif %}
@@ -2578,7 +2585,7 @@
 														<div class="col answ facility d-flex justify-content-between align-self-stretch">
 															<span class="surveypct mt-auto">
 																{% if p2.count == 0 %}
-																	N/A
+																	Pending data
 																{% else %}
 																	{{ p2.count }}
 																{% endif %}
@@ -2587,7 +2594,7 @@
 														<div class="col answ facility d-flex justify-content-between align-self-stretch {{ removable }}">
 															<span class="surveypct mt-auto">
 																{% if p3.count == 0 %}
-																	N/A
+																	Pending data
 																{% else %}
 																	{{ p3.count }}
 																{% endif %}

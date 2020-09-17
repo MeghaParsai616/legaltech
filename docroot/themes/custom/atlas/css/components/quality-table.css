@@ -2,6 +2,10 @@ i.fa.fa-info-circle {
   color: #a4a4a4;
   transition: 400ms all;
 }
+.tier1 .answ i.fa.fa-info-circle {
+  font-size: 0.93rem;
+  width: auto;
+}
 
 i.fa.fa-info-circle:hover {
   color: #3F63AC;

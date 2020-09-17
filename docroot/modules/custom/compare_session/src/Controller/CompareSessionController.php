@@ -38,6 +38,11 @@ Class CompareSessionController extends ControllerBase {
     if(isset($json->{"action"})){
       $action = $json->{"action"};
     }
+    if(isset($json->{"active"})){
+      $active = $json->{"active"};
+    }else{
+      $active = 'no';
+    }
 
     $is_unique = true;
     if ($action === "add") {
@@ -57,10 +62,19 @@ Class CompareSessionController extends ControllerBase {
           $facility_entity = $entity;
           $facility_name = $facility_entity->get("name")->getString();
 
-          $facility = array("fid" => $fid, "loc" => $loc, "name" => $facility_name);
+          $facility = array("fid" => $fid, "loc" => $loc, "name" => $facility_name, "active" => $active);
           array_push($facilities, $facility);
         }
       }
+    }
+
+    if($action === "update"){
+      foreach($facilities as $key => $fac) {
+        if ($fac['fid'] === $fid && $fac['loc'] === $loc) {
+          $facilities[$key]['active'] = $active;
+        }
+      }
+      $facilities = array_values($facilities);
     }
 
     if($action === "clear"){

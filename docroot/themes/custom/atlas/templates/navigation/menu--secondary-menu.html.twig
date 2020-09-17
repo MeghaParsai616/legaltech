@@ -49,7 +49,7 @@
       {% else %}
         <li{{ item.attributes }}>
           {% if item.title == 'Compare' %}
-            {{ link(item.title, item.url, item.attributes.addClass('compare-link')) }}
+            {{ link(item.title, item.url, item.attributes.addClass('compare-modal')) }}
             <span class="badge badge-pill"></span>
           {% else %}
             {{ link(item.title, item.url) }}
