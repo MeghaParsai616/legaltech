@@ -108,11 +108,20 @@
               {% endif %}
               <div class="row">
                   <div class="col col-md-12 d-flex justify-content-start mb-3 mb-md-0">
-                    <button class="small btn btn-warning compare-modal set-session" data-fid="{{ fid }}" data-loc="" data-action="add" type="button" id="addToCompare">
+                    {% if tabs is empty %}
+                      <button class="small btn btn-warning compare-modal set-session" data-fid="{{ fid }}" data-loc="fac" data-action="add" type="button" id="addToCompare">
                         <div class="text-center small align-self-center">
                             <i class="fas fa-plus"></i> Add to Compare
                         </div>
-                    </button>
+                      </button>
+                    {% else %}
+                      {% set compare_locs = tabs|join %}
+                      <button class="small btn btn-warning compare-modal" data-fid="{{ fid }}" data-loc="{{ compare_locs }}" data-action="choose" type="button" id="addToCompare">
+                        <div class="text-center small align-self-center">
+                            <i class="fas fa-plus"></i> Add to Compare
+                        </div>
+                      </button>
+                    {% endif %}
                   </div>
               </div>
               <!--end row-->

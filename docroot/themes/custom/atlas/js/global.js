@@ -10,6 +10,14 @@
   if($('#selectedCompare').length){
     updateSearchTags(get);
   }
+  //handle facility page button if needed
+  if($('#addToCompare').length){
+    handleFacilityButton(get);
+  }
+
+  //update return to search link
+  var currSearch = localStorage.getItem('atlas_search');
+  $('#compareModal .modal-footer .btn-success').attr('href',currSearch);
 
   /* Sessions for Compare */
   $(document).on('click', '.set-session', function(e) {
@@ -25,20 +33,36 @@
     var action = sbData.action;
     var get = JSON.parse(localStorage.getItem('session_facilities'));
     if(get != null && get.length > 0){
-      if(action == 'add'){
+      if(action == 'add' || action == 'choose'){
         //we're adding a new one so let's see how many are checked
         var count = 0;
         for(var i = 0, len = get.length; i < len; ++i) {
           if(get[i].active == 'yes'){
             count++;
           }
-        };//end each facility item
+        }//end each facility item
+        //now check how many we are adding
+        var amps = (loc.match(/&/g) || []).length;
         if(count > 2){
           var active = 'no';
         }else{
-          var active = 'yes';
+          if(amps == 2){
+            if(count == 0){
+              var active = 'yes';
+            }else{
+              var active = 'no';
+            }
+          }else if(amps == 1){
+            if(count < 2){
+              var active = 'yes';
+            }else{
+              var active = 'no';
+            }
+          }else{
+            var active = 'yes';
+          }
         }
-      }
+      }//end check for add or choose
     }else{
       var active = 'yes';
     }
@@ -54,6 +78,11 @@
       contentType: 'application/json',
       data: JSON.stringify(dataSubmit),
       processData: false,
+      error: function(xhr, status, error) {
+        console.log(xhr.responseText);
+        console.log(status);
+        console.log(error);
+      },
       success: function(data) {
         var sessionData = JSON.parse(data);
         localStorage.setItem('session_facilities', JSON.stringify(sessionData));
@@ -77,6 +106,10 @@
     //handle tags on search page if needed
     if($('#selectedCompare').length){
       updateSearchTags(get);
+    }
+    //handle facility page button
+    if($('#addToCompare').length){
+      handleFacilityButton(get);
     }
   }
 
@@ -104,7 +137,7 @@
           var fullloc = 'All Facility Treatment Types';
         }
         //build and add the row
-        $('#modalTable tbody').append('<tr><td><div class="custom-control custom-checkbox"><input type="checkbox" class="custom-control-input" id="active-'+fid+'"><label class="custom-control-label" for="active-'+fid+'"></label></div></td><td><a href="/facility/'+fid+'" target="_blank">'+name+'</td><td><span class="d-none">'+loc+'</span> '+fullloc+'</td><td><a class="set-session" data-fid="'+fid+'" data-loc="'+loc+'" data-action="remove"><i class="fas fa-trash text-danger"></i></a></td></tr>');
+        $('#modalTable tbody').append('<tr><td><div class="custom-control custom-checkbox"><input type="checkbox" class="custom-control-input" id="active-'+fid+'-'+loc+'"><label class="custom-control-label" for="active-'+fid+'-'+loc+'"></label></div></td><td><a href="/facility/'+fid+'" target="_blank">'+name+'</td><td><span class="d-none">'+loc+'</span> '+fullloc+'</td><td><a class="set-session" data-fid="'+fid+'" data-loc="'+loc+'" data-action="remove"><i class="fas fa-trash text-danger"></i></a></td></tr>');
       }//end loop over elements
       $('#nofacils').hide();
       manageCheckboxes(data);
@@ -158,25 +191,36 @@
     //take off any pins
     $('.tocompare').removeClass('tocompare');
     //reset the buttons
-    $('#search-results .set-session').html('<span class="small">Add to Compare</span>');
-    $('#search-results .set-session').data('action', 'add');
+    $('#search-results .set-session').show();
     if(data != null && data.length > 0){
       //go through the items
       for(var i = 0, len = data.length; i < len; ++i) {
         var fid = data[i].fid;
         var loc = data[i].loc;
         var name = data[i].name;
+        //assign human-readable data label
+        var fullloc = '';
+        if(loc == 'op'){
+          fullloc = 'Outpatient';
+        }else if(loc == 'ip'){
+          fullloc = 'Inpatient';
+        }else if(loc == 'res'){
+          fullloc = 'Residential';
+        }
         //build and add the tag
-        $('.compare-tags').append('<div class="btn btn-secondary text-left set-session" title="click to remove" data-fid="'+fid+'" data-loc="'+loc+'" data-action="remove"><span class="small"><span>'+name+' <i class="fas fa-times"></i></span></span></div>');
+        if(fullloc != ''){
+          $('.compare-tags').append('<div class="btn btn-secondary text-left set-session" title="click to remove" data-fid="'+fid+'" data-loc="'+loc+'" data-action="remove"><span class="small"><span>'+name+' ('+fullloc+') <i class="fas fa-times"></i></span></span></div>');
+        }else{
+          $('.compare-tags').append('<div class="btn btn-secondary text-left set-session" title="click to remove" data-fid="'+fid+'" data-loc="'+loc+'" data-action="remove"><span class="small"><span>'+name+' <i class="fas fa-times"></i></span></span></div>');
+        }
         //add the pin if it's on this page and change the button text
-        $.each($('#search-results .set-session'), function(){
+        $.each($('#search-results .compare-modal'), function(){
           var currFid = $(this).data('fid');
           if(currFid == fid){
             //found a match; put the pin on
             $(this).closest('.search-item').addClass('tocompare');
             //update button
-            $(this).html('<span class="small">Remove from Compare</span>');
-            $(this).data('action', 'remove');
+            $(this).hide();
           }
         });//end each facility name
       }//end loop over elements
@@ -186,13 +230,29 @@
     }//end check for facilities
   }//end updateSearchTags
 
+  function handleFacilityButton(data){
+    //check if this facility is on the list
+    var thisFid = $('#addToCompare').data('fid');
+    $('#addToCompare').show();
+    if(data != null && data.length > 0){
+      //go through the items
+      for(var i = 0, len = data.length; i < len; ++i) {
+        var fid = data[i].fid;
+        if(fid == thisFid){
+          $('#addToCompare').hide();
+        }
+      }
+    }
+  }//end handleFacilityButton
+
   //handle checking modal checkboxes
   function manageCheckboxes(data){
     for(var i = 0, len = data.length; i < len; ++i){
       var fid = data[i].fid;
+      var loc = data[i].loc;
       var active = data[i].active;
       if(active == 'yes'){
-        $('#compareModal #active-'+fid).prop('checked',true);
+        $('#compareModal #active-'+fid+'-'+loc).prop('checked',true);
       }
     }
     enforceThree();
@@ -228,7 +288,7 @@
   });
 
   //handle update from compare modal table via checkbox
-  $('#compareModal').on('change', '[type="checkbox"]', function(){
+  $('#modalTable').on('change', '[type="checkbox"]', function(){
     if($(this).is(':checked')){
       var active = 'yes';
     }else{
@@ -261,13 +321,13 @@
       //fill in the radios
       var locstring = $(this).data('loc');
       if(locstring.indexOf('Inpatient') !== -1){
-        $('#loc-selection fieldset').append('<div class="custom-control custom-radio"><input type="radio" id="ip" name="locchoice" class="custom-control-input"><label class="custom-control-label" for="ip">Inpatient program</label></div>');
+        $('#loc-selection fieldset').append('<div class="custom-control custom-checkbox"><input type="checkbox" id="ip" name="locchoice" class="custom-control-input"><label class="custom-control-label" for="ip">Inpatient program</label></div>');
       }
       if(locstring.indexOf('Outpatient') !== -1){
-        $('#loc-selection fieldset').append('<div class="custom-control custom-radio"><input type="radio" id="op" name="locchoice" class="custom-control-input"><label class="custom-control-label" for="op">Outpatient program</label></div>');
+        $('#loc-selection fieldset').append('<div class="custom-control custom-checkbox"><input type="checkbox" id="op" name="locchoice" class="custom-control-input"><label class="custom-control-label" for="op">Outpatient program</label></div>');
       }
       if(locstring.indexOf('Residential') !== -1){
-        $('#loc-selection fieldset').append('<div class="custom-control custom-radio"><input type="radio" id="res" name="locchoice" class="custom-control-input"><label class="custom-control-label" for="res">Residential program</label></div>');
+        $('#loc-selection fieldset').append('<div class="custom-control custom-checkbox"><input type="checkbox" id="res" name="locchoice" class="custom-control-input"><label class="custom-control-label" for="res">Residential program</label></div>');
       }
       //put the fid in
       $('#loc-selection button').data('fid',$(this).data('fid'));
@@ -280,7 +340,14 @@
 
   //handle loc choice
   $('#loc-selection').on('click', 'input', function(){
-    var loc = $('[name="locchoice"]:checked').attr('id');
+    var last = ($('[name="locchoice"]:checked').length) - 1;
+    var loc = '';
+    $.each($('[name="locchoice"]:checked'), function(i, val){
+      loc += $(this).attr('id');
+      if(i != last){
+        loc += '&';
+      }
+    });
     //update button
     $('#loc-selection button').data('loc',loc);
   });//end on select loc

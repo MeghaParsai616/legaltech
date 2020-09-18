@@ -44,29 +44,45 @@ Class CompareSessionController extends ControllerBase {
       $active = 'no';
     }
 
-    $is_unique = true;
     if ($action === "add") {
-      foreach($facilities as $fac) {
-        if($fac['fid'] === $fid && $fac['loc'] === $loc) {
-          $is_unique = false;
-          break;
-        } else {
-          $is_unique = true;
-        }
-      }
-
-      if($is_unique) {
+      //check to see if it's a multiple loc one
+      if(strpos($loc, '&') !== false){
+        //we have multiple locs; get 'em
+        $locs = explode('&', $loc);
         $facility_storage = \Drupal::entityTypeManager()->getStorage('facility_entity');
         $facility_entities = $facility_storage->loadByProperties(['id' => $fid]);
         if ($entity = reset($facility_entities)) {
           $facility_entity = $entity;
           $facility_name = $facility_entity->get("name")->getString();
-
-          $facility = array("fid" => $fid, "loc" => $loc, "name" => $facility_name, "active" => $active);
-          array_push($facilities, $facility);
+          foreach($locs as $item){
+            $facility = array("fid" => $fid, "loc" => $item, "name" => $facility_name, "active" => $active);
+            array_push($facilities, $facility);
+          }
         }
-      }
-    }
+      }else{
+        //there is only one loc
+        $is_unique = true;
+        foreach($facilities as $fac) {
+          if($fac['fid'] === $fid && $fac['loc'] === $loc) {
+            $is_unique = false;
+            break;
+          } else {
+            $is_unique = true;
+          }
+        }
+        if($is_unique) {
+          $facility_storage = \Drupal::entityTypeManager()->getStorage('facility_entity');
+          $facility_entities = $facility_storage->loadByProperties(['id' => $fid]);
+          if ($entity = reset($facility_entities)) {
+            $facility_entity = $entity;
+            $facility_name = $facility_entity->get("name")->getString();
+
+            $facility = array("fid" => $fid, "loc" => $loc, "name" => $facility_name, "active" => $active);
+            array_push($facilities, $facility);
+          }
+        }
+      }//end check for multiple locs
+    }//end if action is add
 
     if($action === "update"){
       foreach($facilities as $key => $fac) {

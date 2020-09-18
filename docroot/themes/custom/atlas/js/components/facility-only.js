@@ -52,22 +52,4 @@
 		$('.share-via').attr('href', 'mailto:?body='+currentURL);
 	}
 
-	setCompareData();
-
-	$('.careleveltab').on('shown.bs.tab', function(){
-		setCompareData();
-	});
-
-	function setCompareData(){
-		//check for tabs
-	  	if(!$('#facility_multilevel').length){
-	  		$('#addToCompare').data('loc', 'fac');
-	  	}else{
-	  		//what tab are they on
-	  		var href = $('.careleveltab.active').attr('href');
-	  		var level = href.replace('#ts', '');
-	  		$('#addToCompare').data('loc', level);
-	  	}
-	}
-
 }(jQuery));

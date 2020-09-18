@@ -33,4 +33,9 @@
     }
   });//end on click document
 
+  //keep a record of their search
+  var currSearch = window.location.href;
+  localStorage.setItem('atlas_search', currSearch);
+  $('#compareModal .modal-footer .btn-success').attr('href',currSearch);
+
 }( window.jQuery ));
