@@ -17,7 +17,13 @@
 
   //update return to search link
   var currSearch = localStorage.getItem('atlas_search');
-  $('#compareModal .modal-footer .btn-success').attr('href',currSearch);
+  $('.return-search').attr('href',currSearch);
+
+  //keep track of browser width
+  var phone = true;
+  var mq = window.matchMedia('(max-width: 768px)');
+  mq.addListener(widthChange);
+  widthChange(mq);
 
   /* Sessions for Compare */
   $(document).on('click', '.set-session', function(e) {
@@ -32,39 +38,8 @@
     var loc = sbData.loc;
     var action = sbData.action;
     var get = JSON.parse(localStorage.getItem('session_facilities'));
-    if(get != null && get.length > 0){
-      if(action == 'add' || action == 'choose'){
-        //we're adding a new one so let's see how many are checked
-        var count = 0;
-        for(var i = 0, len = get.length; i < len; ++i) {
-          if(get[i].active == 'yes'){
-            count++;
-          }
-        }//end each facility item
-        //now check how many we are adding
-        var amps = (loc.match(/&/g) || []).length;
-        if(count > 2){
-          var active = 'no';
-        }else{
-          if(amps == 2){
-            if(count == 0){
-              var active = 'yes';
-            }else{
-              var active = 'no';
-            }
-          }else if(amps == 1){
-            if(count < 2){
-              var active = 'yes';
-            }else{
-              var active = 'no';
-            }
-          }else{
-            var active = 'yes';
-          }
-        }
-      }//end check for add or choose
-    }else{
-      var active = 'yes';
+    if(action == 'add' || action == 'choose'){
+      var active = determineActive(get,loc,action);
     }
     var dataSubmit = { "fid":fid, "loc":loc, "action":action, "active":active };
     sendAjax(dataSubmit,reload);
@@ -191,7 +166,7 @@
     //take off any pins
     $('.tocompare').removeClass('tocompare');
     //reset the buttons
-    $('#search-results .set-session').show();
+    $('#search-results .compare-modal').show();
     if(data != null && data.length > 0){
       //go through the items
       for(var i = 0, len = data.length; i < len; ++i) {
@@ -255,25 +230,86 @@
         $('#compareModal #active-'+fid+'-'+loc).prop('checked',true);
       }
     }
-    enforceThree();
+    enforceMax();
   }//end manageCheckboxes
 
-  //make sure only three are selected
-  function enforceThree(){
+  //make sure only three (or two) are selected
+  function enforceMax(){
+    //set up our max number selectable
+    var max = 2;
+    if(phone == false){
+      max = 3;
+    }
     //check how many selected checkboxes
     var selected = $('#compareModal [type="checkbox"]:checked').length;
-    if(selected >= 3){
-      //they already have three, disable the others
+    if(selected >= max){
+      //they already have the max, disable the others
       $('#compareModal [type="checkbox"]:not(:checked)').each(function(){
         $(this).prop('disabled', true);
       });//end each unchecked checkbox
     }else{
-      //less than three selected; make sure they are all enabled
+      //less than the max selected; make sure they are all enabled
       $('#compareModal [type="checkbox"]').each(function(){
         $(this).prop('disabled', false);
       });
     }
-  }//end enforceThree
+  }//end enforceMax
+
+  function determineActive(data,loc,action){
+    var active = 'no';
+    var numNew = ((loc.match(/&/g) || []).length) + 1;
+    if(data != null && data.length > 0){
+      //how many are already checked?
+      var selected = 0;
+      for(var i = 0, len = data.length; i < len; ++i) {
+        if(data[i].active == 'yes'){
+          selected++;
+        }
+      }//end each facility item
+      //how many can we have?
+      var max = 0;
+      if(phone == true){
+        max = 2;
+      }else{
+        max = 3;
+      }
+      var avail = max - selected;
+      if(numNew > 1){
+        if(numNew <= avail){
+          var active ='yes';
+        }else{
+          if(numNew == 3){
+            if(avail == 2){
+              var active = 'yes&yes&no';
+            }else{
+              var active = 'yes&no&no';
+            }
+          }else{
+            if(avail == 1){
+              var active = 'yes&no';
+            }
+          }
+        }//end if numNew < avail
+      }else{
+        if(avail > 0){
+          var active = 'yes';
+        }else{
+          var active = 'no';
+        }
+      }
+    }else{
+      if(phone == false){
+        var active = 'yes';
+      }else{
+        if(numNew > 2){
+          var active = 'yes&yes&no';
+        }else{
+          var active = 'yes';
+        }
+      }
+    }
+    return active;
+  }//end determineActive
 
 
   //handle removal from compare modal table via remove button
@@ -358,6 +394,15 @@
     $('.modal-footer .compare-link').show();
   });
 
+
+  function widthChange(mq){
+    if (mq.matches) {
+      phone = true;
+    } else {
+      phone = false;
+    }
+    console.log('value of phone is '+phone);
+  }//end widthChange
 
 
   /*

@@ -49,13 +49,21 @@ Class CompareSessionController extends ControllerBase {
       if(strpos($loc, '&') !== false){
         //we have multiple locs; get 'em
         $locs = explode('&', $loc);
+        if(strpos($active, '&') !== false){
+          //we also have different active statuses
+          $actives = explode('&', $active);
+        }
         $facility_storage = \Drupal::entityTypeManager()->getStorage('facility_entity');
         $facility_entities = $facility_storage->loadByProperties(['id' => $fid]);
         if ($entity = reset($facility_entities)) {
           $facility_entity = $entity;
           $facility_name = $facility_entity->get("name")->getString();
-          foreach($locs as $item){
-            $facility = array("fid" => $fid, "loc" => $item, "name" => $facility_name, "active" => $active);
+          for ($i = 0; $i < count($locs); $i++) {
+            if(isset($actives)){
+              $facility = array("fid" => $fid, "loc" => $locs[$i], "name" => $facility_name, "active" => $actives[$i]);
+            }else{
+              $facility = array("fid" => $fid, "loc" => $locs[$i], "name" => $facility_name, "active" => $active);
+            }
             array_push($facilities, $facility);
           }
         }
