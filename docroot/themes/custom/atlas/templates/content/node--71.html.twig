@@ -548,11 +548,11 @@
 													<div class="col flex-grow-1">
 														<div class="row h-100">
 															<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																<div class="indicator align-self-center">
-																	{% if f1.sameday is not empty %}
+																{% if f1.sameday is not empty %}
+																	<div class="indicator align-self-center">
 																		<i class="{{ f1.sameday.icon }}"></i>
-																	{% endif %}
-																</div>
+																	</div>
+																{% endif %}
 																<div class="flex-grow-1 pl-2 align-self-center"><span>
 																	{% if 'question' in f1.sameday.icon %}
 																		{{ f1.sameday.label|raw }}
@@ -563,11 +563,11 @@
 																</span></div>
 															</div>
 															<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																<div class="indicator align-self-center">
-																	{% if f2.sameday is not empty %}
+																{% if f2.sameday is not empty %}
+																	<div class="indicator align-self-center">
 																		<i class="{{ f2.sameday.icon }}"></i>
-																	{% endif %}
-																</div>
+																	</div>
+																{% endif %}
 																<div class="flex-grow-1 pl-2 align-self-center"><span>
 																	{% if 'question' in f2.sameday.icon %}
 																		{{ f2.sameday.label|raw }}
@@ -578,11 +578,11 @@
 																</span></div>
 															</div>
 															<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
-																<div class="indicator align-self-center">
-																	{% if f3.sameday is not empty %}
+																{% if f3.sameday is not empty %}
+																	<div class="indicator align-self-center">
 																		<i class="{{ f3.sameday.icon }}"></i>
-																	{% endif %}
-																</div>
+																	</div>
+																{% endif %}
 																<div class="flex-grow-1 pl-2 align-self-center"><span>
 																	{% if 'question' in f3.sameday.icon %}
 																		{{ f3.sameday.label|raw }}
@@ -603,11 +603,11 @@
 													<div class="col flex-grow-1">
 														<div class="row h-100">
 															<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																<div class="indicator align-self-center">
-																	{% if f1.otherways is not empty %}
+																{% if f1.otherways is not empty %}
+																	<div class="indicator align-self-center">
 																		<i class="{{ f1.otherways.icon }}"></i>
-																	{% endif %}
-																</div>
+																	</div>
+																{% endif %}
 																<div class="flex-grow-1 pl-2 align-self-center"><span>
 																	{% if 'question' in f1.otherways.icon %}
 																		{{ f1.otherways.label|raw }}
@@ -618,11 +618,11 @@
 																</span></div>
 															</div>
 															<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																<div class="indicator align-self-center">
-																	{% if f2.otherways is not empty %}
+																{% if f2.otherways is not empty %}
+																	<div class="indicator align-self-center">
 																		<i class="{{ f2.otherways.icon }}"></i>
-																	{% endif %}
-																</div>
+																	</div>
+																{% endif %}
 																<div class="flex-grow-1 pl-2 align-self-center"><span>
 																	{% if 'question' in f2.otherways.icon %}
 																		{{ f2.otherways.label|raw }}
@@ -633,11 +633,11 @@
 																</span></div>
 															</div>
 															<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
-																<div class="indicator align-self-center">
-																	{% if f3.otherways is not empty %}
+																{% if f3.otherways is not empty %}
+																	<div class="indicator align-self-center">
 																		<i class="{{ f3.otherways.icon }}"></i>
-																	{% endif %}
-																</div>
+																	</div>
+																{% endif %}
 																<div class="flex-grow-1 pl-2 align-self-center"><span>
 																	{% if 'question' in f3.otherways.icon %}
 																		{{ f3.otherways.label|raw }}
@@ -663,33 +663,48 @@
 																<div class="row h-100">
 																	<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 																		<div class="indicator align-self-center">
-																			{% if f1.interim.2045 is not empty %}
+																			{% if 'question' not in f1.interim.2045 %}
 																				<i class="{{ f1.interim.2045 }}"></i>
-																			{% else %}
+																			{% endif %}
+																			{% if f1.interim.2045 is empty %}
 																				N/A
 																			{% endif %}
 																		</div>
-																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center">
+																			{% if 'question' in f1.interim.2045 %}
+																				<span class="nodata">Data Not Available</span>
+																			{% endif %}
+																		</div>
 																	</div>
 																	<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 																		<div class="indicator align-self-center">
-																			{% if f2.interim.2045 is not empty %}
+																			{% if 'question' not in f2.interim.2045 %}
 																				<i class="{{ f2.interim.2045 }}"></i>
-																			{% else %}
+																			{% endif %}
+																			{% if f2.interim.2045 is empty %}
 																				N/A
 																			{% endif %}
 																		</div>
-																		<div class="flex-grow-1 pl-2 align-self-center"> </div>
+																		<div class="flex-grow-1 pl-2 align-self-center">
+																			{% if 'question' in f2.interim.2045 %}
+																				<span class="nodata">Data Not Available</span>
+																			{% endif %}
+																		</div>
 																	</div>
 																	<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 																		<div class="indicator align-self-center">
-																			{% if f3.interim.2045 is not empty %}
+																			{% if 'question' not in f3.interim.2045 %}
 																				<i class="{{ f3.interim.2045 }}"></i>
-																			{% else %}
+																			{% endif %}
+																			{% if f3.interim.2045 is empty %}
 																				N/A
 																			{% endif %}
 																		</div>
-																		<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																		<div class="flex-grow-1 pl-2 align-self-center">
+																			{% if 'question' in f3.interim.2045 %}
+																				<span class="nodata">Data Not Available</span>
+																			{% endif %}
+																		</div>
 																	</div>
 																</div>
 															</div>
@@ -702,33 +717,48 @@
 																<div class="row h-100">
 																	<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 																		<div class="indicator align-self-center">
-																			{% if f1.interim.2046 is not empty %}
+																			{% if 'question' not in f1.interim.2046 %}
 																				<i class="{{ f1.interim.2046 }}"></i>
-																			{% else %}
+																			{% endif %}
+																			{% if f1.interim.2046 is empty %}
 																				N/A
 																			{% endif %}
 																		</div>
-																		<div class="flex-grow-1 pl-2 align-self-center"> </div>
+																		<div class="flex-grow-1 pl-2 align-self-center">
+																			{% if 'question' in f1.interim.2046 %}
+																				<span class="nodata">Data Not Available</span>
+																			{% endif %}
+																		</div>
 																	</div>
 																	<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 																		<div class="indicator align-self-center">
-																			{% if f2.interim.2046 is not empty %}
+																			{% if 'question' not in f2.interim.2046 %}
 																				<i class="{{ f2.interim.2046 }}"></i>
-																			{% else %}
+																			{% endif %}
+																			{% if f2.interim.2046 is empty %}
 																				N/A
 																			{% endif %}
 																		</div>
-																		<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																		<div class="flex-grow-1  pl-2 align-self-center">
+																			{% if 'question' in f2.interim.2046 %}
+																				<span class="nodata">Data Not Available</span>
+																			{% endif %}
+																		</div>
 																	</div>
 																	<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 																		<div class="indicator align-self-center">
-																			{% if f3.interim.2046 is not empty %}
+																			{% if 'question' not in f3.interim.2046 %}
 																				<i class="{{ f3.interim.2046 }}"></i>
-																			{% else %}
+																			{% endif %}
+																			{% if f3.interim.2046 is empty %}
 																				N/A
 																			{% endif %}
 																		</div>
-																		<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																		<div class="flex-grow-1  pl-2 align-self-center">
+																			{% if 'question' in f3.interim.2046 %}
+																				<span class="nodata">Data Not Available</span>
+																			{% endif %}
+																		</div>
 																	</div>
 																</div>
 															</div>
@@ -741,33 +771,48 @@
 																<div class="row h-100">
 																	<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 																		<div class="indicator align-self-center">
-																			{% if f1.interim.2047 is not empty %}
+																			{% if 'question' not in f1.interim.2047 %}
 																				<i class="{{ f1.interim.2047 }}"></i>
-																			{% else %}
+																			{% endif %}
+																			{% if f1.interim.2047 is empty %}
 																				N/A
 																			{% endif %}
 																		</div>
-																		<div class="flex-grow-1 pl-2 align-self-center"> </div>
+																		<div class="flex-grow-1 pl-2 align-self-center">
+																			{% if 'question' in f1.interim.2047 %}
+																				<span class="nodata">Data Not Available</span>
+																			{% endif %}
+																		</div>
 																	</div>
 																	<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 																		<div class="indicator align-self-center">
-																			{% if f2.interim.2047 is not empty %}
+																			{% if 'question' not in f2.interim.2047 %}
 																				<i class="{{ f2.interim.2047 }}"></i>
-																			{% else %}
+																			{% endif %}
+																			{% if f2.interim.2047 is empty %}
 																				N/A
 																			{% endif %}
 																		</div>
-																		<div class="flex-grow-1 pl-2 align-self-center"> </div>
+																		<div class="flex-grow-1 pl-2 align-self-center">
+																			{% if 'question' in f2.interim.2047 %}
+																				<span class="nodata">Data Not Available</span>
+																			{% endif %}
+																		</div>
 																	</div>
 																	<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 																		<div class="indicator align-self-center">
-																			{% if f3.interim.2047 is not empty %}
+																			{% if 'question' not in f3.interim.2047 %}
 																				<i class="{{ f3.interim.2047 }}"></i>
-																			{% else %}
+																			{% endif %}
+																			{% if f3.interim.2047 is empty %}
 																				N/A
 																			{% endif %}
 																		</div>
-																		<div class="flex-grow-1 pl-2 align-self-center"> </div>
+																		<div class="flex-grow-1 pl-2 align-self-center">
+																			{% if 'question' in f3.interim.2047 %}
+																				<span class="nodata">Data Not Available</span>
+																			{% endif %}
+																		</div>
 																	</div>
 																</div>
 															</div>
@@ -780,33 +825,48 @@
 																<div class="row h-100">
 																	<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 																		<div class="indicator align-self-center">
-																			{% if f1.interim.2048 is not empty %}
+																			{% if 'question' not in f1.interim.2048 %}
 																				<i class="{{ f1.interim.2048 }}"></i>
-																			{% else %}
+																			{% endif %}
+																			{% if f1.interim.2048 is empty %}
 																				N/A
 																			{% endif %}
 																		</div>
-																		<div class="flex-grow-1 pl-2 align-self-center"> </div>
+																		<div class="flex-grow-1 pl-2 align-self-center">
+																			{% if 'question' in f1.interim.2048 %}
+																				<span class="nodata">Data Not Available</span>
+																			{% endif %}
+																		</div>
 																	</div>
 																	<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
 																		<div class="indicator align-self-center">
-																			{% if f2.interim.2048 is not empty %}
+																			{% if 'question' not in f2.interim.2048 %}
 																				<i class="{{ f2.interim.2048 }}"></i>
-																			{% else %}
+																			{% endif %}
+																			{% if f2.interim.2048 is empty %}
 																				N/A
 																			{% endif %}
 																		</div>
-																		<div class="flex-grow-1 pl-2 align-self-center"> </div>
+																		<div class="flex-grow-1 pl-2 align-self-center">
+																			{% if 'question' in f2.interim.2048 %}
+																				<span class="nodata">Data Not Available</span>
+																			{% endif %}
+																		</div>
 																	</div>
 																	<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 																		<div class="indicator align-self-center">
-																			{% if f3.interim.2048 is not empty %}
+																			{% if 'question' not in f3.interim.2048 %}
 																				<i class="{{ f3.interim.2048 }}"></i>
-																			{% else %}
+																			{% endif %}
+																			{% if f3.interim.2048 is empty %}
 																				N/A
 																			{% endif %}
 																		</div>
-																		<div class="flex-grow-1 pl-2 align-self-center"> </div>
+																		<div class="flex-grow-1 pl-2 align-self-center">
+																			{% if 'question' in f3.interim.2048 %}
+																				<span class="nodata">Data Not Available</span>
+																			{% endif %}
+																		</div>
 																	</div>
 																</div>
 															</div>
@@ -882,16 +942,37 @@
 															<div class="col flex-grow-1">
 																<div class="row h-100">
 																	<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																		<div class="indicator align-self-center"><i class="{{ f1.intakelist.2049 }}"></i></div>
-																		<div class="flex-grow-1 pl-2 align-self-center"> </div>
+																		{% if 'question' not in f1.intakelist.2049 %}
+																			<div class="indicator align-self-center">
+																				<i class="{{ f1.intakelist.2049 }}"></i>
+																			</div>
+																			<div class="flex-grow-1 pl-2 align-self-center"></div>
+																		{% else %}
+																			<div class="indicator align-self-center"></div>
+																			<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																		{% endif %}
 																	</div>
 																	<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																		<div class="indicator align-self-center"><i class="{{ f2.intakelist.2049 }}"></i></div>
-																		<div class="flex-grow-1 pl-2 align-self-center"> </div>
+																		{% if 'question' not in f2.intakelist.2049 %}
+																			<div class="indicator align-self-center">
+																				<i class="{{ f2.intakelist.2049 }}"></i>
+																			</div>
+																			<div class="flex-grow-1 pl-2 align-self-center"></div>
+																		{% else %}
+																			<div class="indicator align-self-center"></div>
+																			<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																		{% endif %}
 																	</div>
 																	<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
-																		<div class="indicator align-self-center"><i class="{{ f3.intakelist.2049 }}"></i></div>
-																		<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																		{% if 'question' not in f3.intakelist.2049 %}
+																			<div class="indicator align-self-center">
+																				<i class="{{ f3.intakelist.2049 }}"></i>
+																			</div>
+																			<div class="flex-grow-1 pl-2 align-self-center"></div>
+																		{% else %}
+																			<div class="indicator align-self-center"></div>
+																			<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																		{% endif %}
 																	</div>
 																</div>
 															</div>
@@ -903,16 +984,37 @@
 															<div class="col flex-grow-1">
 																<div class="row h-100">
 																	<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																		<div class="indicator align-self-center"><i class="{{ f1.intakelist.2050 }}"></i></div>
-																		<div class="flex-grow-1 pl-2 align-self-center"> </div>
+																		{% if 'question' not in f1.intakelist.2050 %}
+																			<div class="indicator align-self-center">
+																				<i class="{{ f1.intakelist.2050 }}"></i>
+																			</div>
+																			<div class="flex-grow-1 pl-2 align-self-center"></div>
+																		{% else %}
+																			<div class="indicator align-self-center"></div>
+																			<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																		{% endif %}
 																	</div>
 																	<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																		<div class="indicator align-self-center"><i class="{{ f2.intakelist.2050 }}"></i></div>
-																		<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																		{% if 'question' not in f2.intakelist.2050 %}
+																			<div class="indicator align-self-center">
+																				<i class="{{ f2.intakelist.2050 }}"></i>
+																			</div>
+																			<div class="flex-grow-1 pl-2 align-self-center"></div>
+																		{% else %}
+																			<div class="indicator align-self-center"></div>
+																			<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																		{% endif %}
 																	</div>
 																	<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
-																		<div class="indicator align-self-center"><i class="{{ f3.intakelist.2050 }}"></i></div>
-																		<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																		{% if 'question' not in f3.intakelist.2050 %}
+																			<div class="indicator align-self-center">
+																				<i class="{{ f3.intakelist.2050 }}"></i>
+																			</div>
+																			<div class="flex-grow-1 pl-2 align-self-center"></div>
+																		{% else %}
+																			<div class="indicator align-self-center"></div>
+																			<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																		{% endif %}
 																	</div>
 																</div>
 															</div>
@@ -924,16 +1026,37 @@
 															<div class="col flex-grow-1">
 																<div class="row h-100">
 																	<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																		<div class="indicator align-self-center"><i class="{{ f1.intakelist.2051 }}"></i></div>
-																		<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																		{% if 'question' not in f1.intakelist.2051 %}
+																			<div class="indicator align-self-center">
+																				<i class="{{ f1.intakelist.2051 }}"></i>
+																			</div>
+																			<div class="flex-grow-1 pl-2 align-self-center"></div>
+																		{% else %}
+																			<div class="indicator align-self-center"></div>
+																			<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																		{% endif %}
 																	</div>
 																	<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																		<div class="indicator align-self-center"><i class="{{ f2.intakelist.2051 }}"></i></div>
-																		<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																		{% if 'question' not in f2.intakelist.2051 %}
+																			<div class="indicator align-self-center">
+																				<i class="{{ f2.intakelist.2051 }}"></i>
+																			</div>
+																			<div class="flex-grow-1 pl-2 align-self-center"></div>
+																		{% else %}
+																			<div class="indicator align-self-center"></div>
+																			<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																		{% endif %}
 																	</div>
 																	<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
-																		<div class="indicator align-self-center"><i class="{{ f3.intakelist.2051 }}"></i></div>
-																		<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																		{% if 'question' not in f3.intakelist.2051 %}
+																			<div class="indicator align-self-center">
+																				<i class="{{ f3.intakelist.2051 }}"></i>
+																			</div>
+																			<div class="flex-grow-1 pl-2 align-self-center"></div>
+																		{% else %}
+																			<div class="indicator align-self-center"></div>
+																			<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																		{% endif %}
 																	</div>
 																</div>
 															</div>
@@ -945,16 +1068,37 @@
 															<div class="col flex-grow-1">
 																<div class="row h-100">
 																	<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																		<div class="indicator align-self-center"><i class="{{ f1.intakelist.2052 }}"></i></div>
-																		<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																		{% if 'question' not in f1.intakelist.2052 %}
+																			<div class="indicator align-self-center">
+																				<i class="{{ f1.intakelist.2052 }}"></i>
+																			</div>
+																			<div class="flex-grow-1 pl-2 align-self-center"></div>
+																		{% else %}
+																			<div class="indicator align-self-center"></div>
+																			<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																		{% endif %}
 																	</div>
 																	<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																		<div class="indicator align-self-center"><i class="{{ f2.intakelist.2052 }}"></i></div>
-																		<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																		{% if 'question' not in f2.intakelist.2052 %}
+																			<div class="indicator align-self-center">
+																				<i class="{{ f2.intakelist.2052 }}"></i>
+																			</div>
+																			<div class="flex-grow-1 pl-2 align-self-center"></div>
+																		{% else %}
+																			<div class="indicator align-self-center"></div>
+																			<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																		{% endif %}
 																	</div>
 																	<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
-																		<div class="indicator align-self-center"><i class="{{ f3.intakelist.2052 }}"></i></div>
-																		<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																		{% if 'question' not in f3.intakelist.2052 %}
+																			<div class="indicator align-self-center">
+																				<i class="{{ f3.intakelist.2052 }}"></i>
+																			</div>
+																			<div class="flex-grow-1 pl-2 align-self-center"></div>
+																		{% else %}
+																			<div class="indicator align-self-center"></div>
+																			<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																		{% endif %}
 																	</div>
 																</div>
 															</div>
@@ -966,16 +1110,37 @@
 															<div class="col flex-grow-1">
 																<div class="row h-100">
 																	<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																		<div class="indicator align-self-center"><i class="{{ f1.intakelist.2053 }}"></i></div>
-																		<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																		{% if 'question' not in f1.intakelist.2053 %}
+																			<div class="indicator align-self-center">
+																				<i class="{{ f1.intakelist.2053 }}"></i>
+																			</div>
+																			<div class="flex-grow-1 pl-2 align-self-center"></div>
+																		{% else %}
+																			<div class="indicator align-self-center"></div>
+																			<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																		{% endif %}
 																	</div>
 																	<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																		<div class="indicator align-self-center"><i class="{{ f2.intakelist.2053 }}"></i></div>
-																		<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																		{% if 'question' not in f2.intakelist.2053 %}
+																			<div class="indicator align-self-center">
+																				<i class="{{ f2.intakelist.2053 }}"></i>
+																			</div>
+																			<div class="flex-grow-1 pl-2 align-self-center"></div>
+																		{% else %}
+																			<div class="indicator align-self-center"></div>
+																			<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																		{% endif %}
 																	</div>
 																	<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
-																		<div class="indicator align-self-center"><i class="{{ f3.intakelist.2053 }}"></i></div>
-																		<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																		{% if 'question' not in f3.intakelist.2053 %}
+																			<div class="indicator align-self-center">
+																				<i class="{{ f3.intakelist.2053 }}"></i>
+																			</div>
+																			<div class="flex-grow-1 pl-2 align-self-center"></div>
+																		{% else %}
+																			<div class="indicator align-self-center"></div>
+																			<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																		{% endif %}
 																	</div>
 																</div>
 															</div>
@@ -987,16 +1152,37 @@
 															<div class="col flex-grow-1">
 																<div class="row h-100">
 																	<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																		<div class="indicator align-self-center"><i class="{{ f1.intakelist.2054 }}"></i></div>
-																		<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																		{% if 'question' not in f1.intakelist.2054 %}
+																			<div class="indicator align-self-center">
+																				<i class="{{ f1.intakelist.2054 }}"></i>
+																			</div>
+																			<div class="flex-grow-1 pl-2 align-self-center"></div>
+																		{% else %}
+																			<div class="indicator align-self-center"></div>
+																			<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																		{% endif %}
 																	</div>
 																	<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																		<div class="indicator align-self-center"><i class="{{ f2.intakelist.2054 }}"></i></div>
-																		<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																		{% if 'question' not in f2.intakelist.2054 %}
+																			<div class="indicator align-self-center">
+																				<i class="{{ f2.intakelist.2054 }}"></i>
+																			</div>
+																			<div class="flex-grow-1 pl-2 align-self-center"></div>
+																		{% else %}
+																			<div class="indicator align-self-center"></div>
+																			<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																		{% endif %}
 																	</div>
 																	<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
-																		<div class="indicator align-self-center"><i class="{{ f3.intakelist.2054 }}"></i></div>
-																		<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																		{% if 'question' not in f3.intakelist.2054 %}
+																			<div class="indicator align-self-center">
+																				<i class="{{ f3.intakelist.2054 }}"></i>
+																			</div>
+																			<div class="flex-grow-1 pl-2 align-self-center"></div>
+																		{% else %}
+																			<div class="indicator align-self-center"></div>
+																			<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																		{% endif %}
 																	</div>
 																</div>
 															</div>
@@ -1504,16 +1690,37 @@
 														<div class="col flex-grow-1">
 															<div class="row h-100">
 																<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																	<div class="indicator align-self-center"><i class="{{ f1.therapylist.cbht }}"></i></div>
-																	<div class="flex-grow-1  pl-2 align-self-center"></div>
+																	{% if 'question' not in f1.therapylist.cbht %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f1.therapylist.cbht }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 																<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																	<div class="indicator align-self-center"><i class="{{ f2.therapylist.cbht }}"></i></div>
-																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																	{% if 'question' not in f2.therapylist.cbht %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f2.therapylist.cbht }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 																<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
-																	<div class="indicator align-self-center"><i class="{{ f3.therapylist.cbht }}"></i></div>
-																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																	{% if 'question' not in f3.therapylist.cbht %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f3.therapylist.cbht }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 															</div>
 														</div>
@@ -1525,16 +1732,37 @@
 														<div class="col flex-grow-1">
 															<div class="row h-100">
 																<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																	<div class="indicator align-self-center"><i class="{{ f1.therapylist.cra }}"></i></div>
-																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																	{% if 'question' not in f1.therapylist.cra %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f1.therapylist.cra }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 																<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																	<div class="indicator align-self-center"><i class="{{ f2.therapylist.cra }}"></i></div>
-																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																	{% if 'question' not in f2.therapylist.cra %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f2.therapylist.cra }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 																<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
-																	<div class="indicator align-self-center"><i class="{{ f3.therapylist.cra }}"></i></div>
-																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																	{% if 'question' not in f3.therapylist.cra %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f3.therapylist.cra }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 															</div>
 														</div>
@@ -1546,16 +1774,37 @@
 														<div class="col flex-grow-1">
 															<div class="row h-100">
 																<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																	<div class="indicator align-self-center"><i class="{{ f1.therapylist.cmmi }}"></i></div>
-																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																	{% if 'question' not in f1.therapylist.cmmi %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f1.therapylist.cmmi }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 																<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																	<div class="indicator align-self-center"><i class="{{ f2.therapylist.cmmi }}"></i></div>
-																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																	{% if 'question' not in f2.therapylist.cmmi %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f2.therapylist.cmmi }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 																<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
-																	<div class="indicator align-self-center"><i class="{{ f3.therapylist.cmmi }}"></i></div>
-																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																	{% if 'question' not in f3.therapylist.cmmi %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f3.therapylist.cmmi }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 															</div>
 														</div>
@@ -1567,16 +1816,37 @@
 														<div class="col flex-grow-1">
 															<div class="row h-100">
 																<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																	<div class="indicator align-self-center"><i class="{{ f1.therapylist.fbt }}"></i></div>
-																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																	{% if 'question' not in f1.therapylist.fbt %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f1.therapylist.fbt }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 																<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																	<div class="indicator align-self-center"><i class="{{ f2.therapylist.fbt }}"></i></div>
-																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																	{% if 'question' not in f2.therapylist.fbt %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f2.therapylist.fbt }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 																<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
-																	<div class="indicator align-self-center"><i class="{{ f3.therapylist.fbt }}"></i></div>
-																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																	{% if 'question' not in f3.therapylist.fbt %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f3.therapylist.fbt }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 															</div>
 														</div>
@@ -1588,17 +1858,36 @@
 														<div class="col flex-grow-1">
 															<div class="row h-100">
 																<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																	<div class="indicator align-self-center"><i class="{{ f1.therapylist.mm }}"></i></div>
-																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																	{% if 'question' not in f1.therapylist.mm %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f1.therapylist.mm }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 																<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																	<div class="indicator align-self-center"><i class="{{ f2.therapylist.mm }}"></i></div>
-																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
-																</div>
+																	{% if 'question' not in f2.therapylist.mm %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f2.therapylist.mm }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}</div>
 																<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
-																	<div class="indicator align-self-center"><i class="{{ f3.therapylist.mm }}"></i></div>
-																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
-																</div>
+																	{% if 'question' not in f3.therapylist.mm %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f3.therapylist.mm }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}</div>
 															</div>
 														</div>
 													</div>
@@ -1609,16 +1898,37 @@
 														<div class="col flex-grow-1">
 															<div class="row h-100">
 																<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																	<div class="indicator align-self-center"><i class="{{ f1.therapylist.mrp }}"></i></div>
-																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																	{% if 'question' not in f1.therapylist.mrp %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f1.therapylist.mrp }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 																<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																	<div class="indicator align-self-center"><i class="{{ f2.therapylist.mrp }}"></i></div>
-																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																	{% if 'question' not in f2.therapylist.mrp %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f2.therapylist.mrp }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 																<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
-																	<div class="indicator align-self-center"><i class="{{ f3.therapylist.mrp }}"></i></div>
-																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																	{% if 'question' not in f3.therapylist.mrp %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f3.therapylist.mrp }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 															</div>
 														</div>
@@ -1630,16 +1940,37 @@
 														<div class="col flex-grow-1">
 															<div class="row h-100">
 																<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																	<div class="indicator align-self-center"><i class="{{ f1.therapylist.met }}"></i></div>
-																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																	{% if 'question' not in f1.therapylist.met %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f1.therapylist.met }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 																<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																	<div class="indicator align-self-center"><i class="{{ f2.therapylist.met }}"></i></div>
-																	<div class="flex-grow-1 pl-2 align-self-center"> </div>
+																	{% if 'question' not in f2.therapylist.met %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f2.therapylist.met }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 																<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
-																	<div class="indicator align-self-center"><i class="{{ f3.therapylist.met }}"></i></div>
-																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																	{% if 'question' not in f3.therapylist.met %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f3.therapylist.met }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 															</div>
 														</div>
@@ -1651,16 +1982,37 @@
 														<div class="col flex-grow-1">
 															<div class="row h-100">
 																<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																	<div class="indicator align-self-center"><i class="{{ f1.therapylist.tft }}"></i></div>
-																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																	{% if 'question' not in f1.therapylist.tft %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f1.therapylist.tft }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 																<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																	<div class="indicator align-self-center"><i class="{{ f2.therapylist.tft }}"></i></div>
-																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																	{% if 'question' not in f2.therapylist.tft %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f2.therapylist.tft }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 																<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
-																	<div class="indicator align-self-center"><i class="{{ f3.therapylist.tft }}"></i></div>
-																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																	{% if 'question' not in f3.therapylist.tft %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f3.therapylist.tft }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 															</div>
 														</div>
@@ -1769,16 +2121,37 @@
 														<div class="col flex-grow-1">
 															<div class="row h-100">
 																<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																	<div class="indicator align-self-center"><i class="{{ f1.trackasam.iawp }}"></i></div>
-																	<div class="flex-grow-1 pl-2 align-self-center"> </div>
+																	{% if 'question' not in f1.trackasam.iawp %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f1.trackasam.iawp }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 																<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																	<div class="indicator align-self-center"><i class="{{ f2.trackasam.iawp }}"></i></div>
-																	<div class="flex-grow-1 pl-2 align-self-center"> </div>
+																	{% if 'question' not in f2.trackasam.iawp %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f2.trackasam.iawp }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 																<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
-																	<div class="indicator align-self-center"><i class="{{ f3.trackasam.iawp }}"></i></div>
-																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																	{% if 'question' not in f3.trackasam.iawp %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f3.trackasam.iawp }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 															</div>
 														</div>
@@ -1790,16 +2163,37 @@
 														<div class="col flex-grow-1">
 															<div class="row h-100">
 																<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																	<div class="indicator align-self-center"><i class="{{ f1.trackasam.gh }}"></i></div>
-																	<div class="flex-grow-1 pl-2 align-self-center"> </div>
+																	{% if 'question' not in f1.trackasam.gh %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f1.trackasam.gh }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 																<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																	<div class="indicator align-self-center"><i class="{{ f2.trackasam.gh }}"></i></div>
-																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																	{% if 'question' not in f2.trackasam.gh %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f2.trackasam.gh }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 																<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
-																	<div class="indicator align-self-center"><i class="{{ f3.trackasam.gh }}"></i></div>
-																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																	{% if 'question' not in f3.trackasam.gh %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f3.trackasam.gh }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 															</div>
 														</div>
@@ -1811,16 +2205,37 @@
 														<div class="col flex-grow-1">
 															<div class="row h-100">
 																<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																	<div class="indicator align-self-center"><i class="{{ f1.trackasam.mh }}"></i></div>
-																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																	{% if 'question' not in f1.trackasam.mh %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f1.trackasam.mh }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 																<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																	<div class="indicator align-self-center"><i class="{{ f2.trackasam.mh }}"></i></div>
-																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																	{% if 'question' not in f2.trackasam.mh %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f2.trackasam.mh }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 																<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
-																	<div class="indicator align-self-center"><i class="{{ f3.trackasam.mh }}"></i></div>
-																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																	{% if 'question' not in f3.trackasam.mh %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f3.trackasam.mh }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 															</div>
 														</div>
@@ -1832,16 +2247,37 @@
 														<div class="col flex-grow-1">
 															<div class="row h-100">
 																<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																	<div class="indicator align-self-center"><i class="{{ f1.trackasam.rtc }}"></i></div>
-																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																	{% if 'question' not in f1.trackasam.rtc %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f1.trackasam.rtc }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 																<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																	<div class="indicator align-self-center"><i class="{{ f2.trackasam.rtc }}"></i></div>
-																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																	{% if 'question' not in f2.trackasam.rtc %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f2.trackasam.rtc }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 																<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
-																	<div class="indicator align-self-center"><i class="{{ f3.trackasam.rtc }}"></i></div>
-																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																	{% if 'question' not in f3.trackasam.rtc %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f3.trackasam.rtc }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 															</div>
 														</div>
@@ -1853,16 +2289,37 @@
 														<div class="col flex-grow-1">
 															<div class="row h-100">
 																<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																	<div class="indicator align-self-center"><i class="{{ f1.trackasam.ptr }}"></i></div>
-																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																	{% if 'question' not in f1.trackasam.ptr %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f1.trackasam.ptr }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 																<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																	<div class="indicator align-self-center"><i class="{{ f2.trackasam.ptr }}"></i></div>
-																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																	{% if 'question' not in f2.trackasam.ptr %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f2.trackasam.ptr }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 																<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
-																	<div class="indicator align-self-center"><i class="{{ f3.trackasam.ptr }}"></i></div>
-																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																	{% if 'question' not in f3.trackasam.ptr %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f3.trackasam.ptr }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 															</div>
 														</div>
@@ -1874,16 +2331,37 @@
 														<div class="col flex-grow-1">
 															<div class="row h-100">
 																<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																	<div class="indicator align-self-center"><i class="{{ f1.trackasam.rale }}"></i></div>
-																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																	{% if 'question' not in f1.trackasam.rale %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f1.trackasam.rale }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 																<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																	<div class="indicator align-self-center"><i class="{{ f2.trackasam.rale }}"></i></div>
-																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																	{% if 'question' not in f2.trackasam.rale %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f2.trackasam.rale }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 																<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
-																	<div class="indicator align-self-center"><i class="{{ f3.trackasam.rale }}"></i></div>
-																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																	{% if 'question' not in f3.trackasam.rale %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f3.trackasam.rale }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 															</div>
 														</div>
@@ -2027,15 +2505,12 @@
 														<div class="col flex-grow-1">
 															<div class="row h-100">
 																<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																	<div class="indicator align-self-center"> </div>
 																	<div class="flex-grow-1 pl-2 align-self-center"> <span>{{ f1.medsmh.label|raw }}</span> </div>
 																</div>
 																<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																	<div class="indicator align-self-center"> </div>
 																	<div class="flex-grow-1 pl-2 align-self-center"> <span>{{ f2.medsmh.label|raw }}</span> </div>
 																</div>
 																<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
-																	<div class="indicator align-self-center"> </div>
 																	<div class="flex-grow-1 pl-2 align-self-center"> <span>{{ f3.medsmh.label|raw }}</span> </div>
 																</div>
 															</div>
@@ -2241,16 +2716,37 @@
 														<div class="col flex-grow-1">
 															<div class="row h-100">
 																<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																	<div class="indicator align-self-center"><i class="{{ f1.sservices.2193 }}"></i></div>
-																	<div class="flex-grow-1 pl-2 align-self-center"> </div>
+																	{% if 'question' not in f1.sservices.2193 %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f1.sservices.2193 }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 																<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																	<div class="indicator align-self-center"><i class="{{ f2.sservices.2193 }}"></i></div>
-																	<div class="flex-grow-1 pl-2 align-self-center"> </div>
+																	{% if 'question' not in f2.sservices.2193 %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f2.sservices.2193 }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 																<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
-																	<div class="indicator align-self-center"><i class="{{ f3.sservices.2193 }}"></i></div>
-																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																	{% if 'question' not in f3.sservices.2193 %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f3.sservices.2193 }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 															</div>
 														</div>
@@ -2262,16 +2758,37 @@
 														<div class="col flex-grow-1">
 															<div class="row h-100">
 																<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																	<div class="indicator align-self-center"><i class="{{ f1.sservices.2194 }}"></i></div>
-																	<div class="flex-grow-1 pl-2 align-self-center"> </div>
+																	{% if 'question' not in f1.sservices.2194 %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f1.sservices.2194 }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 																<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																	<div class="indicator align-self-center"><i class="{{ f2.sservices.2194 }}"></i></div>
-																	<div class="flex-grow-1 pl-2 align-self-center"> </div>
+																	{% if 'question' not in f2.sservices.2194 %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f2.sservices.2194 }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 																<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
-																	<div class="indicator align-self-center"><i class="{{ f3.sservices.2194 }}"></i></div>
-																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																	{% if 'question' not in f3.sservices.2194 %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f3.sservices.2194 }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 															</div>
 														</div>
@@ -2283,16 +2800,37 @@
 														<div class="col flex-grow-1">
 															<div class="row h-100">
 																<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																	<div class="indicator align-self-center"><i class="{{ f1.sservices.2195 }}"></i></div>
-																	<div class="flex-grow-1 pl-2 align-self-center"> </div>
+																	{% if 'question' not in f1.sservices.2195 %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f1.sservices.2195 }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 																<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																	<div class="indicator align-self-center"><i class="{{ f2.sservices.2195 }}"></i></div>
-																	<div class="flex-grow-1 pl-2 align-self-center"> </div>
+																	{% if 'question' not in f2.sservices.2195 %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f2.sservices.2195 }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 																<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
-																	<div class="indicator align-self-center"><i class="{{ f3.sservices.2195 }}"></i></div>
-																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																	{% if 'question' not in f3.sservices.2195 %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f3.sservices.2195 }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 															</div>
 														</div>
@@ -2304,16 +2842,37 @@
 														<div class="col flex-grow-1">
 															<div class="row h-100">
 																<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																	<div class="indicator align-self-center"><i class="{{ f1.sservices.2197 }}"></i></div>
-																	<div class="flex-grow-1 pl-2 align-self-center"> </div>
+																	{% if 'question' not in f1.sservices.2197 %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f1.sservices.2197 }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 																<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																	<div class="indicator align-self-center"><i class="{{ f2.sservices.2197 }}"></i></div>
-																	<div class="flex-grow-1 pl-2 align-self-center"> </div>
+																	{% if 'question' not in f2.sservices.2197 %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f2.sservices.2197 }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 																<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
-																	<div class="indicator align-self-center"><i class="{{ f3.sservices.2197 }}"></i></div>
-																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																	{% if 'question' not in f3.sservices.2197 %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f3.sservices.2197 }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 															</div>
 														</div>
@@ -2325,16 +2884,37 @@
 														<div class="col flex-grow-1">
 															<div class="row h-100">
 																<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																	<div class="indicator align-self-center"><i class="{{ f1.sservices.2196 }}"></i></div>
-																	<div class="flex-grow-1 pl-2 align-self-center"> </div>
+																	{% if 'question' not in f1.sservices.2196 %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f1.sservices.2196 }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 																<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																	<div class="indicator align-self-center"><i class="{{ f2.sservices.2196 }}"></i></div>
-																	<div class="flex-grow-1 pl-2 align-self-center"> </div>
+																	{% if 'question' not in f2.sservices.2196 %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f2.sservices.2196 }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 																<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
-																	<div class="indicator align-self-center"><i class="{{ f3.sservices.2196 }}"></i></div>
-																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																	{% if 'question' not in f3.sservices.2196 %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f3.sservices.2196 }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 															</div>
 														</div>
@@ -2346,16 +2926,37 @@
 														<div class="col flex-grow-1">
 															<div class="row h-100">
 																<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																	<div class="indicator align-self-center"><i class="{{ f1.sservices.2198 }}"></i></div>
-																	<div class="flex-grow-1 pl-2 align-self-center"> </div>
+																	{% if 'question' not in f1.sservices.2198 %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f1.sservices.2198 }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 																<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																	<div class="indicator align-self-center"><i class="{{ f2.sservices.2198 }}"></i></div>
-																	<div class="flex-grow-1 pl-2 align-self-center"> </div>
+																	{% if 'question' not in f2.sservices.2198 %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f2.sservices.2198 }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 																<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
-																	<div class="indicator align-self-center"><i class="{{ f3.sservices.2198 }}"></i></div>
-																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																	{% if 'question' not in f3.sservices.2198 %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f3.sservices.2198 }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 															</div>
 														</div>
@@ -2367,16 +2968,37 @@
 														<div class="col flex-grow-1">
 															<div class="row h-100">
 																<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																	<div class="indicator align-self-center"><i class="{{ f1.sservices.2199 }}"></i></div>
-																	<div class="flex-grow-1 pl-2 align-self-center"> </div>
+																	{% if 'question' not in f1.sservices.2199 %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f1.sservices.2199 }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 																<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																	<div class="indicator align-self-center"><i class="{{ f2.sservices.2199 }}"></i></div>
-																	<div class="flex-grow-1 pl-2 align-self-center"> </div>
+																	{% if 'question' not in f2.sservices.2199 %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f2.sservices.2199 }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 																<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
-																	<div class="indicator align-self-center"><i class="{{ f3.sservices.2199 }}"></i></div>
-																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																	{% if 'question' not in f3.sservices.2199 %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f3.sservices.2199 }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 															</div>
 														</div>
@@ -2388,16 +3010,37 @@
 														<div class="col flex-grow-1">
 															<div class="row h-100">
 																<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																	<div class="indicator align-self-center"><i class="{{ f1.sservices.2200 }}"></i></div>
-																	<div class="flex-grow-1 pl-2 align-self-center"> </div>
+																	{% if 'question' not in f1.sservices.2200 %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f1.sservices.2200 }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 																<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																	<div class="indicator align-self-center"><i class="{{ f2.sservices.2200 }}"></i></div>
-																	<div class="flex-grow-1 pl-2 align-self-center"> </div>
+																	{% if 'question' not in f2.sservices.2200 %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f2.sservices.2200 }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 																<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
-																	<div class="indicator align-self-center"><i class="{{ f3.sservices.2200 }}"></i></div>
-																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																	{% if 'question' not in f3.sservices.2200 %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f3.sservices.2200 }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 															</div>
 														</div>
@@ -2409,16 +3052,37 @@
 														<div class="col flex-grow-1">
 															<div class="row h-100">
 																<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																	<div class="indicator align-self-center"><i class="{{ f1.sservices.2201 }}"></i></div>
-																	<div class="flex-grow-1 pl-2 align-self-center"> </div>
+																	{% if 'question' not in f1.sservices.2201 %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f1.sservices.2201 }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 																<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																	<div class="indicator align-self-center"><i class="{{ f2.sservices.2201 }}"></i></div>
-																	<div class="flex-grow-1 pl-2 align-self-center"> </div>
+																	{% if 'question' not in f2.sservices.2201 %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f2.sservices.2201 }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 																<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
-																	<div class="indicator align-self-center"><i class="{{ f3.sservices.2201 }}"></i></div>
-																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																	{% if 'question' not in f3.sservices.2201 %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f3.sservices.2201 }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 															</div>
 														</div>
@@ -2430,16 +3094,37 @@
 														<div class="col flex-grow-1">
 															<div class="row h-100">
 																<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																	<div class="indicator align-self-center"><i class="{{ f1.sservices.2202 }}"></i></div>
-																	<div class="flex-grow-1 pl-2 align-self-center"> </div>
+																	{% if 'question' not in f1.sservices.2202 %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f1.sservices.2202 }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 																<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																	<div class="indicator align-self-center"><i class="{{ f2.sservices.2202 }}"></i></div>
-																	<div class="flex-grow-1 pl-2 align-self-center"> </div>
+																	{% if 'question' not in f2.sservices.2202 %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f2.sservices.2202 }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 																<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
-																	<div class="indicator align-self-center"><i class="{{ f3.sservices.2202 }}"></i></div>
-																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																	{% if 'question' not in f3.sservices.2202 %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f3.sservices.2202 }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 															</div>
 														</div>
@@ -2451,16 +3136,37 @@
 														<div class="col flex-grow-1">
 															<div class="row h-100">
 																<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																	<div class="indicator align-self-center"><i class="{{ f1.sservices.2203 }}"></i></div>
-																	<div class="flex-grow-1 pl-2 align-self-center"> </div>
+																	{% if 'question' not in f1.sservices.2203 %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f1.sservices.2203 }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 																<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																	<div class="indicator align-self-center"><i class="{{ f2.sservices.2203 }}"></i></div>
-																	<div class="flex-grow-1 pl-2 align-self-center"> </div>
+																	{% if 'question' not in f2.sservices.2203 %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f2.sservices.2203 }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 																<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
-																	<div class="indicator align-self-center"><i class="{{ f3.sservices.2203 }}"></i></div>
-																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																	{% if 'question' not in f3.sservices.2203 %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f3.sservices.2203 }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 															</div>
 														</div>
@@ -2472,16 +3178,37 @@
 														<div class="col flex-grow-1">
 															<div class="row h-100">
 																<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																	<div class="indicator align-self-center"><i class="{{ f1.sservices.2204 }}"></i></div>
-																	<div class="flex-grow-1 pl-2 align-self-center"> </div>
+																	{% if 'question' not in f1.sservices.2204 %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f1.sservices.2204 }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 																<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																	<div class="indicator align-self-center"><i class="{{ f2.sservices.2204 }}"></i></div>
-																	<div class="flex-grow-1 pl-2 align-self-center"> </div>
+																	{% if 'question' not in f2.sservices.2204 %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f2.sservices.2204 }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 																<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
-																	<div class="indicator align-self-center"><i class="{{ f3.sservices.2204 }}"></i></div>
-																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																	{% if 'question' not in f3.sservices.2204 %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f3.sservices.2204 }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 															</div>
 														</div>
@@ -2493,16 +3220,37 @@
 														<div class="col flex-grow-1">
 															<div class="row h-100">
 																<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																	<div class="indicator align-self-center"><i class="{{ f1.sservices.2205 }}"></i></div>
-																	<div class="flex-grow-1 pl-2 align-self-center"> </div>
+																	{% if 'question' not in f1.sservices.2205 %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f1.sservices.2205 }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 																<div class="col answ comparecol d-flex justify-content-between align-self-stretch">
-																	<div class="indicator align-self-center"><i class="{{ f2.sservices.2205 }}"></i></div>
-																	<div class="flex-grow-1 pl-2 align-self-center"> </div>
+																	{% if 'question' not in f2.sservices.2205 %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f2.sservices.2205 }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 																<div class="col answ comparecol d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
-																	<div class="indicator align-self-center"><i class="{{ f3.sservices.2205 }}"></i></div>
-																	<div class="flex-grow-1  pl-2 align-self-center"> </div>
+																	{% if 'question' not in f3.sservices.2205 %}
+																		<div class="indicator align-self-center">
+																			<i class="{{ f3.sservices.2205 }}"></i>
+																		</div>
+																		<div class="flex-grow-1 pl-2 align-self-center"></div>
+																	{% else %}
+																		<div class="indicator align-self-center"></div>
+																		<div class="flex-grow-1 pl-2 align-self-center"><span class="nodata">Data Not Available</span></div>
+																	{% endif %}
 																</div>
 															</div>
 														</div>

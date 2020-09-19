@@ -288,7 +288,11 @@ function facilData($facil, $loc){
   }
 
   $data['intake'] = determineBigIcon($facil->examines_six_factors_intake->value, '1');
-  $data['intakelist'] = determineSmallIcon($facil->intake_asam_measures, 'intake_asam_measures', 'num');
+  if($data['intake']['icon'] == 'fas fa-question-circle'){
+    $data['intakelist'] = determineSmallIcon(null, 'intake_asam_measures', 'num');
+  }else{
+    $data['intakelist'] = determineSmallIcon($facil->intake_asam_measures, 'intake_asam_measures', 'num');
+  }
   $data['oud'] = determineBigIcon($facil->meds_for_oud->value, '2');
   $data['methadone'] = determineBigIcon($facil->methadone->value, '2');
   $data['bwithn'] = determineBigIcon($facil->buprenorphine_w_naloxone->value, '2');
@@ -314,7 +318,11 @@ function facilData($facil, $loc){
   $data['disulfiram'] = determineBigIcon($facil->disulfiram->value, '2');
   $data['btherapy'] = determineBigIcon($facil->offers_behavioral_therapy->value, '1');
   $data['support'] = determineBigIcon($facil->recovery_support_services->value, '1');
-  $data['sservices'] = determineSmallIcon($facil->support_services, 'support_services', 'num');
+  if($data['support']['icon'] == 'fa fa-question-circle'){
+    $data['sservices'] = determineSmallIcon(null, 'support_services', 'num');
+  }else{
+    $data['sservices'] = determineSmallIcon($facil->support_services, 'support_services', 'num');
+  }
 
   $btq = $facil->behavioral_therapy_at_loc->value;
   $tq = $facil->tracking_questions_at_loc->value;
@@ -324,36 +332,68 @@ function facilData($facil, $loc){
   if($btq == '1' || $tq == '1' || $mhq == '1' || $phq == '1'){
     if($btq == '1'){
       if($loc == 'op'){
-        $data['therapylist'] = determineSmallIcon($facil->behavioral_therapies_op, 'behavioral_therapies_op', 'abbrev');
+        if($data['btherapy']['icon'] == 'fa fa-question-circle'){
+          $data['therapylist'] = determineSmallIcon(null, 'behavioral_therapies_op', 'abbrev');
+        }else{
+          $data['therapylist'] = determineSmallIcon($facil->behavioral_therapies_op, 'behavioral_therapies_op', 'abbrev');
+        }
         $data['individual'] = determineBigIcon($facil->individual_counseling_op->value, '1');
       }elseif($loc == 'ip'){
-        $data['therapylist'] = determineSmallIcon($facil->behavioral_therapies_ip, 'behavioral_therapies_ip', 'abbrev');
+        if($data['btherapy']['icon'] == 'fa fa-question-circle'){
+          $data['therapylist'] = determineSmallIcon(null, 'behavioral_therapies_ip', 'abbrev');
+        }else{
+          $data['therapylist'] = determineSmallIcon($facil->behavioral_therapies_ip, 'behavioral_therapies_ip', 'abbrev');
+        }
         $data['individual'] = determineBigIcon($facil->individual_counseling_ip->value, '1');
       }elseif($loc == 'res'){
-        $data['therapylist'] = determineSmallIcon($facil->behavioral_therapies_res, 'behavioral_therapies_res', 'abbrev');
+        if($data['btherapy']['icon'] == 'fa fa-question-circle'){
+          $data['therapylist'] = determineSmallIcon(null, 'behavioral_therapies_res', 'abbrev');
+        }else{
+          $data['therapylist'] = determineSmallIcon($facil->behavioral_therapies_res, 'behavioral_therapies_res', 'abbrev');
+        }
         $data['individual'] = determineBigIcon($facil->individual_counseling_res->value, '1');
       }
     }else{
-      $data['therapylist'] = determineSmallIcon($facil->behavioral_therapies_fac, 'behavioral_therapies_fac', 'abbrev');
+      if($data['btherapy']['icon'] == 'fa fa-question-circle'){
+        $data['therapylist'] = determineSmallIcon(null, 'behavioral_therapies_fac', 'abbrev');
+      }else{
+        $data['therapylist'] = determineSmallIcon($facil->behavioral_therapies_fac, 'behavioral_therapies_fac', 'abbrev');
+      }
       $data['individual'] = determineBigIcon($facil->individual_counseling_fac->value, '1');
     }
     if($tq == '1'){
       if($loc == 'op'){
         $data['trackssix'] = determineBigIcon($facil->tracks_six_factors_op->value, '1');
-        $data['trackasam'] = determineSmallIcon($facil->track_asam_measures_op, 'track_asam_measures_op', 'abbrev');
+        if($data['trackssix']['icon'] == 'fa fa-question-circle'){
+          $data['trackasam'] = determineSmallIcon(null, 'track_asam_measures_op', 'abbrev');
+        }else{
+          $data['trackasam'] = determineSmallIcon($facil->track_asam_measures_op, 'track_asam_measures_op', 'abbrev');
+        }
         $data['labtests'] = determineBigIcon($facil->lab_tests_track_progress_op->value, '1');
       }elseif($loc == 'ip'){
         $data['trackssix'] = determineBigIcon($facil->tracks_six_factors_ip->value, '1');
-        $data['trackasam'] = determineSmallIcon($facil->track_asam_measures_ip, 'track_asam_measures_ip', 'abbrev');
+        if($data['trackssix']['icon'] == 'fa fa-question-circle'){
+          $data['trackasam'] = determineSmallIcon(null, 'track_asam_measures_ip', 'abbrev');
+        }else{
+          $data['trackasam'] = determineSmallIcon($facil->track_asam_measures_ip, 'track_asam_measures_ip', 'abbrev');
+        }
         $data['labtests'] = determineBigIcon($facil->lab_tests_track_progress_ip->value, '1');
       }elseif($loc == 'res'){
         $data['trackssix'] = determineBigIcon($facil->tracks_six_factors_res->value, '1');
-        $data['trackasam'] = determineSmallIcon($facil->track_asam_measures_res, 'track_asam_measures_res', 'abbrev');
+        if($data['trackssix']['icon'] == 'fa fa-question-circle'){
+          $data['trackasam'] = determineSmallIcon(null, 'track_asam_measures_res', 'abbrev');
+        }else{
+          $data['trackasam'] = determineSmallIcon($facil->track_asam_measures_res, 'track_asam_measures_res', 'abbrev');
+        }
         $data['labtests'] = determineBigIcon($facil->lab_tests_track_progress_res->value, '1');
       }
     }else{
       $data['trackssix'] = determineBigIcon($facil->tracks_six_factors_fac->value, '1');
-      $data['trackasam'] = determineSmallIcon($facil->track_asam_measures_fac, 'track_asam_measures_fac', 'abbrev');
+      if($data['trackssix']['icon'] == 'fa fa-question-circle'){
+        $data['trackasam'] = determineSmallIcon(null, 'track_asam_measures_fac', 'abbrev');
+      }else{
+        $data['trackasam'] = determineSmallIcon($facil->track_asam_measures_fac, 'track_asam_measures_fac', 'abbrev');
+      }
       $data['labtests'] = determineBigIcon($facil->lab_tests_track_progress_fac->value, '1');
     }
     if($mhq == '1'){
@@ -433,10 +473,18 @@ function facilData($facil, $loc){
   }else{
     //default to fac
     $data['medsmh'] = determineBigIcon($facil->meds_offered_for_mh_fac->value, '1');
-    $data['therapylist'] = determineSmallIcon($facil->behavioral_therapies_fac, 'behavioral_therapies_fac', 'abbrev');
+    if($data['btherapy']['icon'] == 'fa fa-question-circle'){
+      $data['therapylist'] = determineSmallIcon(null, 'behavioral_therapies_fac', 'abbrev');
+    }else{
+      $data['therapylist'] = determineSmallIcon($facil->behavioral_therapies_fac, 'behavioral_therapies_fac', 'abbrev');
+    }
     $data['individual'] = determineBigIcon($facil->individual_counseling_fac->value, '1');
     $data['trackssix'] = determineBigIcon($facil->tracks_six_factors_fac->value, '1');
-    $data['trackasam'] = determineSmallIcon($facil->track_asam_measures_fac, 'track_asam_measures_fac', 'abbrev');
+    if($data['trackssix']['icon'] == 'fa fa-question-circle'){
+      $data['trackasam'] = determineSmallIcon(null, 'track_asam_measures_fac', 'abbrev');
+    }else{
+      $data['trackasam'] = determineSmallIcon($facil->track_asam_measures_fac, 'track_asam_measures_fac', 'abbrev');
+    }
     $data['labtests'] = determineBigIcon($facil->lab_tests_track_progress_fac->value, '1');
     $data['mhcare'] = determineBigIcon($facil->offers_mh_care_fac->value, '3');
     $data['mhstaff'] = array();
