@@ -1096,6 +1096,6 @@ body.user-logged-in.toolbar-horizontal.toolbar-tray-open .secondarynav {
   opacity: 1;
 }
 
-.d-flex.d-none {
+.d-md-flex.d-md-none, .d-md-block.d-md-none {
   display: none !important;
 }

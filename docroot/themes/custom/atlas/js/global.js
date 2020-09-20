@@ -1,5 +1,11 @@
 (function ($, Drupal) {
 
+  //keep track of browser width
+  var phone = true;
+  var mq = window.matchMedia('(max-width: 768px)');
+  mq.addListener(widthChange);
+  widthChange(mq);
+
   /*on load, make sure we're up to date with the session */
   var get = JSON.parse(localStorage.getItem('session_facilities'));
   //update modal
@@ -19,11 +25,6 @@
   var currSearch = localStorage.getItem('atlas_search');
   $('.return-search').attr('href',currSearch);
 
-  //keep track of browser width
-  var phone = true;
-  var mq = window.matchMedia('(max-width: 768px)');
-  mq.addListener(widthChange);
-  widthChange(mq);
 
   /* Sessions for Compare */
   $(document).on('click', '.set-session', function(e) {
@@ -401,30 +402,7 @@
     } else {
       phone = false;
     }
-    console.log('value of phone is '+phone);
+    //console.log('value of phone is '+phone);
   }//end widthChange
-
-
-  /*
-  var test = JSON.parse(localStorage.getItem('session_facilities'));
-  console.log(test);
-  manageCompareLink();
-
-
-  function manageCompareLink(){
-    var comparecount = $('#modalTable tr').length;
-    if(comparecount == 0){
-      $('.secondarynav > li:first-child').hide();
-    }else{
-      $('.secondarynav > li:first-child').show();
-    }
-    if($('.secondarynav .badge-pill').length){
-      $('.secondarynav .badge-pill').text(comparecount);
-    }else{
-      $('.secondarynav > li:first-child').append('<span class="badge badge-pill">'+comparecount+'</span>');
-    }
-    var compareurl = buildCompare();
-    $('.secondarynav > li:first-child a').attr('href', compareurl);
-  }  */
 
 })(jQuery, Drupal);

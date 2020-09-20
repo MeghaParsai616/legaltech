@@ -124,7 +124,7 @@ function atlas_preprocess_node(&$vars){
       $vars['threshold'] = true;
 
       if(count($params) == 2){
-        $vars['removable'] = 'd-none';
+        $vars['removable'] = 'd-md-none';
       }else{
         $vars['removable'] = '';
       }
@@ -544,6 +544,7 @@ function facilNotAvailable($facil, $reason){
     $data['address']['postal_code'] = '';
   }else{
     $data['id'] = $facil->id();
+    $data['loc'] = 'fac';
     $data['name'] = $facil->label();
     $data['address'] = $facil->get('facility_address')->first();
     $data['phone'] = $facil->get('facility_phone')->value;
