@@ -127,8 +127,8 @@
       	//get location stuff
       	var tloc = $('#treatmentLocation').val().trim();
       	var tdist = $('#treatmentDistance').val();
-      	//var builtURL = 'https://treatmentatlas.org/facility-search?';
-        var builtURL = 'https://atlasdev.prod.acquia-sites.com/facility-search?';
+      	var builtURL = 'https://treatmentatlas.org/facility-search?';
+        //var builtURL = 'https://atlasdev.prod.acquia-sites.com/facility-search?';
       	if(tloc != ''){
       		builtURL = builtURL+'latlon[distance][from]='+tdist+'&latlon[value]='+tloc+'&f[0]=at:1'+extraParams;
       	}else{
