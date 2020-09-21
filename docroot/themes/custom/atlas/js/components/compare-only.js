@@ -30,25 +30,27 @@
         start += drupalbars;
     }
 
-    var desktopsticky = new Waypoint.Sticky({
-        element: $('.desktoptostick'),
-        offset: start
-    });
-    //console.log($('#endqualitymeasures').scrollTop)
-    var waypoint2 = $("#endqualitymeasures").waypoint(function(direction) {
-        //console.log("Direction: " + direction);
-        if (direction == "down") {
-            $(".desktoptostick").removeClass("stuck");
-        } else {
-            $(".desktoptostick").addClass("stuck");
-        }
-    }, {
-          offset: 300,
-        }
-    );
+    if($('.desktoptostick').length){
+        var desktopsticky = new Waypoint.Sticky({
+            element: $('.desktoptostick'),
+            offset: start
+        });
+        //console.log($('#endqualitymeasures').scrollTop)
+        var waypoint2 = $("#endqualitymeasures").waypoint(function(direction) {
+            //console.log("Direction: " + direction);
+            if (direction == "down") {
+                $(".desktoptostick").removeClass("stuck");
+            } else {
+                $(".desktoptostick").addClass("stuck");
+            }
+        }, {
+              offset: 300,
+            }
+        );
 
-    $('[id^=qualityCare] .collapse, .linearGradBottom .collapse').on('hidden.bs.collapse shown.bs.collapse', function () {
-        Waypoint.refreshAll();
-      });//end collapse shown/hidden
+        $('[id^=qualityCare] .collapse, .linearGradBottom .collapse').on('hidden.bs.collapse shown.bs.collapse', function () {
+            Waypoint.refreshAll();
+        });//end collapse shown/hidden
+    }
 
 }(jQuery));
