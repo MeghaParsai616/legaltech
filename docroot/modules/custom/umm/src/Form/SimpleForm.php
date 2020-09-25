@@ -144,7 +144,7 @@ class SimpleForm extends FormBase {
 
       $newacct = $user->save();
       //send them the email
-      _user_mail_notify('email_admin_created', $user);
+      _user_mail_notify('register_admin_created', $user);
 
     }else{
       //user already is in the system; grab them
