@@ -380,7 +380,7 @@ function addTips($term){
   }else if(stripos($term, 'Readiness') !== false){
     return 'The examination of an individual’s readiness and interest in changing their behaviors.';
   }else if(stripos($term, 'Potential') !== false){
-    return 'The examination of an individual’s unique relationship with relapse, continued substance use, or substance use problems. Relapse is the return to substance use after an attempt to stop. Relapse is the return to substance use after an attempt to stop. Relapse is a common occurrence in many chronic health disorders, including addiction, that requires frequent adjustments to a person’s care plan in order to be treated effectively.';
+    return 'The examination of an individual’s unique relationship with relapse, continued substance use, or substance use problems. Relapse is the return to substance use after an attempt to stop. Relapse is a common occurrence in many chronic health disorders, including addiction, that requires frequent adjustments to a person’s care plan in order to be treated effectively.';
   }else if(stripos($term, 'Recovery') !== false){
     return 'The examination of an individual’s recovery or living situation, and the surrounding people, places, and things. Recovery is a process of change through which an individual with a substance use disorder improves their health and wellness, lives a self-directed life, and strives to reach their full potential.';
   }//end check which intake term

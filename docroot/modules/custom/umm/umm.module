@@ -1,0 +1,288 @@
+<?php
+
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Render\Element;
+use Drupal\Core\Entity\EntityTypeManager;
+use Drupal\user\Entity\User;
+
+/**
+ * Implements template_preprocess_user()
+ * Add umm form to user page
+ */
+function umm_preprocess_user(&$variables){
+  $variables['user'] = $variables['elements']['#user'];
+  foreach(Element::children($variables['elements']) as $key){
+    $variables['content'][$key] = $variables['elements'][$key];
+  }
+
+  $portals = array();
+  $entityArray = array();
+
+  //get current user info
+  $currentUser = \Drupal\user\Entity\User::load(\Drupal::currentUser()->id());
+  $userRoles = $currentUser->getRoles();
+  //handle the manager stuff
+  if(in_array('facility_manager', $userRoles)){
+    //get their facilities
+    $userFacils = $currentUser->get('field_facility_manager')->referencedEntities();
+    if (!empty($userFacils)) {
+      $port = array();
+      foreach ($userFacils as $facil) {
+        $temp = array();
+        $fid = $facil->id();
+        $fname = $facil->getName();
+        $temp['fid'] = $fid;
+        $temp['name'] = $fname;
+        $temp['form'] = \Drupal::formBuilder()->getForm('Drupal\umm\Form\SimpleForm', $fid, 'facility');
+        $temp['remove_form'] = \Drupal::formBuilder()->getForm('Drupal\umm\Form\RemoveForm', $fid, 'facility');
+        array_push($entityArray, $temp);
+        $port['eid'] = $fid;
+        $port['type'] = 'facility';
+        $port['name'] = $fname;
+        array_push($portals, $port);
+      }
+    }
+  }else if(in_array('partner_manager', $userRoles)){
+    //get their org
+    $userOrg = $currentUser->get('field_partner_manager')->referencedEntities();
+    if (!empty($userOrg)) {
+      $port = array();
+      foreach ($userOrg as $org) {
+        $temp = array();
+        $oid = $org->id();
+        $oname = $org->getName();
+        $temp['oid'] = $oid;
+        $temp['name'] = $oname;
+        $temp['form'] = \Drupal::formBuilder()->getForm('Drupal\umm\Form\SimpleForm', $oid, 'partner');
+        $temp['remove_form'] = \Drupal::formBuilder()->getForm('Drupal\umm\Form\RemoveForm', $oid, 'partner');
+        array_push($entityArray, $temp);
+        $port['eid'] = $oid;
+        $port['type'] = 'partner';
+        $port['name'] = $oname;
+        array_push($portals, $port);
+      }
+    }
+  }else if(in_array('payer_manager', $userRoles)){
+    //get their org
+    $userOrg = $currentUser->get('field_payer_manager')->referencedEntities();
+    if (!empty($userOrg)) {
+      $port = array();
+      foreach ($userOrg as $org) {
+        $temp = array();
+        $oid = $org->id();
+        $oname = $org->getName();
+        $temp['oid'] = $oid;
+        $temp['name'] = $oname;
+        $temp['form'] = \Drupal::formBuilder()->getForm('Drupal\umm\Form\SimpleForm', $oid, 'payer');
+        $temp['remove_form'] = \Drupal::formBuilder()->getForm('Drupal\umm\Form\RemoveForm', $oid, 'payer');
+        array_push($entityArray, $temp);
+        $port['eid'] = $oid;
+        $port['type'] = 'payer';
+        $port['name'] = $oname;
+        array_push($portals, $port);
+      }
+    }
+  }//end check which manager
+
+  //also handle designee portals
+  if(in_array('facility_designee', $userRoles)){
+    $userOrg = $currentUser->get('field_facility_designee')->referencedEntities();
+    if (!empty($userOrg)) {
+      $port = array();
+      foreach ($userOrg as $org) {
+        $oid = $org->id();
+        $oname = $org->getName();
+        $port['eid'] = $oid;
+        $port['type'] = 'facility';
+        $port['name'] = $oname;
+        array_push($portals, $port);
+      }
+    }
+  }
+  if(in_array('partner_designee', $userRoles)){
+    $userOrg = $currentUser->get('field_partner_designee')->referencedEntities();
+    if (!empty($userOrg)) {
+      $port = array();
+      foreach ($userOrg as $org) {
+        $oid = $org->id();
+        $oname = $org->getName();
+        $port['eid'] = $oid;
+        $port['type'] = 'partner';
+        $port['name'] = $oname;
+        array_push($portals, $port);
+      }
+    }
+  }
+  if(in_array('payer_designee', $userRoles)){
+    $userOrg = $currentUser->get('field_payer_designee')->referencedEntities();
+    if (!empty($userOrg)) {
+      $port = array();
+      foreach ($userOrg as $org) {
+        $oid = $org->id();
+        $oname = $org->getName();
+        $port['eid'] = $oid;
+        $port['type'] = 'payer';
+        $port['name'] = $oname;
+        array_push($portals, $port);
+      }
+    }
+  }
+
+  $variables['portals'] = $portals;
+  $variables['manages'] = $entityArray;
+}
+
+
+ /**
+  * Implements hook_form_FORM_ID_alter().
+  * Hide some fields for certain users.
+  */
+function umm_form_user_form_alter(&$form, $form_state, $form_id) {
+  $currentUser = \Drupal\user\Entity\User::load(\Drupal::currentUser()->id());
+  $userRoles = $currentUser->getRoles();
+
+  if(in_array('facility_designee', $userRoles) || in_array('partner_designee', $userRoles) || in_array('payer_designee', $userRoles) || in_array('facility_manager', $userRoles) || in_array('partner_manager', $userRoles) || in_array('payer_manager', $userRoles)){
+    $form['field_facility_manager']['#access'] = FALSE;
+    $form['field_partner_manager']['#access'] = FALSE;
+    $form['field_payer_manager']['#access'] = FALSE;
+    $form['field_facility_designee']['#access'] = FALSE;
+    $form['field_partner_designee']['#access'] = FALSE;
+    $form['field_payer_designee']['#access'] = FALSE;
+  }
+}
+
+ /**
+  * Implements hook_form_FORM_ID_alter().
+  * Add forgot password link.
+  */
+function umm_form_user_login_form_alter(&$form, $form_state, $form_id) {
+  $form['pass']['#suffix'] = '<div class="forgot-pw"><a href="/user/password">Forgot Password</a></div>';
+}
+
+
+function umm_menu_local_tasks_alter(&$data, $route_name) {
+  $routes = ['user.pass', 'user.login'];
+  if (in_array($route_name, $routes)) {
+    unset($data['tabs']); 
+  }
+}
+
+ /**
+  * Implements hook_form_FORM_ID_alter().
+  * Alter the registration form for our purposes.
+
+ function umm_form_user_register_form_alter(&$form, FormStateInterface $form_state, $form_id) {
+  $form['intro'] = array(
+    '#type' => 'item',
+        '#markup' => '<h2>ONLY FOR ATLAS DATA CONTRIBUTORS</h2><p>Do you work at a <strong>facility</strong>, <strong>state</strong>, or <strong>payer</strong> (i.e., insurance company) who contributed data to ATLAS? You are eligible to access customized views of the data. Complete the fields below to get started.</p>',
+        '#weight' => -99,
+    );
+    //Role:
+    $form['role'] = [
+      '#type' => 'radios',
+      '#title' => t('Role:'),
+      '#options' => [0 => t('Facility'), 1 => t('State'), 2 => t('Payer')],
+      '#required' => TRUE,
+    ];
+    //Name fields:
+    $form['first_name'] = [
+      '#type'=>'textfield',
+      '#title'=>t('First name:'),
+      '#required'=>TRUE,
+    ];
+    $form['last_name'] = [
+      '#type'=>'textfield',
+      '#title'=>t('Last name:'),
+      '#required'=>TRUE,
+    ];
+
+    //State:
+    //get the terms out of the states vocabulary
+    $terms = \Drupal::entityManager()->getStorage('taxonomy_term')->loadTree('states');
+    $stateOptions = array();
+  foreach ($terms as $term) {
+    $stateOptions[$term->tid] = $term->name;
+  }
+  $form['nonpayer_container'] = [
+      '#type' => 'container',
+      '#attributes' => [
+        'class' => 'nonpayer',
+      ],
+      '#states' => [
+        //Show unless Payer role is selected
+        'visible' => [
+          ':input[name="role"]' => [
+            ['value' => '1'],
+            ['value' => '0'],
+          ],
+        ],
+    //Required if a role other than Payer is selected
+        'required' => [
+          ':input[name="role"]' => [
+            ['value' => '0'],
+            ['value' => '1'],
+          ],
+        ],
+      ],
+    ];
+    $form['nonpayer_container']['nonpayer_state'] = [
+      '#type'=>'radios',
+      '#title'=>t('State:'),
+      '#options'=>$stateOptions,
+      '#states'=>[
+        //Required if a role other than Payer is selected
+          'required' => [
+            ':input[name="role"]' => [
+              ['value' => '0'],
+              ['value' => '1'],
+            ],
+          ],
+      ],
+    ];
+  $form['payer_container'] = [
+      '#type' => 'container',
+      '#attributes' => [
+        'class' => 'payer',
+      ],
+      '#states' => [
+        //Hide unless Payer role is selected
+        'visible' => [
+          ':input[name="role"]' => ['value' => '2'],
+        ],
+      ],
+    ];
+    $form['payer_container']['payer_state'] = [
+      '#type'=>'checkboxes',
+      '#title'=>t('State (select all states included in your network):'),
+      '#options'=>$stateOptions,
+      '#states'=> [
+        //Optional unless Payer role is selected
+          'required' => [
+            ':input[name="role"]' => ['value' => '2'],
+          ],
+      ],
+    ];
+    //there is a bug where the asterisk doesn't show up for this. Add some CSS to add it to the .fieldset-legend
+    //if the parent fieldset is .required. And make sure the requiredness (or not) is being enforced. There have
+    //been issues with this as well.
+
+    //Organization:
+    $orgOptions = array();
+    $form['organization'] = [
+      '#type'=>'select',
+        '#title' => t('Organization:'),
+        '#options' => [$orgOptions],
+        '#empty_option' => t('Select...'),
+    ];
+
+    $form['org_info'] = [
+      '#type'=>'item',
+      '#markup'=>'Don\'t see your organization in the list? Email <a href="mailto:atlas@shatterproof.org">ATLAS@shatterproof.org</a> to request access. Note: Access is only given to Facilities, State Entities, or Payers who contributed data or partnered with Shatterproof in outreach efforts to implement ATLAS.',
+    ];
+    $form['job_title'] = [
+      '#type'=>'textfield',
+      '#title'=>t('Job title:'),
+      '#required'=>FALSE,
+    ];
+ }//end registration form alter
+  */

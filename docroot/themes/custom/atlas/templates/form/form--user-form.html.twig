@@ -1,0 +1,27 @@
+{#
+/**
+ * @file
+ * Theme override for a 'form' element.
+ *
+ * Available variables
+ * - attributes: A list of HTML attributes for the wrapper element.
+ * - children: The child elements of the form.
+ *
+ * @see template_preprocess_form()
+ */
+#}
+{{ attach_library('atlas/supportpg') }}
+{{ attach_library('atlas/otherform') }}
+<div class="container-fluid supportpg">
+  <div class="row bg-white">
+    <div class="container">
+      <div class="row contentblock">
+      	<div class="col-12 col-md-8 offset-md-2">
+			<form{{ attributes }}>
+			  {{ children }}
+			</form>
+		</div>
+	  </div>
+	</div>
+  </div>
+</div>

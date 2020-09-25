@@ -1,0 +1,189 @@
+<?php
+
+namespace Drupal\umm\Form;
+
+use Drupal\Core\Form\FormBase;
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\user\Entity\User;
+
+/**
+ * Implements the RemoveForm form controller.
+ *
+ * This example demonstrates a simple form with a single text input element. We
+ * extend FormBase which is the simplest form base class used in Drupal.
+ *
+ * @see \Drupal\Core\Form\FormBase
+ */
+class RemoveForm extends FormBase {
+
+  /**
+   * Build the simple form.
+   *
+   * A build form method constructs an array that defines how markup and
+   * other form elements are included in an HTML form.
+   *
+   * @param array $form
+   *   Default form array structure.
+   * @param \Drupal\Core\Form\FormStateInterface $form_state
+   *   Object containing current form state.
+   *
+   * @return array
+   *   The render array defining the elements of the form.
+   */
+  public function buildForm(array $form, FormStateInterface $form_state, $eid='', $type='') {
+
+    $user_storage = \Drupal::entityTypeManager()->getStorage('user');
+
+    if($type == 'facility'){
+      $users = $user_storage->getQuery()
+        ->condition('status', 1)
+        ->condition('roles', 'facility_designee')
+        ->condition('field_facility_designee.entity:facility_entity.id', $eid)
+        ->execute();
+      $matchingUsers = User::loadMultiple($users);
+    }else if($type == 'payer'){
+      $users = $user_storage->getQuery()
+        ->condition('status', 1)
+        ->condition('roles', 'payer_designee')
+        ->condition('field_payer_designee.entity:taxonomy_term.tid', $eid)
+        ->execute();
+      $matchingUsers = User::loadMultiple($users);
+    }else if($type == 'partner'){
+      $users = $user_storage->getQuery()
+        ->condition('status', 1)
+        ->condition('roles', 'partner_designee')
+        ->condition('field_partner_designee.entity:taxonomy_term.tid', $eid)
+        ->execute();
+      $matchingUsers = User::loadMultiple($users);
+    }
+    
+    $designees = array();
+    foreach($matchingUsers as $userMatch){
+      $designees[$userMatch->id()] = array(
+        'fName' => $userMatch->get('field_first_name')->value,
+        'lName' => $userMatch->get('field_last_name')->value,
+        'email' => $userMatch->get('mail')->value,
+      );
+    }
+
+    $header = [
+      'fName' => t('First Name'),
+      'lName' => t('Last Name'),
+      'email' => t('Email'),
+    ];
+
+    $form['table'] = [
+      '#type' => 'tableselect',
+      '#title' => $this->t('Designees'),
+      '#header' => $header,
+      '#options' => $designees,
+      '#empty' => t('No designees found'),
+      '#attributes' => ['class' => ['table table-striped']],
+    ];
+
+    $form_state->set('eid',$eid);
+    $form_state->set('type',$type);
+
+    $form['actions'] = [
+      '#type' => 'actions',
+    ];
+
+    $form['actions']['submit'] = [
+      '#type' => 'submit',
+      '#value' => $this->t('Remove Designee(s)'),
+      '#prefix' => '<div class="col-6 col-md-3 px-0">',
+      '#suffix' => '</div>',
+    ];
+
+    return $form;
+  }
+
+  /**
+   * Keep track of how many times the form is placed on the page.
+   *
+   * @var int
+   */  
+  protected static $instanceId;
+
+
+  /**
+   * Getter method for Form ID.
+   *
+   * @return string
+   *   The unique ID of the form defined by this class.
+   */
+  public function getFormId() {
+    if(empty(self::$instanceId)){
+      self::$instanceId = 1;
+    }else {
+      self::$instanceId++;
+    }
+    return 'umm_remove_form_'.self::$instanceId;
+  }
+
+  /**
+   * Implements form validation.
+   *
+   * @param array $form
+   *   The render array of the currently built form.
+   * @param \Drupal\Core\Form\FormStateInterface $form_state
+   *   Object describing the current state of the form.
+   */
+  public function validateForm(array &$form, FormStateInterface $form_state) {
+  }
+
+  /**
+   * Implements a form submit handler.
+   *
+   * @param array $form
+   *   The render array of the currently built form.
+   * @param \Drupal\Core\Form\FormStateInterface $form_state
+   *   Object describing the current state of the form.
+   */
+  public function submitForm(array &$form, FormStateInterface $form_state) {
+
+    $uids = $form_state->getValue('table');
+    $eid = $form_state->get('eid');
+    $type = $form_state->get('type');
+    if(is_array($uids)){
+      $uids = array_filter($uids);
+    }
+    foreach($uids as $key => $val){
+      $user = User::load($val);
+      //remove their association
+      if ($user->hasField('field_'.$type.'_designee')) {
+        $items = $user->get('field_'.$type.'_designee');
+        for ($i = 0; $i < $items->count(); $i++) {
+          if ($items->get($i)->target_id == $eid) {
+            $items->removeItem($i);
+            //decrement the counter as removeItem() also does a rekey()
+            $i--;
+          }
+        }
+      }
+      //do they need the role anymore?
+      if($user->get('field_'.$type.'_designee')->isEmpty()){
+        //there's nothing left in their designee field; remove the role
+        if($user->hasRole($type.'_designee')){
+          $user->removeRole($type.'_designee');
+        }
+      }
+      //do they need to be deactivated?
+      if(!$user->hasRole('administrator') && !$user->hasRole('content')){
+        //may need to add admin-type roles to the above check in the future if more are added
+        $fdesignee = $user->get('field_facility_designee');
+        $fmanager = $user->get('field_facility_manager');
+        $ptdesignee = $user->get('field_partner_designee');
+        $ptmanager = $user->get('field_partner_manager');
+        $pydesignee = $user->get('field_payer_designee');
+        $pymanager = $user->get('field_payer_manager');
+        if($fdesignee->isEmpty() && $ptdesignee->isEmpty() && $pydesignee->isEmpty() && $fmanager->isEmpty() && $ptmanager->isEmpty() && $pymanager->isEmpty()){
+          //they aren't associated with any other entities so we can safely deactivate them
+          $user->set('status',0);
+        }
+      }//end check for non-professional user role
+      $user->save();
+    }
+  }
+
+}

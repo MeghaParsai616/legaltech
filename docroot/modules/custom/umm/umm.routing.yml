@@ -1,0 +1,7 @@
+umm.simple_form:
+  path: '/simple-form'
+  defaults:
+    _form:  '\Drupal\umm\Form\SimpleForm'
+    _title: 'Simple form'
+  requirements:
+    _permission: 'access content'

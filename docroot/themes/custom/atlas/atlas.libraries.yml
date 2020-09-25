@@ -89,3 +89,7 @@ webform:
   css:
     theme:
       css/components/webform.css: {}
+otherform:
+  css:
+    theme:
+      css/components/otherform.css: {}

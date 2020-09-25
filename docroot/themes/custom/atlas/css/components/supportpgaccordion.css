@@ -426,10 +426,16 @@
 .user-login-form .description {
   font-size: 85%;
   color: rgba(0,0,0,0.8);
+  display: none;
+}
+.user-login-form .js-form-item-pass {
+  margin-top: 2rem;
 }
 .user-login-form #edit-name--description {
   margin-bottom: 2rem;
 }
-.user-login-form #edit-submit {
+.user-login-form #edit-submit,
+.user-pass #edit-submit {
   margin-top: 2rem;
+  font-weight: 600;
 }

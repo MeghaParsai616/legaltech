@@ -16,6 +16,7 @@
  * @see template_preprocess_user()
  */
 #}
+{{ attach_library('atlas/otherform') }}
 <article{{ attributes }}>
 	<div class="container-fluid supportpg">
       <div class="row bg-white">
@@ -23,33 +24,40 @@
           <div class="row contentblock">
           	<div class="col-12">
 			  {% if content %}
-			  	<p><strong>Welcome back, {{ content.field_first_name }}</strong></p>
-			  	{% set roles = user.getroles(TRUE) %}
-				{% if 'facility_manager' in roles %}
-					<h3 class="mt-5 mb-2">View Exclusive ATLAS Data</h3>
-					{% if (content.field_facility_manager|length - 17) > 1 %}
-						<p>Check out your customized display of ATLAS data:</p>
-						<ul class="sp-list">
-						{% for key,item in content.field_facility_manager if key|first != '#' %}
-							{% set fid = item['#options']['entity'].id() %}
-							<li><strong><a href="/professional/facility/{{ fid }}">{{ item['#title']|trim }}</a></strong></li>
-						{% endfor %}
-						</ul>
-					{% else %}
-						{% set fid = content.field_facility_manager[0]['#options']['entity'].id() %}
-						<p>Check out your customized display of ATLAS data: <strong><a href="/professional/facility/{{ fid }}">{{ content.field_facility_manager[0]['#title']|trim }}</a></strong></p>
-					{% endif %}
-				{% elseif 'payer_manager' in roles %}
-					<h3 class="mt-5 mb-2">View Exclusive ATLAS Data</h3>
-				  	{% set pid = content.field_payer_manager[0]['#options']['entity'].id() %}
-					<p>Check out your customized display of ATLAS data: <strong><a href="/professional/payer/{{ pid }}">{{ content.field_payer_manager[0]['#title']|trim }}</a></strong></p>
-				{% elseif 'partner_manager' in roles %}
-				  	<h3 class="mt-5 mb-2">View Exclusive ATLAS Data</h3>
-				  	{% set sid = content.field_partner_manager[0]['#options']['entity'].id() %}
-					<p>Check out your customized display of ATLAS data: <strong><a href="/professional/partner/{{ sid }}">{{ content.field_partner_manager[0]['#title']|trim }}</a></strong></p>
-				{% elseif 'administrator' in roles or 'content_editor' in roles %}
-				  	
-				{% endif %}
+			    <h2>Welcome back, {{ content.field_first_name }}!</h2>
+			    {% if portals is not empty %}
+			    	<h3 class="mb-2">View Your ATLAS Portal(s)</h3>
+			    	{% if portals|length > 1 %}
+			    		<ul class="sp-list">
+			    		{% for portal in portals %}
+			    			<li><a href="/professional/{{ portal.type }}/{{ portal.eid }}">{{ portal.name }}</a></li>
+			    		{% endfor %}
+			    		</ul>
+			    	{% else %}
+			    		<strong><a href="/professional/{{ portals.0.type }}/{{ portals.0.eid }}">{{ portals.0.name }}</a></strong>
+			    	{% endif %}
+			    {% endif %}
+			    {% if manages is not empty %}
+			      <h3 class="mb-2">Manage Your Organization's Portal Account(s)</h3>
+				  {% for org in manages %}
+				  	<h4 class="mt-4">{{ org.name }}</h4>
+				  	{{ org.remove_form }}
+				  	<h5>Add a New Designee to {{ org.name }}</h5>
+				  	<table class="table add-designee">
+				  		<thead>
+				  			<tr>
+				  				<th>First Name</th>
+				  				<th>Last Name</th>
+				  				<th>Email</th>
+				  				<th></th>
+				  			</tr>
+				  		</thead>
+				  		<tbody>
+				  			{{ org.form }}
+				  		</tbody>
+				  	</table>
+				  {% endfor %}
+			    {% endif %}
 			  {% endif %}
 			</div>
 		</div>
