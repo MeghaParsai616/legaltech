@@ -17,6 +17,12 @@
  */
 #}
 {{ attach_library('atlas/otherform') }}
+{% set roles = user.getroles(TRUE) %}
+{% if 'facility_manager' in roles or 'payer_manager' in roles %}
+	{% set limit_five = true %}
+{% else %}
+	{% set limit_five = false %}
+{% endif %}
 <article{{ attributes }}>
 	<div class="container-fluid supportpg">
       <div class="row bg-white">
@@ -43,19 +49,23 @@
 				  	<h4 class="mt-4">{{ org.name }}</h4>
 				  	{{ org.remove_form }}
 				  	<h5>Add a New Designee to {{ org.name }}</h5>
-				  	<table class="table add-designee">
-				  		<thead>
-				  			<tr>
-				  				<th>First Name</th>
-				  				<th>Last Name</th>
-				  				<th>Email</th>
-				  				<th></th>
-				  			</tr>
-				  		</thead>
-				  		<tbody>
-				  			{{ org.form }}
-				  		</tbody>
-				  	</table>
+				  	{% if limit_five == true and org.dcount > 4 %}
+				  	  <p>You have already reached the maximum number of designees allowed.</p>
+				  	{% else %}
+					  	<table class="table add-designee">
+					  		<thead>
+					  			<tr>
+					  				<th>First Name</th>
+					  				<th>Last Name</th>
+					  				<th>Email</th>
+					  				<th></th>
+					  			</tr>
+					  		</thead>
+					  		<tbody>
+					  			{{ org.form }}
+					  		</tbody>
+					  	</table>
+					  {% endif %}
 				  {% endfor %}
 			    {% endif %}
 			  {% endif %}

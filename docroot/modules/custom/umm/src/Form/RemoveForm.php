@@ -30,7 +30,7 @@ class RemoveForm extends FormBase {
    * @return array
    *   The render array defining the elements of the form.
    */
-  public function buildForm(array $form, FormStateInterface $form_state, $eid='', $type='') {
+  public function buildForm(array $form, FormStateInterface $form_state, $eid='', $type='', $oname='') {
 
     $user_storage = \Drupal::entityTypeManager()->getStorage('user');
 
@@ -83,6 +83,7 @@ class RemoveForm extends FormBase {
 
     $form_state->set('eid',$eid);
     $form_state->set('type',$type);
+    $form_state->set('oname',$oname);
 
     $form['actions'] = [
       '#type' => 'actions',
@@ -145,6 +146,7 @@ class RemoveForm extends FormBase {
     $uids = $form_state->getValue('table');
     $eid = $form_state->get('eid');
     $type = $form_state->get('type');
+    $oname = $form_state->get('oname');
     if(is_array($uids)){
       $uids = array_filter($uids);
     }

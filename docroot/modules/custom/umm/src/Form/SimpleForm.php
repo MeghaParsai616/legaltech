@@ -24,7 +24,7 @@ class SimpleForm extends FormBase {
    * @return array
    *   The render array defining the elements of the form.
    */
-  public function buildForm(array $form, FormStateInterface $form_state, $eid='', $type='') {
+  public function buildForm(array $form, FormStateInterface $form_state, $eid='', $type='', $oname='') {
 
     $form['#prefix'] = '<tr>';
 
@@ -50,6 +50,7 @@ class SimpleForm extends FormBase {
 
     $form_state->set('eid',$eid);
     $form_state->set('type',$type);
+    $form_state->set('oname',$oname);
 
     $form['actions'] = [
       '#type' => 'actions',
@@ -116,6 +117,8 @@ class SimpleForm extends FormBase {
     $email = $form_state->getValue('email');
     $eid = $form_state->get('eid');
     $type = $form_state->get('type');
+    $oname = $form_state->get('oname');
+    $lang = \Drupal::languageManager()->getCurrentLanguage()->getId();
 
     //check to see if this user already exists
     if(user_load_by_mail($email) === FALSE){
@@ -125,7 +128,6 @@ class SimpleForm extends FormBase {
       $rand = rand(100,1000);
       $username = $username.'_'.$rand;
       $username = trim($username);
-      $lang = \Drupal::languageManager()->getCurrentLanguage()->getId();
       
       //make a new user
       $user = \Drupal\user\Entity\User::create();
@@ -136,8 +138,6 @@ class SimpleForm extends FormBase {
       $user->set('langcode',$lang);
       $user->set('field_first_name',$first_name);
       $user->set('field_last_name',$last_name);
-      //todo: check if 'appendItem' is a problem for single-value fields
-      //todo: notify user if this person is already a designee on a single-value one
       $user->get('field_'.$type.'_designee')->appendItem($eid);
       $user->addRole($type.'_designee');
       $user->activate();
@@ -159,7 +159,17 @@ class SimpleForm extends FormBase {
       $user->set('status',1);
 
       $updateacct = $user->save();
-      //todo: send email?
+      
+      //send email
+      $currentUser = \Drupal\user\Entity\User::load(\Drupal::currentUser()->id());
+      $mfname = $currentUser->get('field_first_name')->value;
+      $mlname = $currentUser->get('field_last_name')->value;
+      $mailManager = \Drupal::service('plugin.manager.mail');
+      $params['first_name'] = $first_name;
+      $params['last_name'] = $last_name;
+      $params['manager_name'] = $mfname.' '.$mlname;
+      $params['org_name'] = $oname;
+      $mailManager->mail('umm', 'additional_designee', $email, $lang, $params, $send = TRUE);
     }
 
   }

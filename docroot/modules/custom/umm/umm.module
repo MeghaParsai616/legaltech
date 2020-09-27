@@ -21,6 +21,8 @@ function umm_preprocess_user(&$variables){
   //get current user info
   $currentUser = \Drupal\user\Entity\User::load(\Drupal::currentUser()->id());
   $userRoles = $currentUser->getRoles();
+  //prepare for designee count query
+  $user_storage = \Drupal::entityTypeManager()->getStorage('user');
   //handle the manager stuff
   if(in_array('facility_manager', $userRoles)){
     //get their facilities
@@ -31,10 +33,16 @@ function umm_preprocess_user(&$variables){
         $temp = array();
         $fid = $facil->id();
         $fname = $facil->getName();
+        $dcount = $user_storage->getQuery()
+          ->condition('status', 1)
+          ->condition('roles', 'facility_designee')
+          ->condition('field_facility_designee.entity:facility_entity.id', $fid)
+          ->count()->execute();
         $temp['fid'] = $fid;
         $temp['name'] = $fname;
-        $temp['form'] = \Drupal::formBuilder()->getForm('Drupal\umm\Form\SimpleForm', $fid, 'facility');
-        $temp['remove_form'] = \Drupal::formBuilder()->getForm('Drupal\umm\Form\RemoveForm', $fid, 'facility');
+        $temp['form'] = \Drupal::formBuilder()->getForm('Drupal\umm\Form\SimpleForm', $fid, 'facility', $fname);
+        $temp['remove_form'] = \Drupal::formBuilder()->getForm('Drupal\umm\Form\RemoveForm', $fid, 'facility', $fname);
+        $temp['dcount'] = $dcount;
         array_push($entityArray, $temp);
         $port['eid'] = $fid;
         $port['type'] = 'facility';
@@ -53,8 +61,8 @@ function umm_preprocess_user(&$variables){
         $oname = $org->getName();
         $temp['oid'] = $oid;
         $temp['name'] = $oname;
-        $temp['form'] = \Drupal::formBuilder()->getForm('Drupal\umm\Form\SimpleForm', $oid, 'partner');
-        $temp['remove_form'] = \Drupal::formBuilder()->getForm('Drupal\umm\Form\RemoveForm', $oid, 'partner');
+        $temp['form'] = \Drupal::formBuilder()->getForm('Drupal\umm\Form\SimpleForm', $oid, 'partner', $oname);
+        $temp['remove_form'] = \Drupal::formBuilder()->getForm('Drupal\umm\Form\RemoveForm', $oid, 'partner', $oname);
         array_push($entityArray, $temp);
         $port['eid'] = $oid;
         $port['type'] = 'partner';
@@ -73,8 +81,8 @@ function umm_preprocess_user(&$variables){
         $oname = $org->getName();
         $temp['oid'] = $oid;
         $temp['name'] = $oname;
-        $temp['form'] = \Drupal::formBuilder()->getForm('Drupal\umm\Form\SimpleForm', $oid, 'payer');
-        $temp['remove_form'] = \Drupal::formBuilder()->getForm('Drupal\umm\Form\RemoveForm', $oid, 'payer');
+        $temp['form'] = \Drupal::formBuilder()->getForm('Drupal\umm\Form\SimpleForm', $oid, 'payer', $oname);
+        $temp['remove_form'] = \Drupal::formBuilder()->getForm('Drupal\umm\Form\RemoveForm', $oid, 'payer', $oname);
         array_push($entityArray, $temp);
         $port['eid'] = $oid;
         $port['type'] = 'payer';
@@ -159,11 +167,26 @@ function umm_form_user_login_form_alter(&$form, $form_state, $form_id) {
   $form['pass']['#suffix'] = '<div class="forgot-pw"><a href="/user/password">Forgot Password</a></div>';
 }
 
-
+ /**
+  * Implements hook_menu_local_tasks_alter().
+  * Remove tabs from login/reset pw pages.
+  */
 function umm_menu_local_tasks_alter(&$data, $route_name) {
   $routes = ['user.pass', 'user.login'];
   if (in_array($route_name, $routes)) {
     unset($data['tabs']); 
+  }
+}
+
+/**
+ * Implements hook_mail().
+ */
+function umm_mail($key, &$message, $params) {
+  switch ($key) {
+    case 'additional_designee':
+      $message['subject'] = t('You have been added as a designee on ATLAS');
+      $message['body'][] = t('@first_name @last_name,\n\n@manager_name has added you to @org_name on www.treatmentATLAS.org. When you log in to your account, you should see a link to this additional portal.\n\nThis does not require any changes to your username or password.\n\n-- ATLAS team', array('@first_name' => $params['first_name'], '@last_name' => $params['last_name'], '@manager_name' => $params['manager_name'], '@org_name' => $params['org_name']));
+      break;
   }
 }
 
