@@ -100,6 +100,16 @@ class SimpleForm extends FormBase {
    *   Object describing the current state of the form.
    */
   public function validateForm(array &$form, FormStateInterface $form_state) {
+    $first_name = trim($form_state->getValue('first_name'));
+    $last_name = trim($form_state->getValue('last_name'));
+    $email = trim($form_state->getValue('email'));
+    if (strlen($first_name) < 1 || strlen($last_name) < 1) {
+      $form_state->setErrorByName('name', $this->t('Please enter a first and last name.'));
+    }
+    // Validate email
+    if (!\Drupal::service('email.validator')->isValid($email)) {
+       $form_state->setErrorByName('Email', $this->t('Please enter a valid email address.'));
+    }
   }
 
   /**
@@ -112,9 +122,9 @@ class SimpleForm extends FormBase {
    */
   public function submitForm(array &$form, FormStateInterface $form_state) {
 
-    $first_name = $form_state->getValue('first_name');
-    $last_name = $form_state->getValue('last_name');
-    $email = $form_state->getValue('email');
+    $first_name = trim($form_state->getValue('first_name'));
+    $last_name = trim($form_state->getValue('last_name'));
+    $email = trim($form_state->getValue('email'));
     $eid = $form_state->get('eid');
     $type = $form_state->get('type');
     $oname = $form_state->get('oname');
@@ -155,21 +165,27 @@ class SimpleForm extends FormBase {
       if(!$user->hasRole($type.'_designee')){
         $user->addRole($type.'_designee');
       }
-      //make sure they are not blocked
-      $user->set('status',1);
+      //check if they are blocked
+      if($user->isActive()){
+        //send them an email advising them of their new portal
+        $currentUser = \Drupal\user\Entity\User::load(\Drupal::currentUser()->id());
+        $mfname = $currentUser->get('field_first_name')->value;
+        $mlname = $currentUser->get('field_last_name')->value;
+        $mailManager = \Drupal::service('plugin.manager.mail');
+        $params['first_name'] = $first_name;
+        $params['last_name'] = $last_name;
+        $params['manager_name'] = $mfname.' '.$mlname;
+        $params['org_name'] = $oname;
+        $mailManager->mail('umm', 'additional_designee', $email, $lang, $params, $send = TRUE);
+      }else{
+        //make them active; they'll receive Drupal's activation email
+        $user->set('status',1);
+      }
 
       $updateacct = $user->save();
       
       //send email
-      $currentUser = \Drupal\user\Entity\User::load(\Drupal::currentUser()->id());
-      $mfname = $currentUser->get('field_first_name')->value;
-      $mlname = $currentUser->get('field_last_name')->value;
-      $mailManager = \Drupal::service('plugin.manager.mail');
-      $params['first_name'] = $first_name;
-      $params['last_name'] = $last_name;
-      $params['manager_name'] = $mfname.' '.$mlname;
-      $params['org_name'] = $oname;
-      $mailManager->mail('umm', 'additional_designee', $email, $lang, $params, $send = TRUE);
+      
     }
 
   }

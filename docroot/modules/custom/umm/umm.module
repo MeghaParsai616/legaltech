@@ -184,8 +184,16 @@ function umm_menu_local_tasks_alter(&$data, $route_name) {
 function umm_mail($key, &$message, $params) {
   switch ($key) {
     case 'additional_designee':
-      $message['subject'] = t('You have been added as a designee on ATLAS');
-      $message['body'][] = t('@first_name @last_name,\n\n@manager_name has added you to @org_name on www.treatmentATLAS.org. When you log in to your account, you should see a link to this additional portal.\n\nThis does not require any changes to your username or password.\n\n-- ATLAS team', array('@first_name' => $params['first_name'], '@last_name' => $params['last_name'], '@manager_name' => $params['manager_name'], '@org_name' => $params['org_name']));
+      $message['subject'] = t('You have been added to @org_name on ATLAS', array('@org_name' => $params['org_name']));
+      $message['body'][] = t("@first_name @last_name,\r\n@manager_name has added you to @org_name on www.treatmentATLAS.org. When you log in to your account, you should see a link to this additional portal.\r\nThis does not require any changes to your username or password.\r\n-- ATLAS team", array('@first_name' => $params['first_name'], '@last_name' => $params['last_name'], '@manager_name' => $params['manager_name'], '@org_name' => $params['org_name']));
+      break;
+    case 'deactivated':
+      $message['subject'] = t('You have been removed from @org_name on ATLAS', array('@org_name' => $params['org_name']));
+      $message['body'][] = t("@first_name @last_name,\r\nYour account for www.treatmentATLAS.org has been deactivated because you are no longer connected to a @type account.\r\nIf you have questions or concerns about this change to your account, please contact ATLAS@shatterproof.org.\r\n-- ATLAS team", array('@first_name' => $params['first_name'], '@last_name' => $params['last_name'], '@type' => $params['type']));
+      break;
+    case 'removed':
+      $message['subject'] = t('You have been removed from @org_name on ATLAS', array('@org_name' => $params['org_name']));
+      $message['body'][] = t("@first_name @last_name,\r\n@manager_name has removed you from @org_name on www.treatmentATLAS.org. You should still have access to any other portals connected to your account at this time.\r\nIf you have questions or concerns about this change to your account, please contact @manager_name: @manager_email.\r\n-- ATLAS team", array('@first_name' => $params['first_name'], '@last_name' => $params['last_name'], '@org_name' => $params['org_name'], '@manager_name' => $params['manager_name'], '@manager_email' => $params['manager_email']));
       break;
   }
 }

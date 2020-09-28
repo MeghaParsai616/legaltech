@@ -147,6 +147,7 @@ class RemoveForm extends FormBase {
     $eid = $form_state->get('eid');
     $type = $form_state->get('type');
     $oname = $form_state->get('oname');
+    $lang = \Drupal::languageManager()->getCurrentLanguage()->getId();
     if(is_array($uids)){
       $uids = array_filter($uids);
     }
@@ -170,6 +171,12 @@ class RemoveForm extends FormBase {
           $user->removeRole($type.'_designee');
         }
       }
+      //get ready for mail
+      $mailManager = \Drupal::service('plugin.manager.mail');
+      $params['first_name'] = $user->get('field_first_name')->value;
+      $params['last_name'] = $user->get('field_last_name')->value;
+      $params['org_name'] = $oname;
+      $email = $user->getEmail();
       //do they need to be deactivated?
       if(!$user->hasRole('administrator') && !$user->hasRole('content')){
         //may need to add admin-type roles to the above check in the future if more are added
@@ -182,10 +189,25 @@ class RemoveForm extends FormBase {
         if($fdesignee->isEmpty() && $ptdesignee->isEmpty() && $pydesignee->isEmpty() && $fmanager->isEmpty() && $ptmanager->isEmpty() && $pymanager->isEmpty()){
           //they aren't associated with any other entities so we can safely deactivate them
           $user->set('status',0);
+          //send them an email to let them know
+          if($type == 'partner'){
+            $params['type'] = 'state partner';
+          }else{
+            $params['type'] = $type;
+          }
+          $mailManager->mail('umm', 'deactivated', $email, $lang, $params, $send = TRUE);
+        }else{
+          //they still have one of the other professional role items, so just let them know about this one
+          $currentUser = \Drupal\user\Entity\User::load(\Drupal::currentUser()->id());
+          $mfname = $currentUser->get('field_first_name')->value;
+          $mlname = $currentUser->get('field_last_name')->value;
+          $memail = $currentUser->getEmail();
+          $params['manager_name'] = $mfname.' '.$mlname;
+          $params['manager_email'] = $memail;
         }
       }//end check for non-professional user role
       $user->save();
-    }
+    }//end foreach user
   }
 
 }
