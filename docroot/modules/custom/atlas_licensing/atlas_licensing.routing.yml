@@ -1,0 +1,7 @@
+licensing.settings:
+  path: '/admin/config/licensing/settings'
+  defaults:
+    _form: '\Drupal\atlas_licensing\Form\LicensingAgreementSettingsForm'
+    _title: 'Licensing Agreement Settings'
+  requirements:
+    _permission: 'administer site configuration'

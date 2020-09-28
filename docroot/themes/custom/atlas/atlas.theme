@@ -30,6 +30,17 @@ function atlas_preprocess_html(&$variables) {
   ];
   $variables['page']['#attached']['html_head'][] = [$http_equiv, 'http-equiv'];
 
+  $current_user = \Drupal::currentUser();
+  if (!$current_user->isAnonymous()) {
+    $account = \Drupal::service('entity_type.manager')->getStorage('user')->load($current_user->id());
+    $license = $account->get('field_accept_license')->value;
+    if ($license === FALSE) {
+      $variables['licensing_modal'] = [
+        '#theme' => 'licensing_modal',
+      ];
+    }
+  }
+
   //$session = \Drupal::request()->getSession();
   //$variables['compare'] = (array)$session->get('facilities');
 
@@ -661,7 +672,7 @@ function determineBigIcon($val, $type){
       $icon['label'] = '<span class="nodata">Data Not Available</span>';
     }
   }
-  
+
   return $icon;
 }//end determineBigIcon
 
@@ -687,7 +698,7 @@ function determineSmallIcon($facilTerms, $vid, $type){
         array_push($positiveTerms, $abbrev);
       }
     }
-    
+
   }else{
     //get all terms
     $terms =\Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadTree($vid);
@@ -703,7 +714,7 @@ function determineSmallIcon($facilTerms, $vid, $type){
       }
     }
   }
-  
+
   //find the difference between the two
   $negativeTerms = array_diff($allTerms,$positiveTerms);
   //assign the icons

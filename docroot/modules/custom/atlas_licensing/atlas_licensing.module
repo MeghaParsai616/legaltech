@@ -1,0 +1,16 @@
+<?php
+
+/**
+ * @file
+ */
+
+/**
+ * Implements hook_theme().
+ */
+function atlas_licensing_theme() {
+  return [
+    'licensing_modal' => [
+      'variables' => [],
+    ],
+  ];
+}
