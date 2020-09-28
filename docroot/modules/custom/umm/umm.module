@@ -63,6 +63,7 @@ function umm_preprocess_user(&$variables){
         $temp['name'] = $oname;
         $temp['form'] = \Drupal::formBuilder()->getForm('Drupal\umm\Form\SimpleForm', $oid, 'partner', $oname);
         $temp['remove_form'] = \Drupal::formBuilder()->getForm('Drupal\umm\Form\RemoveForm', $oid, 'partner', $oname);
+        $temp['dcount'] = 0;
         array_push($entityArray, $temp);
         $port['eid'] = $oid;
         $port['type'] = 'partner';
@@ -79,10 +80,16 @@ function umm_preprocess_user(&$variables){
         $temp = array();
         $oid = $org->id();
         $oname = $org->getName();
+        $dcount = $user_storage->getQuery()
+          ->condition('status', 1)
+          ->condition('roles', 'payer_designee')
+          ->condition('field_payer_designee.entity:taxonomy_term.tid', $oid)
+          ->count()->execute();
         $temp['oid'] = $oid;
         $temp['name'] = $oname;
         $temp['form'] = \Drupal::formBuilder()->getForm('Drupal\umm\Form\SimpleForm', $oid, 'payer', $oname);
         $temp['remove_form'] = \Drupal::formBuilder()->getForm('Drupal\umm\Form\RemoveForm', $oid, 'payer', $oname);
+        $temp['dcount'] = $dcount;
         array_push($entityArray, $temp);
         $port['eid'] = $oid;
         $port['type'] = 'payer';
