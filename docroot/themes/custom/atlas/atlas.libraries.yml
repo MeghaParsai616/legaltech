@@ -14,6 +14,7 @@ global-styling:
     - core/jquery
     - core/jquery.cookie
     - core/drupal
+
 bootstrap:
   js:
     /libraries/bootstrap/js/bootstrap.bundle.min.js: {}
@@ -22,6 +23,7 @@ bootstrap:
       /libraries/bootstrap/css/bootstrap.min.css: {}
   dependencies:
     - core/jquery
+
 home-only:
   css:
     theme:
@@ -29,6 +31,7 @@ home-only:
   js:
     js/components/bootstrap-combobox.js: {}
     js/components/home-only.js: {}
+    
 facility-only:
   css:
     theme:
@@ -40,6 +43,7 @@ facility-only:
   js:
     js/components/pagination.js: {}
     js/components/facility-only.js: {}
+
 compare-only:
   css:
     theme:
@@ -54,16 +58,19 @@ compare-only:
     js/components/jquery.waypoints.min.js: {}
     js/components/sticky.js: {}
     js/components/compare-only.js: {}
+
 supportpg:
   css:
     theme:
       css/components/supportpgaccordion.css: {}
+
 search-only:
   css:
     theme:
       css/components/search-only.css: {}
   js:
     js/components/search-only.js: {}
+
 proffacil-only:
   css:
     theme:
@@ -85,11 +92,29 @@ proffacil-only:
     js/components/sticky.js: {}
     js/components/pagination.js: {}
     js/components/proffacil-only.js: {}
+
 webform:
   css:
     theme:
       css/components/webform.css: {}
+
 otherform:
   css:
     theme:
       css/components/otherform.css: {}
+
+scrollbar:
+  css:
+    component:
+      /libraries/malihu-custom-scrollbar/jquery.mCustomScrollbar.css: {}
+  js:
+    /libraries/malihu-custom-scrollbar/jquery.mCustomScrollbar.js: {}
+
+modal:
+  css:
+    component:
+      css/components/modal.css: {}
+  js:
+    js/components/modal.js: {}
+  dependencies:
+    - atlas/scrollbar
