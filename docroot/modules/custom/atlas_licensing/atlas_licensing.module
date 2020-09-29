@@ -10,7 +10,9 @@
 function atlas_licensing_theme() {
   return [
     'licensing_modal' => [
-      'variables' => [],
+      'variables' => [
+        'node' => '',
+      ],
     ],
   ];
 }

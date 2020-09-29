@@ -1,3 +1,9 @@
+{% set body = {
+  '#type':   'processed_text',
+  '#text':    node.body.value,
+  '#format':  node.body.format,
+} %}
+
 <div class='modal--mask'>
   <div class='modal--wrap'>
     <div class='modal--content'>
@@ -5,7 +11,7 @@
         <h2>Data License Terms & Conditions</h2>
       </div>
       <div class='modal--body'>
-        {# (Modal Content will go here) #}
+        {{ body }}
       </div>
     </div>
   </div>

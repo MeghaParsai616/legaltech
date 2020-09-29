@@ -30,17 +30,6 @@ function atlas_preprocess_html(&$variables) {
   ];
   $variables['page']['#attached']['html_head'][] = [$http_equiv, 'http-equiv'];
 
-  $current_user = \Drupal::currentUser();
-  if (!$current_user->isAnonymous()) {
-    $account = \Drupal::service('entity_type.manager')->getStorage('user')->load($current_user->id());
-    $license = (bool) $account->get('field_accept_license')->value;
-    if ($license === FALSE) {
-      $variables['licensing_modal'] = [
-        '#theme' => 'licensing_modal',
-      ];
-    }
-  }
-
   //$session = \Drupal::request()->getSession();
   //$variables['compare'] = (array)$session->get('facilities');
 
