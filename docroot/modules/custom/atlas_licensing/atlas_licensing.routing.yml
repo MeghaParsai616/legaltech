@@ -5,3 +5,13 @@ licensing.settings:
     _title: 'Licensing Agreement Settings'
   requirements:
     _permission: 'administer site configuration'
+
+licensing.form:
+  path: '/form'
+  defaults:
+    _form: '\Drupal\atlas_licensing\Form\AcceptLicenseForm'
+    _title: 'Accept License'
+  options:
+    _admin_route: TRUE
+  requirements:
+    _permission: 'administer site configuration'

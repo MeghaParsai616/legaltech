@@ -2,6 +2,7 @@
 
 namespace Drupal\atlas_licensing\Plugin\Block;
 
+use Drupal\atlas_licensing\Form\AcceptLicenseForm;
 use Drupal\Core\Block\BlockBase;
 use Drupal\Core\Entity\EntityStorageInterface;
 use Drupal\Core\Form\FormStateInterface;
@@ -19,23 +20,29 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
  */
 class LicenseModalBlock extends BlockBase implements ContainerFactoryPluginInterface {
 
+  /**
+   * The current user.
+   *
+   * @var \Drupal\Core\Session\AccountInterface
+   */
   protected $currentUser;
+
+  /**
+   * The node storage.
+   *
+   * @var \Drupal\Core\Entity\EntityStorageInterface
+   */
   protected $nodeStorage;
+
+  /**
+   * The node storage.
+   *
+   * @var \Drupal\Core\Entity\EntityStorageInterface
+   */
   protected $userStorage;
 
   /**
-   * Constructs a \Drupal\views\Plugin\Block\ViewsBlockBase object.
-   *
-   * @param array $configuration
-   *   A configuration array containing information about the plugin instance.
-   * @param string $plugin_id
-   *   The plugin_id for the plugin instance.
-   * @param mixed $plugin_definition
-   *   The plugin implementation definition.
-   * @param \Drupal\Core\Entity\EntityStorageInterface $storage
-   *   The views storage.
-   * @param \Drupal\Core\Session\AccountInterface $user
-   *   The current user.
+   * {@inheritDoc}
    */
   public function __construct(array $configuration, $plugin_id, $plugin_definition, EntityStorageInterface $nodeStorage, EntityStorageInterface $userStorage, AccountInterface $user) {
     parent::__construct($configuration, $plugin_id, $plugin_definition);
@@ -99,16 +106,16 @@ class LicenseModalBlock extends BlockBase implements ContainerFactoryPluginInter
 
     if (!$this->currentUser->isAnonymous()) {
       $account = $this->userStorage->load($this->currentUser->id());
-      $license = (bool) $account->get('field_accept_license')->value;
-      if ($license === FALSE) {
+      if ($account->get('field_date_accepted_license')->isEmpty()) {
         $config = $this->getConfiguration();
-        $node = NULL;
-        if (isset($config['license_node'])) {
-          $node = $this->nodeStorage->load($config['license_node']);
-        }
+        $node = isset($config['license_node'])
+          ? $this->nodeStorage->load($config['license_node'])
+          : NULL;
+        $form = \Drupal::formBuilder()->getForm(AcceptLicenseForm::class);
         $build = [
           '#theme' => 'licensing_modal',
           '#node' => $node,
+          '#form' => $form,
           "#attached" => [
             'library' => 'atlas_licensing/modal',
           ],
