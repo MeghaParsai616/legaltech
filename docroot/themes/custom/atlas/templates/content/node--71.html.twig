@@ -3314,7 +3314,7 @@
 													<div class="row h-100">
 														<div class="col answ facility d-flex justify-content-between align-self-stretch">
 															<span class="surveypct mt-auto">
-																{% if p1.count == 0 %}
+																{% if p1.count < 20 %}
 																	Pending Data
 																{% else %}
 																	{{ p1.count }}
@@ -3323,7 +3323,7 @@
 														</div>
 														<div class="col answ facility d-flex justify-content-between align-self-stretch">
 															<span class="surveypct mt-auto">
-																{% if p2.count == 0 %}
+																{% if p2.count < 20 %}
 																	Pending Data
 																{% else %}
 																	{{ p2.count }}
@@ -3332,7 +3332,7 @@
 														</div>
 														<div class="col answ facility d-none d-md-flex justify-content-between align-self-stretch {{ removable }}">
 															<span class="surveypct mt-auto">
-																{% if p3.count == 0 %}
+																{% if p3.count < 20 %}
 																	Pending Data
 																{% else %}
 																	{{ p3.count }}

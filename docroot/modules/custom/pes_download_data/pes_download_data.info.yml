@@ -1,5 +1,0 @@
-name: 'pes_download_data'
-type: module
-description: 'Create data download tables for pes data'
-core: 8.x
-package: 'Custom'
