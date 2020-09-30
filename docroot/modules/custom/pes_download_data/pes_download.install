@@ -1,0 +1,212 @@
+<?php
+
+/**
+ * Implements hook_schema().
+ */
+
+function pes_download_schema() {
+  $schema = [];
+
+  $schema['data_pes'] = [
+    'description' => 'Table that holds flat pes data for download',
+    'fields' => [
+      'id' => [
+        'description' => 'The primary identifier.',
+        'type' => 'serial',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+      ],
+      'pes_id' => [
+        'description' => 'Foreign key to pes entity record',
+        'type' => 'int',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+      ],
+      'fid' => [
+        'description' => 'Foreign key to associated facility_entity record',
+        'type' => 'int',
+        'unsigned' => TRUE,
+        'not null' => FALSE,
+      ],
+      'created' => [
+        'description' => 'Created timestamp',
+        'type' => 'int',
+        'unsigned' => FALSE,
+      ],
+      'changed' => [
+        'description' => 'Changed timestamp',
+        'type' => 'int',
+        'unsigned' => FALSE,
+      ],
+      'pes_created' => [
+        'description' => 'Created field from pes table',
+        'type' => 'int',
+        'unsigned' => FALSE,
+      ],
+      'pes_changed' => [
+        'description' => 'Changed field from pes table',
+        'type' => 'int',
+        'unsigned' => FALSE,
+      ],
+      'pes_date_submitted' => [
+        'description' => 'Date submitted field from pes table',
+        'type' => 'varchar',
+        'length' => 20,
+        'not null' => FALSE,
+      ],
+      'case_id' => [
+        'description' => 'Case ID for pes entry',
+        'type' => 'int',
+        'unsigned' => TRUE,
+        'not null' => FALSE,
+      ],
+      'facility_case_id' => [ 
+        'description' => 'Facility Case ID pes', 
+        'type' => 'int', 
+        'unsigned' => TRUE, 
+        'not null' => FALSE, 
+      ],
+      'name' => [ 
+        'description' => 'Descriptive name for pes entry', 
+        'type' => 'varchar', 
+        'length' => 20,
+        'not null' => FALSE, 
+      ],
+      'pes_state' => [ 
+        'description' => 'State for PES', 
+        'type' => 'varchar', 
+        'length' => 8,
+        'not null' => FALSE, 
+      ],
+      'q1' => [ 
+        'description' => 'Respondent Type', 
+        'type' => 'int', 
+        'unsigned' => FALSE, 
+      ],
+      'q2' => [ 
+        'description' => 'Extent Helped', 
+        'type' => 'int', 
+        'unsigned' => FALSE, 
+      ],
+      'q3' => [ 
+        'description' => 'Facility Rating', 
+        'type' => 'int', 
+        'unsigned' => FALSE, 
+      ],
+      'q5' => [ 
+        'description' => 'Ability to deal with problems', 
+        'type' => 'int', 
+        'unsigned' => FALSE, 
+      ],
+      'q6' => [ 
+        'description' => 'Staff talked about including family friends', 
+        'type' => 'int', 
+        'unsigned' => FALSE, 
+      ],
+      'q7' => [ 
+        'description' => 'Ability to get treatment right away', 
+        'type' => 'int', 
+        'unsigned' => FALSE, 
+      ],
+      'q8' => [ 
+        'description' => 'Staff showed respect', 
+        'type' => 'int', 
+        'unsigned' => FALSE, 
+      ],
+      'q9' => [ 
+        'description' => 'Info provided on different services', 
+        'type' => 'int', 
+        'unsigned' => FALSE, 
+      ],
+      'q10' => [ 
+        'description' => 'Length of treatment', 
+        'type' => 'int', 
+        'unsigned' => FALSE, 
+      ],
+      'text_review_raw' => [ 
+        'description' => 'Text review raw', 
+        'type' => 'text', 
+        'size' => 'big', 
+      ],
+      'text_review_edited' => [ 
+        'description' => 'Text review edited', 
+        'type' => 'text', 
+        'size' => 'big', 
+      ],
+      'nlp_or_human_review' => [ 
+        'description' => 'Reviewed by nlp or human', 
+        'type' => 'int', 
+        'unsigned' => FALSE, 
+      ],
+      'publish_review' => [ 
+        'description' => 'Publish review', 
+        'type' => 'int', 
+        'size' => 'tiny',
+        'unsigned' => FALSE, 
+      ],
+    ],
+    'primary key' => ['id'],
+  ];
+  return $schema;
+}
+
+function pes_download_install() {
+  $database = \Drupal::database();
+  $pes_storage = \Drupal::entityTypeManager()->getStorage('pes');
+  $pes_ids = $pes_storage->getQuery()
+                         ->condition('status', '1')
+                         ->execute();
+  $peses = $pes_storage->loadMultiple($pes_ids);
+
+  $facility_storage = \Drupal::entityTypeManager()->getStorage('facility_entity');
+  foreach($peses as $pes){
+    $pes_id = $pes->get('id')->value;
+    $facility_id = $pes->get('facility_id')->value;
+
+    $result = $database->select('facility_entity', 'f')
+                       ->fields('f', ['id', 'facility_state'])
+                       ->condition('case_id_pes', $facility_id)
+                       ->execute();
+    $facility = $result->fetch();
+    $fid = $facility->id;
+
+    $timestamp = time();
+    $case_id = $pes->get('case_id')->value;
+    $name = $pes->get('name')->value;
+    $pes_created = $pes->get('created')->value;
+    $pes_changed = $pes->get('changed')->value;
+    $pes_date_submitted = $pes->get('date_submitted')->value;
+    $facility_state_tid = $facility->facility_state;
+    $term = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->load($facility_state_tid);
+    if($term) {
+      $facility_state_name = $term->label();
+    } else {
+      $facility_state_name = NULL;
+    }
+    $respondent_type = $pes->get('respondent_type')->value;
+    $extent_helped = $pes->get('extent_helped')->value;
+    $facility_rating = $pes->get('facility_rating')->value;
+    $ability_to_deal = $pes->get('ability_to_deal')->value;
+    $talked_including_family = $pes->get('talked_including_family')->value;
+    $treatment_right_away = $pes->get('treatment_right_away')->value;
+    $staff_showed_respect = $pes->get('staff_showed_respect')->value;
+    $info_on_services = $pes->get('info_on_services')->value;
+    $length_of_treatment = $pes->get('length_of_treatment')->value;
+    $text_review_raw = $pes->get('text_review_raw')->value;
+    $text_review_edited = $pes->get('text_review_edited')->value;
+    $nlp_or_human_review = $pes->get('nlp_or_human_review')->value;
+    $publish_review = $pes->get('publish_review')->value;
+
+    $database->insert('data_pes');
+    $fields = ['pes_id', 'fid', 'created', 'changed', 'pes_created', 'pes_changed', 'pes_date_submitted', 'case_id', 'facility_case_id', 'name', 'pes_state', 'q1', 'q2', 'q3', 'q5', 'q6', 'q7', 'q8', 'q9', 'q10', 'text_review_raw', 'text_review_edited', 'nlp_or_human_review', 'publish_review'];
+    $values = [$pes_id, $fid, $timestamp, $timestamp, $pes_created, $pes_changed, $pes_date_submitted, $case_id, $facility_id, $name, $facility_state_name, $respondent_type, $extent_helped, $facility_rating, $ability_to_deal, $talked_including_family, $treatment_right_away, $staff_showed_respect, $info_on_services, $length_of_treatment, $text_review_raw, $text_review_edited, $nlp_or_human_review, $publish_review];
+    $query = $database->insert('data_pes')
+                      ->fields($fields);
+    $query->values($values);
+    $result = $query->execute();
+  }
+}
+
+function pes_download_uninstall() {
+  \Drupal::database()->truncate('data_pes')->execute();
+}

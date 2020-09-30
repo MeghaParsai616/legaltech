@@ -1,0 +1,7 @@
+custom.routes.csv-test:
+  path: '/export/pes/{state}/{records}'
+  defaults:
+    _controller: '\Drupal\pes_download\Controller\PesDownloadController::pesDownload'
+    _title: 'PES download'
+  requirements:
+    _role: 'administrator'
