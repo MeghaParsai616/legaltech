@@ -55,7 +55,9 @@
     "drupal/bu": "^2.0",
     "drupal/email_registration": "^1.1",
     "drupal/webform": "^5.20",
-    "drupal/webform_views": "^5.0@alpha"
+    "drupal/webform_views": "^5.0@alpha",
+    "drupal/swiftmailer": "^2.0@beta",
+    "drupal/mailsystem": "^4.3"
   },
   "require-dev": {
     "drupal/devel": "^1.0",
