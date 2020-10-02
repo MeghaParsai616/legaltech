@@ -131,6 +131,7 @@
 			fillSHQC(state);
 			fillStateClaims(state);
 			fillBG(state);
+			fillDownload(state);
 		}//end check for multistate
 	}//end check for payer
 	
@@ -209,6 +210,7 @@
 		fillSHQC(currentState);
 		fillStateClaims(currentState);
 		fillBG(currentState);
+		fillDownload(currentState);
       }//end showPayerState
 
       function fillSHQC(state){
@@ -285,6 +287,14 @@
 				var statename = 'this state';
 		}//end switch on state abbreviation
 		$('.statename').text(statename);
+	}
+
+	function fillDownload(state){
+		state = state.toLowerCase();
+		var pes = '/system/files/'+state+'/'+state+'_pes_csv.csv';
+		var claims = '/system/files/'+state+'/'+state+'_tfs_csv.csv';
+		$('#pesDL').attr('href',pes);
+		$('#claimsDL').attr('href',claims);
 	}
 
 }(jQuery));

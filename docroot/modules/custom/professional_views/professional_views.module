@@ -2,6 +2,9 @@
 
 use Drupal\Core\Render\Element;
 use Drupal\Core\Entity\ContentEntityBase;
+use Drupal\Core\StreamWrapper\StreamWrapperManager;
+use Drupal\Core\Entity\EntityTypeManager;
+use Drupal\user\Entity\User;
 
 /**
  * Implements hook_theme().
@@ -36,6 +39,153 @@ function professional_views_theme($existing, $type, $theme, $path) {
       ],
     ],
   ];
+}
+
+/**
+ * Implements hook_file_download().
+ */
+function professional_views_file_download($uri) {
+  $scheme = StreamWrapperManager::getScheme($uri);
+
+  if (in_array($scheme, ['private', 'temporary', 'session'])) {
+    $current_user = \Drupal\user\Entity\User::load(\Drupal::currentUser()->id());
+    $roles = $current_user->getRoles();
+    /*if (strpos($uri, 'ny')) {
+      return [
+        'Content-Type: text/plain',
+      ];
+    }*/
+    if(in_array('administrator', $roles) || in_array('content', $roles)) {
+      //managers and content editors can see everything
+      return [
+        'Content-Type: text/plain',
+      ];
+    }else{
+      $userStates = array();
+      if(in_array('facility_manager', $roles) || in_array('facility_designee', $roles)){
+        $designee = $current_user->get('field_facility_designee')->referencedEntities();
+        $dCount = count($designee);
+        $manager = $current_user->get('field_facility_manager')->referencedEntities();
+        $mCount = count($manager);
+        if($dCount > 0){
+          foreach ($designee as $facil) {
+            $fid = $facil->id();
+            $facility = \Drupal::entityTypeManager()->getStorage('facility_entity')->load($fid);
+            $fstateid = $facility->get("facility_state")->getString();
+            $term = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->load($fstateid);
+            $fstate = $term->label();
+            array_push($userStates, $fstate);
+          }//end foreach designee
+        }
+        if($mCount > 0){
+          foreach ($manager as $facil) {
+            $fid = $facil->id();
+            $facility = \Drupal::entityTypeManager()->getStorage('facility_entity')->load($fid);
+            $fstateid = $facility->get("facility_state")->getString();
+            $term = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->load($fstateid);
+            $fstate = $term->label();
+            array_push($userStates, $fstate);
+          }//end foreach manager
+        }
+      }//end check for facility
+      if(in_array('partner_manager', $roles) || in_array('partner_designee', $roles)){
+        $designeeTerm = $current_user->get('field_partner_designee')->first();
+        if(isset($designeeTerm)){
+          $designeeOrg = $designeeTerm->get('entity')->getTarget()->getValue();
+          $designee = $designeeOrg->get('field_partner_state')->first()->get('entity')->getTarget()->getValue()->label();
+          array_push($userStates, $designee);
+        }
+        $managerTerm = $current_user->get('field_partner_manager')->first();
+        if(isset($managerTerm)){
+          $managerOrg = $managerTerm->get('entity')->getTarget()->getValue();
+          $manager = $managerOrg->get('field_partner_state')->first()->get('entity')->getTarget()->getValue()->label();
+          array_push($userStates, $manager);
+        }
+      }//end check for partner
+      if(in_array('payer_manager', $roles) || in_array('payer_designee', $roles)){
+        $designeeTerm = $current_user->get('field_payer_designee')->first();
+        if(isset($designeeTerm)){
+          $designeeOrg = $designeeTerm->get('entity')->getTarget()->getValue();
+          $designee = $designeeOrg->get('field_payer_state')->referencedEntities();
+          $dCount = count($designee);
+          if($dCount > 0){
+            foreach ($designee as $state) {
+              $tid = $state->id();
+              $term = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->load($tid);
+              $pstate = $term->label();
+              array_push($userStates, $pstate);
+            }//end foreach manager
+          }
+        }
+        $managerTerm = $current_user->get('field_payer_manager')->first();
+        if(isset($managerTerm)){
+          $managerOrg = $managerTerm->get('entity')->getTarget()->getValue();
+          $manager = $managerOrg->get('field_payer_state')->referencedEntities();
+          $mCount = count($manager);
+          if($mCount > 0){
+            foreach ($manager as $state) {
+              $tid = $state->id();
+              $term = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->load($tid);
+              $pstate = $term->label();
+              array_push($userStates, $pstate);
+            }//end foreach manager
+          }
+        }
+      }//end check for payer
+
+      //grant permisson based on folder/state
+      if (strpos($uri, 'docs')) {
+        if($current_user->isAuthenticated()){
+          //ok to see stuff in docs
+          return [
+            'Content-Type: text/plain',
+          ];
+        }
+      }
+      if (strpos($uri, 'ny')) {
+        if(in_array('NY',$userStates)){
+          return [
+            'Content-Type: text/plain',
+          ];
+        }
+      }
+      if (strpos($uri, 'de')) {
+        if(in_array('DE',$userStates)){
+          return [
+            'Content-Type: text/plain',
+          ];
+        }
+      }
+      if (strpos($uri, 'nc')) {
+        if(in_array('NC',$userStates)){
+          return [
+            'Content-Type: text/plain',
+          ];
+        }
+      }
+      if (strpos($uri, 'wv')) {
+        if(in_array('WV',$userStates)){
+          return [
+            'Content-Type: text/plain',
+          ];
+        }
+      }
+      if (strpos($uri, 'ma')) {
+        if(in_array('MA',$userStates)){
+          return [
+            'Content-Type: text/plain',
+          ];
+        }
+      }
+      if (strpos($uri, 'la')) {
+        if(in_array('LA',$userStates)){
+          return [
+            'Content-Type: text/plain',
+          ];
+        }
+      }
+    }
+  }
 }
 
 /**

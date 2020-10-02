@@ -22,6 +22,7 @@
       {% include '@professional_views/includes/pes.html.twig' %}
     {% endif %}{# end check for pes #}
     {% include '@professional_views/includes/facil_bg.html.twig' %}
+    {% include '@professional_views/includes/single_dl.html.twig' %}
   {% elseif 'partner' in user.user_type %}
     {% set stateabbrev = user.partner_info.partner_state|keys|first %}
     {% if ('NC' not in stateabbrev) and ('LA' not in stateabbrev) %}
@@ -32,6 +33,7 @@
     {% include '@professional_views/includes/state_top.html.twig' %}
     {% include '@professional_views/includes/hqc.html.twig' %}
     {% include '@professional_views/includes/claimpesbg.html.twig' %}
+    {% include '@professional_views/includes/single_dl.html.twig' %}
   {% elseif 'payer' in user.user_type %}
     {% if user.payer_info.private_insurance_states|length > 1 %}
       {% set stateabbrev = '' %}
@@ -54,28 +56,6 @@
     {% include '@professional_views/includes/pay_top.html.twig' %}
     {% include '@professional_views/includes/hqc.html.twig' %}
     {% include '@professional_views/includes/claimpesbg.html.twig' %}
+    {% include '@professional_views/includes/multi_dl.html.twig' %}
   {% endif %}{# end check user type #}
-  {# Saving for later:
-  <div class="row bg-white contentblock" id="jt-dd">
-    <div class="container">
-      <div class="row justify-content-center">
-        <div class="col-md-12">
-          <div class="row">
-            <h2 class="mb-3 col-12">
-              DATA FILES FOR DOWNLOAD:
-            </h2>
-          </div>
-          <div class="row">
-            <div class="col-12">
-              <ul>
-                <li><a href="#">Treatment Facility and Patient Experience Data</a></li>
-                <li><a href="#">Claims Data</a></li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-  #}
 </article>
