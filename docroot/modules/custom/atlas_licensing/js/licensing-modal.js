@@ -1,5 +1,9 @@
 (function ($) {
 
-    $('.licensing .modal--body').mCustomScrollbar();
+Drupal.behaviors.licenseModalBehavior = {
+  attach: function (context, settings) {
+    $('.licensing .modal--body', context).once('licenseModalBehavior').mCustomScrollbar();
+  }
+};
 
 }(jQuery));

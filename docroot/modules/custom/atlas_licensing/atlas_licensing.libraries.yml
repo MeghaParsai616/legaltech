@@ -4,3 +4,6 @@ modal:
     js/licensing-modal.js: {}
   dependencies:
     - atlas/scrollbar
+    - core/jquery
+    - core/jquery.once
+    - core/drupal
