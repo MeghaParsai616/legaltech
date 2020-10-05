@@ -89,7 +89,7 @@ function modal(parent, type, button, callback) {
     open(parent, type, button, callback);
 }
 
-const downloadModal = document.querySelectorAll('.modal-toggle');
+const downloadModal = document.querySelectorAll('.download-toggle');
 if (downloadModal) {
-    modal('download-links', 'download', downloadModal, appendDownload);
+    modal('data-download', 'download', downloadModal, appendDownload);
 }

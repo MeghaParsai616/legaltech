@@ -1099,3 +1099,27 @@ body.user-logged-in.toolbar-horizontal.toolbar-tray-open .secondarynav {
 .d-md-flex.d-md-none, .d-md-block.d-md-none {
   display: none !important;
 }
+
+.data-download .download-toggle {
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: #3E62AC;
+  font-size: 16px;
+  line-height: 24px;
+  outline: none;
+  transition: color 250ms ease-in-out;
+}
+.data-download .download-toggle:focus,
+.data-download .download-toggle:hover {
+  color: #5C5D5F;
+}
+.data-download ul li + li {
+  margin-top: 8px;
+}
+.data-download ul li {
+  color: #60C5B7;
+}
+.data-download ul li {
+  color: #60C5B7;
+}
