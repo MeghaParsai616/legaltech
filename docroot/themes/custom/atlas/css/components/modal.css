@@ -38,6 +38,10 @@
     transition: opacity 800ms cubic-bezier(0,0.75,0.25,1), transform 800ms cubic-bezier(0,0.75,0.25,1);
 }
 
+#modal--overlay .download .modal--body .btn {
+    margin-top: 16px;
+}
+
 .modal--header button.close-modal {
     position: absolute;
     top: -35px;
