@@ -1,0 +1,97 @@
+#modal--overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 100vw;
+    background-color: rgba(0,0,0,0.75);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 400ms cubic-bezier(0,0.5,0.5,1);
+    z-index: 1040;
+}
+#modal--overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+    transition: opacity 800ms cubic-bezier(0,0.75,0.25,1);
+}
+
+#modal--overlay .modal--wrap {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    padding: 25px 30px 30px;
+    width: 92%;
+    background-color: white;
+    max-width: 730px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 25%);
+    transition: opacity 400ms cubic-bezier(0,0.5,0.5,1), transform 400ms cubic-bezier(0,0.5,0.5,1);
+    z-index: 99;
+}
+
+#modal--overlay.active .modal--wrap {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate(-50%, -50%);
+    transition: opacity 800ms cubic-bezier(0,0.75,0.25,1), transform 800ms cubic-bezier(0,0.75,0.25,1);
+}
+
+.modal--header button.close-modal {
+    position: absolute;
+    top: -35px;
+    right: 0;
+    padding: 0;
+    width: 20px;
+    height: 20px;
+    background-color: transparent;
+    background-image: url('data:image/svg+xml;charset=US-ASCII,%3C%3Fxml%20version%3D%221.0%22%20encoding%3D%22UTF-8%22%3F%3E%0A%3Csvg%20width%3D%2220px%22%20height%3D%2220px%22%20viewBox%3D%220%200%2020%2020%22%20version%3D%221.1%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20xmlns%3Axlink%3D%22http%3A//www.w3.org/1999/xlink%22%3E%0A%20%20%20%20%3C%21--%20Generator%3A%20sketchtool%2061.2%20%28101010%29%20-%20https%3A//sketch.com%20--%3E%0A%20%20%20%20%3Ctitle%3E8E5CBA22-1208-4ABD-A41B-4200B04991DB%3C/title%3E%0A%20%20%20%20%3Cdesc%3ECreated%20with%20sketchtool.%3C/desc%3E%0A%20%20%20%20%3Cg%20id%3D%22Symbols%22%20stroke%3D%22none%22%20stroke-width%3D%221%22%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%0A%20%20%20%20%20%20%20%20%3Cg%20id%3D%22data-download-modal%22%20transform%3D%22translate%28-1065.000000%2C%20-255.000000%29%22%20fill%3D%22%23FFFFFF%22%20fill-rule%3D%22nonzero%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cg%20id%3D%22letter-x%22%20transform%3D%22translate%281065.000000%2C%20255.000000%29%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cpolygon%20id%3D%22Path%22%20points%3D%2220%202%2018%200%2010%208%202%200%200%202%208%2010%200%2018%202%2020%2010%2012%2018%2020%2020%2018%2012%2010%22%3E%3C/polygon%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C/g%3E%0A%20%20%20%20%20%20%20%20%3C/g%3E%0A%20%20%20%20%3C/g%3E%0A%3C/svg%3E');
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: 20px 20px;
+    border: none;
+    font-size: 0;
+    line-height: 0;
+    opacity: .75;
+    transition: opacity 400ms cubic-bezier(0,0.5,0.5,1);
+}
+
+.modal--header button.close-modal:hover,
+.modal--header button.close-modal:focus {
+    opacity: 1;
+    transition: opacity 800ms cubic-bezier(0,0.75,0.25,1);
+}
+
+.licensing .modal--body {
+    padding: 20px 10px 20px 20px;
+    border: 1px solid #DEE2E6;
+    max-height: 357px;
+    overflow-y: auto;
+}
+
+.modal--content .modal--body p {
+    margin: 0;
+}
+
+.modal--content .modal--body p + p {
+    margin-top: 16px;
+}
+
+.modal--content .modal--footer {
+    margin-top: 20px;
+}
+
+.modal--content .mCSB_scrollTools {
+    width: 6px;
+}
+
+.modal--content .mCSB_scrollTools .mCSB_dragger .mCSB_dragger_bar {
+    width: 6px;
+    background-color: #5C5D5F;
+}
+
+.modal--content .mCSB_scrollTools .mCSB_draggerRail {
+    width: 6px;
+    background-color: #DEE2E6;
+}
