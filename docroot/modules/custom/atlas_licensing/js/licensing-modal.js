@@ -1,5 +1,5 @@
 (function ($) {
 
-    $('.licensing .modal--body').mCustomScrollbar();
+    $('#modal--overlay.licensing .modal--body').mCustomScrollbar();
 
 }(jQuery));
