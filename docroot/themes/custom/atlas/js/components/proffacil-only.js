@@ -292,9 +292,9 @@
 	function fillDownload(state){
 		state = state.toLowerCase();
 		var pes = '/system/files/'+state+'/'+state+'_pes_csv.csv';
-		var claims = '/system/files/'+state+'/'+state+'_tfs_csv.csv';
+		var tfs = '/system/files/'+state+'/'+state+'_tfs_csv.csv';
 		$('#pesDL').attr('href',pes);
-		$('#claimsDL').attr('href',claims);
+		$('#tfsDL').attr('href',tfs);
 	}
 
 }(jQuery));
