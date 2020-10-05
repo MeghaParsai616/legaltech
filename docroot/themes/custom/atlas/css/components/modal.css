@@ -82,6 +82,19 @@
     margin-top: 20px;
 }
 
+.modal--content .modal--footer .form-item {
+    margin-top: 0;
+}
+
+.modal--content .modal--footer .form-submit {
+    margin-top: 20px;
+    padding: 8px 16px;
+    width: auto;
+    font-size: 16px;
+    line-height: 26px;
+    font-weight: 700;
+}
+
 .modal--content .mCSB_scrollTools {
     width: 6px;
 }
@@ -94,4 +107,61 @@
 .modal--content .mCSB_scrollTools .mCSB_draggerRail {
     width: 6px;
     background-color: #DEE2E6;
+}
+
+
+/* Checkbox Styles */
+
+.modal--content .form-item.js-form-type-checkbox label {
+    position: relative;
+    display: inline-block;
+    padding-left: 35px;
+    width: 100%;
+    margin: 0;
+}
+.modal--content .form-item.js-form-type-checkbox label::before,
+.modal--content .form-item.js-form-type-checkbox label::after {
+    position: absolute;
+    content: "";
+    display: inline-block;
+    transition: background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out, -webkit-box-shadow 0.15s ease-in-out;
+}
+.modal--content .form-item.js-form-type-checkbox label::before{
+    height: 20px;
+    width: 20px;
+    left: 0;
+    top: 2px;
+    background-color: #fff;
+    border: 2px solid #adb5bd;
+}
+.modal--content .form-item.js-form-type-checkbox label::after {
+    height: 7px;
+    width: 12px;
+    border-left: 3px solid;
+    border-bottom: 3px solid;
+    transform: rotate(-45deg);
+    left: 4px;
+    top: 7px;
+}
+.modal--content .form-item.js-form-type-checkbox input[type="checkbox"] {
+    position: absolute;
+    width: 0;
+    height: 0;
+    display: inline-block;
+    opacity: 0;
+    -moz-appearance: none;
+    border: 0;
+}
+.modal--content .form-item.js-form-type-checkbox input[type="checkbox"] + label::after {
+    content: none;
+}
+.modal--content .form-item.js-form-type-checkbox input[type="checkbox"]:checked + label::before {
+    background-color: #fff;
+}
+.modal--content .form-item.js-form-type-checkbox input[type="checkbox"]:checked + label::after {
+    content: "";
+    color: #279184;
+}
+.modal--content .form-item.js-form-type-checkbox input[type="checkbox"]:focus + label::before {
+    outline: none;
 }
