@@ -4,21 +4,23 @@ function stringToHTML(str) {
     return doc.body;
 }
 
-function buildDownload() {
-    const downloadHTML = `
-        <h2>Download Data Agreement</h2>
-        <p>You have already agreed to our <a href="#">Data License Terms & Conditions</a>. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean quis tempus justo, ut blandit mauris.</p>
-        <button class="btn btn-success">Proceed to Download</button>
+function buildDownload(button) {
+    const url = button.getAttribute('data-file');
+    const embed = `
+        <h2>Before you download!</h2>
+        <p>This information is proprietary information of Shatterproof, is subject to the Data License Terms and Conditions and may be used solely for internal business and/or research purposes, as described therein.</p>
+        <p>Please review the <a href="/terms-and-conditions">Data License Terms and Conditions</a> before download, access and/or use of the information.</p>
+        <p>The term of these Data License Terms and Conditions will renew automatically unless terminated earlier in accordance with the Data License Terms and Conditions.</p>
+        <a class="btn btn-success btn-lg" href="${url}">Proceed to Download</a>
     `;
 
-    return downloadHTML;
-
+    return embed;
 }
 
-function appendDownload() {
-    const download = this.buildDownload();
+function appendDownload(button) {
+    const download = buildDownload(button);
 
-    document.getElementById('modal--overlay').querySelector('.modal--body').appendChild(this.stringToHTML(download));
+    document.getElementById('modal--overlay').querySelector('.modal--body').appendChild(stringToHTML(download));
 }
 
 function mask() {
@@ -49,10 +51,10 @@ function open(modalParent, type, button, callback) {
     if (button.length > 0) {
         [...button].forEach((item) => {
             item.addEventListener('click', (e) => {
-                this.mask();
+                mask();
 
                 const maskEl = document.getElementById('modal--overlay');
-                const modal = this.stringToHTML(this.build(type, parent));
+                const modal = stringToHTML(build(type, parent));
 
                 [...modal.childNodes].forEach((node) => {
                     if (!maskEl.querySelector(`[data-${type}-modal]`)) {
@@ -60,7 +62,7 @@ function open(modalParent, type, button, callback) {
                         setTimeout(() => {
                             maskEl.classList.add('active');
                         }, 200);
-                        maskEl.addEventListener('click', this.close, false);
+                        maskEl.addEventListener('click', close, false);
                     }
                 });
 
@@ -84,10 +86,10 @@ function close(e) {
 }
 
 function modal(parent, type, button, callback) {
-    this.open(parent, type, button, callback);
+    open(parent, type, button, callback);
 }
 
 const downloadModal = document.querySelectorAll('.modal-toggle');
 if (downloadModal) {
-    this.modal('p', 'download', downloadModal, this.appendDownload);
+    modal('download-links', 'download', downloadModal, appendDownload);
 }
