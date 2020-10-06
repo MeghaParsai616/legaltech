@@ -1124,6 +1124,7 @@ body.user-logged-in.toolbar-horizontal.toolbar-tray-open .secondarynav {
   color: #60C5B7;
 }
 
-.path-user .field--name-field-date-accepted-license {
+.path-user .field--name-field-date-accepted-license,
+.path-user .field--name-user-picture {
   display: none;
 }
