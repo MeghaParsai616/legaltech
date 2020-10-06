@@ -313,7 +313,9 @@
           <h3>Section Quick Links</h3>
           <ul class="sp-list">
             <li><a href="#jt-shqc">Signs of High-Quality Care</a></li>
-            <li><a href="#jt-cd">Claims Data</a></li>
+            {% if ('NC' not in stateabbrev) and ('LA' not in stateabbrev) %}
+              <li><a href="#jt-cd">Claims Data</a></li>
+            {% endif %}
             <li><a href="#jt-pr">Patient Reviews</a></li>
             <li><a href="#jt-bd">Background Data</a></li>
             <li><a href="#jt-dd">Data Download</a></li>
