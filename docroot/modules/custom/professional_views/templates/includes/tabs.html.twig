@@ -315,9 +315,7 @@
                 <h3>Section Quick Links</h3>
                 <ul class="sp-list">
                   <li><a href="#jt-shqc{{ key }}">Signs of High-Quality Care</a></li>
-                  {% if ('NC' not in stateabbrev) and ('LA' not in stateabbrev) %}
-                    <li><a href="#jt-cd">Claims Data</a></li>
-                  {% endif %}
+                  <li><a href="#jt-cd">Claims Data</a></li>
                   <li><a href="#jt-pr">Patient Reviews</a></li>
                   <li><a href="#jt-bd">Background Data</a></li>
                   <li><a href="#jt-dd">Data Download</a></li>
@@ -360,28 +358,28 @@
                   <div class="row">
                     <div class="col-md-12 input-group mb-4 text-right colSelect">
                       <div class="custom-control custom-checkbox form-check">
-                        <input type="checkbox" class="custom-control-input loc-box" id="showInpatient-{{ key }}" checked />
-                        <label class="custom-control-label" for="showInpatient-{{ key }}">Inpatient</label>
+                        <input type="checkbox" class="custom-control-input loc-box" id="showInpatient" checked />
+                        <label class="custom-control-label" for="showInpatient">Inpatient</label>
                       </div>
                       <div class="custom-control custom-checkbox form-check loc-box">
-                        <input type="checkbox" class="custom-control-input" id="showOutpatient-{{ key }}" checked />
-                        <label class="custom-control-label" for="showOutpatient-{{ key }}">Outpatient</label>
+                        <input type="checkbox" class="custom-control-input" id="showOutpatient" checked />
+                        <label class="custom-control-label" for="showOutpatient">Outpatient</label>
                       </div>
                       <div class="custom-control custom-checkbox form-check">
-                        <input type="checkbox" class="custom-control-input loc-box" id="showOTP-{{ key }}" checked />
-                        <label class="custom-control-label" for="showOTP-{{ key }}">OTP</label>
+                        <input type="checkbox" class="custom-control-input loc-box" id="showOTP" checked />
+                        <label class="custom-control-label" for="showOTP">OTP</label>
                       </div>
                       <div class="custom-control custom-checkbox form-check">
-                        <input type="checkbox" class="custom-control-input loc-box" id="showResidential-{{ key }}" checked />
-                        <label class="custom-control-label" for="showResidential-{{ key }}">Residential</label>
+                        <input type="checkbox" class="custom-control-input loc-box" id="showResidential" checked />
+                        <label class="custom-control-label" for="showResidential">Residential</label>
                       </div>
                       <div class="custom-control custom-checkbox form-check">
-                        <input type="checkbox" class="custom-control-input" id="showState-{{ key }}" checked />
-                        <label class="custom-control-label" for="showState-{{ key }}">State Overall</label>
+                        <input type="checkbox" class="custom-control-input" id="showState" checked />
+                        <label class="custom-control-label" for="showState">State Overall</label>
                       </div>
                       <div class="custom-control custom-checkbox form-check">
-                        <input type="checkbox" class="custom-control-input" id="showMedicaid-{{ key }}" checked />
-                        <label class="custom-control-label" for="showMedicaid-{{ key }}">Facilities Accepting Medicaid</label>
+                        <input type="checkbox" class="custom-control-input" id="showMedicaid" checked />
+                        <label class="custom-control-label" for="showMedicaid">Facilities Accepting Medicaid</label>
                       </div>
                     </div>
                   </div>
@@ -389,7 +387,7 @@
               </div>
               <div class="row">
                 <div class="col-12 col-md-12 px-0 px-md-3" id="qualityCare{{ key }}">
-                  <div class="toStick{{ key }}">
+                  <div class="toStick">
                     <div class="col-md-12">
                       <div class="row pl-md-5">
                         <div id="collapseSix{{ key }}" class="col-12">

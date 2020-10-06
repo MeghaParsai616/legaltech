@@ -19,26 +19,6 @@
 	$('.facInfoheader .careleveltab:first-child').addClass('active');
 	var firstPanel = $('.facInfoheader .careleveltab:first-child').attr('href');
 	$(firstPanel).tab('show');
-	console.log('firstPanel: '+firstPanel);
-	if(firstPanel == '#tsip'){
-		console.log('stickyip');
-	  	var stickyip = new Waypoint.Sticky({
-	      element: $(".toStickip"),
-	      offset: 121,
-	    });
-	}else if(firstPanel == '#tsop'){
-		console.log('stickyop');
-	    var stickyop = new Waypoint.Sticky({
-	      element: $(".toStickop"),
-	      offset: 121,
-	    });
-	}else if(firstPanel == '#tsres'){
-		console.log('stickyres');
-	    var stickyres = new Waypoint.Sticky({
-	      element: $(".toStickres"),
-	      offset: 121,
-	    });
-	}
 
 	//handle special groups expander
 	if($('.groupsserved').length){
@@ -48,15 +28,12 @@
 				if($(this).closest('td').find('.groupsserved').hasClass('expanded')){
 					$(this).closest('td').find('.groupsserved').removeClass('expanded').animate({
 						height: '8.22rem'
-					}, 800, function(){
-					    Waypoint.refreshAll();
-					});
+					}, 800);
 				}else{
 					$(this).closest('td').find('.groupsserved').addClass('expanded').animate({
 					    height: fullHeight
 					}, 800, function(){
 					    $(this).height('auto');
-					    Waypoint.refreshAll();
 					});
 				}//end check if expanded
 			});//end specialgroupsexpander click
@@ -72,7 +49,7 @@
 	//handle hide/show columns
 	$('.colSelect input').prop('checked',true);
 	$('.colSelect input').change(function(){
-		var whichCol = this.id.split('-').shift();
+		var whichCol = this.id;
 		if($(this).hasClass('loc-box')){
 			var modifyLabel = true;
 		}else{
@@ -179,70 +156,7 @@
 	
 
 	//waypoints
-	if($('#facility_multilevel').length){
-	  
-      
-
-      $('a[data-toggle="list"]').on('shown.bs.tab', function (e) {
-		var newTab = $(e.target).attr('href').split('#').pop(); // newly activated tab
-		var oldTab = $(e.relatedTarget).attr('href').split('#').pop(); // previous active tab
-		if(newTab == 'tsip'){
-			if($('.toStickip').length){
-		  	var stickyip = new Waypoint.Sticky({
-		      element: $(".toStickip"),
-		      offset: 121,
-		    });
-		  }
-		}else if(newTab == 'tsop'){
-			if($('.toStickop').length){
-		    var stickyop = new Waypoint.Sticky({
-		      element: $(".toStickop"),
-		      offset: 121,
-		    });
-		  }
-		}else if(newTab == 'tsres'){
-			if($('.toStickres').length){
-		    var stickyres = new Waypoint.Sticky({
-		      element: $(".toStickres"),
-		      offset: 121,
-		    });
-		  }
-		}
-		if(oldTab == 'tsip'){
-			$('.toStickip').removeClass('stuck');
-		}else if(oldTab == 'tsop'){
-			$('.toStickip').removeClass('stuck');
-		}else if(oldTab == 'tsres'){
-			$('.toStickip').removeClass('stuck');
-		}
-		console.log('new tab: '+newTab);
-		console.log('old tab: '+oldTab);
-	  });
-
-      var waypoint2 = $("#endqualitymeasures").waypoint(
-        function (direction) {
-          //console.log("Direction: " + direction);
-          var currTab = $('.careleveltab.active').attr('href').split('#').pop();
-          if (direction == "down") {
-          	$('.stuck').removeClass('stuck');
-          } else {
-          	console.log('direction is up and currTab is '+currTab);
-          	if(currTab == 'tsip'){
-          		$('.toStickip').addClass('stuck');
-          	}else if(currTab == 'tsop'){
-          		$('.toStickop').addClass('stuck');
-          	}else if(currTab == 'tsres'){
-          		$('.toStickres').addClass('stuck');
-          	}
-          }
-        },
-        {
-          offset: 349,
-        }
-      );
-
-	}else{
-	  var sticky = new Waypoint.Sticky({
+	var sticky = new Waypoint.Sticky({
         element: $(".toStick"),
         offset: 121,
       });
@@ -261,13 +175,10 @@
           offset: 349,
         }
       );
-	}
-	
 
       $('[id^=qualityCare] .collapse, .linearGradBottom .collapse').on('hidden.bs.collapse shown.bs.collapse', function () {
       	Waypoint.refreshAll();
 	  });//end collapse shown/hidden
-
 
 	  /* Do TOC Stuff */
 	  $('.tableofcontents a').click(function(){
