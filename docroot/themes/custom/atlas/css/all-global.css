@@ -1123,3 +1123,7 @@ body.user-logged-in.toolbar-horizontal.toolbar-tray-open .secondarynav {
 .data-download ul li {
   color: #60C5B7;
 }
+
+.path-user .field--name-field-date-accepted-license {
+  display: none;
+}
