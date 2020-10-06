@@ -382,8 +382,8 @@
 		state = state.toLowerCase();
 		var pes = '/system/files/'+state+'/'+state+'_pes_csv.csv';
 		var tfs = '/system/files/'+state+'/'+state+'_tfs_csv.csv';
-		$('#pesDL').attr('href',pes);
-		$('#tfsDL').attr('href',tfs);
+		$('#pesDL').attr('data-file',pes);
+		$('#tfsDL').attr('data-file',tfs);
 	}
 
 }(jQuery));
