@@ -189,8 +189,8 @@ function umm_menu_local_tasks_alter(&$data, $route_name) {
  * Implements hook_local_tasks_alter().
  */
 function umm_local_tasks_alter(&$local_tasks) {
-  // Sets the label of the user 'View' tab to 'Manage account'.
-  $local_tasks['entity.user.canonical']['title'] = t('Manage Account');
+  // Sets the label of the user 'Edit' tab to 'Manage account'.
+  $local_tasks['entity.user.edit_form']['title'] = t('Manage Account');
 }
 
 /**
