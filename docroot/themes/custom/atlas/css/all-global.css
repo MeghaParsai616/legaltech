@@ -1128,3 +1128,7 @@ body.user-logged-in.toolbar-horizontal.toolbar-tray-open .secondarynav {
 .path-user .field--name-user-picture {
   display: none;
 }
+
+.user-portal .portal-btn {
+  margin-top: 5px;
+}
