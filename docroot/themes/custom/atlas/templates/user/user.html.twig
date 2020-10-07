@@ -36,7 +36,7 @@
 			    	{% if portals|length > 1 %}
 			    		<ul class="sp-list">
 			    		{% for portal in portals %}
-			    			<li><a class="btn btn-success btn-lg" href="/professional/{{ portal.type }}/{{ portal.eid }}">{{ portal.name }}</a></li>
+			    			<li><a href="/professional/{{ portal.type }}/{{ portal.eid }}">{{ portal.name }}</a></li>
 			    		{% endfor %}
 			    		</ul>
 			    	{% else %}
