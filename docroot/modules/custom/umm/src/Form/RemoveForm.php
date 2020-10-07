@@ -56,7 +56,7 @@ class RemoveForm extends FormBase {
         ->execute();
       $matchingUsers = User::loadMultiple($users);
     }
-    
+
     $designees = array();
     foreach($matchingUsers as $userMatch){
       $designees[$userMatch->id()] = array(
@@ -89,12 +89,14 @@ class RemoveForm extends FormBase {
       '#type' => 'actions',
     ];
 
-    $form['actions']['submit'] = [
-      '#type' => 'submit',
-      '#value' => $this->t('Remove Designee(s)'),
-      '#prefix' => '<div class="col-6 col-md-3 px-0">',
-      '#suffix' => '</div>',
-    ];
+    if (!empty($designees)) {
+      $form['actions']['submit'] = [
+        '#type' => 'submit',
+        '#value' => $this->t('Remove Designee(s)'),
+        '#prefix' => '<div class="col-6 col-md-3 px-0">',
+        '#suffix' => '</div>',
+      ];
+    }
 
     return $form;
   }
@@ -103,7 +105,7 @@ class RemoveForm extends FormBase {
    * Keep track of how many times the form is placed on the page.
    *
    * @var int
-   */  
+   */
   protected static $instanceId;
 
 
