@@ -174,14 +174,25 @@ function umm_form_user_login_form_alter(&$form, $form_state, $form_id) {
   $form['pass']['#suffix'] = '<div class="forgot-pw"><a href="/user/password">Forgot Password</a></div>';
 }
 
- /**
-  * Implements hook_menu_local_tasks_alter().
-  * Remove tabs from login/reset pw pages.
-  */
+/**
+ * Implements hook_menu_local_tasks_alter().
+ */
 function umm_menu_local_tasks_alter(&$data, $route_name) {
+  // Remove tabs from login/reset pw pages.
   $routes = ['user.pass', 'user.login'];
   if (in_array($route_name, $routes)) {
-    unset($data['tabs']); 
+    unset($data['tabs']);
+  }
+}
+
+/**
+ * Implements hook_local_tasks_alter().
+ */
+function umm_local_tasks_alter(&$local_tasks) {
+  // Sets the label of the user 'View' tab to 'Manage account' for non admin users.
+  $current_user = User::load(\Drupal::currentUser()->id());
+  if (!$current_user->hasRole('administrator')) {
+    $local_tasks['entity.user.canonical']['title'] = t('Manage Account');
   }
 }
 
