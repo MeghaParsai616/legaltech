@@ -23,7 +23,7 @@ function appendDownload(button) {
     document.getElementById('modal--overlay').querySelector('.modal--body').appendChild(stringToHTML(download));
 }
 
-function mask() {
+function modalMask() {
     if (!document.getElementById('modal--overlay')) {
         const mask = document.createElement('div');
         mask.setAttribute('id', 'modal--overlay');
@@ -47,11 +47,11 @@ function build(type) {
     return modalHTML;
 }
 
-function open(modalParent, type, button, callback) {
+function openModal(modalParent, type, button, callback) {
     if (button.length > 0) {
         [...button].forEach((item) => {
             item.addEventListener('click', (e) => {
-                mask();
+                modalMask();
 
                 const maskEl = document.getElementById('modal--overlay');
                 const modal = stringToHTML(build(type, parent));
@@ -62,7 +62,7 @@ function open(modalParent, type, button, callback) {
                         setTimeout(() => {
                             maskEl.classList.add('active');
                         }, 200);
-                        maskEl.addEventListener('click', close, false);
+                        maskEl.addEventListener('click', closeModal, false);
                     }
                 });
 
@@ -72,7 +72,7 @@ function open(modalParent, type, button, callback) {
     }
 }
 
-function close(e) {
+function closeModal(e) {
     e.stopPropagation();
 
     const mask = document.getElementById('modal--overlay');
@@ -85,11 +85,11 @@ function close(e) {
     }
 }
 
-function modal(parent, type, button, callback) {
-    open(parent, type, button, callback);
+function customModal(parent, type, button, callback) {
+    openModal(parent, type, button, callback);
 }
 
 const downloadModal = document.querySelectorAll('.download-toggle');
 if (downloadModal) {
-    modal('data-download', 'download', downloadModal, appendDownload);
+    customModal('data-download', 'download', downloadModal, appendDownload);
 }
