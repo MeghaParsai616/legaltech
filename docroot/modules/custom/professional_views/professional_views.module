@@ -196,7 +196,7 @@ function template_preprocess_professional_facility_template(&$variables) {
 
   /* Code for Facilities */
   if($variables['user']['user_type'] == 'facility'){
-    
+
     //get attested
     if($variables['facility']->get('attested')->value == 1){
       $variables['attested'] = 'true';
@@ -217,7 +217,7 @@ function template_preprocess_professional_facility_template(&$variables) {
       }else{
         $accloc = '0';
       }
-      
+
       //set variables to help decide whether to show accreditation
       if($accop){
         if($variables['facility']->get('accreditation_op')->entity->name->value == 'Not accredited'){
@@ -295,7 +295,7 @@ function template_preprocess_professional_facility_template(&$variables) {
             }
           }//end check for substrings
         }//end iterate temptt array
-        
+
         //put 'em in display order
         asort($tabs);
 
@@ -392,7 +392,8 @@ function template_preprocess_professional_facility_template(&$variables) {
           }//end check if value in field
         }else{
           //try getting the actual value rather than the name
-          $currField = $variables['facility']->$key->getSetting('allowed_values')[$variables['facility']->$key->value];
+
+          $currField = $variables['facility']->$key->getSetting('allowed_values')[$variables['facility']->$key->value] ?? NULL;
           if(!is_null($currField)){
             if($currField == 'Yes' || $currField == 'Onsite'){
               $bigIcons[$key] = $check;
@@ -516,7 +517,7 @@ function formatTaxonomy($vid, $variables){
       array_push($formattedVocabulary, $tempArray);
     }//end each negativeTerms
   }//end check if facility
-  
+
   return $formattedVocabulary;
 }//end formatTaxonomy
 
