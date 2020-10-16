@@ -1,0 +1,80 @@
+id: payers_full
+migration_group: default
+label: 'Payer users data import'
+source:
+  plugin: spreadsheet
+  file: modules/custom/users_data/sources/payers_full.xlsx
+  worksheet: 'payers'
+  origin: A3
+  header_row: 2
+  columns:
+    - email
+    - first_name
+    - last_name
+    - state
+    - organization
+    - password
+  constants:
+    TIMEZONE: 'America/New_York'
+    PASSWORD: 'AtlasPayer'
+    STATUS: 'active'
+    ROLE: 'payer_manager'
+  row_index_column: 'Document Row Index'
+process:
+  mail: email
+  init: email
+  timezome: contstants/TIMEZONE
+  name:
+  -
+    plugin: email_registration_user_name
+    source: email
+  -
+    plugin: make_unique_entity_field
+    entity_type: user
+    field: name
+    postfix: _
+  pass:
+    plugin: callback
+    callable: md5
+    source: password
+  status:
+    plugin: static_map
+    source: constants/STATUS
+    map:
+      inactive: 0
+      active: 1
+  field_first_name: first_name
+  field_last_name: last_name
+  field_state:
+    - plugin: skip_on_empty
+      source: state
+      method: process
+    - plugin: callback
+      callable: trim
+    - plugin: entity_lookup
+      entity_type: taxonomy_term
+      value_key: name
+      bundle_key: vid
+      bundle: state
+      ignore_case: true
+  field_payer_manager:
+    - plugin: skip_on_empty
+      source: organization
+      method: process
+    - plugin: callback
+      callable: trim
+    - plugin: entity_lookup
+      entity_type: taxonomy_term
+      value_key: name
+      bundle_key: vid
+      bundle: private_insurance_accepted
+      ignore_case: true
+  roles: constants/ROLE
+destination:
+  plugin: 'entity:user'
+  md5_passwords: true
+
+dependencies:
+  enforced:
+    module:
+      - users_data
