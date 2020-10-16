@@ -147,22 +147,29 @@ function umm_preprocess_user(&$variables){
   $variables['manages'] = $entityArray;
 }
 
-
- /**
-  * Implements hook_form_FORM_ID_alter().
-  * Hide some fields for certain users.
-  */
+/**
+ * Implements hook_form_FORM_ID_alter().
+ */
 function umm_form_user_form_alter(&$form, $form_state, $form_id) {
-  $currentUser = \Drupal\user\Entity\User::load(\Drupal::currentUser()->id());
-  $userRoles = $currentUser->getRoles();
+  $currentUser = User::load(\Drupal::currentUser()->id());
+  $roles = [
+    'facility_designee',
+    'partner_designee',
+    'payer_designee',
+    'facility_manager',
+    'partner_manager',
+    'payer_manager',
+  ];
 
-  if(in_array('facility_designee', $userRoles) || in_array('partner_designee', $userRoles) || in_array('payer_designee', $userRoles) || in_array('facility_manager', $userRoles) || in_array('partner_manager', $userRoles) || in_array('payer_manager', $userRoles)){
+  // Hide some fields for certain users.
+  if (array_intersect($roles, $currentUser->getRoles())) {
     $form['field_facility_manager']['#access'] = FALSE;
     $form['field_partner_manager']['#access'] = FALSE;
     $form['field_payer_manager']['#access'] = FALSE;
     $form['field_facility_designee']['#access'] = FALSE;
     $form['field_partner_designee']['#access'] = FALSE;
     $form['field_payer_designee']['#access'] = FALSE;
+    $form['field_date_accepted_license']['#access'] = FALSE;
   }
 }
 
