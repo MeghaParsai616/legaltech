@@ -126,4 +126,13 @@ class LicenseModalBlock extends BlockBase implements ContainerFactoryPluginInter
     return $build;
   }
 
+  /**
+   * Disables block cache.
+   *
+   * @return int
+   */
+  public function getCacheMaxAge() {
+    return 0;
+  }
+
 }
