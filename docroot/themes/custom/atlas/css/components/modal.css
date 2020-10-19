@@ -24,7 +24,9 @@
     width: 92%;
     background-color: white;
     max-width: 730px;
+    max-height: calc(100vh - 40px);
     opacity: 0;
+    overflow-y: auto;
     pointer-events: none;
     transform: translate(-50%, 25%);
     transition: opacity 400ms cubic-bezier(0,0.5,0.5,1), transform 400ms cubic-bezier(0,0.5,0.5,1);
