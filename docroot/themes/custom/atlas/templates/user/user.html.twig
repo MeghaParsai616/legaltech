@@ -19,57 +19,63 @@
 {{ attach_library('atlas/otherform') }}
 {% set roles = user.getroles(TRUE) %}
 {% if 'facility_manager' in roles or 'payer_manager' in roles %}
-	{% set limit_five = true %}
+  {% set limit_five = true %}
 {% else %}
-	{% set limit_five = false %}
+  {% set limit_five = false %}
 {% endif %}
 <article{{ attributes }}>
-	<div class="container-fluid supportpg user-portal">
-      <div class="row bg-white">
-        <div class="container">
-          <div class="row contentblock">
-          	<div class="col-12">
-			  {% if content %}
-			    <h2>Welcome back, {{ content.field_first_name }}!</h2>
-			    {% if portals is not empty %}
-			    	<h3 class="mt-4">View Your ATLAS Portal(s)</h3>
-			    	{% if portals|length > 1 %}
-			    		<ul class="sp-list">
-			    		{% for portal in portals %}
-			    			<li><a href="/professional/{{ portal.type }}/{{ portal.eid }}">{{ portal.name }}</a></li>
-			    		{% endfor %}
-			    		</ul>
-			    	{% else %}
-			    		<a class="btn btn-success portal-btn" href="/professional/{{ portals.0.type }}/{{ portals.0.eid }}">{{ portals.0.name }}</a>
-			    	{% endif %}
-			    {% endif %}
-			    {% if manages is not empty %}
-			      <h3 class="mt-4">Manage Your Organization's Portal Account(s)</h3>
-				  {% for org in manages %}
-				  	<h4 class="mt-4">{{ org.name }}</h4>
-				  	{{ org.remove_form }}
-				  	<h5>Add a New Designee to {{ org.name }}</h5>
-				  	{% if limit_five == true and org.dcount > 4 %}
-				  	  <p>You have already reached the maximum number of designees allowed.</p>
-				  	{% else %}
-					  	<table class="table add-designee">
-					  		<thead>
-					  			<tr>
-					  				<th>First Name</th>
-					  				<th>Last Name</th>
-					  				<th>Email</th>
-					  				<th></th>
-					  			</tr>
-					  		</thead>
-					  		<tbody>
-					  			{{ org.form }}
-					  		</tbody>
-					  	</table>
-					  {% endif %}
-				  {% endfor %}
-			    {% endif %}
-			  {% endif %}
-			</div>
-		</div>
-	</div>
+  <div class='container-fluid supportpg user-portal'>
+    <div class='row bg-white'>
+      <div class='container'>
+        <div class='row contentblock'>
+          <div class='col-12'>
+            {% if content %}
+              <h2>Welcome back, {{ content.field_first_name }}!</h2>
+              {% if portals is not empty %}
+                <h3 class='mt-4'>View Your ATLAS Portal(s)</h3>
+                {% if portals|length > 1 %}
+                  <ul class='sp-list'>
+                    {% for portal in portals %}
+                      <li>
+                        <a href='/professional/{{ portal.type }}/{{ portal.eid }}'>{{ portal.name }}</a>
+                      </li>
+                    {% endfor %}
+                  </ul>
+                {% else %}
+                  <a class='btn btn-success portal-btn'
+                     href='/professional/{{ portals.0.type }}/{{ portals.0.eid }}'>{{ portals.0.name }}
+									</a>
+                {% endif %}
+              {% endif %}
+              {% if manages is not empty %}
+                <h3 class='mt-4'>Manage Your Organization's Portal Account(s)</h3>
+                {% for org in manages %}
+                  {% set count_designees = org.remove_form.table['#options']|length %}
+                  <h4 class='mt-4'>{{ org.name }}</h4>
+                  {{ org.remove_form }}
+                  {% if limit_five == true and count_designees >= 5 %}
+                    <p>You have already reached the maximum number of designees allowed.</p>
+                  {% else %}
+                    <h5>Add a New Designee to
+                      {{ org.name }}</h5>
+                    <table class='table add-designee'>
+                      <thead>
+                      <tr>
+                        <th>First Name</th>
+                        <th>Last Name</th>
+                        <th>Email</th>
+                        <th></th>
+                      </tr>
+                      </thead>
+                      <tbody>
+                      {{ org.form }}
+                      </tbody>
+                    </table>
+                  {% endif %}
+                {% endfor %}
+              {% endif %}
+            {% endif %}
+          </div>
+        </div>
+      </div>
 </article>
