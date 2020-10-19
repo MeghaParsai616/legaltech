@@ -907,6 +907,13 @@ header > .container > .flex-md-row {
   margin-left: 3px;
 }
 
+@media (max-width: 767px) {
+    #topNavs {
+      max-height: calc(100vh - 125px);
+      overflow-y: auto;
+    }
+}
+
 #block-atlas-main-menu .nav-link {
   padding-bottom: 1.5rem;
 }
