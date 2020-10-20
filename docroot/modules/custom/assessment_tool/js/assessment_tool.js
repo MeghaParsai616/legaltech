@@ -29,6 +29,7 @@
           if(e.target && (e.target.id == 'triage-u6s51o-next-btn' || e.target.id == 'triage-u6s51o-back-btn')){
             //get which chunk
             var currChunk = $('.triage-u6s51o-form-chunk.current').data('chunk');
+            document.body.scrollTop = document.documentElement.scrollTop = 0;
             //manage buttons for chunk 1
             if(currChunk == 1){
               handleSelectNext();
