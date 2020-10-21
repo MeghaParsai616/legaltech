@@ -390,13 +390,17 @@ nav.navbar.navbar-expand-md.navbar-light.fixed-top {
   position: relative;
 }
 
-.navbar-nav .nav-item:hover {
-  background: #60C5B7;
-  color: #ffffff !important;
-  /*
-  background: $primary;
-  color: $ltbg;
-*/;
+@media (min-width: 992px) {
+  .navbar-nav .nav-item:hover {
+    background: #60C5B7;
+    color: #ffffff !important;
+  }
+}
+
+@media (max-width: 991px) {
+  .navbar-nav .nav-item:hover {
+    color: #ffffff !important;
+  }
 }
 
 .navbar-nav .nav-item .nav-link {
@@ -405,7 +409,7 @@ nav.navbar.navbar-expand-md.navbar-light.fixed-top {
 }
 
 .navbar-nav .nav-item:hover .nav-link {
-  color: #fff !important;
+  color: rgba(0,0,0,.5) !important;
 }
 
 .navbar-expand-md .navbar-nav .nav-link {
@@ -909,6 +913,12 @@ header > .container > .flex-md-row {
 
 #block-atlas-main-menu .nav-link {
   padding-bottom: 1.5rem;
+}
+
+@media (max-width: 991px) {
+  #block-atlas-main-menu .nav-link {
+    pointer-events: none;
+  }
 }
 
 .navbar-nav .nav-link.dropdown-toggle:focus + .dropdown-menu {
