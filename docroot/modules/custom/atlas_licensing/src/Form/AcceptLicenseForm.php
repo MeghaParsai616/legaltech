@@ -54,6 +54,7 @@ class AcceptLicenseForm extends FormBase {
   public function buildForm(array $form, FormStateInterface $form_state) {
     $form['accepts_license'] = [
       '#type' => 'checkbox',
+      '#required' => TRUE,
       '#title' => t('I agree to these terms & conditions.'),
     ];
 
