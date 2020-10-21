@@ -99,6 +99,11 @@
     font-weight: 700;
 }
 
+.modal--content .modal--footer input:disabled {
+    opacity: .5;
+    pointer-events: none;
+}
+
 .modal--content .mCSB_scrollTools {
     width: 7px;
 }
