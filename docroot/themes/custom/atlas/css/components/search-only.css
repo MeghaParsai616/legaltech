@@ -928,11 +928,11 @@ a.linkclass:not([href]):not([tabindex]):hover, a.linkclass:not([href]):not([tabi
 }
 #searchAccordion.collapse:not(.show) {
 	display: block;
-	height: 12rem;
+	height: 11rem;
 	overflow: hidden;
 }
 #searchAccordion.collapsing {
-	height: 12rem;
+	height: 11rem;
 }
 #searchAccordion .btn-link {
 	text-decoration: none;
@@ -944,6 +944,29 @@ a.linkclass:not([href]):not([tabindex]):hover, a.linkclass:not([href]):not([tabi
 	font-family: "museo-sans" !important;
 }
 
+@media screen and (min-width: 992px) {
+	.path-facility-search .hide-show-toggle {
+		display: block !important;
+	}
+}
+
+@media screen and (max-width: 991px) {
+	.path-facility-search .hide-show-toggle {
+		opacity: 1;
+		transition: height .25s ease-in-out, opacity .25s ease-in-out;
+	}
+
+	.path-facility-search .hide-show-toggle.hide {
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	.path-facility-search #searchAccordion {
+		padding-top: 0 !important;
+	}
+}
+
+
 .form-item-latlon-disatance-from .card-body,
 .form-item-latlon-value .card-body,
 #edit-actions .card-body {
@@ -951,10 +974,10 @@ a.linkclass:not([href]):not([tabindex]):hover, a.linkclass:not([href]):not([tabi
 }
 @media screen and (min-width: 768px){
 	#searchAccordion.collapse:not(.show) {
-		height: 14rem;
+		height: 12rem;
 	}
 	#searchAccordion.collapsing {
-		height: 14rem;
+		height: 12rem;
 	}
 }
 @media screen and (min-width: 992px){
