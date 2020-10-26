@@ -141,6 +141,11 @@
 }
 .dropdown-menu {
   z-index: 9999;
+  max-width: 100%;
+}
+
+.dropdown-menu .dropdown-item {
+  white-space: initial;
 }
 
 .linearGradBottom a {
