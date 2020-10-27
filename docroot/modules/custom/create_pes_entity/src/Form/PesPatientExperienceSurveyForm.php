@@ -4,15 +4,14 @@ namespace Drupal\create_pes_entity\Form;
 
 use Drupal\Core\Form\FormBase;
 use Drupal\Core\Form\FormStateInterface;
-use Drupal\create_pes_entity\Entity\PesEntityInterface;
 
-define ('DID_NOT_ANSWER', -7);
+const DID_NOT_ANSWER = -7;
 
 /**
  * PesPatientExperienceSurveyForm controller.
  */
 class PesPatientExperienceSurveyForm extends FormBase {
-    
+
   /**
    * Returns a unique string identifying the form.
    *
@@ -26,23 +25,25 @@ class PesPatientExperienceSurveyForm extends FormBase {
   public function getFormId() {
     return 'PES Patient Experience Survey Form';
   }
-  
+
   /*
    *    P R I V A T E    C O N V E N I E N C E    F U N C T I O N S
    */
-  
+
   private function getFacilityId() {
     $returnValue = NULL;
     $facilityId = \Drupal::request()->query->get('id');
-    
+
     if (!empty($facilityId)) {
-        $id = intval($facilityId);
-        if ($id)
-            $returnValue = $id;
+      $id = intval($facilityId);
+      if ($id) {
+        $returnValue = $id;
+      }
     }
+
     return $returnValue;
   }
-  
+
   /**
    * Form constructor.
    *
@@ -55,11 +56,11 @@ class PesPatientExperienceSurveyForm extends FormBase {
    *   The form structure.
    */
   public function buildForm(array $form, FormStateInterface $form_state) {
-      
+
     /*
      *    I F    F O R M    S U B M I T T E D    ,    S H O W    R E S U L T S    P A G E
      */
-      
+
     if ( $form_state->isRebuilding()) {
         $form['results'] = [
             '#type' => 'item',
@@ -67,19 +68,19 @@ class PesPatientExperienceSurveyForm extends FormBase {
         ];
     }
     else {
-        
+
         /*
          *     O T H E R W I S E    ,    P R E S E N T    S U R V E Y    F O R M
          */
 
         $facilityId = $this->getFacilityId();
         // add some code to bail out of screen, if we don't get a facility id to being with
-        
+
         $form['facility_id'] = [
             '#type' => 'hidden',
             '#value' => $facilityId,
         ];
-        
+
         $form['intro-1'] = [
           '#type' => 'item',
           '#markup' => $this->t('<h2 class="mt-5">Leave a Review</h2><p>Thank you for submitting anonymous feedback on the services you received at this addiction treatment facility. This information will help potential patients learn more about the facility and help the facility identify opportunities for improvement.</p>'),
@@ -245,7 +246,7 @@ class PesPatientExperienceSurveyForm extends FormBase {
           '#type' => 'submit',
           '#value' => $this->t('Submit'),
         ];
-        
+
         honeypot_add_form_protection($form, $form_state, array('honeypot', 'time_restriction'));
     }
 
@@ -263,7 +264,7 @@ class PesPatientExperienceSurveyForm extends FormBase {
    */
   public function validateForm(array &$form, FormStateInterface $form_state) {
     parent::validateForm($form, $form_state);
-    
+
     // Check facility id - it is included as a hidden field in the form and it originally taken from the URL.
     // If it's missing or not a number, it could be a URL hack, so we reject the form
     $facility_id = $form_state->getValue('facility_id');
@@ -287,140 +288,73 @@ class PesPatientExperienceSurveyForm extends FormBase {
    *   The current state of the form.
    */
   public function submitForm(array &$form, FormStateInterface $form_state) {
+    $storage = \Drupal::entityTypeManager()->getStorage('pes')->create();
 
-    $storage = \Drupal::entityTypeManager()->getStorage('pes')->create();;
-    
-    // Standard values for PES
+    // Standard values for PES.
     $storage->langcode = 'en';
     $storage->status = 0;
     $storage->publish_review = 0;
-    $storage->text_review_edited = NULL;
     $storage->user_id = 0;
-    
-    // Values from Patient Survey Form
-    $storage->facility_id = $form_state->getValue('facility_id');
-    if($form_state->getValue('respondent_type') != NULL)
-        $storage->respondent_type = $form_state->getValue('respondent_type');
-    if($form_state->getValue('extent_helped') == NULL)
-        $storage->extent_helped = DID_NOT_ANSWER;
-    else
-        $storage->extent_helped = $form_state->getValue('extent_helped');
-    if($form_state->getValue('facility_rating') == NULL)
-        $storage->facility_rating = DID_NOT_ANSWER;
-    else
-        $storage->facility_rating = $form_state->getValue('facility_rating');
+    $values = $form_state->getValues();
+
+    // Values from Patient Survey Form.
+    $storage->facility_id = $values['facility_id'] ?? NULL;
+    $storage->respondent_type = $values['respondent_type'] ?? NULL;
+    $storage->extent_helped = $values['extent_helped'] ?? DID_NOT_ANSWER;
+    $storage->facility_rating = $values['facility_rating'] ?? DID_NOT_ANSWER;
+
     $storage->text_review_edited = NULL;
-    if(trim($form_state->getValue('text_review_raw')) != NULL) {
-        $storage->text_review_raw = trim($form_state->getValue('text_review_raw'));
-        //making a variable to use more than once
-        $editedReview = $this->getNLPresult($form_state->getValue('text_review_raw'));
-        $storage->text_review_edited = $editedReview;
-        if($editedReview === NULL)
-            $storage->nlp_or_human_review = 0;
-        else
-            $storage->nlp_or_human_review = 1;
-    }else{
-      //they didn't do a narrative review
-      $storage->nlp_or_human_review = -7;
-    }
-    if($form_state->getValue('ability_to_deal') == NULL)
-        $storage->ability_to_deal = DID_NOT_ANSWER;
-    else
-        $storage->ability_to_deal = $form_state->getValue('ability_to_deal');
-    if($form_state->getValue('talked_including_family') == NULL)
-        $storage->talked_including_family = DID_NOT_ANSWER;
-    else
-        $storage->talked_including_family = $form_state->getValue('talked_including_family');
-    if($form_state->getValue('treatment_right_away') == NULL)
-        $storage->treatment_right_away = DID_NOT_ANSWER;
-    else
-        $storage->treatment_right_away = $form_state->getValue('treatment_right_away');
-    if($form_state->getValue('staff_showed_respect') == NULL)
-        $storage->staff_showed_respect = DID_NOT_ANSWER;
-    else
-        $storage->staff_showed_respect = $form_state->getValue('staff_showed_respect');
-    if($form_state->getValue('info_on_services') == NULL)
-        $storage->info_on_services = DID_NOT_ANSWER;
-    else
-        $storage->info_on_services = $form_state->getValue('info_on_services');
-    if($form_state->getValue('length_of_treatment') == NULL)
-        $storage->length_of_treatment = DID_NOT_ANSWER;
-    else
-        $storage->length_of_treatment = $form_state->getValue('length_of_treatment');
-    
-    // Determine Case Id and Name based on previous highest value in PES table
-    $max_caseId = \Drupal::database()->query('SELECT MAX(case_id) FROM {pes}')->fetchField();
-    if ($max_caseId > 0 ) {
-        $max_caseId++;
+    $text_review_raw = trim($values['text_review_raw'] ?? '');
+    if (!empty($text_review_raw)) {
+      $storage->text_review_raw = $text_review_raw;
+      // Making a variable to use more than once.
+      $editedReview = \Drupal::service('pes.nlp_client')->parse($text_review_raw);
+      $storage->text_review_edited = $editedReview;
+      $storage->nlp_or_human_review = $editedReview ? 1 : 0;
     }
     else {
-        $max_caseId = 0 ;
+      // They didn't do a narrative review.
+      $storage->nlp_or_human_review = -7;
     }
-    $name = "PES response-" . $max_caseId ;
+
+    $storage->ability_to_deal = $values['ability_to_deal'] ?? DID_NOT_ANSWER;
+    $storage->talked_including_family = $values['talked_including_family'] ?? DID_NOT_ANSWER;
+    $storage->treatment_right_away = $values['treatment_right_away'] ?? DID_NOT_ANSWER;
+    $storage->staff_showed_respect = $values['staff_showed_respect'] ?? DID_NOT_ANSWER;
+    $storage->info_on_services = $values['info_on_services'] ?? DID_NOT_ANSWER;
+    $storage->length_of_treatment = $values['length_of_treatment'] ?? DID_NOT_ANSWER;
+
+    // Determine Case Id and Name based on previous highest value in PES table.
+    $max_caseId = \Drupal::database()->query('SELECT MAX(case_id) FROM {pes}')->fetchField();
+    if ($max_caseId > 0) {
+      $max_caseId++;
+    }
+    else {
+      $max_caseId = 0;
+    }
+    $name = "PES response-" . $max_caseId;
     $storage->case_id = $max_caseId;
-    $storage->name = $name ;
-    
+    $storage->name = $name;
+
     // Explanation of how tables use data:
     // id parameter that is passed into this form is facility.pes_case_id??
     // facility.case_id_pes ====== pes.facility_id (storing facility)
-    // Grab facility_state associated with facility_id and assign this to pes_state field
-    $database = \Drupal::database();
-    $query = $database->select('facility_entity','f');
-    $query->addField('f','facility_state');
-    $query->condition('f.case_id_pes',$form_state->getValue('facility_id')); // id from get parameter
+    // Grab facility_state associated with facility_id and assign this to pes_state field.
+    $query = \Drupal::database()->select('facility_entity', 'f');
+    $query->addField('f', 'facility_state');
+    // Id from get parameter.
+    $query->condition('f.case_id_pes', $storage->facility_id->value);
     $result = $query->execute();
     $pesState = $result->fetchField();
     $storage->pes_state = $pesState;
-    
-    // Get Session Id for storage
+
+    // Get Session Id for storage.
     $storage->session_id = session_id();
-    
     $storage->date_submitted = date("Y-m-d");
 
     $storage->save();
-    
+
     $form_state->setRebuild();
   }
 
-  /*
-   * 
-   *    P R I V A T E    F U N C T I O N S
-   * 
-   */
-  
-    /*
-     * 
-     * Query the Natural Language Processor server, passing in the raw text and getting back a wonderfully filtered
-     * text result.
-     * 
-     */
-    private function getNLPresult($raw_text) {
-        
-        // Please note, allow_url_fopen must be set to On in php.ini
-        
-        $returnValue = NULL;
-        
-        $url = "https://api.shatterproofnlp.org/parse-batch";
-        $data  = '[{"id": 0,"text": "' . addslashes($raw_text) . '"}]';
-        
-        $curl = curl_init($url);
-        curl_setopt($curl, CURLOPT_HEADER, false);
-        curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
-        curl_setopt($curl, CURLOPT_HTTPHEADER, array("Content-type: application/json","Accept: application/json"));
-        curl_setopt($curl, CURLOPT_POST, true);
-        curl_setopt($curl, CURLOPT_POSTFIELDS, $data );
-        $json_response = curl_exec($curl);
-        $status = curl_getinfo($curl, CURLINFO_HTTP_CODE);
-        curl_close($curl);
-        if ( $status === 200) {
-            echo "Got a response\n";
-            $jsonData = json_decode($json_response, true);
-            if(isset($jsonData[0]['parsed_text'])) {
-                $returnValue = trim($jsonData[0]['parsed_text']);
-            }
-        }
-        else echo "Did not get a response\n";
-        return $returnValue;
-    }
-  
 }

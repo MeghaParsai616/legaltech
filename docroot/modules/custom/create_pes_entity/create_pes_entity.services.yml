@@ -1,0 +1,3 @@
+services:
+  pes.nlp_client:
+    class: Drupal\create_pes_entity\Service\nlpClient
