@@ -1,15 +1,40 @@
 <?php
 
+/**
+ * @file
+ * PES module.
+ */
+
 use Drupal\Core\Render\Element;
 
+//
+// SUGGESTED TODO: Eventually replace the defines below with configurable items within a YAML Settings file and make configurable properly in the Drupal way.
+//
+// Set these to suit the environment.
+// Set to FALSE to disable cron from running.
+define('CRON_ENABLED', TRUE);
+// Set this date as needed. MUST BE IN YYYY-MM-DD FORMAT !!!!!!
+define('CRON_PROCESS_AFTER_DATE', '2020-07-21');
+// Number of retry attempts.
+define('CRON_NLP_RETRY_ATTEMPTS', 3);
+// Number of seconds to allow NLP to processing text and respond to our query.
+define('CRON_NLP_QUERY_TIMEOUT', 60);
+// Number of seconds to allow to connect.
+define('CRON_NLP_QUERY_CONNECTTIMEOUT', 60);
+// This url can be checked with a plain web browser as well, to support any testing and validation.
+define('CRON_NLP_URL', 'https://api.shatterproofnlp.org/parse-batch');
+// Http status code returned if NLP operation is successful.
+define('NLP_STATUS_SUCCESS', 200);
+// Set to true to see more verbose settings.
+define('CRON_DEBUG', FALSE);
+
 /**
- *
  * Provides a theme definition for custom content entity
- * {@inheritdoc}
+ * {@inheritdoc}.
  */
 function create_pes_entity_theme($existing, $type, $theme, $path) {
   $theme = [
-     'pes' => [
+    'pes' => [
       'path' => $path . '/templates',
       'template'  => 'pes',
       'render element' => 'elements',
@@ -19,8 +44,9 @@ function create_pes_entity_theme($existing, $type, $theme, $path) {
 }
 
 /**
+ * Implements hook_preprocess_HOOK().
+ *
  * Prepares variables for templates.
- * implements hook_preprocess_HOOK()
  */
 function template_preprocess_pes(&$variables) {
   // Helpful $content variable for templates.
@@ -29,150 +55,73 @@ function template_preprocess_pes(&$variables) {
     $variables['content'][$key] = $variables['elements'][$key];
   }
   $entity = $variables['elements']['#pes'];
-  //provide the label
+  // Provide the label.
   $variables['label'] = $entity->label();
-  //provide the alias
+  // Provide the alias.
   $variables['url'] = $entity->toUrl()->toString();
-
-
-  //ksm($variables['content']['text_review_edited'][0]);
-
-  //kint($variables['content']['offers_same_day_appointments']);
-  //ksm($variables['content']['attested']);
-
-}//end preprocess pes entity
+}
 
 /**
  * Implements hook_theme_suggestions_HOOK().
- *
  */
 function create_pes_entity_theme_suggestions_pes(array $variables) {
   $suggestions = [];
- 
+
   $pes = $variables['elements']['#pes'];
   $sanitized_view_mode = strtr($variables['elements']['#view_mode'], '.', '_');
 
   $suggestions[] = 'pes__' . $pes->bundle() . '__' . $sanitized_view_mode;
   $suggestions[] = 'pes__' . $pes->id() . '__' . $sanitized_view_mode;
- 
+
   return $suggestions;
 }
 
-//
-// SUGGESTED TODO: Eventually replace the defines below with configurable items within a YAML Settings file and make configurable properly in the Drupal way.
-//
-// Set these to suit the environment.
-define ( 'CRON_ENABLED', TRUE ) ; // set to FALSE to disable cron from running
-define ( 'CRON_PROCESS_AFTER_DATE', '2020-07-21' ) ; // Set this date as needed. MUST BE IN YYYY-MM-DD FORMAT !!!!!!
-define ( 'CRON_NLP_RETRY_ATTEMPTS', 3 ); // number of retry attempts
-define ( 'CRON_NLP_QUERY_TIMEOUT', 60 ); // number of seconds to allow NLP to processing text and respond to our query
-define ( 'CRON_NLP_QUERY_CONNECTTIMEOUT', 60 ); // number of seconds to allow to connect
-define ( 'CRON_NLP_URL', 'https://api.shatterproofnlp.org/parse-batch' ); // This url can be checked with a plain web browser as well, to support any testing and validation.
-define ( 'NLP_STATUS_SUCCESS', 200); // http status code returned if NLP operation is successful
-define ( 'CRON_DEBUG', FALSE ); // set to true to see more verbose settings
-
 /**
  * Implements hook_cron().
- * 
+ *
  * Retries any failed attempts at Natural Language Processing for text_review_raw
  * that didn't initially create resulting NLP text for its corresponding text_review_edited field
  * in the PES (Patient Evaluation Survey) table.
- * 
  */
 function create_pes_entity_cron() {
-    
-    $module_name = basename(__FILE__, '.module');
-    
-    if (CRON_ENABLED) { // Set to FALSE in settings above to disable cron job for this module.
-    
-        $database = \Drupal::database();
-        $query = $database->select('pes','p');
-        $query->addField('p','id');
-        $query->addField('p','text_review_raw');
-        $query->isNull('text_review_edited');
-        $query->isNotNull('text_review_raw');
-        $query->condition('date_submitted',CRON_PROCESS_AFTER_DATE, '>=');
-        $result = $query->execute();
-        
-        $numberOfRows = 0; $numberOfRowsTranslated = 0;
-        
-        foreach ( $result as $row ) {
-            $numberOfRows++;
-            $translated = getNLPText($row->id, $row->text_review_raw);
-            if($translated)
-                $numberOfRowsTranslated++;
+  $module_name = basename(__FILE__, '.module');
+
+  // Set to FALSE in settings above to disable cron job for this module.
+  if (CRON_ENABLED) {
+    // Get PES entities unprocessed by NLP.
+    $database = \Drupal::database();
+    $query = $database->select('pes', 'p');
+    $query->addField('p', 'id');
+    $query->addField('p', 'text_review_raw');
+    $query->isNull('text_review_edited');
+    $query->isNotNull('text_review_raw');
+    $query->condition('date_submitted', CRON_PROCESS_AFTER_DATE, '>=');
+    $result = $query->execute();
+
+    $numberOfRows = 0;
+    $numberOfRowsTranslated = 0;
+
+    foreach ($result as $row) {
+      $numberOfRows++;
+      $translated = \Drupal::service('pes.nlp_client')->parse($row->text_review_raw);
+
+      if (!empty($translated)) {
+        // Do database update to value.
+        $query = \Drupal::database()->update('pes');
+        $query->fields([
+          'text_review_edited' => $translated,
+        ]);
+        $query->condition('id', $row->id);
+        $query->execute();
+
+        if (CRON_DEBUG) {
+          \Drupal::logger($module_name)->notice("Success ID " . $row->id . " [" . $row->text_review_raw . "] translated to [" . $translated . "]");
         }
 
-        \Drupal::logger($module_name)->notice("(cron) NLP Processing Completed. Number of rows processed = " . $numberOfRows . " Number or rows actually translated = " . $numberOfRowsTranslated );
+        $numberOfRowsTranslated++;
+      }
     }
-}
 
-/*
- * Query the Natural Language Processor server, passing in the raw text and getting back a wonderfully filtered
- * text result. This function takes care of the NLP processing for a single survey record.
- * Return false, if no processing was done, but TRUE otherwise (if everything worked)
- */
-function getNLPText($id, $raw_text) {
-    
-    // Please note, allow_url_fopen must be set to On in php.ini
-    
-    $module_name = basename(__FILE__, '.module');
-    
-    if($raw_text === "") return FALSE; // okay it may not be NULL, but it could be blank, so just bail out and do nothing
-    
-    $returnResult = FALSE;
-    
-    $data  = '[{"id": 0,"text": "' . addslashes($raw_text) . '"}]';
-    
-    $text_nlp_result = NULL;
-    $attempt = 0;
-
-    for ( ; $attempt < CRON_NLP_RETRY_ATTEMPTS; $attempt++ ) {
-        
-        $curl = curl_init ( CRON_NLP_URL ) ;
-        curl_setopt($curl, CURLOPT_POST, true);
-        curl_setopt($curl, CURLOPT_POSTFIELDS, $data );
-        curl_setopt($curl, CURLOPT_HEADER, false);
-        curl_setopt($curl, CURLOPT_HTTPHEADER, array("accept: application/json","Content-Type: application/json"));
-        curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
-        curl_setopt($curl, CURLOPT_VERBOSE, false);
-        curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, false); // this is not that great, really should point to a certificate file
-        curl_setopt($curl, CURLOPT_CONNECTTIMEOUT, CRON_NLP_QUERY_CONNECTTIMEOUT);
-        curl_setopt($curl, CURLOPT_TIMEOUT, CRON_NLP_QUERY_TIMEOUT);
-
-        $result = curl_exec($curl);
-        $status = curl_getinfo($curl, CURLINFO_HTTP_CODE);
-        
-        if (CRON_DEBUG)
-            \Drupal::logger($module_name)->notice("NLP query (attempt " . ($attempt+1) . ") Status = " . $status );
-        
-        if ( $status === NLP_STATUS_SUCCESS) {
-            $jsonData = json_decode($result, true);
-            if(isset($jsonData[0]['parsed_text'])) {
-                $text_nlp_result = trim($jsonData[0]['parsed_text']);
-            }
-            break;
-        }
-    }
-    if ( $attempt < CRON_NLP_RETRY_ATTEMPTS) {
-        if ($text_nlp_result !== NULL) {
-
-            // Do database update to value
-            $query = \Drupal::database()->update('pes');
-            $query->fields([
-                'text_review_edited' => $text_nlp_result
-            ]);
-            $query->condition('id', $id);
-            $query->execute();
-            
-            if (CRON_DEBUG)
-                \Drupal::logger($module_name)->notice("Success ID " . $id . " [" . $raw_text . "] translated to [" . $text_nlp_result . "]" ) ;
-            
-            $returnResult = TRUE;
-        }
-    }
-    else {
-        \Drupal::logger($module_name)->warning("Exceeded configured limit of number of attempts (" . CRON_NLP_RETRY_ATTEMPTS . ") to do NLP translation. Attempts = " . $attempts ) ;
-    }
-    return $returnResult;
+    \Drupal::logger($module_name)->notice("(cron) NLP Processing Completed. Number of rows processed = " . $numberOfRows . " Number or rows actually translated = " . $numberOfRowsTranslated);
+  }
 }
