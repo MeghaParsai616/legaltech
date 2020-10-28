@@ -105,7 +105,6 @@ function create_pes_entity_cron() {
     $numberOfRowsTranslated = 0;
 
     foreach ($result as $row) {
-      drush_print('Processing: ' . $row->id);
       $numberOfRows++;
       $translated = \Drupal::service('pes.nlp_client')->parse($row->text_review_raw);
 
