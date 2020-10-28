@@ -19,7 +19,6 @@ class NlpClient {
     $returnValue = NULL;
 
     $url = "https://nlp-api-shatterproof.azurewebsites.net/parse-batch";
-    $url = "http://192.168.64.100:8989/parse-batch";
     $data = '[{"id": 0,"text": "' . addslashes($raw_text) . '"}]';
 
     for ($attempt = 0; $attempt < $attempts; $attempt++) {
