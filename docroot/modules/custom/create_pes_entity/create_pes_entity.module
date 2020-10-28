@@ -93,7 +93,10 @@ function create_pes_entity_cron() {
     $query = $database->select('pes', 'p');
     $query->addField('p', 'id');
     $query->addField('p', 'text_review_raw');
-    $query->isNull('text_review_edited');
+    $orGroup = $query->orConditionGroup()
+      ->isNull('text_review_edited')
+      ->condition('text_review_edited', '');
+    $query->condition($orGroup);
     $query->isNotNull('text_review_raw');
     $query->condition('date_submitted', CRON_PROCESS_AFTER_DATE, '>=');
     $result = $query->execute();
