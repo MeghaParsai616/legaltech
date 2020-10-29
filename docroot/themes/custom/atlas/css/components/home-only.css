@@ -98,6 +98,10 @@
   background: #fff !important;
 }
 
+#homeLocation {
+  text-overflow: ellipsis
+}
+
 /* probably temporary handling of substance drop-menu */
 #substancechecklist {
   border-radius: 0;
