@@ -98,6 +98,10 @@
   background: #fff !important;
 }
 
+#homeLocation {
+  text-overflow: ellipsis
+}
+
 /* probably temporary handling of substance drop-menu */
 #substancechecklist {
   border-radius: 0;
@@ -141,6 +145,11 @@
 }
 .dropdown-menu {
   z-index: 9999;
+  max-width: 100%;
+}
+
+.dropdown-menu .dropdown-item {
+  white-space: initial;
 }
 
 .linearGradBottom a {
