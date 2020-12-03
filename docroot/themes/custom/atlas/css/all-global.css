@@ -922,6 +922,19 @@ header > .container > .flex-md-row {
   padding-bottom: 1.5rem;
 }
 
+@media (min-width: 992px) {
+  #block-atlas-main-menu .navbar-nav li:last-child .dropdown-menu {
+    right: 0;
+    left: auto;
+  }
+  #block-atlas-main-menu .dropdown-menu {
+    max-width: initial;
+  }
+  #block-atlas-main-menu .dropdown-menu .dropdown-item {
+    white-space: nowrap;
+  }
+}
+
 @media (max-width: 991px) {
   #block-atlas-main-menu .nav-link {
     pointer-events: none;
