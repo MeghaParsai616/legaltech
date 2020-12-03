@@ -9,7 +9,11 @@
     });
     $('#hideall').click(function(){
       $('#searchAccordion .collapse').collapse('hide');
-    })
+    });
+
+    $('.path-facility-search #expandSearch').click(function(){
+      $('.path-facility-search .hide-show-toggle').toggleClass('hide');
+    });
 
   });
 
