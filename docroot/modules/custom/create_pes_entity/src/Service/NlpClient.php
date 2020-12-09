@@ -14,12 +14,14 @@ class NlpClient {
    * filtered text result.
    */
   public function parse($raw_text, $attempts = 1) {
+    // Replace all multiple white-spaces, tabs and new-lines.
+    $text = preg_replace("/\s+/", " ", $raw_text);
 
     // Please note, allow_url_fopen must be set to On in php.ini.
     $returnValue = NULL;
 
     $url = "https://nlp-api-shatterproof.azurewebsites.net/parse-batch";
-    $data = '[{"id": 0,"text": "' . addslashes($raw_text) . '"}]';
+    $data = '[{"id": 0,"text": "' . addslashes($text) . '"}]';
 
     for ($attempt = 0; $attempt < $attempts; $attempt++) {
       $curl = curl_init($url);
