@@ -7,6 +7,8 @@ namespace Drupal\create_pes_entity\Service;
  */
 class NlpClient {
 
+  const DEBUG = TRUE;
+
   /**
    * Query the Natural Language Processor server.
    *
@@ -42,6 +44,11 @@ class NlpClient {
         }
       }
 
+    }
+
+    if (self::DEBUG) {
+      $message = "Original text: " . $raw_text . "\nProcessed text: " . $returnValue . "\nStatus: ". $status;
+      \Drupal::logger('NLP client')->info($message);
     }
 
     return $returnValue;
