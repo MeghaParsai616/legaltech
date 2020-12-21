@@ -18,6 +18,7 @@ class NlpClient {
   public function parse($raw_text, $attempts = 1) {
     // Replace all multiple white-spaces, tabs and new-lines.
     $text = preg_replace("/\s+/", " ", $raw_text);
+
     // Escape single quotes
     // $text = str_replace("'", "`", $text);
 
@@ -26,7 +27,6 @@ class NlpClient {
 
     $url = "https://nlp-api-shatterproof.azurewebsites.net/parse-batch";
     $data = '[{"id": 0,"text": "' . $text . '"}]';
-    dump($data);
 
     for ($attempt = 0; $attempt < $attempts; $attempt++) {
       $curl = curl_init($url);
