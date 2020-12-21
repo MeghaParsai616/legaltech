@@ -16,13 +16,11 @@ class NlpClient {
    * filtered text result.
    */
   public function parse($raw_text, $attempts = 1) {
-    dump($raw_text);
     // Replace all multiple white-spaces, tabs and new-lines.
     $text = preg_replace("/\s+/", " ", $raw_text);
-    // Escape quotes
+    // Escape single quotes
     $text = str_replace("'", "\"", $text);
     $text = str_replace("\"", "\"", $text);
-    dump($text);
 
     // Please note, allow_url_fopen must be set to On in php.ini.
     $returnValue = NULL;
