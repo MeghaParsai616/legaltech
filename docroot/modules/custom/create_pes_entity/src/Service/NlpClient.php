@@ -19,8 +19,8 @@ class NlpClient {
     // Replace all multiple white-spaces, tabs and new-lines.
     $text = preg_replace("/\s+/", " ", $raw_text);
 
-    // Escape single quotes
-    // $text = str_replace("'", "`", $text);
+    // Replace double quotes
+    $text = str_replace("\"", "`", $text);
 
     // Please note, allow_url_fopen must be set to On in php.ini.
     $returnValue = NULL;
