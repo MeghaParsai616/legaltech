@@ -26,7 +26,7 @@ class NlpClient {
     $returnValue = NULL;
 
     $url = "https://nlp-api-shatterproof.azurewebsites.net/parse-batch";
-    $data = '[{"id": 0,"text": "' . $text . '"}]';
+    $data = '[{"id": 0,"text": "' . addslashes($text) . '"}]';
 
     for ($attempt = 0; $attempt < $attempts; $attempt++) {
       $curl = curl_init($url);
