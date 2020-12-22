@@ -21,12 +21,14 @@ class NlpClient {
 
     // Replace double quotes
     $text = str_replace("\"", "`", $text);
+    // Remove backslashes.
+    $text = str_replace("\\", "", $text);
 
     // Please note, allow_url_fopen must be set to On in php.ini.
     $returnValue = NULL;
 
     $url = "https://nlp-api-shatterproof.azurewebsites.net/parse-batch";
-    $data = '[{"id": 0,"text": "' . addslashes($text) . '"}]';
+    $data = '[{"id": 0,"text": "' . $text . '"}]';
 
     for ($attempt = 0; $attempt < $attempts; $attempt++) {
       $curl = curl_init($url);
