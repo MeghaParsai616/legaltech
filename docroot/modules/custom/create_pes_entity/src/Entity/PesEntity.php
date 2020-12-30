@@ -116,6 +116,7 @@ class PesEntity extends EditorialContentEntityBase implements PesEntityInterface
     $facility = reset($entities);
     if ($facility instanceof EntityInterface) {
       Cache::invalidateTags($facility->getCacheTags());
+      Cache::invalidateTags(['professional-view']);
     }
   }
 

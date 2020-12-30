@@ -3,6 +3,7 @@
 namespace Drupal\professional_views\Controller;
 
 use Drupal\Core\Access\AccessResult;
+use Drupal\Core\Cache\Cache;
 use Drupal\Core\Session\AccountInterface;
 use Drupal\Core\Entity\Entity\EntityViewDisplay;
 use Drupal\professional_views\PesAverages;
@@ -21,8 +22,8 @@ Class ProfessionalViewsController extends ControllerBase {
    * @var \Drupal\professional_views\Facility
    * @var \Drupal\professional_views\FacilityPes
    * @var \Drupal\professional_views\StatePes
-   * @var \Drupal\professional_views\PesAverages 
-   * @var \Drupal\professional_views\UserInformation 
+   * @var \Drupal\professional_views\PesAverages
+   * @var \Drupal\professional_views\UserInformation
    */
   private $getFacility;
   private $getFacilityPes;
@@ -69,7 +70,7 @@ Class ProfessionalViewsController extends ControllerBase {
       'ability_to_deal' => 5,
       'extent_helped' => 4,
       'info_on_services' => 2,
-      'talked_including_family' => 2 
+      'talked_including_family' => 2
     ];
     if (!in_array($type, ['facility', 'payer', 'partner'])) {
       throw new \Symfony\Component\HttpKernel\Exception\NotFoundHttpException();
@@ -392,7 +393,12 @@ Class ProfessionalViewsController extends ControllerBase {
       '#insurance_distribution' => $insuranceDistribution,
       '#payer_distribution' => $payerDistribution,
       '#care_distribution' => $careDistribution,
-      '#facility_pes_count' => $facsWithPES
+      '#facility_pes_count' => $facsWithPES,
+      '#cache' => [
+        'keys' => ['professional-view'],
+        'max-age' => Cache::PERMANENT,
+        'tags' => ['professional-view'],
+      ],
     ];
   }
 
@@ -439,5 +445,5 @@ Class ProfessionalViewsController extends ControllerBase {
     }
 
   }
-  
+
 }
