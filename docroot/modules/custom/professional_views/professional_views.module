@@ -195,7 +195,8 @@ function professional_views_file_download($uri) {
 function template_preprocess_professional_facility_template(&$variables) {
 
   /* Code for Facilities */
-  if($variables['user']['user_type'] == 'facility'){
+  if(in_array('facility', $variables['user']['user_type'])){
+    dump('template');
 
     //get attested
     if($variables['facility']->get('attested')->value == 1){

@@ -20,26 +20,26 @@ class UserInformation {
     // Set user_type value
     $user_information["user_type"] = [];
     if (in_array("facility_manager", $roles) || in_array("facility_designee", $roles)) {
-      $user_information["user_type"] = "facility";
-    } 
+      $user_information["user_type"][] = "facility";
+    }
     if (in_array("payer_manager", $roles) || in_array("payer_designee", $roles)) {
-      $user_information["user_type"] = "payer";
-    } 
+      $user_information["user_type"][] = "payer";
+    }
     if (in_array("partner_manager", $roles) || in_array("partner_designee", $roles)) {
-      $user_information["user_type"] = "partner";
+      $user_information["user_type"][] = "partner";
     }
 
     // Get facility user info
     $user_information["facility_manager"] = [];
     $user_information["facility_designee"] = [];
-    if ($user_information["user_type"] === "facility") {
+    if (in_array('facility', $user_information["user_type"])) {
       $user_information['facility_manager'] = array_column($current_user->get('field_facility_manager')->getValue(), 'target_id');
       $user_information['facility_designee'] = array_column($current_user->get('field_facility_designee')->getValue(), 'target_id');
     }
 
     // Get payer field info
     $user_information['payer_info'] = [];
-    if ($user_information["user_type"] === "payer") {
+    if (in_array('payer', $user_information["user_type"])) {
       $role_field = in_array('payer_manager', $roles) ? 'field_payer_manager' : 'field_payer_designee';
       $org_tid = $current_user->get($role_field)->getString();
       $org_term = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->load($org_tid);
@@ -63,7 +63,7 @@ class UserInformation {
 
     // Get partner field info
     $user_information['partner_info'] = [];
-    if ($user_information["user_type"] === "partner") {
+    if (in_array('partner', $user_information["user_type"])) {
       $role_field = in_array('partner_manager', $roles) ? 'field_partner_manager' : 'field_partner_designee';
       $org_tid = $current_user->get($role_field)->getString();
       $org_term = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->load($org_tid);

@@ -428,6 +428,7 @@ Class ProfessionalViewsController extends ControllerBase {
       return AccessResult::allowed();
     }
 
+    dump('type, id, user', $type, $id, $user);
     if ($type === 'facility') {
       return (in_array($id, $user['facility_manager']) || in_array($id, $user['facility_designee'])) ? AccessResult::allowed() : AccessResult::forbidden();
     } elseif ($type === 'payer') {
