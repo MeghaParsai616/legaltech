@@ -1,10 +1,10 @@
 <h2>User info route</h2>
 
-{% if user_information.user_type == 'payer' %}
-<h3>This is a Payer User</h3> 
+{% if 'payer' in user_information.user_type %}
+<h3>This is a Payer User</h3>
 
 <p>
-  user_type: {{ user_information.user_type }}<br />
+  user_type: payer<br />
   payer tid: {{ user_information.payer_info.private_insurance_tid }}<br />
   payer name: {{ user_information.payer_info.private_insurance_name }}<br />
   payer states: {% for key in user_information.payer_info.private_insurance_states|keys %}{{key}} {% endfor %}<br />
@@ -13,11 +13,11 @@
 
 {% endif %}
 
-{% if user_information.user_type == 'partner' %}
-<h3>This is a partner User</h3> 
+{% if 'partner' in user_information.user_type %}
+<h3>This is a partner User</h3>
 
 <p>
-  user_type: {{ user_information.user_type }}<br />
+  user_type: partner<br />
   partner tid: {{ user_information.partner_info.partner_tid }}<br />
   partner org name: {{ user_information.partner_info.partner_name }}<br />
   partner state: {% for key in user_information.partner_info.partner_state|keys %}{{key}} {% endfor %}<br />
@@ -26,18 +26,18 @@
 {% endif %}
 
 
-{% if user_information.user_type == 'facility' %}
-<h3>This is a facility User</h3> 
+{% if 'facility' in user_information.user_type %}
+<h3>This is a facility User</h3>
 <p>
-  user_type: {{ user_information.user_type }}<br />
-  facility manager tid(s): 
+  user_type: facility<br />
+  facility manager tid(s):
   <ul>
   {% for key, value in user_information.facility_manager %}
     <li>{{ value }}</li>
   {% endfor %}
   </ul>
 
-  facility designee tid(s): 
+  facility designee tid(s):
   <ul>
   {% for key, value in user_information.facility_designee %}
     <li>{{ value }}</li>
@@ -56,7 +56,7 @@
     {% for value in user_information.roles %}
       <li>{{ value }}</li>
     {% endfor %}
-  </ul> 
+  </ul>
 </p>
 
 <div>Secondary Keys:</div>
@@ -68,8 +68,8 @@
 
 <div>Secondary Keys part II:</div>
 <ul>
-  {% for key, value in _context.current_user %}  
-    <li>{{ key }} || value: 
+  {% for key, value in _context.current_user %}
+    <li>{{ key }} || value:
   {% endfor %}
 </ul>
 

@@ -14,6 +14,7 @@ function professional_views_theme($existing, $type, $theme, $path) {
     'professional_facility_template' => [
       'variables' => [
         'user' => NULL,
+        'user_type' => NULL,
         'facility' => NULL,
         'survey_date' => NULL,
         'map' => NULL,
@@ -193,11 +194,10 @@ function professional_views_file_download($uri) {
  * implements hook_preprocess_HOOK()
  */
 function template_preprocess_professional_facility_template(&$variables) {
+  $current_user_type = \Drupal::routeMatch()->getParameters()->get('type');
 
   /* Code for Facilities */
-  if(in_array('facility', $variables['user']['user_type'])){
-    dump('template');
-
+  if ($current_user_type === 'facility') {
     //get attested
     if($variables['facility']->get('attested')->value == 1){
       $variables['attested'] = 'true';
@@ -307,9 +307,9 @@ function template_preprocess_professional_facility_template(&$variables) {
         $variables['tabs'] = $tabs;
 
         /* Handle Tab-Only Positive/Negative Vocabularies */
-        $variables['formattedASAMTrack_ip'] = formatTaxonomy('track_asam_measures_ip', $variables);
-        $variables['formattedASAMTrack_op'] = formatTaxonomy('track_asam_measures_op', $variables);
-        $variables['formattedASAMTrack_res'] = formatTaxonomy('track_asam_measures_res', $variables);
+        $variables['formattedASAMTrack_ip'] = formatTaxonomy('track_asam_measures_ip', $variables, $current_user_type);
+        $variables['formattedASAMTrack_op'] = formatTaxonomy('track_asam_measures_op', $variables, $current_user_type);
+        $variables['formattedASAMTrack_res'] = formatTaxonomy('track_asam_measures_res', $variables, $current_user_type);
 
         /* Handle Tab-Only Vocabularies that should be alphabetical */
         $variables['azBehavioralTherapies_ip'] = atozVocab('behavioral_therapies_ip', $variables);
@@ -413,35 +413,26 @@ function template_preprocess_professional_facility_template(&$variables) {
       $variables['bigIcons'] = $bigIcons;
 
       /* Handle Positive/Negative Vocabularies */
-      $variables['formattedASAMIntake'] = formatTaxonomy('intake_asam_measures', $variables);
-      $variables['formattedASAMTrack'] = formatTaxonomy('track_asam_measures_fac', $variables);
+      $variables['formattedASAMIntake'] = formatTaxonomy('intake_asam_measures', $variables, $current_user_type);
+      $variables['formattedASAMTrack'] = formatTaxonomy('track_asam_measures_fac', $variables, $current_user_type);
 
       /* Handle vocabularies that should be alphabetical */
       $variables['azServices'] = atozVocab('support_services', $variables);
       $variables['azBehavioralTherapies'] = atozVocab('behavioral_therapies_fac', $variables);
-
-
     }//end if attested
-
   }//end if facility view
 
   /* Code for Partner/Payer */
-  if(($variables['user']['user_type'] == 'partner') || ($variables['user']['user_type'] == 'payer')){
+  if ($current_user_type === 'partner' || $current_user_type === 'payer') {
     //get full vocabularies that are needed
     $variables['no_beds_interim_services'] = getAllTerms('no_beds_interim_services');//need to add classes for these
     $variables['naloxone_training_offered'] = getAllTerms('naloxone_training_offered');
-    $variables['formattedASAMIntake'] = formatTaxonomy('intake_asam_measures', $variables);
-    $variables['formattedASAMTrack'] = formatTaxonomy('track_asam_measures_fac', $variables);
+    $variables['formattedASAMIntake'] = formatTaxonomy('intake_asam_measures', $variables, $current_user_type);
+    $variables['formattedASAMTrack'] = formatTaxonomy('track_asam_measures_fac', $variables, $current_user_type);
     $variables['azServices'] = atozVocab('support_services', $variables);
     $variables['azBehavioralTherapies'] = atozVocab('behavioral_therapies_fac', $variables);
-
-    //kint($variables['pes_state_averages']);
-    //kint($variables['pes_state_rating']);
-
   }//end if partner/payer view
 
-
-  //kint($variables['facility']);
 }//end preprocess professional_views_theme
 
 function formatHours($setting, $variables){
@@ -467,7 +458,7 @@ function formatHours($setting, $variables){
   return $hoursOnly;
 }
 
-function formatTaxonomy($vid, $variables){
+function formatTaxonomy($vid, $variables, $user_type){
   //get all the terms in the vocabulary
   $terms =\Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadTree($vid);
   $allTerms = array();
@@ -475,7 +466,7 @@ function formatTaxonomy($vid, $variables){
    array_push($allTerms, $term->name);
   }
   //different handling for facility vs. payer/partner
-  if($variables['user']['user_type'] != 'facility'){
+  if ($user_type === 'facility') {
     //make an array with all the info for these terms
     $formattedVocabulary = array();
     foreach($allTerms as $term){
@@ -488,7 +479,9 @@ function formatTaxonomy($vid, $variables){
   }else{
     //get the terms for this facility
     $positiveTerms = array();
-    $terms = $variables['facility']->get($vid)->referencedEntities();
+    $terms = isset($variables['facility'])
+      ? $variables['facility']->get($vid)->referencedEntities()
+      : [];
     if (!empty($terms)) {
       foreach ($terms as $tag) {
         array_push($positiveTerms, $tag->name->value);
@@ -541,13 +534,15 @@ function addTips($term){
 function atozVocab($vocab, $variables){
   $zaVocab = array();
   //different handling for facility vs. payer/partner
-  if($variables['user']['user_type'] != 'facility'){
+  if (!in_array('facility', $variables['user']['user_type'])) {
     $terms =\Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadTree($vocab);
     foreach ($terms as $term) {
      array_push($zaVocab, $term->name);
     }
   }else{
-    $terms = $variables['facility']->get($vocab)->referencedEntities();
+    $terms = isset($variables['facility'])
+      ? $variables['facility']->get($vocab)->referencedEntities()
+      : [];
     if (!empty($terms)) {
       foreach ($terms as $tag) {
         array_push($zaVocab, $tag->name->value);

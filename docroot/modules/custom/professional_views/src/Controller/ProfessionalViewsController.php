@@ -21,8 +21,8 @@ Class ProfessionalViewsController extends ControllerBase {
    * @var \Drupal\professional_views\Facility
    * @var \Drupal\professional_views\FacilityPes
    * @var \Drupal\professional_views\StatePes
-   * @var \Drupal\professional_views\PesAverages 
-   * @var \Drupal\professional_views\UserInformation 
+   * @var \Drupal\professional_views\PesAverages
+   * @var \Drupal\professional_views\UserInformation
    */
   private $getFacility;
   private $getFacilityPes;
@@ -69,7 +69,7 @@ Class ProfessionalViewsController extends ControllerBase {
       'ability_to_deal' => 5,
       'extent_helped' => 4,
       'info_on_services' => 2,
-      'talked_including_family' => 2 
+      'talked_including_family' => 2
     ];
     if (!in_array($type, ['facility', 'payer', 'partner'])) {
       throw new \Symfony\Component\HttpKernel\Exception\NotFoundHttpException();
@@ -379,6 +379,7 @@ Class ProfessionalViewsController extends ControllerBase {
     return [
       '#theme' => 'professional_facility_template',
       '#user' => $user,
+      '#user_type' => $type,
       '#facility' => $facility_entity,
       '#survey_date' => $survey_date,
       '#map' => $map,
@@ -401,7 +402,7 @@ Class ProfessionalViewsController extends ControllerBase {
     $current_user = \Drupal\user\Entity\User::load(\Drupal::currentUser()->id());
     $roles = (array)$current_user->getRoles();
 
-    $test_var = $user_information['payer_manager']['private_insurance_name'];
+    $test_var = $user_information['payer_manager']['private_insurance_name'] ?? '';
 
     return [
       '#theme' => 'professional_payer_template',
@@ -428,7 +429,6 @@ Class ProfessionalViewsController extends ControllerBase {
       return AccessResult::allowed();
     }
 
-    dump('type, id, user', $type, $id, $user);
     if ($type === 'facility') {
       return (in_array($id, $user['facility_manager']) || in_array($id, $user['facility_designee'])) ? AccessResult::allowed() : AccessResult::forbidden();
     } elseif ($type === 'payer') {
@@ -440,5 +440,5 @@ Class ProfessionalViewsController extends ControllerBase {
     }
 
   }
-  
+
 }
