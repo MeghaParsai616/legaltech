@@ -194,10 +194,10 @@ function professional_views_file_download($uri) {
  * implements hook_preprocess_HOOK()
  */
 function template_preprocess_professional_facility_template(&$variables) {
-  $current_user_type = \Drupal::routeMatch()->getParameters()->get('type');
+  $user_type = \Drupal::routeMatch()->getParameters()->get('type');
 
   /* Code for Facilities */
-  if ($current_user_type === 'facility') {
+  if ($user_type === 'facility') {
     //get attested
     if($variables['facility']->get('attested')->value == 1){
       $variables['attested'] = 'true';
@@ -307,9 +307,9 @@ function template_preprocess_professional_facility_template(&$variables) {
         $variables['tabs'] = $tabs;
 
         /* Handle Tab-Only Positive/Negative Vocabularies */
-        $variables['formattedASAMTrack_ip'] = formatTaxonomy('track_asam_measures_ip', $variables, $current_user_type);
-        $variables['formattedASAMTrack_op'] = formatTaxonomy('track_asam_measures_op', $variables, $current_user_type);
-        $variables['formattedASAMTrack_res'] = formatTaxonomy('track_asam_measures_res', $variables, $current_user_type);
+        $variables['formattedASAMTrack_ip'] = formatTaxonomy('track_asam_measures_ip', $variables, $user_type);
+        $variables['formattedASAMTrack_op'] = formatTaxonomy('track_asam_measures_op', $variables, $user_type);
+        $variables['formattedASAMTrack_res'] = formatTaxonomy('track_asam_measures_res', $variables, $user_type);
 
         /* Handle Tab-Only Vocabularies that should be alphabetical */
         $variables['azBehavioralTherapies_ip'] = atozVocab('behavioral_therapies_ip', $variables);
@@ -413,8 +413,8 @@ function template_preprocess_professional_facility_template(&$variables) {
       $variables['bigIcons'] = $bigIcons;
 
       /* Handle Positive/Negative Vocabularies */
-      $variables['formattedASAMIntake'] = formatTaxonomy('intake_asam_measures', $variables, $current_user_type);
-      $variables['formattedASAMTrack'] = formatTaxonomy('track_asam_measures_fac', $variables, $current_user_type);
+      $variables['formattedASAMIntake'] = formatTaxonomy('intake_asam_measures', $variables, $user_type);
+      $variables['formattedASAMTrack'] = formatTaxonomy('track_asam_measures_fac', $variables, $user_type);
 
       /* Handle vocabularies that should be alphabetical */
       $variables['azServices'] = atozVocab('support_services', $variables);
@@ -423,12 +423,12 @@ function template_preprocess_professional_facility_template(&$variables) {
   }//end if facility view
 
   /* Code for Partner/Payer */
-  if ($current_user_type === 'partner' || $current_user_type === 'payer') {
+  if ($user_type === 'partner' || $user_type === 'payer') {
     //get full vocabularies that are needed
     $variables['no_beds_interim_services'] = getAllTerms('no_beds_interim_services');//need to add classes for these
     $variables['naloxone_training_offered'] = getAllTerms('naloxone_training_offered');
-    $variables['formattedASAMIntake'] = formatTaxonomy('intake_asam_measures', $variables, $current_user_type);
-    $variables['formattedASAMTrack'] = formatTaxonomy('track_asam_measures_fac', $variables, $current_user_type);
+    $variables['formattedASAMIntake'] = formatTaxonomy('intake_asam_measures', $variables, $user_type);
+    $variables['formattedASAMTrack'] = formatTaxonomy('track_asam_measures_fac', $variables, $user_type);
     $variables['azServices'] = atozVocab('support_services', $variables);
     $variables['azBehavioralTherapies'] = atozVocab('behavioral_therapies_fac', $variables);
   }//end if partner/payer view
