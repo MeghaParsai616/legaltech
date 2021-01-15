@@ -124,13 +124,22 @@
 					<div class="col flex-grow-1">
 						<div class="row d-flex align-items-stretch">
 							<div class="col comparecol d-flex align-items-end">
-								<h4 class="facilitycomparetitle align-self-end pb-2"><a href="/facility/{{ f1.id }}" target="_blank">{{ f1.name }}</a></h4>
+							  {% if f1.id is not empty %}
+									{% set f1_alias = path('entity.facility_entity.canonical', {'facility_entity': f1.id }) %}
+								{% endif %}
+								<h4 class="facilitycomparetitle align-self-end pb-2"><a href="{{ f1_alias }}" target="_blank">{{ f1.name }}</a></h4>
 							</div>
 							<div class="col comparecol d-flex align-items-end">
-								<h4 class="facilitycomparetitle align-self-end pb-2"><a href="/facility/{{ f2.id }}" target="_blank">{{ f2.name }}</a></h4>
+							  {% if f2.id is not empty %}
+									{% set f2_alias = path('entity.facility_entity.canonical', {'facility_entity': f2.id }) %}
+								{% endif %}
+								<h4 class="facilitycomparetitle align-self-end pb-2"><a href="{{ f2_alias }}" target="_blank">{{ f2.name }}</a></h4>
 							</div>
 							<div class="col comparecol d-none d-md-flex align-items-end {{ removable }}">
-								<h4 class="facilitycomparetitle align-self-end pb-2"><a href="/facility/{{ f3.id }}" target="_blank">{{ f3.name }}</a></h4>
+							  {% if f3.id is not empty %}
+									{% set f3_alias = path('entity.facility_entity.canonical', {'facility_entity': f3.id }) %}
+								{% endif %}
+								<h4 class="facilitycomparetitle align-self-end pb-2"><a href="{{ f3_alias }}" target="_blank">{{ f3.name }}</a></h4>
 							</div>
 						</div>
 					</div>

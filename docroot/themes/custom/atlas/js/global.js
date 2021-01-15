@@ -36,13 +36,14 @@
   function setSession(selectButton,reload){
     var sbData = selectButton.data();
     var fid = sbData.fid;
+    var alias = sbData.alias;
     var loc = sbData.loc;
     var action = sbData.action;
     var get = JSON.parse(localStorage.getItem('session_facilities'));
     if(action == 'add' || action == 'choose'){
       var active = determineActive(get,loc,action);
     }
-    var dataSubmit = { "fid":fid, "loc":loc, "action":action, "active":active };
+    var dataSubmit = { "fid":fid, "loc":loc, "action":action, "active":active, "alias": alias };
     sendAjax(dataSubmit,reload);
   }
 
@@ -75,7 +76,7 @@
       window.location.href = link;
     }
     updateCompareModal(get);
-    
+
     //update compare link
     updateCompareLink(get);
 
@@ -99,6 +100,7 @@
       //go through the items
       for(var i = 0, len = data.length; i < len; ++i) {
         var fid = data[i].fid;
+        var alias = data[i].alias;
         var loc = data[i].loc;
         var name = data[i].name;
         var active = data[i].actve;
@@ -113,7 +115,7 @@
           var fullloc = 'All Facility Treatment Types';
         }
         //build and add the row
-        $('#modalTable tbody').append('<tr><td><div class="custom-control custom-checkbox"><input type="checkbox" class="custom-control-input" id="active-'+fid+'-'+loc+'"><label class="custom-control-label" for="active-'+fid+'-'+loc+'"></label></div></td><td><a href="/facility/'+fid+'" target="_blank">'+name+'</td><td><span class="d-none">'+loc+'</span> '+fullloc+'</td><td><a class="set-session" data-fid="'+fid+'" data-loc="'+loc+'" data-action="remove"><i class="fas fa-trash text-danger"></i></a></td></tr>');
+        $('#modalTable tbody').append('<tr><td><div class="custom-control custom-checkbox"><input type="checkbox" class="custom-control-input" id="active-'+fid+'-'+loc+'"><label class="custom-control-label" for="active-'+fid+'-'+loc+'"></label></div></td><td><a href="'+alias+'" target="_blank">'+name+'</td><td><span class="d-none">'+loc+'</span> '+fullloc+'</td><td><a class="set-session" data-fid="'+fid+'" data-loc="'+loc+'" data-action="remove"><i class="fas fa-trash text-danger"></i></a></td></tr>');
       }//end loop over elements
       $('#nofacils').hide();
       manageCheckboxes(data);
