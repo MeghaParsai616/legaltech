@@ -116,7 +116,10 @@ function atlas_preprocess_node(&$vars){
     //get the params
     $uri = \Drupal::request()->getRequestUri();
     $uriparts = parse_url($uri);
-    parse_str($uriparts['query'], $params);
+    $params = [];
+    if (array_key_exists('query', $uriparts)) {
+      parse_str($uriparts['query'], $params);
+    }
 
     if(count($params) < 2){
       $vars['threshold'] = false;

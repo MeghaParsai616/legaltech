@@ -30,6 +30,11 @@ Class CompareSessionController extends ControllerBase {
     }else{
       $fid = 0;
     }
+    if(isset($json->{"alias"})){
+      $alias = $json->{"alias"};
+    }else{
+      $alias = '';
+    }
     if(isset($json->{"loc"})){
       $loc = $json->{"loc"};
     }else{
@@ -85,7 +90,7 @@ Class CompareSessionController extends ControllerBase {
             $facility_entity = $entity;
             $facility_name = $facility_entity->get("name")->getString();
 
-            $facility = array("fid" => $fid, "loc" => $loc, "name" => $facility_name, "active" => $active);
+            $facility = array("fid" => $fid, "loc" => $loc, "name" => $facility_name, "active" => $active, "alias" => $alias);
             array_push($facilities, $facility);
           }
         }
@@ -135,7 +140,7 @@ Class CompareSessionController extends ControllerBase {
       '#theme' => 'session_test_template',
       '#facilities' => $facilities,
     ];
-    
+
   }
 
   public function setTrigger() {
@@ -147,6 +152,6 @@ Class CompareSessionController extends ControllerBase {
       '#theme' => 'set_trigger_template',
       '#facilities' => $facilities,
     ];
-    
+
   }
 }
