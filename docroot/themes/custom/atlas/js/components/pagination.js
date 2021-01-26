@@ -24,6 +24,8 @@
 
     //do stuff when they use the pagination
     $('.page-link').click(function(){
+      var reviewsContainer = $('#patientReviews').offset().top - 135;
+      $('html, body').animate({ scrollTop: reviewsContainer }, 'slow');
       //get the page they want
       var goToPage = $(this).data('page');
       if(isNaN(goToPage)){
