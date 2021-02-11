@@ -2,14 +2,15 @@
 
 namespace Drupal\create_pes_entity\Entity;
 
-use Drupal\Core\Field\FieldStorageDefinitionInterface;
-use Drupal\Core\Entity\EntityStorageInterface;
-use Drupal\Core\Field\BaseFieldDefinition;
+use Drupal\Core\Cache\Cache;
 use Drupal\Core\Entity\EditorialContentEntityBase;
-use Drupal\Core\Entity\RevisionableInterface;
 use Drupal\Core\Entity\EntityChangedTrait;
+use Drupal\Core\Entity\EntityInterface;
 use Drupal\Core\Entity\EntityPublishedTrait;
+use Drupal\Core\Entity\EntityStorageInterface;
 use Drupal\Core\Entity\EntityTypeInterface;
+use Drupal\Core\Entity\RevisionableInterface;
+use Drupal\Core\Field\BaseFieldDefinition;
 use Drupal\user\UserInterface;
 
 /**
@@ -106,6 +107,16 @@ class PesEntity extends EditorialContentEntityBase implements PesEntityInterface
     // make the pes owner the revision author.
     if (!$this->getRevisionUser()) {
       $this->setRevisionUserId($this->getOwnerId());
+    }
+
+    // Clear facility cache
+    $facility_storage = $this->entityTypeManager()->getStorage('facility_entity');
+    $facility_case_id = $this->facility_id->value;
+    $entities = $facility_storage->loadByProperties(['case_id' => $facility_case_id]);
+    $facility = reset($entities);
+    if ($facility instanceof EntityInterface) {
+      Cache::invalidateTags($facility->getCacheTags());
+      Cache::invalidateTags(['professional-view']);
     }
   }
 
@@ -311,7 +322,7 @@ class PesEntity extends EditorialContentEntityBase implements PesEntityInterface
     ->setDescription(t('Patient or Family Member'))
     ->setSettings(array(
       'allowed_values' => array(
-        1 => "Patient",  2 => "Family or friend",  
+        1 => "Patient",  2 => "Family or friend",
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
@@ -334,7 +345,7 @@ class PesEntity extends EditorialContentEntityBase implements PesEntityInterface
     ->setDescription(t('Extent helped'))
     ->setSettings(array(
       'allowed_values' => array(
-        1 => "Helped not at all",  2 => "Helped a little",  3 => "Helped somewhat",  4 => "Helped a lot",  77 => "Don't know",  -7 => "Did not respond",  
+        1 => "Helped not at all",  2 => "Helped a little",  3 => "Helped somewhat",  4 => "Helped a lot",  77 => "Don't know",  -7 => "Did not respond",
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
@@ -377,7 +388,7 @@ class PesEntity extends EditorialContentEntityBase implements PesEntityInterface
     ->setDescription(t('Ability to deal with problems'))
     ->setSettings(array(
       'allowed_values' => array(
-        1 => "Much worse able to deal with problems",  2 => "A little worse able to deal with problems",  3 => "About the same able to deal with problems",  4 => "A little better able to deal with problems",  5 => "Much better able to deal with problems",  77 => "Don't know",  -7 => "Did not respond",  
+        1 => "Much worse able to deal with problems",  2 => "A little worse able to deal with problems",  3 => "About the same able to deal with problems",  4 => "A little better able to deal with problems",  5 => "Much better able to deal with problems",  77 => "Don't know",  -7 => "Did not respond",
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
@@ -400,7 +411,7 @@ class PesEntity extends EditorialContentEntityBase implements PesEntityInterface
     ->setDescription(t('Talked about including family/friends'))
     ->setSettings(array(
       'allowed_values' => array(
-        1 => "Yes",  2 => "No",  77 => "Don't know",  -7 => "Did not respond",  
+        1 => "Yes",  2 => "No",  77 => "Don't know",  -7 => "Did not respond",
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
@@ -423,7 +434,7 @@ class PesEntity extends EditorialContentEntityBase implements PesEntityInterface
     ->setDescription(t('Ability to get treatment right away'))
     ->setSettings(array(
       'allowed_values' => array(
-        1 => "Never able to get treatment right away",  2 => "Sometimes able to get treatment right away",  3 => "Usually able to get treatment right away",  4 => "Always able to get treatment right away",  77 => "Don't know",  -7 => "Did not respond",  
+        1 => "Never able to get treatment right away",  2 => "Sometimes able to get treatment right away",  3 => "Usually able to get treatment right away",  4 => "Always able to get treatment right away",  77 => "Don't know",  -7 => "Did not respond",
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
@@ -446,7 +457,7 @@ class PesEntity extends EditorialContentEntityBase implements PesEntityInterface
     ->setDescription(t('Staff showed respect'))
     ->setSettings(array(
       'allowed_values' => array(
-        1 => "Staff never showed respect",  2 => "Staff sometimes showed respect",  3 => "Staff usually showed respect",  4 => "Staff always showed respect",  77 => "Don't know",  -7 => "Did not respond",  
+        1 => "Staff never showed respect",  2 => "Staff sometimes showed respect",  3 => "Staff usually showed respect",  4 => "Staff always showed respect",  77 => "Don't know",  -7 => "Did not respond",
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
@@ -469,7 +480,7 @@ class PesEntity extends EditorialContentEntityBase implements PesEntityInterface
     ->setDescription(t('Info on different services'))
     ->setSettings(array(
       'allowed_values' => array(
-        1 => "Info provided",  2 => "Info not provided",  77 => "Don't know",  -7 => "Did not respond",  
+        1 => "Info provided",  2 => "Info not provided",  77 => "Don't know",  -7 => "Did not respond",
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
@@ -492,7 +503,7 @@ class PesEntity extends EditorialContentEntityBase implements PesEntityInterface
     ->setDescription(t('Length of treatment'))
     ->setSettings(array(
       'allowed_values' => array(
-        1 => "Less than 1 week",  2 => "1-2 weeks",  3 => "3-4 weeks",  4 => "1-2 months",  5 => "More than 2 months",  77 => "Don't know",  -7 => "Did not respond",  
+        1 => "Less than 1 week",  2 => "1-2 weeks",  3 => "3-4 weeks",  4 => "1-2 months",  5 => "More than 2 months",  77 => "Don't know",  -7 => "Did not respond",
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
@@ -561,7 +572,7 @@ class PesEntity extends EditorialContentEntityBase implements PesEntityInterface
     ->setDescription(t('NLP or Human Review'))
     ->setSettings(array(
       'allowed_values' => array(
-        0 => "Not processed and reviewed",  1 => "Processed and reviewed",  -7 => "Not applicable/no response",  
+        0 => "Not processed and reviewed",  1 => "Processed and reviewed",  -7 => "Not applicable/no response",
       )))
     ->setDisplayOptions('view', array(
       'label' => 'hidden',
@@ -583,7 +594,7 @@ class PesEntity extends EditorialContentEntityBase implements PesEntityInterface
     ->setLabel(t('State'))
     ->setSetting('target_type', 'taxonomy_term')
     ->setSetting('handler', 'default:taxonomy_term')
-    ->setSetting('handler_settings', 
+    ->setSetting('handler_settings',
         array(
       'target_bundles' => array(
        'state' => 'state'
