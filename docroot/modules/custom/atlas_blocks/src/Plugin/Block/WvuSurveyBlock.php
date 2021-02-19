@@ -56,16 +56,15 @@ class WvuSurveyBlock extends BlockBase implements BlockPluginInterface {
     $config = $this->getConfiguration();
 
     $build = [];
-    $build['content'] = [
-      'blurb' => [
-        '#type' => 'processed_text',
-        '#text' => $config['blurb']['value'],
-        '#format' => 'full_html',
-      ],
-      'webform' => [
-        '#type' => 'webform',
-        '#webform' => 'wvu_survey',
-      ],
+    $build['time_on_page'] = $config['time_on_page'] ?? 30;
+    $build['blurb'] = [
+      '#type' => 'processed_text',
+      '#text' => $config['blurb']['value'],
+      '#format' => 'full_html',
+    ];
+    $build['webform'] = [
+      '#type' => 'webform',
+      '#webform' => 'wvu_survey',
     ];
     $build['#attached'] = [
       'library' => [
