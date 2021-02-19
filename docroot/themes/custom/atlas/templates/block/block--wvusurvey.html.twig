@@ -1,0 +1,13 @@
+<div{{ attributes }}>
+  {{ title_prefix }}
+  {% if label %}
+    <h2{{ title_attributes }}>{{ label }}</h2>
+  {% endif %}
+  {{ title_suffix }}
+  <div class="blurb">
+    {{ content.field_blurb }}
+  </div>
+  <div class="form" data-time-on-page="{{ content.field_time_on_page.0['#markup'] }}">
+    {{ content.field_webform }}
+  </div>
+</div>

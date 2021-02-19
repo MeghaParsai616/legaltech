@@ -1,0 +1,6 @@
+wvu-survey:
+  css:
+    component:
+      css/wvu-survey.css: {}
+  js:
+    js/wvu-survey.js: {}
