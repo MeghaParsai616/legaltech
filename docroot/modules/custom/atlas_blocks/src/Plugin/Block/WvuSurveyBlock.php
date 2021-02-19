@@ -24,19 +24,30 @@ class WvuSurveyBlock extends BlockBase implements BlockPluginInterface {
 
     $config = $this->getConfiguration();
 
-    $form['blurb'] = array(
+    $form['display'] = [
+      '#type' => 'select',
+      '#options' => [
+        'modal' => 'Modal',
+        'cta' => 'Static CTA',
+      ],
+      '#title' => $this->t('Display'),
+      '#description' => $this->t(''),
+      '#default_value' => isset( $config['display']) ? $config['display'] : 'modal',
+    ];
+
+    $form['blurb'] = [
       '#type' => 'text_format',
       '#title' => $this->t('Blurb'),
       '#default_value' => isset( $config['blurb']) ? $config['blurb']['value'] : "",
       '#format' =>  isset( $config['blurb']) ? $config['blurb']['format'] : "full_html",
-    );
+    ];
 
-    $form['time_on_page'] = array(
+    $form['time_on_page'] = [
       '#type' => 'number',
       '#title' => $this->t('Time on Page'),
       '#description' => $this->t('Time for the Survey to Show up'),
       '#default_value' => isset( $config['time_on_page']) ? $config['time_on_page'] : 30,
-    );
+    ];
 
     return $form;
   }
@@ -47,6 +58,7 @@ class WvuSurveyBlock extends BlockBase implements BlockPluginInterface {
   public function blockSubmit($form, FormStateInterface $form_state) {
     $this->configuration['blurb'] = $form_state->getValue('blurb');
     $this->configuration['time_on_page'] = $form_state->getValue('time_on_page');
+    $this->configuration['display'] = $form_state->getValue('display');
   }
 
   /**
@@ -56,7 +68,12 @@ class WvuSurveyBlock extends BlockBase implements BlockPluginInterface {
     $config = $this->getConfiguration();
 
     $build = [];
-    $build['time_on_page'] = $config['time_on_page'] ?? 30;
+    $build['time_on_page'] = [
+      '#markup' => $config['time_on_page'] ?? 30,
+    ];
+    $build['display'] = [
+      '#markup' => $config['display'] ?? 'modal',
+    ];
     $build['blurb'] = [
       '#type' => 'processed_text',
       '#text' => $config['blurb']['value'],
