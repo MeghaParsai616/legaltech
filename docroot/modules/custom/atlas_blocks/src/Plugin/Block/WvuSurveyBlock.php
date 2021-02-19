@@ -27,8 +27,8 @@ class WvuSurveyBlock extends BlockBase implements BlockPluginInterface {
     $form['blurb'] = array(
       '#type' => 'text_format',
       '#title' => $this->t('Blurb'),
-      '#default_value' => isset( $config['blurb']) ? $config['blurb'] : "",
-      '#format' => 'full_html',
+      '#default_value' => isset( $config['blurb']) ? $config['blurb']['value'] : "",
+      '#format' =>  isset( $config['blurb']) ? $config['blurb']['format'] : "full_html",
     );
 
     $form['time_on_page'] = array(
