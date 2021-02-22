@@ -1,0 +1,25 @@
+uuid: 22387732-bbba-432e-ad67-7383acce2077
+langcode: en
+status: true
+dependencies:
+  module:
+    - atlas_blocks
+  theme:
+    - atlas
+id: wvusurveyblock
+theme: atlas
+region: footer_third
+weight: -18
+provider: null
+plugin: wvu_survey_block
+settings:
+  id: wvu_survey_block
+  label: 'WVU Survey Block - Sitewide Modal'
+  provider: atlas_blocks
+  label_display: '0'
+  blurb:
+    value: "<h2>Help Make a Difference</h2>\r\n\r\n<p>Atlas is a new resource, and we would love to learn about your experience with it. If you'd be willing to answer a survey or participate in a confidential interview, please enter you name and email below. All participants will receive a gift card for their time.</p>\r\n"
+    format: full_html
+  time_on_page: '30'
+  display: modal
+visibility: {  }

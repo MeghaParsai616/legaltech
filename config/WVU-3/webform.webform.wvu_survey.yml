@@ -12,7 +12,7 @@ id: wvu_survey
 title: 'WVU Survey'
 description: ''
 category: ''
-elements: "name:\n  '#type': textfield\n  '#title': Name\nemail:\n  '#type': email\n  '#title': Email"
+elements: "name:\n  '#type': textfield\n  '#title': Name\n  '#placeholder': 'Full Name'\nemail:\n  '#type': email\n  '#title': Email\n  '#placeholder': 'Email Address'"
 css: ''
 javascript: ''
 settings:
