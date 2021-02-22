@@ -1,6 +1,7 @@
-wvu-survey:
+wvu_survey:
+  version: 1.x
   css:
-    component:
+    theme:
       css/wvu-survey.css: {}
   js:
     js/wvu-survey.js: {}

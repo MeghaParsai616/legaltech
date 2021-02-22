@@ -1,8 +1,18 @@
-<div class='display-{{ content.display["#markup"] }}' data-time-on-page="{{ content.time_on_page['#markup'] }}">
-  <div class='blurb'>
-    {{ content.blurb }}
-  </div>
-  <div class='form'>
-    {{ content.webform }}
+{{ attach_library('atlas_blocks/wvu_survey') }}
+
+<div class="wvu-survey__wrapper wvu-survey--{{ content.display["#markup"] }}">
+  <div class="wvu-survey" data-time-on-page="{{ content.time_on_page['#markup'] }}">
+    <div class='blurb'>
+      {{ content.blurb }}
+    </div>
+    <div class='form'>
+      {{ content.webform }}
+    </div>
   </div>
 </div>
+
+{% if content.display["#markup"] == "cta" %}
+<div class="wvu-survey__cta">
+  <button class="wvu-survey__cta-button">Help Make A Difference</button>
+</div>
+{% endif %}

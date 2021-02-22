@@ -67,7 +67,9 @@ class WvuSurveyBlock extends BlockBase implements BlockPluginInterface {
   public function build() {
     $config = $this->getConfiguration();
 
-    $build = [];
+    $build = [
+      ''
+    ];
     $build['time_on_page'] = [
       '#markup' => $config['time_on_page'] ?? 30,
     ];
@@ -82,11 +84,6 @@ class WvuSurveyBlock extends BlockBase implements BlockPluginInterface {
     $build['webform'] = [
       '#type' => 'webform',
       '#webform' => 'wvu_survey',
-    ];
-    $build['#attached'] = [
-      'library' => [
-        'atlas_blocks/wvu-survey',
-      ],
     ];
 
     return $build;
