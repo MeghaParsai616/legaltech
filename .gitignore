@@ -3,3 +3,9 @@ docroot/files
 docroot/sites/*/files
 docroot/sites/*/private
 
+# dumps
+*.sql.gz
+*.sql
+
+# local dev settings
+settings.local.php
