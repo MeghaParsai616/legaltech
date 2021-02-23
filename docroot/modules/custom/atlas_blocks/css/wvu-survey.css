@@ -1,3 +1,54 @@
-body {
-  background-color: red !important;
+.wvu-survey-cta {
+  background-color: #F0F6F6;
+  margin-bottom: 60px;
+  padding: 35px 30px;
+}
+
+.wvu-survey-cta #edit-submit {
+  display: inline-block;
+  margin-bottom: 0;
+  margin-top: 0;
+  padding: 8px 16px;
+  width: auto;
+}
+
+.wvu-survey-cta .form-item {
+  margin-bottom: 10px;
+  margin-top: 0;
+}
+
+.wvu-survey-cta .form-item label {
+  display: none;
+}
+
+.wvu-survey-cta .form-item input {
+  margin-top: 0;
+  padding: 8px 16px;
+}
+
+.wvu-survey-cta__blurb h2 {
+  color: #5C5D5F;
+  margin-bottom: 15px;
+  text-transform: initial;
+}
+
+.wvu-survey-cta__blurb p {
+  margin-bottom: 20px;
+}
+
+
+@media screen and (min-width: 767px) {
+  .wvu-survey-cta {
+    padding: 30px 40px 45px;
+  }
+
+  .wvu-survey-cta .webform-elements {
+    display: flex;
+    float: left;
+  }
+
+  .wvu-survey-cta .form-item input {
+    margin-right: 10px;
+    max-width: 300px;
+  }
 }
