@@ -252,7 +252,7 @@ Class ProfessionalViewsController extends ControllerBase {
 
           //the following should be for each state....
           $latestDate = reset($state_pes)->date_submitted->value;
-          $state_pes_info['date_submitted'] = date('m/d/Y', strtotime($latestDate));
+          $state_pes_info['date_submitted'][$state] = date('m/d/Y', strtotime($latestDate));
         }
 
         /* Get Insurance Plan Distribution */
