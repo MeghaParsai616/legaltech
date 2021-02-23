@@ -4,35 +4,41 @@
   padding: 35px 30px;
 }
 
-.wvu-survey-cta #edit-submit {
+.wvu-survey-cta input[type="submit"],
+.wvu-survey-modal input[type="submit"] {
   display: inline-block;
   margin-bottom: 0;
   margin-top: 0;
   padding: 8px 16px;
-  width: auto;
+  width: auto !important;
 }
 
-.wvu-survey-cta .form-item {
+.wvu-survey-cta .form-item,
+.wvu-survey-modal .form-item {
   margin-bottom: 10px;
   margin-top: 0;
 }
 
-.wvu-survey-cta .form-item label {
+.wvu-survey-cta .form-item label,
+.wvu-survey-modal .form-item label {
   display: none;
 }
 
-.wvu-survey-cta .form-item input {
+.wvu-survey-cta .form-item input,
+.wvu-survey-modal .form-item input {
   margin-top: 0;
   padding: 8px 16px;
 }
 
-.wvu-survey-cta__blurb h2 {
+.wvu-survey-cta__blurb h2,
+.wvu-survey-modal__blurb h2 {
   color: #5C5D5F;
   margin-bottom: 15px;
   text-transform: initial;
 }
 
-.wvu-survey-cta__blurb p {
+.wvu-survey-cta__blurb p,
+.wvu-survey-modal__blurb p {
   margin-bottom: 20px;
 }
 
@@ -42,7 +48,8 @@
     padding: 30px 40px 45px;
   }
 
-  .wvu-survey-cta .webform-elements {
+  .wvu-survey-cta .webform-elements,
+  .wvu-survey-modal .webform-elements {
     display: flex;
     float: left;
   }
@@ -50,5 +57,79 @@
   .wvu-survey-cta .form-item input {
     margin-right: 10px;
     max-width: 300px;
+  }
+}
+
+
+/**
+* Modal
+*/
+
+.wvu-survey-modal__cta {
+  bottom: 0;
+  right: 0;
+  position: fixed;
+  width: 100%;
+  z-index: 2;
+}
+
+.wvu-survey-modal__cta-button {
+  align-items: center;
+  border: none;
+  background-color: #0C867D;
+  border-radius: 0 !important;
+  color: #fff !important;
+  display: flex;
+  justify-content: center;
+  transition: all 250ms ease-in;
+  padding: 16px;
+  width: 100%;
+}
+
+.wvu-survey-modal__cta-button .icon {
+  background-image: url(../img/maximize.svg);
+  background-repeat: no-repeat;
+  background-size: 100%;
+  display: inline-block;
+  height: 20px;
+  margin-left: 10px;
+  width: 20px;
+}
+
+.wvu-survey-modal__wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,.75);
+  height: 100vh;
+  left: 0;
+  opacity: 0;
+  position: fixed;
+  top: 0;
+  transition: opacity .5s;
+  width: 100%;
+  z-index: -100;
+}
+
+.wvu-survey-modal__wrapper.open {
+  opacity: 1;
+  z-index: 10000;
+}
+
+.wvu-survey-modal {
+  background: linear-gradient(180deg, #FFFFFF 0%, #D6E5E6 100%);
+  margin: 0 15px;
+  max-width: 720px;
+  padding: 40px 30px 35px;
+}
+
+@media screen and (min-width: 767px) {
+  .wvu-survey-modal__cta {
+    width: auto;
+  }
+
+  .wvu-survey-modal .form-item input {
+    margin-right: 10px;
+    max-width: 268px;
   }
 }
