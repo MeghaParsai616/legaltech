@@ -4,4 +4,6 @@ wvu_survey:
     theme:
       css/wvu-survey.css: {}
   js:
+    js/js.cookie.min.js: {}
+    js/modalComponent.js: {}
     js/wvu-survey.js: {}

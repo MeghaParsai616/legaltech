@@ -7,8 +7,8 @@
 .wvu-survey-cta input[type="submit"],
 .wvu-survey-modal input[type="submit"] {
   display: inline-block;
-  margin-bottom: 0;
-  margin-top: 0;
+  margin-bottom: 0 !important;
+  margin-top: 0 !important;
   padding: 8px 16px;
   width: auto !important;
 }
@@ -69,8 +69,13 @@
   bottom: 0;
   right: 0;
   position: fixed;
+  transition: opacity .5s;
   width: 100%;
   z-index: 2;
+}
+
+.wvu-survey-modal__wrapper.open~.wvu-survey-modal__cta {
+  opacity: 0;
 }
 
 .wvu-survey-modal__cta-button {
@@ -96,31 +101,36 @@
   width: 20px;
 }
 
-.wvu-survey-modal__wrapper {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(0,0,0,.75);
-  height: 100vh;
-  left: 0;
-  opacity: 0;
-  position: fixed;
-  top: 0;
-  transition: opacity .5s;
-  width: 100%;
-  z-index: -100;
-}
-
-.wvu-survey-modal__wrapper.open {
-  opacity: 1;
-  z-index: 10000;
-}
-
 .wvu-survey-modal {
   background: linear-gradient(180deg, #FFFFFF 0%, #D6E5E6 100%);
   margin: 0 15px;
   max-width: 720px;
   padding: 40px 30px 35px;
+}
+
+.wvu-survey-modal__actions {
+  position: absolute;
+  right: 30px;
+  top: 15px;
+}
+
+.wvu-survey-modal__actions button {
+  border: none;
+  border-radius: 50%;
+  background-color: #0C867D;
+  background-repeat: no-repeat;
+  background-size: 100%;
+  height: 20px;
+  margin-left: 10px;
+  width: 20px;
+}
+
+.wvu-survey-modal__minimize {
+  background-image: url(../img/minimize.svg);
+}
+
+.wvu-survey-modal__close {
+  background-image: url(../img/close.svg);
 }
 
 @media screen and (min-width: 767px) {
@@ -131,5 +141,59 @@
   .wvu-survey-modal .form-item input {
     margin-right: 10px;
     max-width: 268px;
+  }
+}
+
+
+/*MODAL*/
+.modal__wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100vh;
+  z-index: -3000;
+}
+
+.modal__wrapper.active {
+  transition: opacity .5s;
+  opacity: 1;
+  z-index: 3000;
+}
+
+.modal__wrapper .modal__overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: rgba(0, 0, 0, .75);
+  width: 100%;
+  height: 100%;
+}
+
+.modal__wrapper .modal__inner-wrapper {
+  position: absolute;
+  top: 20%;
+  width: 100%;
+}
+
+.modal__wrapper .modal__close {
+  margin-left: auto;
+  border: none;
+  background-color: black;
+  color: white;
+  font-size: 30px;
+  border-radius: 50%;
+  height: 40px;
+  width: 40px;
+  line-height: 30px;
+}
+
+@media screen and (min-width: 767px) {
+  .modal__wrapper .modal__inner-wrapper {
+    left: 50%;
+    margin-left: -375px;
+    top: 30%;
+    width: 750px;
   }
 }
