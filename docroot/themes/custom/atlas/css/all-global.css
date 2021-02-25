@@ -248,7 +248,7 @@ input[type="submit"] {
   border-radius: 0 !important;
 }
 input[type="submit"]:hover, input[type="submit"]:focus {
-  box-shadow: 6px 9px 15px -8px gray; 
+  box-shadow: 6px 9px 15px -8px gray;
 }
 
 .form-control,
@@ -583,7 +583,7 @@ li.page-item.active .page-link {
   color: #0C867D;
   font-weight: 800;
 }
- 
+
 li.pager__item a,
 li.page-item .page-link {
 color: #949598;
@@ -1161,4 +1161,8 @@ body.user-logged-in.toolbar-horizontal.toolbar-tray-open .secondarynav {
 
 .user-portal .portal-btn {
   margin-top: 5px;
+}
+
+.quickedit-field p:last-child {
+  margin-bottom: 0;
 }
