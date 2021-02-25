@@ -4,6 +4,7 @@ status: true
 dependencies:
   module:
     - atlas_blocks
+    - system
   theme:
     - atlas
 id: wvusurveyblock
@@ -22,4 +23,9 @@ settings:
     format: full_html
   time_on_page: '30'
   display: modal
-visibility: {  }
+visibility:
+  request_path:
+    id: request_path
+    pages: "/assessment\r\n/determine-treatment-needs"
+    negate: true
+    context_mapping: {  }
