@@ -4,7 +4,6 @@
       $(item).attr('data-modal-id', 'wvu-survey-modal-' + index);
       const TOGGLE = $(item).next().find('button');
       const MINIMIZE = $(item).find('.wvu-survey-modal__minimize');
-      const CLOSE = $(item).find('.wvu-survey-modal__close');
       const SUBMIT = $(item).find('.webform-button--submit');
       const FORM = $(item).find('form.webform-submission-form');
 
@@ -18,10 +17,6 @@
       });
       MINIMIZE.on('click', function(e) {
         e.preventDefault();
-        document.getElementById('wvu-survey-modal-' + index).close();
-      });
-      CLOSE.on('click', function() {
-        DISMISS();
         document.getElementById('wvu-survey-modal-' + index).close();
       });
       SUBMIT.on('click', function(e) {

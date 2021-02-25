@@ -74,6 +74,10 @@
   z-index: 2;
 }
 
+.wvu-survey-modal__cta:hover {
+  box-shadow: 6px 9px 15px 8px grey;
+}
+
 .wvu-survey-modal__wrapper.open~.wvu-survey-modal__cta {
   opacity: 0;
 }
@@ -120,20 +124,25 @@
   background-color: #0C867D;
   background-repeat: no-repeat;
   background-size: 100%;
+  font-size: 0;
   height: 20px;
   margin-left: 10px;
   width: 20px;
+}
+
+.wvu-survey-modal__actions button:hover {
+  box-shadow: 4px 4px 8px 0px grey;
 }
 
 .wvu-survey-modal__minimize {
   background-image: url(../img/minimize.svg);
 }
 
-.wvu-survey-modal__close {
-  background-image: url(../img/close.svg);
-}
-
 @media screen and (min-width: 767px) {
+  .wvu-survey-modal__blurb {
+    text-align: center;
+  }
+
   .wvu-survey-modal__cta {
     width: auto;
   }
