@@ -20,13 +20,11 @@
         document.getElementById('wvu-survey-modal-' + index).close();
       });
       SUBMIT.on('click', function(e) {
-        e.preventDefault()
-        DISMISS();
-        setTimeout(function() {
-          console.log('works');
-          FORM.submit();
-        }, 50);
+        if (FORM.find('.js-form-type-email input').val() !== '') {
+          DISMISS();
+        }
       })
+
     });
     modalComponent({
       targets: '.wvu-survey-modal__wrapper',

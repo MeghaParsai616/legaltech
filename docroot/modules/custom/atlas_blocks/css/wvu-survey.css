@@ -153,6 +153,11 @@
   }
 }
 
+.wvu-survey-cta .webform-confirmation__back,
+.wvu-survey-modal .webform-confirmation__back {
+  display: none;
+}
+
 
 /*MODAL*/
 .modal__wrapper {
