@@ -26,6 +26,6 @@ settings:
 visibility:
   request_path:
     id: request_path
-    pages: "/assessment\r\n/determine-treatment-needs"
+    pages: "/assessment\r\n/determine-treatment-needs\r\n/contact-us\r\n/why-atlas"
     negate: true
     context_mapping: {  }

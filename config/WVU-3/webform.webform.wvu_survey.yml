@@ -10,7 +10,7 @@ template: false
 archive: false
 id: wvu_survey
 title: 'WVU Survey'
-description: ''
+description: 'WVU Survey'
 category: ''
 elements: "name:\n  '#type': textfield\n  '#title': Name\n  '#placeholder': 'Full Name'\nemail:\n  '#type': email\n  '#title': Email\n  '#placeholder': 'Email Address'\n  '#required': true"
 css: ''
