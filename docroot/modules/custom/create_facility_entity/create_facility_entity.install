@@ -1,0 +1,28 @@
+<?php
+
+use Drupal\Core\Field\BaseFieldDefinition;
+
+function create_facility_entity_update_8001() {
+   $field_storage_definition = BaseFieldDefinition::create('integer')
+    ->setLabel(t('Salesforce ID'))
+    ->setDescription(t('Salesforce ID'))
+    ->setRevisionable(TRUE)
+    ->setDefaultValue(0)
+    ->setDisplayOptions('view', [
+      'label' => 'hidden',
+      'type' => 'integer',
+      'weight' => 1,
+    ])
+    ->setDisplayOptions('form', [
+      'type' => 'integer',
+      'weight' => 1,
+    ])
+    ->setDisplayConfigurable('form', TRUE)
+    ->setDisplayConfigurable('view', TRUE)
+    ->setRequired(FALSE);
+
+  $entity_type_id = 'facility_entity';
+
+  \Drupal::entityDefinitionUpdateManager()
+    ->installFieldStorageDefinition('salesforce_id', $entity_type_id, $entity_type_id, $field_storage_definition);
+}

@@ -429,7 +429,23 @@ class FacilityEntity extends EditorialContentEntityBase implements FacilityEntit
     ->setDisplayConfigurable('view', TRUE)
     ->setRequired(FALSE);
 
-    // code for case_id_pes field
+    $fields['salesforce_id'] = BaseFieldDefinition::create('integer')
+    ->setLabel(t('Salesforce ID'))
+    ->setDescription(t('Salesforce ID'))
+    ->setRevisionable(TRUE)
+    ->setDefaultValue(0)
+    ->setDisplayOptions('view', [
+      'label' => 'hidden',
+      'type' => 'integer',
+      'weight' => 1,
+    ])
+    ->setDisplayOptions('form', [
+      'type' => 'integer',
+      'weight' => 1,
+    ])
+    ->setDisplayConfigurable('form', TRUE)
+    ->setDisplayConfigurable('view', TRUE)
+    ->setRequired(FALSE);
 
     $fields['case_id_pes'] = BaseFieldDefinition::create('integer')
     ->setLabel(t('PES Case ID'))
