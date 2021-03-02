@@ -2,19 +2,22 @@
 
 use Drupal\Core\Field\BaseFieldDefinition;
 
+/**
+ * Update Facility Entity Schema.
+ */
 function create_facility_entity_update_8001() {
-   $field_storage_definition = BaseFieldDefinition::create('integer')
+   $field_storage_definition = BaseFieldDefinition::create('string')
     ->setLabel(t('Salesforce ID'))
     ->setDescription(t('Salesforce ID'))
     ->setRevisionable(TRUE)
     ->setDefaultValue(0)
     ->setDisplayOptions('view', [
       'label' => 'hidden',
-      'type' => 'integer',
+      'type' => 'string',
       'weight' => 1,
     ])
     ->setDisplayOptions('form', [
-      'type' => 'integer',
+      'type' => 'string_textfield',
       'weight' => 1,
     ])
     ->setDisplayConfigurable('form', TRUE)

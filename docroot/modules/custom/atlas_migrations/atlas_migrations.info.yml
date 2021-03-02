@@ -1,7 +1,6 @@
-name: 'ATLAS Migrations'
+name: 'atlas_migrations'
 type: module
-description: 'Additional Data migrations'
-version: 8.x
+description: 'ATLAS migrations'
 core: 8.x
 package: 'Custom'
 
@@ -9,3 +8,4 @@ dependencies:
   - drupal:migrate
   - migrate_plus:migrate_plus
   - migrate_tools:migrate_tools
+  - migrate_source_csv

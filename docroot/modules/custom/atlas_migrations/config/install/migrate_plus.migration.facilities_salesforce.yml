@@ -1,0 +1,30 @@
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: g2P01VnrjKvW3A1XGirj4v4KDH20omvn7zdtpHyRXJ0
+id: facilities_salesforce
+class: null
+field_plugin_method: null
+cck_plugin_method: null
+migration_tags: null
+migration_group: default
+label: 'Facility Salesforce Map import'
+source:
+  plugin: csv
+  path: modules/custom/atlas_migrations/sources/CaseID-SFID.csv
+  ids:
+    - 'ATLAS Case ID'
+  header_offset: 0
+  fields:
+    -
+      name: 'ATLAS Case ID'
+    -
+      name: 'Account ID'
+process:
+  salesforce_id: 'Account ID'
+destination:
+  plugin: update_facility
+  overwrite_properties:
+  - salesforce_id
+migration_dependencies: null

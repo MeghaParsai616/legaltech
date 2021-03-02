@@ -6,10 +6,7 @@ version: 8.x
 core: 8.x
 
 dependencies:
-  - drupal:telephone
-  - drupal:link
-  - drupal:text
-  - drupal:datetime
-  - address:address
-  - office_hours:office_hours
-  - create_taxonomies
+  - drupal:migrate
+  - migrate_plus:migrate_plus
+  - migrate_tools:migrate_tools
+  - migrate_source_csv
