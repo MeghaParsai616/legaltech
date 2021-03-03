@@ -634,6 +634,17 @@ class ComposerStaticInit1f954fec0108074a6129e1d5142eef9c
                 0 => __DIR__ . '/..' . '/pear/pear_exception',
             ),
         ),
+        'O' => 
+        array (
+            'OAuth\\Unit' => 
+            array (
+                0 => __DIR__ . '/..' . '/lusitanian/oauth/tests',
+            ),
+            'OAuth' => 
+            array (
+                0 => __DIR__ . '/..' . '/lusitanian/oauth/src',
+            ),
+        ),
         'E' => 
         array (
             'EasyRdf_' => 
