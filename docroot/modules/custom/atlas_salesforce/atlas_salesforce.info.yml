@@ -1,0 +1,10 @@
+name: Salesforce Customizations
+type: module
+description: 'Salesforce Customizations'
+package: Custom
+version: 8.x
+core: 8.x
+
+dependencies:
+  - salesforce
+  - salesforce_oauth
