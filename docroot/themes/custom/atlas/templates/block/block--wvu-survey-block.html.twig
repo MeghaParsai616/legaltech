@@ -1,0 +1,26 @@
+{{ attach_library('atlas_blocks/wvu_survey') }}
+{% if content.display["#markup"] == "modal" %}
+<div class="wvu-survey-{{ content.display["#markup"] }}__wrapper">
+{% else %}
+<div class="container">
+{% endif %}
+  <div class="wvu-survey-{{ content.display["#markup"] }}" data-time-on-page="{{ content.time_on_page['#markup'] }}">
+    {% if content.display["#markup"] == "modal" %}
+    <div class="wvu-survey-{{ content.display["#markup"] }}__actions">
+      <button class="wvu-survey-{{ content.display["#markup"] }}__minimize" aria-label="minimize"></button>
+    </div>
+    {% endif %}
+    <div class='wvu-survey-{{ content.display["#markup"] }}__blurb'>
+      {{ content.blurb }}
+    </div>
+    <div class='wvu-survey-{{ content.display["#markup"] }}__form'>
+      {{ content.webform }}
+    </div>
+  </div>
+</div>
+
+{% if content.display["#markup"] == "modal" %}
+<div class="wvu-survey-{{ content.display["#markup"] }}__cta">
+  <button class="wvu-survey-{{ content.display["#markup"] }}__cta-button"><span>Help Make A Difference</span> <span class="icon"></span></button>
+</div>
+{% endif %}

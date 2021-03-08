@@ -1,0 +1,9 @@
+wvu_survey:
+  version: 1.x
+  css:
+    theme:
+      css/wvu-survey.css: {}
+  js:
+    js/js.cookie.min.js: {}
+    js/modalComponent.js: {}
+    js/wvu-survey.js: {}

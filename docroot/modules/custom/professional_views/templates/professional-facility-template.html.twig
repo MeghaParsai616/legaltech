@@ -1,6 +1,6 @@
 {% set dna = '<span class="nodata">Data Not Available</span>' %}
 <article{{ attributes }}>
-  {% if 'facility' in user.user_type %}
+  {% if 'facility' in user_type %}
     {% set stateabbrev = facility.facility_state.entity.name.value %}
     {% include '@professional_views/includes/facil_top.html.twig' %}
     {% if 'true' in attested %}
@@ -23,7 +23,7 @@
     {% endif %}{# end check for pes #}
     {% include '@professional_views/includes/facil_bg.html.twig' %}
     {% include '@professional_views/includes/single_dl.html.twig' %}
-  {% elseif 'partner' in user.user_type %}
+  {% elseif 'partner' in user_type %}
     {% set stateabbrev = user.partner_info.partner_state|keys|first %}
     {% if ('NC' not in stateabbrev) and ('LA' not in stateabbrev) %}
       {% set showClaims = 'true' %}
@@ -34,7 +34,7 @@
     {% include '@professional_views/includes/hqc.html.twig' %}
     {% include '@professional_views/includes/claimpesbg.html.twig' %}
     {% include '@professional_views/includes/single_dl.html.twig' %}
-  {% elseif 'payer' in user.user_type %}
+  {% elseif 'payer' in user_type %}
     {% if user.payer_info.private_insurance_states|length > 1 %}
       {% set stateabbrev = '' %}
     {% else %}

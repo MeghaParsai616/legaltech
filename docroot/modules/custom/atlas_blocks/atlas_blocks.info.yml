@@ -1,0 +1,8 @@
+
+name: 'ATLAS Blocks'
+type: module
+description: 'ATLAS Blocks'
+version: 8.x
+core: 8.x
+package: 'Custom'
+dependencies:
