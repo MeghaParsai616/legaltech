@@ -1,6 +1,6 @@
-name: Salesforce Customizations
+name: Atlas to Salesforce integration
 type: module
-description: 'Salesforce Customizations'
+description: 'ATLAS to Salesforce integration'
 package: Custom
 version: 8.x
 core: 8.x
