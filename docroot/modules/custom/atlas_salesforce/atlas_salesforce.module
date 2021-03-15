@@ -24,10 +24,12 @@ function atlas_salesforce_entity_presave(Drupal\Core\Entity\EntityInterface $ent
 
 function atlas_salesforce_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $form_state, $form_id) {
   $entity = $form_state->getFormObject()->getEntity();
+  dump($form_id);
   if ($form_id == 'facility_entity_edit_form') {
     $account = \Drupal::service('atlas2sf')->pull($entity);
+    var_dump($account);
+    exit();
   }
-  var_dump($account);
 }
 
 /**
