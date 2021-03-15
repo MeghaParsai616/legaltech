@@ -15,6 +15,7 @@ abstract class SalesforceActions {
 
   public function __construct() {
     $this->client = \Drupal::service('salesforce.client');
+    $this->termStorage = \Drupal::service('entity_type.manager')->getStorage('taxonomy_term');
   }
 
   protected function valueConvert($object_type, $params) {
@@ -94,7 +95,29 @@ abstract class SalesforceActions {
     return $names;
   }
 
-  public function getTermIdsByNames($term_names) {
+  public function getTermIds($values, $vid) {
+    $tids = [];
+    $items = explode(';', $values);
+    foreach ($items as $item) {
+      $tid = $this->getTermId($item, $vid);
+      if (!empty($tid)) {
+        $tids[] = $tid;
+      }
+    }
+    return $tids;
+  }
+
+  protected function getTermId($name, $vid) {
+    $properties = [];
+    if (!empty($name)) {
+      $properties['name'] = $name;
+    }
+    if (!empty($vid)) {
+      $properties['vid'] = $vid;
+    }
+    $terms = $this->termStorage->loadByProperties($properties);
+    $term = reset($terms);
+    return $term instanceof ContentEntityInterface ? $term->id() : NULL;
   }
 
   abstract public function push(ContentEntityInterface $entity, $options);
