@@ -94,8 +94,11 @@ abstract class SalesforceActions {
     return $names;
   }
 
-  abstract public function push(ContentEntityInterface $entity, $options);
+  public function getTermIdsByNames($term_names) {
+  }
 
+  abstract public function push(ContentEntityInterface $entity, $options);
+  abstract public function pull(ContentEntityInterface $entity, $options);
   abstract public function supportsAction(ContentEntityInterface $entity, $action);
 
 }

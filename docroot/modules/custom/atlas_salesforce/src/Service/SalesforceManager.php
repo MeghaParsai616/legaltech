@@ -43,4 +43,18 @@ class SalesforceManager {
     return $response;
   }
 
+  public function pull(ContentEntityInterface $entity, $options = []) {
+    $response = NULL;
+    foreach ($this->actions as $priority) {
+      foreach ($priority as $sf_actions) {
+        if ($sf_actions->supportsAction($entity, 'pull')) {
+          if ($sf_actions instanceof SalesforceActionsInterface) {
+            $response = $sf_actions->pull($entity, $options);
+          }
+        }
+      }
+    }
+    return $response;
+  }
+
 }

@@ -13,11 +13,57 @@ function atlas_salesforce_entity_update(Drupal\Core\Entity\EntityInterface $enti
 * Implements hook_entity_presave().
 */
 function atlas_salesforce_entity_presave(Drupal\Core\Entity\EntityInterface $entity) {
+  if ($entity->bundle() == 'facility_entity') {
+    \Drupal::service('atlas2sf')->push($entity);
+  }
+}
+
+/**
+* Implements hook_form_alter().
+*/
+
+function atlas_salesforce_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $form_state, $form_id) {
+  $entity = $form_state->getFormObject()->getEntity();
+  if ($form_id == 'facility_entity_edit_form') {
+    $account = \Drupal::service('atlas2sf')->pull($entity);
+  }
+  dump($account);
+}
+
+/**
+* Implements hook_cron().
+*/
+function atlas_salesforce_cron() {
 
   /*
-    if ($entity instanceof ContentEntityInterface && $entity->isTranslatable()) {
-      $route_match = \Drupal::routeMatch();
-      \Drupal::service('content_translation.synchronizer')->synchronizeFields($entity, $entity->language()->getId(), $route_match->getParameter('source_langcode'));
+    // Short-running operation example, not using a queue:
+    // Delete all expired records since the last cron run.
+    $expires = \Drupal::state()->get('mymodule.last_check', 0);
+    \Drupal::database()->delete('mymodule_table')
+      ->condition('expires', $expires, '>=')
+      ->execute();
+    \Drupal::state()->set('mymodule.last_check', REQUEST_TIME);
+
+    // Long-running operation example, leveraging a queue:
+    // Queue news feeds for updates once their refresh interval has elapsed.
+    $queue = \Drupal::queue('aggregator_feeds');
+    $ids = \Drupal::entityTypeManager()->getStorage('aggregator_feed')->getFeedIdsToRefresh();
+    foreach (Feed::loadMultiple($ids) as $feed) {
+      if ($queue->createItem($feed)) {
+        // Add timestamp to avoid queueing item more than once.
+        $feed->setQueuedTime(REQUEST_TIME);
+        $feed->save();
+      }
+    }
+    $ids = \Drupal::entityQuery('aggregator_feed')
+      ->condition('queued', REQUEST_TIME - (3600 * 6), '<')
+      ->execute();
+    if ($ids) {
+      $feeds = Feed::loadMultiple($ids);
+      foreach ($feeds as $feed) {
+        $feed->setQueuedTime(0);
+        $feed->save();
+      }
     }
   */
 }
