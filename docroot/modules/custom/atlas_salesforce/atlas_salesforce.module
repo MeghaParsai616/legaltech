@@ -27,7 +27,7 @@ function atlas_salesforce_form_alter(&$form, \Drupal\Core\Form\FormStateInterfac
   if ($form_id == 'facility_entity_edit_form') {
     $account = \Drupal::service('atlas2sf')->pull($entity);
   }
-  dump($account);
+  var_dump($account);
 }
 
 /**
