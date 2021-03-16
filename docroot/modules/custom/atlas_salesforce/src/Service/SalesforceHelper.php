@@ -14,6 +14,7 @@ class SalesforceHelper {
   /** @var \Drupal\salesforce\Rest\RestClientInterface */
   protected $client;
 
+  /** @var \Drupal\Core\Entity\EntityStorageInterface  */
   protected $termStorage;
 
   public function __construct() {
@@ -21,29 +22,43 @@ class SalesforceHelper {
     $this->termStorage = \Drupal::service('entity_type.manager')->getStorage('taxonomy_term');
   }
 
-  public function getAccountIdsToSync() {
+  /**
+   * Returns the list of Account Ids that need to be synced.
+   */
+  public function getAccountIdsToSync($limit = 10) {
     $query = new SelectQuery('Account');
     $query->fields = ['Id'];
     $query->conditions = [['Sync_to_ATLAS__c', '=', 'TRUE'], ['Active_ATLAS_Facility__c', '=', 'TRUE']];
-    $query->limit = 10;
-    $sf_client =\Drupal::service('salesforce.client');
+    $query->limit = $limit;
 
-    $result = [];
+    $result = NULL;
     try {
-      $result = $sf_client->query($query);
+      $result = $this->client->query($query);
     }
     catch (\Exception $e) {
       //
     }
 
     $sfids = [];
-    foreach ($result->records() as $sfid => $record) {
-      $sfids[] = $sfid;
+    if ($result) {
+      foreach ($result->records() as $sfid => $record) {
+        $sfids[] = $sfid;
+      }
     }
     return $sfids;
   }
 
-  protected function valueConvert($object_type, $params) {
+  public function setAtlasSync($sfid, bool $value = FALSE) {
+    try {
+      $this->client->objectUpdate('Account', $sfid, ['Sync_to_ATLAS__c' => $value]);
+      return TRUE;
+    }
+    catch (\Exception $e) {
+      return FALSE;
+    }
+  }
+
+  public function valueConvert($object_type, $params) {
     $describe = $this
       ->client
       ->objectDescribe($object_type);

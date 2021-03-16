@@ -12,7 +12,9 @@ use Drupal\Core\Entity\ContentEntityInterface;
 class SalesforceActionsManager {
 
   /**
-   * Collection of available builders.
+   * Collection of available actions.
+   *
+   * @see src/Service/FacilityToSalesforceActions.php
    *
    * @var array
    */
@@ -50,6 +52,20 @@ class SalesforceActionsManager {
         if ($sf_actions->supportsAction($entity, 'pull')) {
           if ($sf_actions instanceof SalesforceActionsInterface) {
             $response = $sf_actions->pull($entity, $options);
+          }
+        }
+      }
+    }
+    return $response;
+  }
+
+  public function sync($options = []) {
+    $response = NULL;
+    foreach ($this->actions as $priority) {
+      foreach ($priority as $sf_actions) {
+        if ($sf_actions->supportsAction(NULL, 'sync')) {
+          if ($sf_actions instanceof SalesforceActionsInterface) {
+            $response = $sf_actions->sync($options);
           }
         }
       }

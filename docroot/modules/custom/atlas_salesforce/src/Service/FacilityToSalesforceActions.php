@@ -7,14 +7,39 @@ use Drupal\salesforce\Rest\RestException;
 use Drupal\salesforce\SObject;
 use Exception;
 
+const CRON_SYNC_PULL_LIMIT = 100;
+
 class FacilityToSalesforceActions implements SalesforceActionsInterface {
+
+  /** @var \Drupal\salesforce\Rest\RestClientInterface */
+  protected $client;
+
+  /** @var \Drupal\Core\Entity\EntityStorageInterface  */
+  protected $termStorage;
+
+  /** @var \Drupal\Core\Entity\EntityStorageInterface  */
+  protected $facilityStorage;
+
+  /** @var Drupal\atlas_salesforce\Service\SalesforceActionsManager  */
+  protected $sfHelper;
+
+  /** @var \Psr\Log\LoggerInterface */
+  protected $logger;
 
   public function __construct() {
     $this->client = \Drupal::service('salesforce.client');
     $this->sfHelper = \Drupal::service('atlas2sf_helper');
+    $this->termStorage = \Drupal::service('entity_type.manager')->getStorage('taxonomy_term');
+    $this->facilityStorage = \Drupal::service('entity_type.manager')->getStorage('facility_entity');
+    $this->logger = \Drupal::logger('atlas_salesforce');
   }
 
-  public function push(ContentEntityInterface $entity, $options) {
+  public function push(ContentEntityInterface $entity, $options = []) {
+    if ($entity->skipPush) {
+      unset($entity->skipPush);
+      return;
+    }
+
     $account = NULL;
     $sf_object = 'Account';
     $sf_sync_field = 'Id';
@@ -62,7 +87,7 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
   /**
    * Pulls facility values from Salesforce.
    */
-  public function pull(ContentEntityInterface $entity, $options) {
+  public function pull(ContentEntityInterface $entity, $options = []) {
     $account = NULL;
     $sf_object = 'Account';
     $sf_sync_value = $entity->salesforce_id->value ?? '';
@@ -73,7 +98,7 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
         $sf_sync_value
       );
     } catch (Exception $e) {
-      //
+      return;
     }
 
     if (($account instanceof SObject)) {
@@ -100,12 +125,40 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
     return $entity;
   }
 
-  public function supportsAction(ContentEntityInterface $entity, $action) {
-    $supported_actions = [
+  /**
+   * Pulls Accounts from Salesforce that need to be synced.
+   */
+  public function sync() {
+    $sfids = $this->sfHelper->getAccountIdsToSync(CRON_SYNC_PULL_LIMIT);
+    foreach ($sfids as $sfid) {
+      // Load entities by Salesforce ID.
+      $properties = ['salesforce_id' => $sfid];
+      $entities = $this->facilityStorage->loadByProperties($properties);
+      $entity = reset($entities);
+      if ($entity instanceof ContentEntityInterface) {
+        $updated_entity = $this->pull($entity);
+        if ($updated_entity instanceof ContentEntityInterface) {
+          $updated_entity->skipPush = TRUE;
+          $updated_entity->save();
+          // Set the account as processed by setting sync to false.
+          $this->sfHelper->setAtlasSync($sfid, FALSE);
+          // Log the result.
+          $message = "Facility entity: " + $entity->name->value + " was successfully synced.";
+          $this->logger->notice($message);
+        }
+      }
+    }
+  }
+
+  public function supportsAction(ContentEntityInterface $entity = NULL, $action) {
+    if ($action == 'sync') {
+      return TRUE;
+    };
+    $entity_actions = [
       'push',
       'pull',
     ];
-    if ($entity->bundle() === 'facility_entity' && in_array($action, $supported_actions)) {
+    if ($entity->bundle() === 'facility_entity' && in_array($action, $entity_actions)) {
       return TRUE;
     }
     return FALSE;
