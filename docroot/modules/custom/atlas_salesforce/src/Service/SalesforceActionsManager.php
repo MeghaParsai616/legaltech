@@ -5,11 +5,11 @@ namespace Drupal\atlas_salesforce\Service;
 use Drupal\Core\Entity\ContentEntityInterface;
 
 /**
- * Service collector.
+ * Salesforce Actions Service collector.
  *
  * @package Drupal\atlas_salesforce
  */
-class SalesforceManager {
+class SalesforceActionsManager {
 
   /**
    * Collection of available builders.

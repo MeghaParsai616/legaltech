@@ -7,20 +7,24 @@ use Drupal\salesforce\Rest\RestException;
 use Drupal\salesforce\SObject;
 use Exception;
 
-class FacilityToSalesforceActions extends SalesforceActions implements SalesforceActionsInterface {
+class FacilityToSalesforceActions implements SalesforceActionsInterface {
+
+  public function __construct() {
+    $this->client = \Drupal::service('salesforce.client');
+    $this->sfHelper = \Drupal::service('atlas2sf_helper');
+  }
 
   public function push(ContentEntityInterface $entity, $options) {
     $account = NULL;
     $sf_object = 'Account';
     $sf_sync_field = 'Id';
     $sf_sync_value = $entity->salesforce_id->value ?? '';
-    // $sf_sync_value = '001f4000019aLd8AAE';
 
     if (!empty($sf_sync_value)) {
-      $private_insurance_accepted = $this->getTermNames($entity->private_insurance_accepted);
+      $private_insurance_accepted = $this->sfHelper->getTermNames($entity->private_insurance_accepted);
 
       try {
-        $sf_values = $this->valueConvert($sf_object, [
+        $sf_values = $this->sfHelper->valueConvert($sf_object, [
           'Name' => $entity->name->value ?? '',
           'Attested__c' => $entity->attested->value ?? FALSE,
           'ATLAS_Case_ID__c' => $entity->case_id->value ?? 0,
@@ -35,7 +39,7 @@ class FacilityToSalesforceActions extends SalesforceActions implements Salesforc
           'Email__c' => $entity->facility_email->value ?? '',
         ]);
       } catch (RestException $e) {
-        // throw $e;
+        //
       }
     }
 
@@ -48,7 +52,7 @@ class FacilityToSalesforceActions extends SalesforceActions implements Salesforc
           $sf_values
         );
       } catch (RestException $e) {
-        throw $e;
+        //
       }
     }
 
@@ -83,10 +87,10 @@ class FacilityToSalesforceActions extends SalesforceActions implements Salesforc
       $entity->set('facility_mission', $account->field('Mission_Statement__c'));
       $entity->set('facility_webpage', $account->field('Website'));
 
-      $tids = $this->getTermIds($account->field('Private_Insurance_Accepted__c'), 'private_insurance_accepted');
+      $tids = $this->sfHelper->getTermIds($account->field('Private_Insurance_Accepted__c'), 'private_insurance_accepted');
       $entity->set('private_insurance_accepted', $tids);
 
-      $tids = $this->getTermIds($account->field('Parent_Organization__c'), 'parent_organization');
+      $tids = $this->sfHelper->getTermIds($account->field('Parent_Organization__c'), 'parent_organization');
       $entity->set('facility_parent_organization', $tids);
 
       $entity->set('offers_sliding_fee_scale', $account->field('Offers_Sliding_Fee_Scale__c'));

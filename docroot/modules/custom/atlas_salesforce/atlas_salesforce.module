@@ -1,5 +1,8 @@
 <?php
 
+use Drupal\Core\Entity\ContentEntityInterface;
+use Drupal\salesforce\SelectQuery;
+
 /**
 * Implements hook_entity_update().
 */
@@ -23,11 +26,20 @@ function atlas_salesforce_entity_presave(Drupal\Core\Entity\EntityInterface $ent
 */
 function atlas_salesforce_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $form_state, $form_id) {
   if ($form_id == 'facility_entity_edit_form') {
-    $entity = $form_state->getFormObject()->getEntity();
-    $entity = $form_state->getFormObject()->getEntity();
-    $pulled_entity = \Drupal::service('atlas2sf')->pull($entity);
-    dump($pulled_entity);
-    // $pulled_entity->save();
+    $sfids = \Drupal::service('atlas2sf_helper')->getAccountIdsToSync();
+
+    foreach ($sfids as $sfid) {
+      // Load entity by Salesforce ID.
+      $properties = ['salesforce_id' => $sfid];
+      $entity = \Drupal::service('entity_type.manager')
+        ->getStorage('facility_entity')
+        ->loadByProperties($properties);
+      if ($entity instanceof ContentEntityInterface) {
+        $updated_entity = \Drupal::service('atlas2sf')->pull($entity);
+        // $updated_entity->save();
+      }
+      dump($sfid);
+    }
   }
 }
 
@@ -35,5 +47,5 @@ function atlas_salesforce_form_alter(&$form, \Drupal\Core\Form\FormStateInterfac
 * Implements hook_cron().
 */
 function atlas_salesforce_cron() {
-  // Get the list of Accounts that need to be pulled into Drupal.
+  // Get the list of Accounts that need to be pulled from Salesforce.
 }
