@@ -48,7 +48,7 @@
             if (newCount < 3) {
               document.querySelector('.wvu-survey-modal__outer-wrapper').open();
             }
-          }, 3000);
+          }, 30000);
         }
       },
       template: `<div class="modal__wrapper wvu-survey-modal__outer-wrapper">
