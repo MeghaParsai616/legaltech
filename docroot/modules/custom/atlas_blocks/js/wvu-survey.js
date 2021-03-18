@@ -36,17 +36,19 @@
       },
       initCallback: function() {
         const surveyCookie = Cookies.get('wvu-survey');
-        let currentPopupCount = JSON.parse(sessionStorage.getItem('atlas-popup-count'));
-        if (!currentPopupCount || !currentPopupCount.count) {
-          sessionStorage.setItem('atlas-popup-count', JSON.stringify({ count: 1 }))
-        } else {
-          sessionStorage.setItem('atlas-popup-count', JSON.stringify({ count: currentPopupCount.count + 1 }))
-        }
-        let newCount = JSON.parse(sessionStorage.getItem('atlas-popup-count')).count;
-        if (!surveyCookie && newCount < 3) {
+        if (!surveyCookie) {
           setTimeout(function() {
-            document.querySelector('.wvu-survey-modal__outer-wrapper').open();
-          }, 30000);
+            let currentPopupCount = JSON.parse(sessionStorage.getItem('atlas-popup-count'));
+            if (!currentPopupCount || !currentPopupCount.count) {
+              sessionStorage.setItem('atlas-popup-count', JSON.stringify({ count: 1 }))
+            } else {
+              sessionStorage.setItem('atlas-popup-count', JSON.stringify({ count: currentPopupCount.count + 1 }))
+            }
+            let newCount = JSON.parse(sessionStorage.getItem('atlas-popup-count')).count;
+            if (newCount < 3) {
+              document.querySelector('.wvu-survey-modal__outer-wrapper').open();
+            }
+          }, 3000);
         }
       },
       template: `<div class="modal__wrapper wvu-survey-modal__outer-wrapper">
