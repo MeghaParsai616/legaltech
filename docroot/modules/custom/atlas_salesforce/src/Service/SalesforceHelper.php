@@ -48,6 +48,34 @@ class SalesforceHelper {
     return $sfids;
   }
 
+  public function syncEnabled($sfid) {
+    $query = new SelectQuery('Account');
+    $query->fields = ['Id'];
+    $query->conditions = [
+      ['Id', '=', $sfid],
+      ['Sync_to_ATLAS__c', '=', 'TRUE'],
+      ['Active_ATLAS_Facility__c', '=', 'TRUE']
+    ];
+    $query->limit = 1;
+
+    $result = NULL;
+    try {
+      $result = $this->client->query($query);
+    }
+    catch (\Exception $e) {
+      //
+    }
+
+    $sfids = [];
+    if ($result) {
+      foreach ($result->records() as $sfid => $record) {
+        $sfids[] = $sfid;
+      }
+    }
+
+    return count($sfids) > 0 ? TRUE : FALSE;
+  }
+
   public function setAtlasSync($sfid, bool $value = FALSE) {
     try {
       $this->client->objectUpdate('Account', $sfid, ['Sync_to_ATLAS__c' => $value]);

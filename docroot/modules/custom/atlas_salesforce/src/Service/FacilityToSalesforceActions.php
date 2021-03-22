@@ -45,7 +45,8 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
     $sf_sync_field = 'Id';
     $sf_sync_value = $entity->salesforce_id->value ?? '';
 
-    if (!empty($sf_sync_value)) {
+    // Only push Facilities data to Sync Enabled Accounts.
+    if (!empty($sf_sync_value) && $this->sfHelper->syncEnabled($sf_sync_value)) {
       $private_insurance_accepted = $this->sfHelper->getTermNames($entity->private_insurance_accepted);
 
       try {
