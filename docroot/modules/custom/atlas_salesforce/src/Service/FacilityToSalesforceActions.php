@@ -9,6 +9,8 @@ use Exception;
 
 const CRON_SYNC_PULL_LIMIT = 100;
 
+const CRON_SYNC_PUSH_LIMIT = 100;
+
 class FacilityToSalesforceActions implements SalesforceActionsInterface {
 
   /** @var \Drupal\salesforce\Rest\RestClientInterface */
@@ -151,8 +153,11 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
     }
   }
 
+  /**
+   * Push Facilities data to Salesforce in batches.
+   */
   public function syncPush() {
-    $sfids = $this->sfHelper->getAccountIdsToSync(CRON_SYNC_PULL_LIMIT);
+    $sfids = $this->sfHelper->getAccountIdsToSync(CRON_SYNC_PUSH_LIMIT);
     foreach ($sfids as $sfid) {
       $properties = ['salesforce_id' => $sfid];
       $entities = $this->facilityStorage->loadByProperties($properties);

@@ -24,7 +24,7 @@ class SalesforceActionsManager {
    * Appends action classes to the manager.
    */
   public function addAction(SalesforceActionsInterface $action, $priority = 0) {
-    $this->actions[$priority][] = $action;
+    $this->actions[] = $action;
     return $this;
   }
 
@@ -33,12 +33,10 @@ class SalesforceActionsManager {
    */
   public function push(ContentEntityInterface $entity, $options = []) {
     $response = NULL;
-    foreach ($this->actions as $priority) {
-      foreach ($priority as $sf_actions) {
-        if ($sf_actions->supportsAction($entity, 'push')) {
-          if ($sf_actions instanceof SalesforceActionsInterface) {
-            $response = $sf_actions->push($entity, $options);
-          }
+    foreach ($this->actions as $action) {
+      if ($action->supportsAction($entity, 'push')) {
+        if ($action instanceof SalesforceActionsInterface) {
+          $response = $action->push($entity, $options);
         }
       }
     }
@@ -47,12 +45,10 @@ class SalesforceActionsManager {
 
   public function pull(ContentEntityInterface $entity, $options = []) {
     $response = NULL;
-    foreach ($this->actions as $priority) {
-      foreach ($priority as $sf_actions) {
-        if ($sf_actions->supportsAction($entity, 'pull')) {
-          if ($sf_actions instanceof SalesforceActionsInterface) {
-            $response = $sf_actions->pull($entity, $options);
-          }
+    foreach ($this->actions as $action) {
+      if ($action->supportsAction($entity, 'pull')) {
+        if ($action instanceof SalesforceActionsInterface) {
+          $response = $action->pull($entity, $options);
         }
       }
     }
@@ -61,16 +57,25 @@ class SalesforceActionsManager {
 
   public function sync($options = []) {
     $response = NULL;
-    foreach ($this->actions as $priority) {
-      foreach ($priority as $sf_actions) {
-        if ($sf_actions->supportsAction(NULL, 'sync')) {
-          if ($sf_actions instanceof SalesforceActionsInterface) {
-            $response = $sf_actions->sync($options);
-          }
+    foreach ($this->actions as $action) {
+      if ($action->supportsAction(NULL, 'sync')) {
+        if ($action instanceof SalesforceActionsInterface) {
+          $response = $action->sync($options);
         }
       }
     }
     return $response;
   }
 
+  public function syncPush($options = []) {
+    $response = NULL;
+    foreach ($this->actions as $action) {
+      if ($action->supportsAction(NULL, 'syncPush')) {
+        if ($action instanceof SalesforceActionsInterface) {
+          $response = $action->syncPush($options);
+        }
+      }
+    }
+    return $response;
+  }
 }
