@@ -187,4 +187,8 @@ class SalesforceHelper {
     return $term instanceof ContentEntityInterface ? $term->id() : NULL;
   }
 
+  public function enqueuePush(ContentEntityInterface $entity) {
+    // TODO:
+  }
+
 }

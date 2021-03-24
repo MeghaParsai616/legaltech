@@ -51,7 +51,7 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
 
       try {
         $sf_values = $this->sfHelper->valueConvert($sf_object, [
-          'Name' => $entity->name->value ?? '',
+          'External_Facility_Name__c' => $entity->name->value ?? '',
           'Attested__c' => $entity->attested->value ?? FALSE,
           'ATLAS_Case_ID__c' => $entity->case_id->value ?? 0,
           'Facility_Hours_Inpatient_Residential__c' => $entity->facility_hours_ip->value ?? '',
@@ -78,7 +78,7 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
           $sf_values
         );
       } catch (RestException $e) {
-        //
+        $this->sfHelper->enqueuePush($entity);
       }
     }
 
@@ -104,7 +104,7 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
 
     if (($account instanceof SObject)) {
       // Update the facility entity.
-      $entity->set('name', $account->field('Name'));
+      $entity->set('name', $account->field('External_Facility_Name__c'));
       $entity->set('attested', $account->field('Attested__c'));
       $entity->set('case_id', $account->field('ATLAS_Case_ID__c'));
       $entity->set('facility_hours_ip', $account->field('Facility_Hours_Inpatient_Residential__c'));
@@ -145,6 +145,21 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
           $this->sfHelper->setAtlasSync($sfid, FALSE);
           // Log the result.
           $message = "Facility entity: " + $entity->name->value + " was successfully synced.";
+          $this->logger->notice($message);
+        }
+      }
+    }
+  }
+
+  public function syncPush() {
+    $sfids = $this->sfHelper->getAccountIdsToSync(CRON_SYNC_PULL_LIMIT);
+    foreach ($sfids as $sfid) {
+      $properties = ['salesforce_id' => $sfid];
+      $entities = $this->facilityStorage->loadByProperties($properties);
+      $entity = reset($entities);
+      if ($entity instanceof ContentEntityInterface) {
+        if ($this->push($entity)) {
+          $message = "Facility entity: " + $entity->name->value + " was successfully pushed to Salesforce.";
           $this->logger->notice($message);
         }
       }
