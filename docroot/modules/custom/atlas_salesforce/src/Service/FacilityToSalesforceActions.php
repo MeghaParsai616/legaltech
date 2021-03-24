@@ -131,7 +131,7 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
   /**
    * Pulls Accounts from Salesforce that need to be synced.
    */
-  public function sync() {
+  public function syncPull() {
     $sfids = $this->sfHelper->getAccountIdsToSync(CRON_SYNC_PULL_LIMIT);
     foreach ($sfids as $sfid) {
       // Load entities by Salesforce ID.

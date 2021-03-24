@@ -55,12 +55,12 @@ class SalesforceActionsManager {
     return $response;
   }
 
-  public function sync($options = []) {
+  public function syncPull($options = []) {
     $response = NULL;
     foreach ($this->actions as $action) {
-      if ($action->supportsAction(NULL, 'sync')) {
+      if ($action->supportsAction(NULL, 'syncPull')) {
         if ($action instanceof SalesforceActionsInterface) {
-          $response = $action->sync($options);
+          $response = $action->syncPull($options);
         }
       }
     }

@@ -15,5 +15,16 @@ function atlas_salesforce_entity_update(Drupal\Core\Entity\EntityInterface $enti
 * Implements hook_cron().
 */
 function atlas_salesforce_cron() {
-  \Drupal::service('atlas2sf')->sync();
+  $config = \Drupal::config('atlas_salesforce.settings');
+  $sync_type =  $config->get('sync_type');
+
+  switch ($sync_type) {
+    case 'pull':
+      \Drupal::service('atlas2sf')->syncPull();
+      break;
+
+    case 'push':
+      \Drupal::service('atlas2sf')->syncPush();
+      break;
+  }
 }
