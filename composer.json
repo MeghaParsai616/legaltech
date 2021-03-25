@@ -63,7 +63,10 @@
     "drupal/jsonapi_extras": "^3.16",
     "drupal/simple_oauth": "^5.0",
     "drupal/jsonapi_role_access": "^1.0",
-    "drupal/migrate_source_csv": "^3.4"
+    "drupal/migrate_source_csv": "^3.4",
+    "drupal/salesforce": "^4.1",
+    "drupal/dynamic_entity_reference": "^2.0",
+    "drupal/typed_data": "^1.0@alpha"
   },
   "require-dev": {
     "drupal/devel": "^1.0",

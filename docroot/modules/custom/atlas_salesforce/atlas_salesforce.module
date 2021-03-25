@@ -1,0 +1,30 @@
+<?php
+
+use Drupal\Core\Entity\ContentEntityInterface;
+
+/**
+* Implements hook_entity_update().
+*/
+function atlas_salesforce_entity_update(Drupal\Core\Entity\EntityInterface $entity) {
+  if ($entity->bundle() == 'facility_entity') {
+    \Drupal::service('atlas2sf')->push($entity);
+  }
+}
+
+/**
+* Implements hook_cron().
+*/
+function atlas_salesforce_cron() {
+  $config = \Drupal::config('atlas_salesforce.settings');
+  $sync_type =  $config->get('sync_type');
+
+  switch ($sync_type) {
+    case 'pull':
+      \Drupal::service('atlas2sf')->syncPull();
+      break;
+
+    case 'push':
+      \Drupal::service('atlas2sf')->syncPush();
+      break;
+  }
+}

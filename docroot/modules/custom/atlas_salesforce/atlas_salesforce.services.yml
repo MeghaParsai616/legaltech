@@ -1,0 +1,13 @@
+services:
+  atlas2sf:
+    class: Drupal\atlas_salesforce\Service\SalesforceActionsManager
+    tags:
+      - { name: service_collector, tag: salesforce_action, call: addAction }
+
+  atlas2sf_facility:
+    class: Drupal\atlas_salesforce\Service\FacilityToSalesforceActions
+    tags:
+      - { name: salesforce_action, priority: 0 }
+
+  atlas2sf_helper:
+    class: Drupal\atlas_salesforce\Service\SalesforceHelper
