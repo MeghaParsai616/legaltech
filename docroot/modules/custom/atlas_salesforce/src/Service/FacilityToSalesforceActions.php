@@ -172,14 +172,19 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
   }
 
   public function supportsAction(ContentEntityInterface $entity = NULL, $action) {
-    if ($action == 'sync') {
+    $sync_actions = [
+      'syncPull',
+      'syncPush',
+    ];
+    if (in_array($action, $sync_actions)) {
       return TRUE;
     };
+
     $entity_actions = [
       'push',
       'pull',
     ];
-    if ($entity->bundle() === 'facility_entity' && in_array($action, $entity_actions)) {
+    if ($entity && $entity->bundle() === 'facility_entity' && in_array($action, $entity_actions)) {
       return TRUE;
     }
     return FALSE;
