@@ -45,10 +45,10 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
     $account = NULL;
     $sf_object = 'Account';
     $sf_sync_field = 'Id';
-    $sf_sync_value = $entity->salesforce_id->value ?? '';
+    $sf_id = $entity->salesforce_id->value ?? '';
 
     // Only push Facilities data to Sync Enabled Accounts.
-    if (!empty($sf_sync_value) && $this->sfHelper->syncEnabled($sf_sync_value)) {
+    if (!empty($sf_id) && $this->sfHelper->isFacilityAccount($sf_id)) {
       $private_insurance_accepted = $this->sfHelper->getTermNames($entity->private_insurance_accepted);
 
       try {
@@ -76,7 +76,7 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
         $account = $this->client->objectUpsert(
           $sf_object,
           $sf_sync_field,
-          $sf_sync_value,
+          $sf_id,
           $sf_values
         );
       } catch (RestException $e) {

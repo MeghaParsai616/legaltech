@@ -48,12 +48,12 @@ class SalesforceHelper {
     return $sfids;
   }
 
-  public function syncEnabled($sfid) {
+  public function isFacilityAccount($sfid) {
+    /** @var \Drupal\salesforce\SelectQueryInterface $query */
     $query = new SelectQuery('Account');
     $query->fields = ['Id'];
     $query->conditions = [
       ['Id', '=', $sfid],
-      ['Sync_to_ATLAS__c', '=', 'TRUE'],
       ['Active_ATLAS_Facility__c', '=', 'TRUE']
     ];
     $query->limit = 1;

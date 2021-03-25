@@ -1,4 +1,4 @@
-name: 'atlas_migrations'
+name: 'ATLAS migrations'
 type: module
 description: 'ATLAS migrations'
 core: 8.x
