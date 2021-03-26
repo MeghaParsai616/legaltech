@@ -116,7 +116,7 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
     }
 
     $updated_entity = NULL;
-    if (($account instanceof SObject) && $account->field('Sync_to_ATLAS__c') == TRUE) {
+    if ($account instanceof SObject) {
       // Update the facility entity.
       $updated_entity = $entity;
       $updated_entity->set('name', $account->field('External_Facility_Name__c'));
