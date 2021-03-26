@@ -136,6 +136,7 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
 
       $updated_entity->set('offers_sliding_fee_scale', $account->field('Offers_Sliding_Fee_Scale__c'));
       $updated_entity->set('facility_email', $account->field('Email__c'));
+      $updated_entity->set('status', $account->field('Active_ATLAS_Facility__c'));
     }
 
     return $updated_entity;
@@ -167,6 +168,7 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
         'facility_parent_organization' => $tids_parent_organization,
         'offers_sliding_fee_scale' => $account->field('Offers_Sliding_Fee_Scale__c'),
         'facility_email' => $account->field('Email__c'),
+        'status' => $account->field('Active_ATLAS_Facility__c'),
       ]);
     }
 
@@ -221,6 +223,7 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
       $entity = reset($entities);
       if ($entity instanceof ContentEntityInterface) {
         if ($this->push($entity)) {
+          $this->sfHelper->setAtlasSync($sfid, FALSE);
           $message = "Facility entity: " + $entity->name->value + " was successfully pushed to Salesforce.";
           $this->logger->notice($message);
         }
