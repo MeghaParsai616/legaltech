@@ -47,13 +47,13 @@ function template_preprocess_facility_entity(&$variables) {
   /* Determine if tabs are needed */
   //set up some variables
   $tabs = array();
-  
+
   //booleans:
   $btq = $variables['content']['behavioral_therapy_at_loc'][0]['#markup'];
   $tq = $variables['content']['tracking_questions_at_loc'][0]['#markup'];
   $mhq = $variables['content']['mental_health_questions_at_loc'][0]['#markup'];
   $phq = $variables['content']['ph_questions_at_loc'][0]['#markup'];
-  
+
   //accreditation special handling (no boolean):
   $accop = array_key_exists(0,$variables['content']['accreditation_op']);
   $accip = array_key_exists(0,$variables['content']['accreditation_ip']);
@@ -63,7 +63,7 @@ function template_preprocess_facility_entity(&$variables) {
   }else{
     $accloc = 'Off';
   }
-  
+
   if($variables['attested'] == 'true'){
     //check booleans
     if($btq == 'On' || $tq == 'On' || $mhq == 'On' || $phq == 'On' || $accloc == 'On'){
@@ -129,7 +129,7 @@ function template_preprocess_facility_entity(&$variables) {
     }else{
       $variables['acc_fac'] = 'none';
     }
-    
+
     if($accop){
       if($variables['content']['accreditation_op'][0]['#plain_text'] == 'Not accredited'){
         $variables['acc_op'] = 'unaccredited';
@@ -139,7 +139,7 @@ function template_preprocess_facility_entity(&$variables) {
     }else{
       $variables['acc_op'] = 'none';
     }
-    
+
     if($accip){
       if($variables['content']['accreditation_ip'][0]['#plain_text'] == 'Not accredited'){
         $variables['acc_ip'] = 'unaccredited';
@@ -149,7 +149,7 @@ function template_preprocess_facility_entity(&$variables) {
     }else{
       $variables['acc_ip'] = 'none';
     }
-    
+
     if($accres){
       if($variables['content']['accreditation_res'][0]['#plain_text'] == 'Not accredited'){
         $variables['acc_res'] = 'unaccredited';
@@ -280,12 +280,12 @@ function template_preprocess_facility_entity(&$variables) {
       ->condition('facility_id', $caseid)
       ->condition('facility_rating', 0, '>=')
       ->sort('date_submitted', 'DESC')
+      ->range(0,1)
       ->execute();
-    reset($updatedQuery);
     $updatedLoad = $storage->load(key($updatedQuery));
     $latestDate = $updatedLoad->get('date_submitted')->value;
     $variables['date_submitted'] = date('m/d/Y', strtotime($latestDate));
-    
+
     //gather variables for facility patient experience
     $variables['showed_respect'] = findAverage($load_pes, 'staff_showed_respect', 4);
     $variables['immediate_treatment'] = findAverage($load_pes, 'treatment_right_away', 4);
@@ -531,12 +531,12 @@ function facilityRatings($peses, $denominator){
  */
 function create_facility_entity_theme_suggestions_facility_entity(array $variables) {
   $suggestions = [];
- 
+
   $facility_entity = $variables['elements']['#facility_entity'];
   $sanitized_view_mode = strtr($variables['elements']['#view_mode'], '.', '_');
 
   $suggestions[] = 'facility_entity__' . $facility_entity->bundle() . '__' . $sanitized_view_mode;
   $suggestions[] = 'facility_entity__' . $facility_entity->id() . '__' . $sanitized_view_mode;
- 
+
   return $suggestions;
 }
