@@ -55,8 +55,8 @@ class SalesforceHelper {
   public function getFacilitiesToSync($limit = 10) {
     $query = $this->facilityStorage->getQuery();
     $orGroup = $query->orConditionGroup()
-      ->isNull('field_exported')
-      ->condition('field_exported', FALSE);
+      ->condition('field_exported', FALSE)
+      ->condition('field_exported', NULL, 'IS NULL');
     $query->condition($orGroup);
     $query->orderBy('id');
     $query->range(0, $limit);
