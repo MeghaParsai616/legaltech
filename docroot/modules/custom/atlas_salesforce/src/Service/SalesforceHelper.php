@@ -58,7 +58,7 @@ class SalesforceHelper {
       ->condition('field_exported', FALSE)
       ->condition('field_exported', NULL, 'IS NULL');
     $query->condition($orGroup);
-    $query->orderBy('id');
+    $query->sort('id');
     $query->range(0, $limit);
     $fids = $query->execute();
     return $fids;
