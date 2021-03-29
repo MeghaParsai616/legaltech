@@ -53,10 +53,14 @@ class SalesforceHelper {
    * Returns a list of facility Ids that need to be Synced.
    */
   public function getFacilitiesToSync($limit = 10) {
-    $fids = $this->facilityStorage->getQuery()
-      ->condition('field_exported', NULL, 'IS NULL')
-      ->range(0, $limit)
-      ->execute();
+    $query = $this->facilityStorage->getQuery();
+    $orGroup = $query->orConditionGroup()
+      ->isNull('field_exported')
+      ->condition('field_exported', FALSE);
+    $query->condition($orGroup);
+    $query->orderBy('id');
+    $query->range(0, $limit);
+    $fids = $query->execute();
     return $fids;
   }
 
