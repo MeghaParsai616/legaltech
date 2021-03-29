@@ -221,12 +221,15 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
     foreach ($facility_ids as $facility_id) {
       $entity = $this->facilityStorage->load($facility_id);
       if ($entity instanceof ContentEntityInterface) {
-        $entity->set('field_exported', TRUE);
-        // Facility data will be pushed to Salesforce on save.
-        // @see atlas_salesforce_entity_update();
-        $entity->save();
-        $message = "Facility entity: " . $entity->name->value . " was successfully pushed to Salesforce.";
-        $this->logger->notice($message);
+        if ($this->push($entity)) {
+          $entity->set('field_exported', TRUE);
+          // Prevents pushing facility data twice.
+          // @see atlas_salesforce_entity_update().
+          $entity->skipPush = TRUE;
+          $entity->save();
+          $message = "Facility entity: " . $entity->name->value . " was successfully pushed to Salesforce.";
+          $this->logger->notice($message);
+        }
       }
     }
   }
