@@ -128,11 +128,11 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
       $updated_entity->set('facility_mission', $account->field('Mission_Statement__c'));
       $updated_entity->set('facility_webpage', $account->field('Website'));
 
-      $tids = $this->sfHelper->getTermIds($account->field('Private_Insurance_Accepted__c'), 'private_insurance_accepted');
-      $updated_entity->set('private_insurance_accepted', $tids);
+      $private_insurance_tids = $this->sfHelper->getTermIds($account->field('Private_Insurance_Accepted__c'), 'private_insurance_accepted');
+      $updated_entity->set('private_insurance_accepted', $private_insurance_tids);
 
-      $tids = $this->sfHelper->getTermIds($account->field('Parent_Organization__c'), 'parent_organization');
-      $updated_entity->set('facility_parent_organization', $tids);
+      $parent_organization_tids = $this->sfHelper->getTermIds($account->field('Parent_Organization__c'), 'parent_organization');
+      $updated_entity->set('facility_parent_organization', $parent_organization_tids);
 
       $updated_entity->set('offers_sliding_fee_scale', $account->field('Offers_Sliding_Fee_Scale__c'));
       $updated_entity->set('facility_email', $account->field('Email__c'));
@@ -159,6 +159,7 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
         'name' => $account->field('External_Facility_Name__c'),
         'attested' => $account->field('Attested__c'),
         'case_id' => $account->field('ATLAS_Case_ID__c'),
+        'salesforce_id' => $account->field('Id'),
         'facility_hours_ip' => $account->field('Facility_Hours_Inpatient_Residential__c'),
         'facility_hours_op' => $account->field('Facility_Hours_Outpatient__c'),
         'facility_phone' => $account->field('Phone'),
@@ -193,7 +194,7 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
           // Set the account as processed by setting sync to false.
           $this->sfHelper->setAtlasSync($sfid, FALSE);
           // Log the result.
-          $message = "Facility entity: " + $entity->name->value + " was successfully updated.";
+          $message = "Facility entity: " . $entity->name->value . " was successfully updated.";
           $this->logger->notice($message);
         }
       }
@@ -205,7 +206,7 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
           // Set the account as processed by setting sync to false.
           $this->sfHelper->setAtlasSync($sfid, FALSE);
           // Log the result.
-          $message = "Facility entity: " + $entity->name->value + " was successfully created.";
+          $message = "Facility entity: " . $entity->name->value . " was successfully created.";
           $this->logger->notice($message);
         }
       }
@@ -224,7 +225,7 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
       if ($entity instanceof ContentEntityInterface) {
         if ($this->push($entity)) {
           $this->sfHelper->setAtlasSync($sfid, FALSE);
-          $message = "Facility entity: " + $entity->name->value + " was successfully pushed to Salesforce.";
+          $message = "Facility entity: " . $entity->name->value . " was successfully pushed to Salesforce.";
           $this->logger->notice($message);
         }
       }
