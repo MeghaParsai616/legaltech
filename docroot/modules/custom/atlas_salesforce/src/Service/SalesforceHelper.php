@@ -20,6 +20,7 @@ class SalesforceHelper {
   public function __construct() {
     $this->client = \Drupal::service('salesforce.client');
     $this->termStorage = \Drupal::service('entity_type.manager')->getStorage('taxonomy_term');
+    $this->facilityStorage = \Drupal::service('entity_type.manager')->getStorage('facility_entity');
   }
 
   /**
@@ -46,6 +47,17 @@ class SalesforceHelper {
       }
     }
     return $sfids;
+  }
+
+  /**
+   * Returns a list of facility Ids that need to be Synced.
+   */
+  public function getFacilitiesToSync($limit = 10) {
+    $fids = $this->facilityStorage->getQuery()
+      ->condition('field_exported', NULL, 'IS NULL')
+      ->range(0, $limit)
+      ->execute();
+    return $fids;
   }
 
   public function setAtlasSync($sfid, bool $value = FALSE) {

@@ -9,7 +9,7 @@ use Exception;
 
 const CRON_SYNC_PULL_LIMIT = 100;
 
-const CRON_SYNC_PUSH_LIMIT = 100;
+const CRON_SYNC_PUSH_LIMIT = 1;
 
 class FacilityToSalesforceActions implements SalesforceActionsInterface {
 
@@ -217,17 +217,16 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
    * Push Facilities data to Salesforce in batches.
    */
   public function syncPush() {
-    $sfids = $this->sfHelper->getAccountIdsToSync(CRON_SYNC_PUSH_LIMIT);
-    foreach ($sfids as $sfid) {
-      $properties = ['salesforce_id' => $sfid];
-      $entities = $this->facilityStorage->loadByProperties($properties);
-      $entity = reset($entities);
+    $facility_ids = $this->sfHelper->getFacilitiesToSync(CRON_SYNC_PUSH_LIMIT);
+    foreach ($facility_ids as $facility_id) {
+      $entity = $this->facilityStorage->load($facility_id);
       if ($entity instanceof ContentEntityInterface) {
-        if ($this->push($entity)) {
-          $this->sfHelper->setAtlasSync($sfid, FALSE);
-          $message = "Facility entity: " . $entity->name->value . " was successfully pushed to Salesforce.";
-          $this->logger->notice($message);
-        }
+        $entity->set('field_exported', TRUE);
+        // Facility data will be pushed to Salesforce on save.
+        // @see atlas_salesforce_entity_update();
+        $entity->save();
+        $message = "Facility entity: " . $entity->name->value . " was successfully pushed to Salesforce.";
+        $this->logger->notice($message);
       }
     }
   }
