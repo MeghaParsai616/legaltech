@@ -9,7 +9,7 @@ use Exception;
 
 const CRON_SYNC_PULL_LIMIT = 100;
 
-const CRON_SYNC_PUSH_LIMIT = 1;
+const CRON_SYNC_PUSH_LIMIT = 50;
 
 class FacilityToSalesforceActions implements SalesforceActionsInterface {
 
