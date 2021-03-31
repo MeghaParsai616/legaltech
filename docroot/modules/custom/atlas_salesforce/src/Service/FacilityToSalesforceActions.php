@@ -16,14 +16,17 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
   /** @var \Drupal\salesforce\Rest\RestClientInterface */
   protected $client;
 
+  /** @var Drupal\atlas_salesforce\Service\SalesforceActionsManager  */
+  protected $sfHelper;
+
   /** @var \Drupal\Core\Entity\EntityStorageInterface  */
   protected $termStorage;
 
   /** @var \Drupal\Core\Entity\EntityStorageInterface  */
   protected $facilityStorage;
 
-  /** @var Drupal\atlas_salesforce\Service\SalesforceActionsManager  */
-  protected $sfHelper;
+  /** @var Drupal\address\Repository\SubdivisionRepository */
+  protected $subdivisionRepo;
 
   /** @var \Psr\Log\LoggerInterface */
   protected $logger;
@@ -33,6 +36,7 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
     $this->sfHelper = \Drupal::service('atlas2sf_helper');
     $this->termStorage = \Drupal::service('entity_type.manager')->getStorage('taxonomy_term');
     $this->facilityStorage = \Drupal::service('entity_type.manager')->getStorage('facility_entity');
+    $this->subdivisionRepo = \Drupal::service('address.subdivision_repository');
     $this->logger = \Drupal::logger('atlas_salesforce');
   }
 
@@ -48,6 +52,11 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
     $sf_id = $entity->salesforce_id->value ?? '';
 
     $private_insurance_accepted = $this->sfHelper->getTermNames($entity->private_insurance_accepted);
+    $treatment_type = $this->sfHelper->getTermNames($entity->treatment_type);
+    $address = $entity->facility_address->first()->getValue();
+    $city = $address['locality'];
+    $state_name = $this->subdivisionRepo->get($address['administrative_area'], [$address['country_code']])->getName();
+
     try {
       $sf_values = $this->sfHelper->valueConvert($sf_object, [
         'External_Facility_Name__c' => $entity->name->value ?? '',
@@ -58,6 +67,12 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
         'Phone' => $entity->facility_phone->value ?? '',
         'Mission_Statement__c' => $entity->facility_mission->value ?? '',
         'Website' => $entity->facility_webpage->value ?? '',
+        'ATLAS_URL__c' => $entity->toUrl()->toString() ?? '',
+        'Treatment_Type__c' => $treatment_type,
+        'BillingStreet' => $address['address_line1'] ?? '',
+        'BillingCity' => $city,
+        'BillingState' => $state_name,
+        'BillingPostalCode' => $address['postal_code'] ?? '',
         'Private_Insurance_Accepted__c' => $private_insurance_accepted,
         'Parent_Organization__c' => $entity->facility_parent_organization->entity->name->value ?? '',
         'Offers_Sliding_Fee_Scale__c' => $entity->offers_sliding_fee_scale->value ?? NULL,
@@ -128,6 +143,19 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
       $updated_entity->set('facility_mission', $account->field('Mission_Statement__c'));
       $updated_entity->set('facility_webpage', $account->field('Website'));
 
+      $treatment_type_tids = $this->sfHelper->getTermIds($account->field('Treatment_Type__c'), 'treatment_type');
+      $updated_entity->set('private_insurance_accepted', $treatment_type_tids);
+
+      $address = $updated_entity->facility_address->first();
+      $states = $this->subdivisionRepo->getAll('US');
+      $state_name = $account->field('BillingState');
+      $state_code = array_search($state_name, $states);
+      $address->set('address_line1', $account->field('BillingStreet'));
+      $address->set('locality', $account->field('BillingCity'));
+      $address->set('administrative_area', $state_code);
+      $address->set('postal_code', $account->field('BillingPostalCode'));
+      $updated_entity->facility_address->set(0, $address);
+
       $private_insurance_tids = $this->sfHelper->getTermIds($account->field('Private_Insurance_Accepted__c'), 'private_insurance_accepted');
       $updated_entity->set('private_insurance_accepted', $private_insurance_tids);
 
@@ -155,6 +183,10 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
     if (($account instanceof SObject) && $account->field('Sync_to_ATLAS__c') == TRUE) {
       $tids_private_insurance = $this->sfHelper->getTermIds($account->field('Private_Insurance_Accepted__c'), 'private_insurance_accepted');
       $tids_parent_organization = $this->sfHelper->getTermIds($account->field('Parent_Organization__c'), 'parent_organization');
+      $states = $this->subdivisionRepo->getAll('US');
+      $state_name = $account->field('BillingState');
+      $state_code = array_search($state_name, $states);
+
       $new_entity = $this->facilityStorage->create([
         'name' => $account->field('External_Facility_Name__c'),
         'attested' => $account->field('Attested__c'),
@@ -169,6 +201,13 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
         'facility_parent_organization' => $tids_parent_organization,
         'offers_sliding_fee_scale' => $account->field('Offers_Sliding_Fee_Scale__c'),
         'facility_email' => $account->field('Email__c'),
+        'facility_address' => [
+          'country_code' => 'US',
+          'address_line1' => $account->field('BillingAddress'),
+          'locality' => $account->field('BillingCity'),
+          'administrative_area' => $state_code,
+          'postal_code' => $account->field('BillingPostalCode'),
+        ],
         'status' => $account->field('Active_ATLAS_Facility__c'),
       ]);
     }
