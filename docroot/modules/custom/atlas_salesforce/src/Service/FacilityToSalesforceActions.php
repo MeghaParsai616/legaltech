@@ -149,7 +149,7 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
       $updated_entity->set('private_insurance_accepted', $treatment_type_tids);
 
       $address = $updated_entity->facility_address->first();
-      $states = $this->subdivisionRepo->List(['US']);
+      $states = $this->subdivisionRepo->getList(['US']);
       $state_name = $account->field('BillingState');
       $state_code = array_search($state_name, $states);
       $address->set('address_line1', $account->field('BillingStreet'));
