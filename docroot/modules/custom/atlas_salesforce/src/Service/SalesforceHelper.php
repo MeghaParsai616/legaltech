@@ -65,8 +65,15 @@ class SalesforceHelper {
   }
 
   public function setAtlasSync($sfid, bool $value = FALSE) {
+    $values = [
+      'Sync_to_ATLAS__c' => $value
+    ];
+    $this->updateObject('Account', $sfid, $values);
+  }
+
+  public function updateObject($object_type, $sfid, array $values) {
     try {
-      $this->client->objectUpdate('Account', $sfid, ['Sync_to_ATLAS__c' => $value]);
+      $this->client->objectUpdate($object_type, $sfid, $values);
       return TRUE;
     }
     catch (\Exception $e) {

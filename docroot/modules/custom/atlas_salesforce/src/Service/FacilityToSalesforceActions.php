@@ -11,6 +11,8 @@ const CRON_SYNC_PULL_LIMIT = 100;
 
 const CRON_SYNC_PUSH_LIMIT = 1;
 
+const PROD_BASE_PATH = 'https://www.treatmentatlas.org';
+
 class FacilityToSalesforceActions implements SalesforceActionsInterface {
 
   /** @var \Drupal\salesforce\Rest\RestClientInterface */
@@ -67,7 +69,7 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
         'Phone' => $entity->facility_phone->value ?? '',
         'Mission_Statement__c' => $entity->facility_mission->value ?? '',
         'Website' => $entity->facility_webpage->value ?? '',
-        'ATLAS_URL__c' => $entity->toUrl()->toString() ?? '',
+        'ATLAS_URL__c' => PROD_BASE_PATH . $entity->toUrl()->toString() ?? '',
         'Treatment_Type__c' => $treatment_type,
         'BillingStreet' => $address['address_line1'] ?? '',
         'BillingCity' => $city,
@@ -147,7 +149,7 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
       $updated_entity->set('private_insurance_accepted', $treatment_type_tids);
 
       $address = $updated_entity->facility_address->first();
-      $states = $this->subdivisionRepo->getAll('US');
+      $states = $this->subdivisionRepo->getAll(['US']);
       $state_name = $account->field('BillingState');
       $state_code = array_search($state_name, $states);
       $address->set('address_line1', $account->field('BillingStreet'));
@@ -243,7 +245,11 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
         if ($new_entity instanceof ContentEntityInterface) {
           $new_entity->save();
           // Set the account as processed by setting sync to false.
-          $this->sfHelper->setAtlasSync($sfid, FALSE);
+          $values = [
+            'Sync_to_ATLAS__c' => FALSE,
+            'ATLAS_URL__c' => $new_entity->toUrl()->toString(),
+          ];
+          $this->sfHelper->updateObject('Account', $sfid, $values);
           // Log the result.
           $message = "Facility entity: " . $entity->name->value . " was successfully created.";
           $this->logger->notice($message);
