@@ -1,1 +1,8 @@
-sync_type: push
+sync:
+  type: push
+  push:
+    enabled: TRUE
+  pull:
+    enabled: FALSE
+cron:
+  enabled: TRUE

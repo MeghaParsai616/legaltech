@@ -1,11 +1,11 @@
 <?php
 
-use Drupal\Core\Entity\ContentEntityInterface;
+use Drupal\Core\Entity\EntityInterface;
 
 /**
 * Implements hook_entity_update().
 */
-function atlas_salesforce_entity_update(Drupal\Core\Entity\EntityInterface $entity) {
+function atlas_salesforce_entity_update(EntityInterface $entity) {
   if ($entity->bundle() == 'facility_entity') {
     \Drupal::service('atlas2sf')->push($entity);
   }
@@ -16,15 +16,23 @@ function atlas_salesforce_entity_update(Drupal\Core\Entity\EntityInterface $enti
 */
 function atlas_salesforce_cron() {
   $config = \Drupal::config('atlas_salesforce.settings');
-  $sync_type =  $config->get('sync_type');
+  $enabled =  $config->get('cron')['enabled'];
+  if (!$enabled) {
+    return;
+  }
 
-  switch ($sync_type) {
+  $sync_config =  $config->get('sync');
+  switch ($sync_config['type']) {
     case 'pull':
-      \Drupal::service('atlas2sf')->syncPull();
+      if ($sync_config['pull']['enabled']) {
+        \Drupal::service('atlas2sf')->syncPull();
+      }
       break;
 
     case 'push':
-      \Drupal::service('atlas2sf')->syncPush();
+      if ($sync_config['push']['enabled']) {
+        \Drupal::service('atlas2sf')->syncPush();
+      }
       break;
   }
 }
