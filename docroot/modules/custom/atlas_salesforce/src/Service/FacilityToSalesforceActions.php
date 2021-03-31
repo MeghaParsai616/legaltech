@@ -57,7 +57,7 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
     $treatment_type = $this->sfHelper->getTermNames($entity->treatment_type);
     $address = $entity->facility_address->first()->getValue();
     $city = $address['locality'];
-    $state_name = $this->subdivisionRepo->get($address['administrative_area'], [$address['country_code']])->getName();
+    $state_name = $this->subdivisionRepo->getAll(['US'])[$address['administrative_area']] ?? '';
 
     try {
       $sf_values = $this->sfHelper->valueConvert($sf_object, [
@@ -231,6 +231,7 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
         // Update the existing facility.
         $updated_entity = $this->update($entity);
         if ($updated_entity instanceof ContentEntityInterface) {
+          $updated_entity->skipPush = TRUE;
           $updated_entity->save();
           // Set the account as processed by setting sync to false.
           $this->sfHelper->setAtlasSync($sfid, FALSE);
@@ -243,6 +244,7 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
         // Create a new facility entity.
         $new_entity = $this->create($sfid);
         if ($new_entity instanceof ContentEntityInterface) {
+          $new_entity->skipPush = TRUE;
           $new_entity->save();
           // Set the account as processed by setting sync to false.
           $values = [
