@@ -9,7 +9,7 @@ use Exception;
 
 const CRON_SYNC_PULL_LIMIT = 100;
 
-const CRON_SYNC_PUSH_LIMIT = 1;
+const CRON_SYNC_PUSH_LIMIT = 50;
 
 const PROD_BASE_PATH = 'https://www.treatmentatlas.org';
 
@@ -71,7 +71,7 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
         'Website' => $entity->facility_webpage->value ?? '',
         'ATLAS_URL__c' => PROD_BASE_PATH . $entity->toUrl()->toString() ?? '',
         'Treatment_Type__c' => $treatment_type,
-        'BillingStreet' => $address['address_line1'] . ', ' . $address['address_line2'],
+        'BillingStreet' => trim($address['address_line1']) . ', ' . trim($address['address_line2']),
         'BillingCity' => $city,
         'BillingState' => $state_name,
         'BillingPostalCode' => $address['postal_code'] ?? '',
@@ -152,9 +152,12 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
       $states = $this->subdivisionRepo->getList(['US']);
       $state_name = $account->field('BillingState');
       $state_code = array_search($state_name, $states);
+
+      // First address line will be the BillingStreet until the first comma.
       list($address_line1, $address_line2) = explode(',', $account->field('BillingStreet'), 2);
       $address->set('address_line1', trim($address_line1));
       $address->set('address_line2', trim($address_line2));
+
       $address->set('locality', $account->field('BillingCity'));
       $address->set('administrative_area', $state_code);
       $address->set('postal_code', $account->field('BillingPostalCode'));
@@ -190,6 +193,8 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
       $states = $this->subdivisionRepo->getAll('US');
       $state_name = $account->field('BillingState');
       $state_code = array_search($state_name, $states);
+      // First address line will be the BillingStreet value until the first comma.
+      list($address_line1, $address_line2) = explode(',', $account->field('BillingStreet'), 2);
 
       $new_entity = $this->facilityStorage->create([
         'name' => $account->field('External_Facility_Name__c'),
@@ -207,7 +212,8 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
         'facility_email' => $account->field('Email__c'),
         'facility_address' => [
           'country_code' => 'US',
-          'address_line1' => $account->field('BillingAddress'),
+          'address_line1' => $address_line1,
+          'address_line2' => $address_line2,
           'locality' => $account->field('BillingCity'),
           'administrative_area' => $state_code,
           'postal_code' => $account->field('BillingPostalCode'),
