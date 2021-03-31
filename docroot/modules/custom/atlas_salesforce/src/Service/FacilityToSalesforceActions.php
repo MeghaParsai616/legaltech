@@ -71,7 +71,7 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
         'Website' => $entity->facility_webpage->value ?? '',
         'ATLAS_URL__c' => PROD_BASE_PATH . $entity->toUrl()->toString() ?? '',
         'Treatment_Type__c' => $treatment_type,
-        'BillingStreet' => $address['address_line1'] ?? '',
+        'BillingStreet' => $address['address_line1'] . ', ' . $address['address_line2'],
         'BillingCity' => $city,
         'BillingState' => $state_name,
         'BillingPostalCode' => $address['postal_code'] ?? '',
@@ -152,7 +152,9 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
       $states = $this->subdivisionRepo->getList(['US']);
       $state_name = $account->field('BillingState');
       $state_code = array_search($state_name, $states);
-      $address->set('address_line1', $account->field('BillingStreet'));
+      list($address_line1, $address_line2) = explode(',', $account->field('BillingStreet'), 2);
+      $address->set('address_line1', trim($address_line1));
+      $address->set('address_line2', trim($address_line2));
       $address->set('locality', $account->field('BillingCity'));
       $address->set('administrative_area', $state_code);
       $address->set('postal_code', $account->field('BillingPostalCode'));
@@ -249,7 +251,7 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
           // Set the account as processed by setting sync to false.
           $values = [
             'Sync_to_ATLAS__c' => FALSE,
-            'ATLAS_URL__c' => $new_entity->toUrl()->toString(),
+            'ATLAS_URL__c' => PROD_BASE_PATH . $new_entity->toUrl()->toString(),
           ];
           $this->sfHelper->updateObject('Account', $sfid, $values);
           // Log the result.
