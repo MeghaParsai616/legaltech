@@ -57,7 +57,7 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
     $treatment_type = $this->sfHelper->getTermNames($entity->treatment_type);
     $address = $entity->facility_address->first()->getValue();
     $city = $address['locality'];
-    $state_name = $this->subdivisionRepo->getAll(['US'])[$address['administrative_area']] ?? '';
+    $state_name = $this->subdivisionRepo->getList(['US'])[$address['administrative_area']] ?? '';
 
     try {
       $sf_values = $this->sfHelper->valueConvert($sf_object, [
@@ -149,7 +149,7 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
       $updated_entity->set('private_insurance_accepted', $treatment_type_tids);
 
       $address = $updated_entity->facility_address->first();
-      $states = $this->subdivisionRepo->getAll(['US']);
+      $states = $this->subdivisionRepo->List(['US']);
       $state_name = $account->field('BillingState');
       $state_code = array_search($state_name, $states);
       $address->set('address_line1', $account->field('BillingStreet'));
