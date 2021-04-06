@@ -9,7 +9,7 @@ use Exception;
 
 const CRON_SYNC_PULL_LIMIT = 100;
 
-const CRON_SYNC_PUSH_LIMIT = 50;
+const CRON_SYNC_PUSH_LIMIT = 100;
 
 const PROD_BASE_PATH = 'https://www.treatmentatlas.org';
 
@@ -71,7 +71,7 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
         'Website' => $entity->facility_webpage->value ?? '',
         'ATLAS_URL__c' => PROD_BASE_PATH . $entity->toUrl()->toString() ?? '',
         'Treatment_Type__c' => $treatment_type,
-        'BillingStreet' => trim($address['address_line1']) . ', ' . trim($address['address_line2']),
+        'BillingStreet' => implode([trim($address['address_line1']), trim($address['address_line2'])]),
         'BillingCity' => $city,
         'BillingState' => $state_name,
         'BillingPostalCode' => $address['postal_code'] ?? '',
