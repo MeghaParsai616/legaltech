@@ -64,6 +64,32 @@ class SalesforceHelper {
     return $fids;
   }
 
+  /**
+   * Return non synced facilities for debugging purposes.
+   */
+  public function getNonSyncedFacilities($limit = 10) {
+    $results = [];
+    $query = $this->facilityStorage->getQuery();
+    $orGroup = $query->orConditionGroup()
+      ->condition('field_exported', FALSE)
+      ->condition('field_exported', NULL, 'IS NULL');
+    $query->condition($orGroup);
+    $query->sort('id');
+    $query->range(0, $limit);
+    $fids = $query->execute();
+
+    $facilities = $this->facilityStorage->loadMultiple($fids);
+    foreach ($facilities as $facility) {
+      $result['id'] = $facility->id();
+      $result['name'] = $facility->name->value;
+      $result['case_id'] = $facility->case_id->value;
+      $result['salesforce_id'] = $facility->salesforce_id->value;
+      $results[] = $result;
+    }
+
+    return $results;
+  }
+
   public function setAtlasSync($sfid, bool $value = FALSE) {
     $values = [
       'Sync_to_ATLAS__c' => $value
