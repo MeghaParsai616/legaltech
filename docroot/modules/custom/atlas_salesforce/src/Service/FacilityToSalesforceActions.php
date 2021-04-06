@@ -71,7 +71,7 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
         'Website' => $entity->facility_webpage->value ?? '',
         'ATLAS_URL__c' => PROD_BASE_PATH . $entity->toUrl()->toString() ?? '',
         'Treatment_Type__c' => $treatment_type,
-        'BillingStreet' => implode([trim($address['address_line1']), trim($address['address_line2'])]),
+        'BillingStreet' => implode(', ', [trim($address['address_line1']), trim($address['address_line2'])]),
         'BillingCity' => $city,
         'BillingState' => $state_name,
         'BillingPostalCode' => $address['postal_code'] ?? '',
