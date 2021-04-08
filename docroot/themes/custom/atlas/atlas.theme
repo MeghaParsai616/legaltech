@@ -168,31 +168,18 @@ function atlas_preprocess_node(&$vars){
             $vars['f'.($i+1)] = facilNotAvailable($facility, 'attested');
           }//end check for attested
           /* PES time: */
-          //get the case id to link up pes
-          $caseid = $facility->get('case_id')->value;
-          //get the pes entities
-          $storage = \Drupal::entityTypeManager()->getStorage('pes');
-          //get the count of matching pes
-          $count_query = \Drupal::entityQuery('pes')
-            ->condition('status', '1')
-            ->condition('facility_id', $caseid)
-            ->condition('facility_rating', 0, '>=');
-          $valid_pes = $count_query->count()->execute();
+          $pesFacilityHelper = \Drupal::service('pes.facility.helper')->use($facility);
+          $pesCount = $pesFacilityHelper->count();
           //check for threshold
-          if($valid_pes > 19){
+          if ($pesCount > 1) {
             //there are at least 20 that meet the criteria; get them
-            $query = \Drupal::entityQuery('pes')
-              ->condition('status', '1')
-              ->condition('facility_id', $caseid)
-              ->condition('facility_rating', 0, '>=');
-            $related_pes = $query->execute();
-            $load_pes = $storage->loadMultiple($related_pes);
+            $allPes = $pesFacilityHelper->loadAll();
             //fill in values
-            $vars['p'.($i+1)] = pesData($load_pes,$valid_pes);
-            $vars['p'.($i+1)]['count'] = $valid_pes;
+            $vars['p' . ($i + 1)] = pesData($allPes, $pesCount);
+            $vars['p'.($i+1)]['count'] = $pesCount;
           }else{
             $vars['p'.($i+1)] = pesNotAvailable();
-            $vars['p'.($i+1)]['count'] = $valid_pes;
+            $vars['p'.($i+1)]['count'] = $pesCount;
           }//end check for enough pes
         }else{
           $vars['f'.($i+1)]['valid'] = false;

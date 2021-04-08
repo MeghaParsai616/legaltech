@@ -9,20 +9,65 @@ use Drupal\Core\Render\Element;
  */
 function create_facility_entity_theme($existing, $type, $theme, $path) {
   $theme = [
-     'facility_entity' => [
+    'facility_entity' => [
       'path' => $path . '/templates',
       'template'  => 'facility_entity',
       'render element' => 'elements',
     ],
+    'patient_reviews' => [
+      'template'  => 'patient_reviews',
+      'variables' => [
+        'data' => NULL,
+      ]
+    ],
+    'patient_experience' => [
+      'template' => 'patient_experience',
+      'variables' => [
+        'data' => NULL,
+      ]
+    ],
+    'patient_feedback' => [
+      'template' => 'patient_feedback',
+      'variables' => [
+        'data' => NULL,
+      ]
+    ]
   ];
   return $theme;
+}
+
+/**
+ * Implements hook_preprocess_HOOK().
+ */
+function create_facility_entity_preprocess_patient_reviews(&$variables) {
+  foreach ($variables['data'] as $key => $value) {
+    $variables[$key] = $value;
+  }
+}
+
+/**
+ * Implements hook_preprocess_HOOK().
+ */
+function create_facility_entity_preprocess_patient_experience(&$variables) {
+  foreach ($variables['data'] as $key => $value) {
+    $variables[$key] = $value;
+  }
+}
+
+/**
+ * Implements hook_preprocess_HOOK().
+ */
+function create_facility_entity_preprocess_patient_feedback(&$variables) {
+  foreach ($variables['data'] as $key => $value) {
+    $variables[$key] = $value;
+  }
 }
 
 /**
  * Prepares variables for templates.
  * implements hook_preprocess_HOOK()
  */
-function template_preprocess_facility_entity(&$variables) {
+function create_facility_entity_preprocess_facility_entity(&$variables) {
 
   // Helpful $content variable for templates.
   $variables['content'] = [];
@@ -36,11 +81,15 @@ function template_preprocess_facility_entity(&$variables) {
   $variables['url'] = $entity->toUrl()->toString();
   //provide the fid
   $variables['fid'] = $entity->id();
+  //provide the sfid
+  $salesforceId = $entity->salesforce_id->value;
+  $variables['salesforce_id'] = $salesforceId;
+  $dateSubmitted = '';
 
   //check if it's attested
-  if($variables['content']['attested'][0]['#markup'] == 'On'){
+  if ($variables['content']['attested'][0]['#markup'] == 'On') {
     $variables['attested'] = 'true';
-  }else if($variables['content']['attested'][0]['#markup'] == 'Off'){
+  } else if ($variables['content']['attested'][0]['#markup'] == 'Off') {
     $variables['attested'] = 'false';
   }
 
@@ -162,72 +211,7 @@ function template_preprocess_facility_entity(&$variables) {
 
     /* Handle the top-level icons */
     //set up icons
-    $check = 'fas fa-check-circle';
-    $eks = 'fas fa-times-circle';
-    $dash = 'fas fa-minus-circle';
-    $nota = 'fas fa-question-circle';
-    //make a list of top-level items needing big icons
-    $bigIcons = array();
-    $bigIcons['offers_same_day_appointments'] = '';
-    $bigIcons['helps_if_no_beds'] = '';
-    $bigIcons['examines_six_factors_intake'] = '';
-    $bigIcons['meds_for_oud'] = '';
-    $bigIcons['naloxone_available_onsite'] = '';
-    $bigIcons['naloxone_training_offered'] = '';
-    $bigIcons['meds_for_aud'] = '';
-    $bigIcons['meds_offered_for_mh_fac'] = '';
-    $bigIcons['meds_offered_for_mh_ip'] = '';
-    $bigIcons['meds_offered_for_mh_op'] = '';
-    $bigIcons['meds_offered_for_mh_res'] = '';
-    $bigIcons['offers_behavioral_therapy'] = '';
-    $bigIcons['individual_counseling_fac'] = '';
-    $bigIcons['individual_counseling_ip'] = '';
-    $bigIcons['individual_counseling_op'] = '';
-    $bigIcons['individual_counseling_res'] = '';
-    $bigIcons['tracks_six_factors_fac'] = '';
-    $bigIcons['tracks_six_factors_ip'] = '';
-    $bigIcons['tracks_six_factors_op'] = '';
-    $bigIcons['tracks_six_factors_res'] = '';
-    $bigIcons['lab_tests_track_progress_fac'] = '';
-    $bigIcons['lab_tests_track_progress_ip'] = '';
-    $bigIcons['lab_tests_track_progress_op'] = '';
-    $bigIcons['lab_tests_track_progress_res'] = '';
-    $bigIcons['offers_mh_care_fac'] = '';
-    $bigIcons['offers_mh_care_ip'] = '';
-    $bigIcons['offers_mh_care_op'] = '';
-    $bigIcons['offers_mh_care_res'] = '';
-    $bigIcons['offers_ph_care_fac'] = '';
-    $bigIcons['offers_ph_care_ip'] = '';
-    $bigIcons['offers_ph_care_op'] = '';
-    $bigIcons['offers_ph_care_res'] = '';
-    $bigIcons['recovery_support_services'] = '';
-
-    //go through the list and assign the appropriate icon classes
-    foreach($bigIcons as $key => $value){
-      if($key == 'naloxone_training_offered'){
-        //special handling for this one field
-        if(isset($variables['content'][$key][0])){
-          //there's at least one value
-          $bigIcons[$key] = $check;
-        }else{
-          $bigIcons[$key] = $eks;
-        }//end check if value in field
-      }else{
-        if(isset($variables['content'][$key][0]['#markup'])){
-          $currField = $variables['content'][$key][0]['#markup'];
-          if($currField == 'Yes' || $currField == 'Onsite'){
-            $bigIcons[$key] = $check;
-          }else if($currField == 'No' || $currField == 'Not Offered'){
-            $bigIcons[$key] = $eks;
-          }else if($currField == 'Different Location' || $currField == 'Will Connect Patient with Care'){
-            $bigIcons[$key] = $dash;
-          }else{
-            $bigIcons[$key] = $nota;
-          }
-        }//end if field exists in $variables
-      }//end check for training field
-    }//end foreach bigIcons field
-    $variables['bigIcons'] = $bigIcons;
+    $variables = \Drupal::service('icons.helper')->getVariables($variables);
 
     /* Handle Positive/Negative Vocabularies */
     $variables['formattedASAMIntake'] = buildFormattedTaxonomy('intake_asam_measures', $variables);
@@ -244,98 +228,8 @@ function template_preprocess_facility_entity(&$variables) {
     if(array_key_exists(0,$variables['content']['facility_hours_op'])){
       $variables['hours_op'] = formatOfficeHours('facility_hours_op', $variables);
     }
-
-
   }//end if attested
-
-  $variables['facility_updated'] = date('m/d/Y', $variables['elements']['#facility_entity']->changed->value);
-
-  //get the case id
-  $caseid = $variables['content']['case_id'][0]['#markup'];
-  //get the pes entities
-  $storage = \Drupal::entityTypeManager()->getStorage('pes');
-  //get the count of matching pes
-  $count_query = \Drupal::entityQuery('pes')
-    ->condition('status', '1')
-    ->condition('facility_id', $caseid)
-    ->condition('facility_rating', 0, '>=');
-  $valid_pes = $count_query->count()->execute();
-  $variables['pes_count'] = $valid_pes;
-  //check for threshold
-  if($valid_pes > 0){
-    //there is at least one; get them
-    $query = \Drupal::entityQuery('pes')
-      ->condition('status', '1')
-      ->condition('facility_id', $caseid)
-      ->condition('facility_rating', 0, '>=')
-      ->sort('date_submitted', 'DESC');
-    $related_pes = $query->execute();
-    $load_pes = $storage->loadMultiple($related_pes);
-    $pes_build = \Drupal::entityTypeManager()->getViewBuilder('pes')->viewMultiple($load_pes);
-    $variables['related_pes'] = $pes_build;
-
-    //last updated date
-    $updatedQuery = \Drupal::entityQuery('pes')
-      ->condition('status', '1')
-      ->condition('facility_id', $caseid)
-      ->condition('facility_rating', 0, '>=')
-      ->sort('date_submitted', 'DESC')
-      ->range(0,1)
-      ->execute();
-    $updatedLoad = $storage->load(key($updatedQuery));
-    $latestDate = $updatedLoad->get('date_submitted')->value;
-    $variables['date_submitted'] = date('m/d/Y', strtotime($latestDate));
-
-    //gather variables for facility patient experience
-    $variables['showed_respect'] = findAverage($load_pes, 'staff_showed_respect', 4);
-    $variables['immediate_treatment'] = findAverage($load_pes, 'treatment_right_away', 4);
-    $variables['ability_to_deal'] = findAverage($load_pes, 'ability_to_deal', 5);
-    $variables['extent_helped'] = findAverage($load_pes, 'extent_helped', 4);
-    $variables['info_on_services'] = findAverage($load_pes, 'info_on_services', 2);
-    $variables['talked_including_family'] = findAverage($load_pes, 'talked_including_family', 2);
-    $variables['rating_cats'] = facilityRatings($load_pes, $valid_pes);
-
-    //get the state PES info
-    $stateID = $updatedLoad->get('pes_state')->target_id;
-    $stateCountQuery = \Drupal::entityQuery('pes')
-      ->condition('status', '1')
-      ->condition('pes_state', $stateID)
-      ->condition('facility_rating', 0, '>=');
-    $stateCount = $stateCountQuery->count()->execute();
-    $variables['state_pes_count'] = $stateCount;
-    //todo: get the real state abbrev
-    $stateAbbrev = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->load($stateID)->getName();
-    $variables['state_abbrev'] = $stateAbbrev;
-    //gather variables for state patient experience
-    $stateQuery = \Drupal::entityQuery('pes')
-      ->condition('status', '1')
-      ->condition('pes_state', $stateID)
-      ->condition('facility_rating', 0, '>=');
-    $related_state = $stateQuery->execute();
-    $state_load_pes = $storage->loadMultiple($related_state);
-
-    $variables['state_showed_respect'] = findAverage($state_load_pes, 'staff_showed_respect', 4);
-    $variables['state_immediate_treatment'] = findAverage($state_load_pes, 'treatment_right_away', 4);
-    $variables['state_ability_to_deal'] = findAverage($state_load_pes, 'ability_to_deal', 5);
-    $variables['state_extent_helped'] = findAverage($state_load_pes, 'extent_helped', 4);
-    $variables['state_info_on_services'] = findAverage($state_load_pes, 'info_on_services', 2);
-    $variables['state_talked_including_family'] = findAverage($state_load_pes, 'talked_including_family', 2);
-    $variables['state_rating_cats'] = facilityRatings($state_load_pes, $stateCount);
-
-  }
-
-
-  /*provide the id for compare view JS
-  $facility = \Drupal::request()->attributes->get('facility_entity');
-  $fid = $facility->id();
-  $variables['fid'] = $fid;*/
-
-  //ksm(array_keys($variables['content']['accreditation_fac'][0]));
-
-  //kint($variables['content']['offers_same_day_appointments']);
-  //ksm($variables['content']['accreditation_fac'][0]['#plain_text']);
-
-}//end preprocess facility entity
+}
 
 function buildFormattedTaxonomy($vid, $variables){
   //get all the terms in the vocabulary
@@ -459,71 +353,6 @@ function formatOfficeHours($setting, $variables){
   array_filter($hoursOnly);
   return $hoursOnly;
 }
-
-function findAverage($peses, $field, $optno){
-  //build an array of the values for this field
-  $temp = array();
-  foreach($peses as $pes){
-    $curr = $pes->get($field)->value;
-    //we only want the ones that are not -7
-    if($curr >= 0){
-      $temp[] = $curr;
-    }
-  }
-  //get the number to divide by
-  $denominator = count($temp);
-  //find out how many of each
-  $counts = array_count_values($temp);
-  //make sure any 77s are at the end of the array since we don't care about them
-  ksort($counts);
-  //build up percentage array
-  $percentages = array();
-  for ($i = 1; $i <= $optno; $i++) {
-    if(array_key_exists($i,$counts)){
-      $percentages[$i] = round($counts[$i]/$denominator*100);
-    }else{
-      $percentages[$i] = 0;
-    }
-  }
-  //send it on back!
-  return $percentages;
-}
-
-function facilityRatings($peses, $denominator){
-  $temp = array(
-    'high' => 0,
-    'med' => 0,
-    'low' => 0,
-    'avg' => 0
-  );
-  foreach($peses as $pes){
-    $curr = $pes->get('facility_rating')->value;
-    //sort the ratings into the three categories
-    if($curr == 9 || $curr == 10){
-      $temp['high'] += 1;
-    }elseif($curr == 7 || $curr == 8){
-      $temp['med'] += 1;
-    }elseif($curr <= 6){
-      $temp['low'] += 1;
-    }
-    //get a running total for the average
-    if($curr < 11){
-      $temp['avg'] = $temp['avg']+$curr;
-    }
-  }
-  //get the percentages/average
-  $high = round(($temp['high']/$denominator)*100);
-  $med = round(($temp['med']/$denominator)*100);
-  $low = round(($temp['low']/$denominator)*100);
-  $avg = round($temp['avg']/$denominator);
-
-  $temp['high'] = $high;
-  $temp['med'] = $med;
-  $temp['low'] = $low;
-  $temp['avg'] = $avg;
-
-  return $temp;
-}//end facilityRatings
 
 /**
  * Implements hook_theme_suggestions_HOOK().

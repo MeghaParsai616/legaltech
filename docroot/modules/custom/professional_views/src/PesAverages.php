@@ -16,7 +16,7 @@ class PesAverages {
       $temp = array();
 
       foreach($peses as $pes){
-        $curr = $pes->get($field_name)->value;
+        $curr = intval($pes->get($field_name)->value);
         //we only want the ones that are not -7
         if($curr >= 0){
           $temp[] = $curr;

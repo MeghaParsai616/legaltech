@@ -196,221 +196,31 @@ function professional_views_file_download($uri) {
 function template_preprocess_professional_facility_template(&$variables) {
   $user_type = \Drupal::routeMatch()->getParameters()->get('type');
 
-  /* Code for Facilities */
   if ($user_type === 'facility') {
-    //get attested
-    if($variables['facility']->get('attested')->value == 1){
-      $variables['attested'] = 'true';
-    }else{
-      $variables['attested'] = 'false';
-    }
+    // Get attested
+    $attested = ($variables['facility']->get('attested')->value == 1)
+      ? 'true'
+      : 'false';
+    $variables['attested'] = $attested;
 
     //some additional processing for attested facilities:
-    if($variables['facility']->get('attested')->value == 1){
+    if ($attested === 'true') {
+      // Add accreditation Variables.
+      $variables = \Drupal::service('accreditation.helper')->getVariables($variables);
+      // Add Tabs Variables.
+      $variables = \Drupal::service('tabs.helper')->getVariables($variables, $user_type);
+      /* Handle the top-level icons */
+      $variables = \Drupal::service('icons.helper')->getVariables($variables);
 
-      //get some variables around accreditation
-      $accop = $variables['facility']->get('accreditation_op')->first();
-      $accip = $variables['facility']->get('accreditation_ip')->first();
-      $accres = $variables['facility']->get('accreditation_res')->first();
-      $accfac = $variables['facility']->get('accreditation_fac')->first();
-      if($accop || $accip || $accres){
-        $accloc = '1';
-      }else{
-        $accloc = '0';
-      }
-
-      //set variables to help decide whether to show accreditation
-      if($accop){
-        if($variables['facility']->get('accreditation_op')->entity->name->value == 'Not accredited'){
-          $variables['acc_op'] = 'unaccredited';
-        }else{
-          $variables['acc_op'] = 'show';
-        }
-      }else{
-        $variables['acc_op'] = 'none';
-      }
-      if($accip){
-        if($variables['facility']->get('accreditation_ip')->entity->name->value == 'Not accredited'){
-          $variables['acc_ip'] = 'unaccredited';
-        }else{
-          $variables['acc_ip'] = 'show';
-        }
-      }else{
-        $variables['acc_ip'] = 'none';
-      }
-      if($accres){
-        if($variables['facility']->get('accreditation_res')->entity->name->value == 'Not accredited'){
-          $variables['acc_res'] = 'unaccredited';
-        }else{
-          $variables['acc_res'] = 'show';
-        }
-      }else{
-        $variables['acc_res'] = 'none';
-      }
-      if($accfac){
-        if($variables['facility']->get('accreditation_fac')->entity->name->value == 'Not accredited'){
-          $variables['acc_fac'] = 'unaccredited';
-        }else{
-          $variables['acc_fac'] = 'show';
-        }
-      }else{
-        $variables['acc_fac'] = 'none';
-      }
-
-      /* Determine if tabs are needed */
-      //get boolean values
-      $btq = $variables['facility']->get('behavioral_therapy_at_loc')->value;
-      $tq = $variables['facility']->get('tracking_questions_at_loc')->value;
-      $mhq = $variables['facility']->get('mental_health_questions_at_loc')->value;
-      $phq = $variables['facility']->get('ph_questions_at_loc')->value;
-
-      //set up the tabs array
-      $tabs = array();
-
-      //check booleans + accreditation to see if tabs are needed
-      if($btq == '1' || $tq == '1' || $mhq == '1' || $phq == '1' || $accloc == '1'){
-        //tabs are needed; get treatment types
-        $temptt = array();
-        $locs = $variables['facility']->get('treatment_type');
-        foreach($locs as $type){
-          array_push($temptt, $type->entity->name->value);
-        }//end foreach location type
-        $variables['temptt'] = $temptt;
-
-        //make the tabs array
-        $outpatientExists = 0;
-        foreach($temptt as $setting){
-          if(stripos($setting, 'residential') !== false){
-            //it has residential: #1
-            $tabs['res'] = '1';
-          }elseif(stripos($setting, 'inpatient') !== false){
-            //it has inpatient: #2
-            $tabs['ip'] = '2';
-          }elseif(stripos($setting, 'outpatient') !== false){
-            //it has outpatient. Check to see if we've already added it.
-            if($outpatientExists === 0){
-              //marker is still 0; add it: #0
-              $tabs['op'] = '0';
-              //now mark it
-              $outpatientExists = 1;
-            }
-          }//end check for substrings
-        }//end iterate temptt array
-
-        //put 'em in display order
-        asort($tabs);
-
-        //replace with tab display titles
-        $tabs = str_replace('0','Outpatient Program',$tabs);
-        $tabs = str_replace('1','Residential Program',$tabs);
-        $tabs = str_replace('2','Inpatient Program',$tabs);
-        $variables['tabs'] = $tabs;
-
-        /* Handle Tab-Only Positive/Negative Vocabularies */
-        $variables['formattedASAMTrack_ip'] = formatTaxonomy('track_asam_measures_ip', $variables, $user_type);
-        $variables['formattedASAMTrack_op'] = formatTaxonomy('track_asam_measures_op', $variables, $user_type);
-        $variables['formattedASAMTrack_res'] = formatTaxonomy('track_asam_measures_res', $variables, $user_type);
-
-        /* Handle Tab-Only Vocabularies that should be alphabetical */
-        $variables['azBehavioralTherapies_ip'] = atozVocab('behavioral_therapies_ip', $variables);
-        $variables['azBehavioralTherapies_op'] = atozVocab('behavioral_therapies_op', $variables);
-        $variables['azBehavioralTherapies_res'] = atozVocab('behavioral_therapies_res', $variables);
-
-      }//end tabs needed
-
-      /* Handle Office Hours */
-      //check for values
+      /* Handle Inpatient/Outpatient Office Hours */
       $ipHours = $variables['facility']->get('facility_hours_ip')->value;
       $opHours = $variables['facility']->get('facility_hours_op')->value;
-      //send to hours formatting function
-      if($ipHours){
+      if ($ipHours) {
         $variables['hours_ip'] = formatHours('facility_hours_ip', $variables);
       }
-      if($opHours){
+      if ($opHours) {
         $variables['hours_op'] = formatHours('facility_hours_op', $variables);
       }
-
-      /* Handle the top-level icons */
-      //set up icons
-      $check = 'fas fa-check-circle';
-      $eks = 'fas fa-times-circle';
-      $dash = 'fas fa-minus-circle';
-      $nota = 'fas fa-question-circle';
-      //make a list of top-level items needing big icons
-      $bigIcons = array();
-      $bigIcons['offers_same_day_appointments'] = '';
-      $bigIcons['helps_if_no_beds'] = '';
-      $bigIcons['examines_six_factors_intake'] = '';
-      $bigIcons['meds_for_oud'] = '';
-      $bigIcons['naloxone_available_onsite'] = '';
-      $bigIcons['naloxone_training_offered'] = '';
-      $bigIcons['meds_for_aud'] = '';
-      $bigIcons['meds_offered_for_mh_fac'] = '';
-      $bigIcons['meds_offered_for_mh_ip'] = '';
-      $bigIcons['meds_offered_for_mh_op'] = '';
-      $bigIcons['meds_offered_for_mh_res'] = '';
-      $bigIcons['offers_behavioral_therapy'] = '';
-      $bigIcons['individual_counseling_fac'] = '';
-      $bigIcons['individual_counseling_ip'] = '';
-      $bigIcons['individual_counseling_op'] = '';
-      $bigIcons['individual_counseling_res'] = '';
-      $bigIcons['tracks_six_factors_fac'] = '';
-      $bigIcons['tracks_six_factors_ip'] = '';
-      $bigIcons['tracks_six_factors_op'] = '';
-      $bigIcons['tracks_six_factors_res'] = '';
-      $bigIcons['lab_tests_track_progress_fac'] = '';
-      $bigIcons['lab_tests_track_progress_ip'] = '';
-      $bigIcons['lab_tests_track_progress_op'] = '';
-      $bigIcons['lab_tests_track_progress_res'] = '';
-      $bigIcons['offers_mh_care_fac'] = '';
-      $bigIcons['offers_mh_care_ip'] = '';
-      $bigIcons['offers_mh_care_op'] = '';
-      $bigIcons['offers_mh_care_res'] = '';
-      $bigIcons['offers_ph_care_fac'] = '';
-      $bigIcons['offers_ph_care_ip'] = '';
-      $bigIcons['offers_ph_care_op'] = '';
-      $bigIcons['offers_ph_care_res'] = '';
-      $bigIcons['recovery_support_services'] = '';
-      $bigIcons['uses_ehr'] = '';
-
-      /*$variables['test'] = $variables['facility']->offers_same_day_appointments->getSetting('allowed_values')[$variables['facility']->offers_same_day_appointments->value];
-      kint($variables['facility']->get('offers_same_day_appointments')->value);
-      if($variables['facility']->get('offers_same_day_appointments')->value == '-9'){
-        $variables['test'] = 'it is -9';
-      }else{
-        $variables['test'] = 'it is not -9';
-      }*/
-
-      //go through the list and assign the appropriate icon classes
-      foreach($bigIcons as $key => $value){
-        if($key == 'naloxone_training_offered'){
-          //special handling for this one field
-          if(!empty($variables['facility']->get('naloxone_training_offered')->referencedEntities())){
-            //it exists
-            $bigIcons[$key] = $check;
-          }else{
-            $bigIcons[$key] = $eks;
-          }//end check if value in field
-        }else{
-          //try getting the actual value rather than the name
-
-          $currField = $variables['facility']->$key->getSetting('allowed_values')[$variables['facility']->$key->value] ?? NULL;
-          if(!is_null($currField)){
-            if($currField == 'Yes' || $currField == 'Onsite'){
-              $bigIcons[$key] = $check;
-            }else if($currField == 'No' || $currField == 'Not Offered'){
-              $bigIcons[$key] = $eks;
-            }else if($currField == 'Different Location' || $currField == 'Will Connect Patient with Care'){
-              $bigIcons[$key] = $dash;
-            }else{
-              $bigIcons[$key] = $nota;
-            }
-          }else{
-            $bigIcons[$key] = $nota;
-          }//end if field has value
-        }//end check for training field
-      }//end foreach bigIcons field
-      $variables['bigIcons'] = $bigIcons;
 
       /* Handle Positive/Negative Vocabularies */
       $variables['formattedASAMIntake'] = formatTaxonomy('intake_asam_measures', $variables, $user_type);

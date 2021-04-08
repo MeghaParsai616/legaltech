@@ -1,0 +1,34 @@
+<h3 class='col-12 col-lg-6 mt-3 mt-lg-0 mb-md-0'>Patient Feedback</h3>
+<div class='col-12 col-md-6 col-lg-6 mt-auto d-none d-lg-block'>
+  <button style='visibility:hidden' class='mt-auto mb-0 float-right btn btn-success my-1 px-5'>Leave a review</button>
+</div>
+<div class='col-12 col-md-12'>
+  <p class='mt-2 small'>This section displays narrative responses about patient experiences at the facility along with patient ratings (0 - 10) of the facility.</p>
+  {% if pes_count < '20' %}
+    <p class='mt-2 nodata'>This facility has not reached the 20 submission minimum threshold to display patient feedback.</p>
+  {% endif %}
+</div></div>
+{% if pes_count > '19' %}
+  <div class='row mt-3 mt-lg-0'>
+    <div class='mb-5 col-12 col-md-12 col-lg-12' id='reviews'>
+      {{ related_pes }}
+    </div>
+    <div class='mb-5 col-12 col-md-12 col-lg-12' id='pagination' style='display:none;'>
+      <nav aria-label='Patient Feedback Pagination'>
+        <ul class='pagination'>
+          <li class='page-item'>
+            <button class='page-link' aria-label='Previous' data-page='prev'>
+              <span aria-hidden='true'>&laquo;</span>
+            </button>
+          </li>
+          <li class='page-item'>
+            <button class='page-link' aria-label='Next' data-page='next'>
+              <span aria-hidden='true'>&raquo;</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+{% endif %}
+
