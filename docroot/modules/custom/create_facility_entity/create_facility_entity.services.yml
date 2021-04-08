@@ -1,0 +1,3 @@
+services:
+  facility.helper:
+    class: Drupal\create_facility_entity\Service\FacilityHelper

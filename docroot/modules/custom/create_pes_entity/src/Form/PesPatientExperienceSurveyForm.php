@@ -2,6 +2,7 @@
 
 namespace Drupal\create_pes_entity\Form;
 
+use Drupal\Component\Utility\Html;
 use Drupal\Core\Form\FormBase;
 use Drupal\Core\Form\FormStateInterface;
 
@@ -29,19 +30,10 @@ class PesPatientExperienceSurveyForm extends FormBase {
   /*
    *    P R I V A T E    C O N V E N I E N C E    F U N C T I O N S
    */
-
   private function getFacilityId() {
-    $returnValue = NULL;
-    $facilityId = \Drupal::request()->query->get('id');
-
-    if (!empty($facilityId)) {
-      $id = intval($facilityId);
-      if ($id) {
-        $returnValue = $id;
-      }
-    }
-
-    return $returnValue;
+    // We will use the Facility Salesforce Id as the facility Id.
+    $facilitySfid = \Drupal::request()->query->get('sfid');
+    return Html::escape($facilitySfid);
   }
 
   /**
@@ -72,18 +64,18 @@ class PesPatientExperienceSurveyForm extends FormBase {
         /*
          *     O T H E R W I S E    ,    P R E S E N T    S U R V E Y    F O R M
          */
-
-        $facilityId = $this->getFacilityId();
+        $facilitySfid = $this->getFacilityId();
         // add some code to bail out of screen, if we don't get a facility id to being with
 
-        $form['facility_id'] = [
+        // TODO: Refactor. We are not using the facility it anymore.
+        $form['facility_salesforce_id'] = [
             '#type' => 'hidden',
-            '#value' => $facilityId,
+            '#value' => $facilitySfid,
         ];
 
         $form['intro-1'] = [
           '#type' => 'item',
-          '#markup' => $this->t('<h2 class="mt-5">Leave a Review</h2><p>Thank you for submitting anonymous feedback on the services you received at this addiction treatment facility. This information will help potential patients learn more about the facility and help the facility identify opportunities for improvement.</p>'),
+          '#markup' => $this->t('<h2 class="mt-5">Leave a Review MOD1</h2><p>Thank you for submitting anonymous feedback on the services you received at this addiction treatment facility. This information will help potential patients learn more about the facility and help the facility identify opportunities for improvement.</p>'),
         ];
 
         $form['intro-2'] = [
@@ -265,17 +257,11 @@ class PesPatientExperienceSurveyForm extends FormBase {
   public function validateForm(array &$form, FormStateInterface $form_state) {
     parent::validateForm($form, $form_state);
 
-    // Check facility id - it is included as a hidden field in the form and it originally taken from the URL.
+    // Check facility salesforce id - it is included as a hidden field in the form and it originally taken from the URL.
     // If it's missing or not a number, it could be a URL hack, so we reject the form
-    $facility_id = $form_state->getValue('facility_id');
-    if (empty($facility_id)) {
+    $facilitySfid = $form_state->getValue('facility_salesforce_id');
+    if (empty($facilitySfid)) {
         $form_state->setErrorByName('accept',$this->t('Unfortunately we cannot tie your response to a facilty - sorry. Can you please try again later?'));
-    }
-    else {
-        $facility_id = intval($facility_id);
-        if ( $facility_id == 0) { // not an integer
-            $form_state->setErrorByName('accept',$this->t('Unfortunately we cannot tie your response to a facilty - sorry. Can you please try again later?'));
-        }
     }
   }
 
@@ -298,7 +284,7 @@ class PesPatientExperienceSurveyForm extends FormBase {
     $values = $form_state->getValues();
 
     // Values from Patient Survey Form.
-    $storage->facility_id = $values['facility_id'] ?? NULL;
+    $storage->facility_salesforce_id = $values['facility_salesforce_id'] ?? NULL;
     $storage->respondent_type = $values['respondent_type'] ?? NULL;
     $storage->extent_helped = $values['extent_helped'] ?? DID_NOT_ANSWER;
     $storage->facility_rating = $values['facility_rating'] ?? DID_NOT_ANSWER;
@@ -325,27 +311,19 @@ class PesPatientExperienceSurveyForm extends FormBase {
     $storage->length_of_treatment = $values['length_of_treatment'] ?? DID_NOT_ANSWER;
 
     // Determine Case Id and Name based on previous highest value in PES table.
-    $max_caseId = \Drupal::database()->query('SELECT MAX(case_id) FROM {pes}')->fetchField();
-    if ($max_caseId > 0) {
-      $max_caseId++;
-    }
-    else {
-      $max_caseId = 0;
-    }
-    $name = "PES response-" . $max_caseId;
-    $storage->case_id = $max_caseId;
+    $maxId = \Drupal::database()->query('SELECT MAX(id) FROM {pes}')->fetchField();
+    $maxId = $maxId > 0 ? $maxId + 1 : 0;
+    $name = "PES response-" . $maxId;
     $storage->name = $name;
 
-    // Explanation of how tables use data:
-    // id parameter that is passed into this form is facility.pes_case_id??
-    // facility.case_id_pes ====== pes.facility_id (storing facility)
-    // Grab facility_state associated with facility_id and assign this to pes_state field.
+    // Grab facility_state associated with facility_salesforce_id and assign this to pes_state field.
     $query = \Drupal::database()->select('facility_entity', 'f');
     $query->addField('f', 'facility_state');
     // Id from get parameter.
-    $query->condition('f.case_id_pes', $storage->facility_id->value);
+    $query->condition('f.salesforce_id', $storage->facility_salesforce_id->value);
     $result = $query->execute();
     $pesState = $result->fetchField();
+
     $storage->pes_state = $pesState;
 
     // Get Session Id for storage.

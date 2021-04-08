@@ -1,0 +1,45 @@
+<div class="row bg-white contentblock pes">
+    <div class="container">
+      <div class="row mb-lg-3">
+        <div class="col-12 col-md-6">
+          <div class="row d-flex">
+            <h2 class="col-12 col-lg-6">Patient Reviews</h2>
+            <div class="col-12 col-md-6 col-lg-6">
+              <a href="/PatientExperienceSurvey?sfid={{ salesforce_id }}">
+                <button class="btn btn-success px-5">Leave a review</button>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 text-right">
+          {% if date_submitted is empty %}
+            {% set date_submitted = '01/31/2020' %}
+          {% endif %}
+          <p class="mt-2 text-left text-lg-right font-italic lastupdate">Data last updated {{ date_submitted }}</p>
+        </div>
+        <div class="col-12">
+          Patient reviews include multiple choice questions and one narrative question. Reviews are published once 20 responses have been submitted for the facility. <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>This requirement helps protect the privacy of patients and increase measure reliability."><i class="fa fa-info-circle" aria-hidden="true"></i></a>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-12 col-md-12 col-lg-6">
+          <div class="row">
+            <div class="col-lg-11">
+              <div class="row d-flex flex-row align-items-end">
+                {{ patient_experience }}
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-lg-6 mt-lg-0" id="patientReviews">
+          <div class="row">
+            <div class="col-lg-11 offset-lg-1">
+              <div class="row d-flex align-items-end">
+                {{ patient_feedback }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div><!--end container-->
+
+  </div>

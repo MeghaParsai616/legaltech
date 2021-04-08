@@ -109,10 +109,10 @@ class PesEntity extends EditorialContentEntityBase implements PesEntityInterface
       $this->setRevisionUserId($this->getOwnerId());
     }
 
-    // Clear facility cache
+    // Clear facility caches.
     $facility_storage = $this->entityTypeManager()->getStorage('facility_entity');
-    $facility_case_id = $this->facility_id->value;
-    $entities = $facility_storage->loadByProperties(['case_id' => $facility_case_id]);
+    $facility_sfid = $this->facility_salesforce_id->value;
+    $entities = $facility_storage->loadByProperties(['salesforce_id' => $facility_sfid]);
     $facility = reset($entities);
     if ($facility instanceof EntityInterface) {
       Cache::invalidateTags($facility->getCacheTags());
@@ -270,10 +270,29 @@ class PesEntity extends EditorialContentEntityBase implements PesEntityInterface
     ->setRequired(FALSE);
 
     // code for facility_id field
-
+    // TODO:  Remove this field.
     $fields['facility_id'] = BaseFieldDefinition::create('integer')
     ->setLabel(t('Facility ID'))
     ->setDescription(t('Facility ID'))
+    ->setRevisionable(TRUE)
+    ->setDefaultValue(0)
+    ->setDisplayOptions('view', [
+      'label' => 'hidden',
+      'type' => 'integer',
+      'weight' => 1,
+    ])
+    ->setDisplayOptions('form', [
+      'type' => 'integer',
+      'weight' => 1,
+    ])
+    ->setDisplayConfigurable('form', TRUE)
+    ->setDisplayConfigurable('view', TRUE)
+    ->setRequired(FALSE);
+
+    // code for facility_salesforce_id field
+    $fields['facility_salesforce_id'] = BaseFieldDefinition::create('string')
+    ->setLabel(t('Facility Salesforce ID'))
+    ->setDescription(t('Facility Salesforce ID'))
     ->setRevisionable(TRUE)
     ->setDefaultValue(0)
     ->setDisplayOptions('view', [

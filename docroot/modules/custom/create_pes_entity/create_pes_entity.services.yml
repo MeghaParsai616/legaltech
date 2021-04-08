@@ -1,3 +1,9 @@
 services:
   pes.nlp_client:
     class: Drupal\create_pes_entity\Service\NlpClient
+  pes.helper:
+    class: Drupal\create_pes_entity\Service\PesHelper
+  pes.facility.helper:
+    class: Drupal\create_pes_entity\Service\PesFacilityHelper
+  pes.state.helper:
+    class: Drupal\create_pes_entity\Service\PesStateHelper

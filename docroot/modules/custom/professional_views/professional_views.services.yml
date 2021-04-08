@@ -3,9 +3,13 @@ services:
     class: Drupal\professional_views\PesAverages
   professional_views.get_facility:
     class: Drupal\professional_views\Facility
-  professional_views.get_facility_pes:
-    class: Drupal\professional_views\FacilityPes
   professional_views.get_state_pes:
     class: Drupal\professional_views\StatePes
   professional_views.get_user_information:
     class: Drupal\professional_views\UserInformation
+  icons.helper:
+    class: Drupal\professional_views\Service\IconsHelper
+  accreditation.helper:
+    class: Drupal\professional_views\Service\AccreditationHelper
+  tabs.helper:
+    class: Drupal\professional_views\Service\TabsHelper
