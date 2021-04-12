@@ -200,7 +200,22 @@ display:
           entity_type: pes
           entity_field: facility_rating
           plugin_id: numeric
-      sorts: {  }
+      sorts:
+        created:
+          id: created
+          table: pes
+          field: created
+          relationship: none
+          group_type: group
+          admin_label: ''
+          order: DESC
+          exposed: false
+          expose:
+            label: ''
+          granularity: second
+          entity_type: pes
+          entity_field: created
+          plugin_id: date
       header: {  }
       footer: {  }
       empty: {  }
