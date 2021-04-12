@@ -73,8 +73,7 @@ class PatientReviewsBlock extends BlockBase implements BlockPluginInterface {
       $patientExperienceData['state_extent_helped'] = $pesStateHelper->getAverages('extent_helped');
       $patientExperienceData['state_info_on_services'] = $pesStateHelper->getAverages('info_on_services');
       $patientExperienceData['state_talked_including_family'] = $pesStateHelper->getAverages('talked_including_family');
-
-      // $patientExperienceData['state_rating_cats'] = $pesHelper->facilityRatings($statePes, $stateCount);
+      $patientExperienceData['state_rating_cats'] = $pesStateHelper->getRating();
 
       $patientExperienceData['pes_count'] = $countPes;
       $patientExperienceData['state_abbrev'] = $stateAbbrev;
