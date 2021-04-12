@@ -5,7 +5,7 @@ namespace Drupal\create_pes_entity\Service;
 use Drupal\create_facility_entity\Entity\FacilityEntityInterface;
 
 /**
- * PES Entities Helper.
+ * PES Entities Helper filtered by facility.
  */
 class PesFacilityHelper extends PesHelper {
 
@@ -27,6 +27,20 @@ class PesFacilityHelper extends PesHelper {
   public function loadAll() {
     $pesIds = $this->getAll();
     return $this->pesStorage->loadMultiple($pesIds);
+  }
+
+  public function getQuery($column) {
+    $salesforceId = $this->facility->salesforce_id->value;
+    $database = \Drupal::database();
+    $query = $database->select('pes', 'p');
+    $query->addExpression('COUNT(' . $column . ')', 'pesCount');
+    $query->addField('p', $column, 'pesColumn');
+    $query->condition('p.facility_salesforce_id', $salesforceId);
+    $query->condition('facility_rating', 0, '>=');
+    $query->condition('p.' . $column, 0, '>');
+    $query->condition('p.' . $column, 77, '<>');
+    $query->groupBy($column);
+    return $query;
   }
 
   public function getAll() {
@@ -66,16 +80,7 @@ class PesFacilityHelper extends PesHelper {
 
   public function getAverages($column = '') {
     $total = $this->count();
-    $salesforceId = $this->facility->salesforce_id->value;
-    $database = \Drupal::database();
-    $query = $database->select('pes', 'p');
-    $query->addExpression('COUNT(' . $column . ')', 'pesCount');
-    $query->addField('p', $column, 'pesColumn');
-    $query->condition('p.facility_salesforce_id', $salesforceId);
-    $query->condition('facility_rating', 0, '>=');
-    $query->condition('p.' . $column, 0, '>');
-    $query->condition('p.' . $column, 77, '<>');
-    $query->groupBy($column);
+    $query = $this->getQuery($column);
     $result = $query->execute();
 
     $averages = [];
@@ -86,35 +91,38 @@ class PesFacilityHelper extends PesHelper {
   }
 
   public function getRating() {
-    $temp = array(
+    $temp = [
       'high' => 0,
       'med' => 0,
       'low' => 0,
       'avg' => 0
-    );
+    ];
 
-    $averages = $this->getAverages('facility_rating');
-    dump($averages);
-    foreach ($averages as $average) {
-      $curr = $average->column;
+    $column = 'facility_rating';
+    $query = $this->getQuery($column);
+    $result = $query->execute();
+    $totalCount = 0;
+    foreach ($result as $row) {
+      $rating = (int) $row->pesColumn;
+      $count = (int) $row->pesCount;
       //sort the ratings into the three categories
-      if ($curr == 9 || $curr == 10) {
-        $temp['high'] += $average->count;
-      } elseif ($curr == 7 || $curr == 8) {
-        $temp['med'] += $average->count;
-      } elseif ($curr <= 6) {
-        $temp['low'] += $average->count;
+      if ($rating == 9 || $rating == 10) {
+        $temp['high'] += $count;
+      } elseif ($rating == 7 || $rating == 8) {
+        $temp['med'] += $count;
+      } elseif ($rating <= 6) {
+        $temp['low'] += $count;
       }
       //get a running total for the average
-      if ($curr < 11) {
-        $temp['avg'] = $temp['avg'] + $curr;
-      }
+      $totalCount += $row->pesCount;
+      $temp['avg'] += $rating * $count;
     }
-    //get the percentages/average
-    $high = round(($temp['high'] / $denominator) * 100);
-    $med = round(($temp['med'] / $denominator) * 100);
-    $low = round(($temp['low'] / $denominator) * 100);
-    $avg = round($temp['avg'] / $denominator);
+
+    // Get the percentages/average.
+    $high = round(($temp['high'] / $totalCount) * 100);
+    $med = round(($temp['med'] / $totalCount) * 100);
+    $low = round(($temp['low'] / $totalCount) * 100);
+    $avg = round($temp['avg'] / $totalCount);
 
     $temp['high'] = $high;
     $temp['med'] = $med;
@@ -122,7 +130,6 @@ class PesFacilityHelper extends PesHelper {
     $temp['avg'] = $avg;
 
     return $temp;
-  } //end facilityRatings
-
+  }
 
 }
