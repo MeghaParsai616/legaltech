@@ -37,6 +37,10 @@ function create_pes_entity_update_8002() {
   // Facility Salesforce ID will handle the relationship between
   // Patient Experience Surveys and Facilities.
   $database = \Drupal::database();
+  // Update PES
   $query = $database->query("UPDATE {pes} P LEFT JOIN {facility_entity} F on P.facility_id = F.case_id SET P.facility_salesforce_id = F.salesforce_id");
+  $query->execute();
+  // Update PES revisions.
+  $query = $database->query("UPDATE {pes_revision} PR INNER JOIN {pes} P on PR.id = P.id SET PR.facility_salesforce_id = P.facility_salesforce_id");
   $query->execute();
 }
