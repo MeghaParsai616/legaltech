@@ -81,7 +81,7 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
         'Email__c' => $entity->facility_email->value ?? '',
       ]);
     } catch (RestException $e) {
-      //
+      $this->logger->warning($e->getMessage());
     }
 
     if (!empty($sf_values)) {
