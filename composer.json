@@ -68,7 +68,8 @@
     "drupal/dynamic_entity_reference": "^2.0",
     "drupal/typed_data": "^1.0@alpha",
     "drupal/acquia_search": "^3",
-    "drupal/gtranslate": "^1.14"
+    "drupal/gtranslate": "^1.14",
+    "drupal/restui": "^1.20"
   },
   "require-dev": {
     "drupal/devel": "^1.0",
