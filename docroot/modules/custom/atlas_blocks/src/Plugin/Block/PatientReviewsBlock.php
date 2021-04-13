@@ -66,7 +66,6 @@ class PatientReviewsBlock extends BlockBase implements BlockPluginInterface {
       $patientExperienceData['rating_cats'] = $pesFacilityHelper->getRating();
 
       // Gather variables for state patient experience
-      $statePes = $pesStateHelper->loadAll();
       $patientExperienceData['state_showed_respect'] = $pesStateHelper->getAverages('staff_showed_respect');
       $patientExperienceData['state_immediate_treatment'] = $pesStateHelper->getAverages('treatment_right_away');
       $patientExperienceData['state_ability_to_deal'] = $pesStateHelper->getAverages('ability_to_deal');
@@ -97,6 +96,9 @@ class PatientReviewsBlock extends BlockBase implements BlockPluginInterface {
     $build['patient_reviews'] = [
       '#theme' => 'patient_reviews',
       '#data' => $patientReviewsData,
+      '#cache' => [
+        'tags' => ['pes_list'],
+      ],
     ];
 
     return $build;

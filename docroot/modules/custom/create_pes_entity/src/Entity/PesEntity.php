@@ -109,7 +109,7 @@ class PesEntity extends EditorialContentEntityBase implements PesEntityInterface
       $this->setRevisionUserId($this->getOwnerId());
     }
 
-    // Clear facility caches.
+    // Clear linked facility caches.
     $facility_storage = $this->entityTypeManager()->getStorage('facility_entity');
     $facility_sfid = $this->facility_salesforce_id->value;
     $entities = $facility_storage->loadByProperties(['salesforce_id' => $facility_sfid]);
@@ -118,6 +118,8 @@ class PesEntity extends EditorialContentEntityBase implements PesEntityInterface
       Cache::invalidateTags($facility->getCacheTags());
       Cache::invalidateTags(['professional-view']);
     }
+    $tags = ['pes_list'];
+    Cache::invalidateTags($tags);
   }
 
   /**
