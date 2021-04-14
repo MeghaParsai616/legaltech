@@ -1,0 +1,8 @@
+services:
+  # Overrides the Drupal\Core\Access\CsrfRequestHeaderAccessCheck Core service
+  # to skip csrf headers validation.
+  access_check.header.csrf:
+    class: Drupal\atlas_endpoints\Service\AtlasCsrfRequestHeaderAccessCheck
+    arguments: ['@session_configuration', '@csrf_token']
+    tags:
+      - { name: access_check, needs_incoming_request: TRUE }
