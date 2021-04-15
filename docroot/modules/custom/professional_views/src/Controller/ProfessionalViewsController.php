@@ -143,7 +143,7 @@ Class ProfessionalViewsController extends ControllerBase {
 
       $pes_storage = \Drupal::entityTypeManager()->getStorage('pes');
       $facility_pes = $this->pesFacilityHelper->use($facility_entity)->loadAll();
-      $state_pes = $this->pesStateHelper->getAll($facility_state_tid);
+      $state_pes = $this->pesStateHelper->use($facility_state_tid)->loadAll($facility_state_tid);
       $state_pes_info['state_pes_count'] = count($state_pes);
 
       $facsWithPES[$facility_state_name] = round(($state_pes_info['state_pes_count']/$stateAttestedFacCount)*100);
