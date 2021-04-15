@@ -70,7 +70,7 @@ class IconsHelper {
             ? $variables['facility']->$key
             : NULL;
           $allowedValues = $field ? $field->getSetting('allowed_values') : NULL;
-          $currField = $allowedValues && $field->value ? $allowedValues[$field->value] : NULL;
+          $currField = $allowedValues && $field->value && array_key_exists($field->value, $allowedValues) ? $allowedValues[$field->value] : NULL;
         }
 
         if ($currField) {
