@@ -276,7 +276,7 @@ Class ProfessionalViewsController extends ControllerBase {
     } elseif ($type === 'partner') {
       $state = key($user['partner_info']['partner_state']);
       $tid = $user['partner_info']['partner_state'][$state];
-      $state_pes = $this->getStatePes->getStatePes($tid);
+      $state_pes = $this->pesStateHelper->use($tid)->loadAll();
       $statePesCount = count($state_pes);
       $state_pes_info['state_pes_count'][$state] = $statePesCount;
       $pes_state_averages[$state] = $this->pesAverages->calculatePesAverages($pes_fields, $state_pes);
