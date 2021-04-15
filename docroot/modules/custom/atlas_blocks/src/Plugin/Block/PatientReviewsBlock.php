@@ -20,17 +20,27 @@ class PatientReviewsBlock extends BlockBase implements BlockPluginInterface {
    * {@inheritdoc}
    */
   public function build() {
-    $pesHelper = \Drupal::service('pes.helper');
-
+    $facility = NULL;
+    $facilityHelper = \Drupal::service('facility.helper');
     $current_route = \Drupal::routeMatch();
-    $facility = $current_route->getParameters()->get('facility_entity');
-    $salesforceId = $facility->salesforce_id->value ?? '';
-
-    $pesFacilityHelper = \Drupal::service('pes.facility.helper')->use($facility);
-    $countPes = $pesFacilityHelper->count();
+    if ($current_route->getRouteName() == 'custom.routes.professional-facility') {
+      // Professional view.
+      $view_type = $current_route->getParameter('type');
+      if ($view_type == 'facility') {
+        $facility_id = $current_route->getParameter('id');
+        $facility = $facilityHelper->load($facility_id);
+      }
+    }
+    if ($current_route->getRouteName() == 'entity.facility_entity.canonical') {
+      // Entity view.
+      $facility = $current_route->getParameters()->get('facility_entity');
+    }
 
     $patientExperienceData = [];
     $patientFeedbackData = [];
+    $salesforceId = $facility->salesforce_id->value ?? '';
+    $pesFacilityHelper = \Drupal::service('pes.facility.helper')->use($facility);
+    $countPes = $pesFacilityHelper->count();
     if ($countPes > 0) {
       // Patient Experience.
       $patientFeedbackData['pes_count'] = $countPes;
