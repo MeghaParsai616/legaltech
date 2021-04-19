@@ -88,6 +88,7 @@ class PesEndpoint extends ResourceBase {
   }
 
   public function post($body) {
+    $this->log('Headers: ', $this->requestStack->headers->all());
     $error = [];
     $response = [];
     $this->log('Resource: PES<br>Method: POST', $body);

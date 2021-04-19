@@ -6,3 +6,8 @@ services:
     arguments: ['@session_configuration', '@csrf_token']
     tags:
       - { name: access_check, needs_incoming_request: TRUE }
+
+  serializer.encoder.form:
+    class: Drupal\atlas_endpoints\Service\FormJsonEncoder
+    tags:
+      - { name: encoder, format: form }
