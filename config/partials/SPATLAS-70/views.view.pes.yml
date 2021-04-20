@@ -201,10 +201,10 @@ display:
           entity_field: facility_rating
           plugin_id: numeric
       sorts:
-        created:
-          id: created
+        date_submitted:
+          id: date_submitted
           table: pes
-          field: created
+          field: date_submitted
           relationship: none
           group_type: group
           admin_label: ''
@@ -212,10 +212,9 @@ display:
           exposed: false
           expose:
             label: ''
-          granularity: second
           entity_type: pes
-          entity_field: created
-          plugin_id: date
+          entity_field: date_submitted
+          plugin_id: standard
       header: {  }
       footer: {  }
       empty: {  }
