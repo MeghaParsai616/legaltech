@@ -190,7 +190,7 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
     if (($account instanceof SObject) && $account->field('Sync_to_ATLAS__c') == TRUE) {
       $tids_private_insurance = $this->sfHelper->getTermIds($account->field('Private_Insurance_Accepted__c'), 'private_insurance_accepted');
       $tids_parent_organization = $this->sfHelper->getTermIds($account->field('Parent_Organization__c'), 'parent_organization');
-      $states = $this->subdivisionRepo->getAll(['US']);
+      $states = $this->subdivisionRepo->getList(['US']);
       $state_name = $account->field('BillingState');
       $state_code = array_search($state_name, $states);
       // First address line will be the BillingStreet value until the first comma.
