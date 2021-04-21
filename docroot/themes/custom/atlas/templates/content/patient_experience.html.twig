@@ -83,7 +83,7 @@
                         Facility:
                       </div>
                     </div>
-                    <span class='surveypct'>{{ extent_helped[4] }}<sup>%</sup>
+                    <span class='surveypct'>{{ extent_helped[4] | default("0") }}<sup>%</sup>
                     </span>
                   </div>
                   <div class='col-3 mt-auto stateavg'>
@@ -93,7 +93,7 @@
                         Average:
                       </div>
                     </div>
-                    <span class='surveypct'>{{ state_extent_helped[4] }}<sup>%</sup>
+                    <span class='surveypct'>{{ state_extent_helped[4] | default("0") }}<sup>%</sup>
                     </span>
                   </div>
                 </div>
@@ -113,11 +113,11 @@
               </div>
             </div>
             <div class='col-3 facility'>
-              <span class='surveypct'>{{ extent_helped[3] }}<sup>%</sup>
+              <span class='surveypct'>{{ extent_helped[3] | default("0") }}<sup>%</sup>
               </span>
             </div>
             <div class='col-3 stateavg'>
-              <span class='surveypct'>{{ state_extent_helped[3] }}<sup>%</sup>
+              <span class='surveypct'>{{ state_extent_helped[3] | default("0") }}<sup>%</sup>
               </span>
             </div>
           </div>
@@ -126,11 +126,11 @@
               <span class='surveyanswer'>“A little”</span>
             </div>
             <div class='col-3 facility'>
-              <span class='surveypct'>{{ extent_helped[2] }}<sup>%</sup>
+              <span class='surveypct'>{{ extent_helped[2] | default("0") }}<sup>%</sup>
               </span>
             </div>
             <div class='col-3 stateavg'>
-              <span class='surveypct'>{{ state_extent_helped[2] }}<sup>%</sup>
+              <span class='surveypct'>{{ state_extent_helped[2] | default("0") }}<sup>%</sup>
               </span>
             </div>
           </div>
@@ -139,11 +139,11 @@
               <span class='surveyanswer'>“Not at all”</span>
             </div>
             <div class='col-3 facility'>
-              <span class='surveypct'>{{ extent_helped[1] }}<sup>%</sup>
+              <span class='surveypct'>{{ extent_helped[1] | default("0") }}<sup>%</sup>
               </span>
             </div>
             <div class='col-3 stateavg'>
-              <span class='surveypct'>{{ state_extent_helped[1] }}<sup>%</sup>
+              <span class='surveypct'>{{ state_extent_helped[1] | default("0") }}<sup>%</sup>
               </span>
             </div>
           </div>
@@ -318,11 +318,11 @@
                     </div>
                   </div>
                   <div class='col-3 facility'>
-                    <span class='surveypct'>{{ ability_to_deal[5] }}<sup>%</sup>
+                    <span class='surveypct'>{{ ability_to_deal[5] | default("0") }}<sup>%</sup>
                     </span>
                   </div>
                   <div class='col-3 stateavg'>
-                    <span class='surveypct'>{{ state_ability_to_deal[5] }}<sup>%</sup>
+                    <span class='surveypct'>{{ state_ability_to_deal[5] | default("0") }}<sup>%</sup>
                     </span>
                   </div>
                 </div>
@@ -342,11 +342,11 @@
               </div>
             </div>
             <div class='col-3 facility'>
-              <span class='surveypct'>{{ ability_to_deal[4] }}<sup>%</sup>
+              <span class='surveypct'>{{ ability_to_deal[4] | default("0") }}<sup>%</sup>
               </span>
             </div>
             <div class='col-3 stateavg'>
-              <span class='surveypct'>{{ state_ability_to_deal[4] }}<sup>%</sup>
+              <span class='surveypct'>{{ state_ability_to_deal[4] | default("0") }}<sup>%</sup>
               </span>
             </div>
           </div>
@@ -357,11 +357,11 @@
               </div>
             </div>
             <div class='col-3 facility'>
-              <span class='surveypct'>{{ ability_to_deal[3] }}<sup>%</sup>
+              <span class='surveypct'>{{ ability_to_deal[3] | default("0") }}<sup>%</sup>
               </span>
             </div>
             <div class='col-3 stateavg'>
-              <span class='surveypct'>{{ state_ability_to_deal[3] }}<sup>%</sup>
+              <span class='surveypct'>{{ state_ability_to_deal[3] | default("0") }}<sup>%</sup>
               </span>
             </div>
           </div>
@@ -372,11 +372,11 @@
               </div>
             </div>
             <div class='col-3 facility'>
-              <span class='surveypct'>{{ ability_to_deal[2] }}<sup>%</sup>
+              <span class='surveypct'>{{ ability_to_deal[2] | default("0") }}<sup>%</sup>
               </span>
             </div>
             <div class='col-3 stateavg'>
-              <span class='surveypct'>{{ state_ability_to_deal[2] }}<sup>%</sup>
+              <span class='surveypct'>{{ state_ability_to_deal[2] | default("0") }}<sup>%</sup>
               </span>
             </div>
           </div>
@@ -387,11 +387,11 @@
               </div>
             </div>
             <div class='col-3 facility'>
-              <span class='surveypct'>{{ ability_to_deal[1] }}<sup>%</sup>
+              <span class='surveypct'>{{ ability_to_deal[1] | default("0") }}<sup>%</sup>
               </span>
             </div>
             <div class='col-3 stateavg'>
-              <span class='surveypct'>{{ state_ability_to_deal[1] }}<sup>%</sup>
+              <span class='surveypct'>{{ state_ability_to_deal[1] | default("0") }}<sup>%</sup>
               </span>
             </div>
           </div>
@@ -429,7 +429,7 @@
                         Facility:
                       </div>
                     </div>
-                    <span class='surveypct'>{{ talked_including_family[1] }}<sup>%</sup>
+                    <span class='surveypct'>{{ talked_including_family[1] | default("0") }}<sup>%</sup>
                     </span>
                   </div>
                   <div class='col-3 stateavg'>
@@ -439,7 +439,7 @@
                         Average:
                       </div>
                     </div>
-                    <span class='surveypct'>{{ state_talked_including_family[1] }}<sup>%</sup>
+                    <span class='surveypct'>{{ state_talked_including_family[1] | default("0") }}<sup>%</sup>
                     </span>
                   </div>
                 </div>
@@ -459,11 +459,11 @@
               </div>
             </div>
             <div class='col-3 facility'>
-              <span class='surveypct'>{{ talked_including_family[2] }}<sup>%</sup>
+              <span class='surveypct'>{{ talked_including_family[2] | default("0") }}<sup>%</sup>
               </span>
             </div>
             <div class='col-3 stateavg'>
-              <span class='surveypct'>{{ state_talked_including_family[2] }}<sup>%</sup>
+              <span class='surveypct'>{{ state_talked_including_family[2] | default("0") }}<sup>%</sup>
               </span>
             </div>
           </div>
@@ -515,11 +515,11 @@
                     </div>
                   </div>
                   <div class='col-3 facility'>
-                    <span class='surveypct'>{{ immediate_treatment[4] }}<sup>%</sup>
+                    <span class='surveypct'>{{ immediate_treatment[4] | default("0") }}<sup>%</sup>
                     </span>
                   </div>
                   <div class='col-3 stateavg'>
-                    <span class='surveypct'>{{ state_immediate_treatment[4] }}<sup>%</sup>
+                    <span class='surveypct'>{{ state_immediate_treatment[4] | default("0") }}<sup>%</sup>
                     </span>
                   </div>
                 </div>
@@ -539,11 +539,11 @@
               </div>
             </div>
             <div class='col-3 facility'>
-              <span class='surveypct'>{{ immediate_treatment[3] }}<sup>%</sup>
+              <span class='surveypct'>{{ immediate_treatment[3] | default("0") }}<sup>%</sup>
               </span>
             </div>
             <div class='col-3 stateavg'>
-              <span class='surveypct'>{{ state_immediate_treatment[3] }}<sup>%</sup>
+              <span class='surveypct'>{{ state_immediate_treatment[3] | default("0") }}<sup>%</sup>
               </span>
             </div>
           </div>
@@ -552,11 +552,11 @@
               <span class='surveyanswer'>"Sometimes"</span>
             </div>
             <div class='col-3 facility'>
-              <span class='surveypct'>{{ immediate_treatment[2] }}<sup>%</sup>
+              <span class='surveypct'>{{ immediate_treatment[2] | default("0") }}<sup>%</sup>
               </span>
             </div>
             <div class='col-3 stateavg'>
-              <span class='surveypct'>{{ state_immediate_treatment[2] }}<sup>%</sup>
+              <span class='surveypct'>{{ state_immediate_treatment[2] | default("0") }}<sup>%</sup>
               </span>
             </div>
           </div>
@@ -565,11 +565,11 @@
               <span class='surveyanswer'>"Never"</span>
             </div>
             <div class='col-3 facility'>
-              <span class='surveypct'>{{ immediate_treatment[1] }}<sup>%</sup>
+              <span class='surveypct'>{{ immediate_treatment[1] | default("0") }}<sup>%</sup>
               </span>
             </div>
             <div class='col-3 stateavg'>
-              <span class='surveypct'>{{ state_immediate_treatment[1] }}<sup>%</sup>
+              <span class='surveypct'>{{ state_immediate_treatment[1] | default("0") }}<sup>%</sup>
               </span>
             </div>
           </div>
@@ -619,11 +619,11 @@
                     </div>
                   </div>
                   <div class='col-3 facility'>
-                    <span class='surveypct'>{{ showed_respect[4] }}<sup>%</sup>
+                    <span class='surveypct'>{{ showed_respect[4] | default("0") }}<sup>%</sup>
                     </span>
                   </div>
                   <div class='col-3 stateavg'>
-                    <span class='surveypct'>{{ state_showed_respect[4] }}<sup>%</sup>
+                    <span class='surveypct'>{{ state_showed_respect[4] | default("0") }}<sup>%</sup>
                     </span>
                   </div>
                 </div>
@@ -643,11 +643,11 @@
               </div>
             </div>
             <div class='col-3 facility'>
-              <span class='surveypct'>{{ showed_respect[3] }}<sup>%</sup>
+              <span class='surveypct'>{{ showed_respect[3] | default("0") }}<sup>%</sup>
               </span>
             </div>
             <div class='col-3 stateavg'>
-              <span class='surveypct'>{{ state_showed_respect[3] }}<sup>%</sup>
+              <span class='surveypct'>{{ state_showed_respect[3] | default("0") }}<sup>%</sup>
               </span>
             </div>
           </div>
@@ -656,11 +656,11 @@
               <span class='surveyanswer'>"Sometimes"</span>
             </div>
             <div class='col-3 facility'>
-              <span class='surveypct'>{{ showed_respect[2] }}<sup>%</sup>
+              <span class='surveypct'>{{ showed_respect[2] | default("0") }}<sup>%</sup>
               </span>
             </div>
             <div class='col-3 stateavg'>
-              <span class='surveypct'>{{ state_showed_respect[2] }}<sup>%</sup>
+              <span class='surveypct'>{{ state_showed_respect[2] | default("0") }}<sup>%</sup>
               </span>
             </div>
           </div>
@@ -669,11 +669,11 @@
               <span class='surveyanswer'>"Never"</span>
             </div>
             <div class='col-3 facility'>
-              <span class='surveypct'>{{ showed_respect[1] }}<sup>%</sup>
+              <span class='surveypct'>{{ showed_respect[1] | default("0") }}<sup>%</sup>
               </span>
             </div>
             <div class='col-3 stateavg'>
-              <span class='surveypct'>{{ state_showed_respect[1] }}<sup>%</sup>
+              <span class='surveypct'>{{ state_showed_respect[1] | default("0") }}<sup>%</sup>
               </span>
             </div>
           </div>
@@ -723,11 +723,11 @@
                     </div>
                   </div>
                   <div class='col-3 mt-auto facility'>
-                    <span class='surveypct'>{{ info_on_services[1] }}<sup>%</sup>
+                    <span class='surveypct'>{{ info_on_services[1] | default("0") }}<sup>%</sup>
                     </span>
                   </div>
                   <div class='col-3 mt-auto stateavg'>
-                    <span class='surveypct'>{{ state_info_on_services[1] }}<sup>%</sup>
+                    <span class='surveypct'>{{ state_info_on_services[1] | default("0") }}<sup>%</sup>
                     </span>
                   </div>
                 </div>
@@ -747,11 +747,11 @@
               </div>
             </div>
             <div class='col-3 facility'>
-              <span class='surveypct'>{{ info_on_services[2] }}<sup>%</sup>
+              <span class='surveypct'>{{ info_on_services[2] | default("0") }}<sup>%</sup>
               </span>
             </div>
             <div class='col-3 stateavg'>
-              <span class='surveypct'>{{ state_info_on_services[2] }}<sup>%</sup>
+              <span class='surveypct'>{{ state_info_on_services[2] | default("0") }}<sup>%</sup>
               </span>
             </div>
           </div>
