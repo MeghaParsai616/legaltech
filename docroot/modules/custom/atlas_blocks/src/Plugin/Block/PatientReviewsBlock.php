@@ -22,18 +22,19 @@ class PatientReviewsBlock extends BlockBase implements BlockPluginInterface {
   public function build() {
     $facility = NULL;
     $facilityHelper = \Drupal::service('facility.helper');
-    $current_route = \Drupal::routeMatch();
-    if ($current_route->getRouteName() == 'custom.routes.professional-facility') {
+    $currentRoute = \Drupal::routeMatch();
+    $dateSubmitted = '';
+    if ($currentRoute->getRouteName() == 'custom.routes.professional-facility') {
       // Professional view.
-      $view_type = $current_route->getParameter('type');
+      $view_type = $currentRoute->getParameter('type');
       if ($view_type == 'facility') {
-        $facility_id = $current_route->getParameter('id');
+        $facility_id = $currentRoute->getParameter('id');
         $facility = $facilityHelper->load($facility_id);
       }
     }
-    if ($current_route->getRouteName() == 'entity.facility_entity.canonical') {
+    if ($currentRoute->getRouteName() == 'entity.facility_entity.canonical') {
       // Entity view.
-      $facility = $current_route->getParameters()->get('facility_entity');
+      $facility = $currentRoute->getParameters()->get('facility_entity');
     }
 
     $patientExperienceData = [];
@@ -107,8 +108,8 @@ class PatientReviewsBlock extends BlockBase implements BlockPluginInterface {
       '#theme' => 'patient_reviews',
       '#data' => $patientReviewsData,
       '#cache' => array(
-        'tags' => array_merge($this->getCacheTags(), ['pes_list']),
-        'contexts' => array_merge($this->getCacheContexts(), ['url']),
+        'tags' => ['pes_list'],
+        'contexts' => ['url'],
       ),
     ];
 
