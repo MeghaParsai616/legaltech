@@ -106,9 +106,10 @@ class PatientReviewsBlock extends BlockBase implements BlockPluginInterface {
     $build['patient_reviews'] = [
       '#theme' => 'patient_reviews',
       '#data' => $patientReviewsData,
-      '#cache' => [
-        'tags' => ['pes_list'],
-      ],
+      '#cache' => array(
+        'tags' => array_merge($this->getCacheTags(), ['pes_list']),
+        'contexts' => array_merge($this->getCacheContexts(), ['url']),
+      ),
     ];
 
     return $build;
