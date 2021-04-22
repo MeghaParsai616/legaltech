@@ -4,92 +4,93 @@ namespace Drupal\professional_views\Service;
 
 class IconsHelper {
 
-  public function getVariables($variables) {
+  public function getIconClasses($variables) {
+    // Classes.
     $check = 'fas fa-check-circle';
     $eks = 'fas fa-times-circle';
     $dash = 'fas fa-minus-circle';
     $nota = 'fas fa-question-circle';
-    //make a list of top-level items needing big icons
-    $bigIcons = [];
-    $bigIcons['offers_same_day_appointments'] = '';
-    $bigIcons['helps_if_no_beds'] = '';
-    $bigIcons['examines_six_factors_intake'] = '';
-    $bigIcons['meds_for_oud'] = '';
-    $bigIcons['naloxone_available_onsite'] = '';
-    $bigIcons['naloxone_training_offered'] = '';
-    $bigIcons['meds_for_aud'] = '';
-    $bigIcons['meds_offered_for_mh_fac'] = '';
-    $bigIcons['meds_offered_for_mh_ip'] = '';
-    $bigIcons['meds_offered_for_mh_op'] = '';
-    $bigIcons['meds_offered_for_mh_res'] = '';
-    $bigIcons['offers_behavioral_therapy'] = '';
-    $bigIcons['individual_counseling_fac'] = '';
-    $bigIcons['individual_counseling_ip'] = '';
-    $bigIcons['individual_counseling_op'] = '';
-    $bigIcons['individual_counseling_res'] = '';
-    $bigIcons['tracks_six_factors_fac'] = '';
-    $bigIcons['tracks_six_factors_ip'] = '';
-    $bigIcons['tracks_six_factors_op'] = '';
-    $bigIcons['tracks_six_factors_res'] = '';
-    $bigIcons['lab_tests_track_progress_fac'] = '';
-    $bigIcons['lab_tests_track_progress_ip'] = '';
-    $bigIcons['lab_tests_track_progress_op'] = '';
-    $bigIcons['lab_tests_track_progress_res'] = '';
-    $bigIcons['offers_mh_care_fac'] = '';
-    $bigIcons['offers_mh_care_ip'] = '';
-    $bigIcons['offers_mh_care_op'] = '';
-    $bigIcons['offers_mh_care_res'] = '';
-    $bigIcons['offers_ph_care_fac'] = '';
-    $bigIcons['offers_ph_care_ip'] = '';
-    $bigIcons['offers_ph_care_op'] = '';
-    $bigIcons['offers_ph_care_res'] = '';
-    $bigIcons['recovery_support_services'] = '';
-    $bigIcons['uses_ehr'] = '';
 
-    //go through the list and assign the appropriate icon classes
-    foreach ($bigIcons as $key => $value) {
-      if ($key == 'naloxone_training_offered') {
+    // Make a list of top-level items needing big icons
+    $facilityFields = [
+      'offers_same_day_appointments',
+      'helps_if_no_beds',
+      'examines_six_factors_intake',
+      'meds_for_oud',
+      'naloxone_available_onsite',
+      'naloxone_training_offered',
+      'meds_for_aud',
+      'meds_offered_for_mh_fac',
+      'meds_offered_for_mh_ip',
+      'meds_offered_for_mh_op',
+      'meds_offered_for_mh_res',
+      'offers_behavioral_therapy',
+      'individual_counseling_fac',
+      'individual_counseling_ip',
+      'individual_counseling_op',
+      'individual_counseling_res',
+      'tracks_six_factors_fac',
+      'tracks_six_factors_ip',
+      'tracks_six_factors_op',
+      'tracks_six_factors_res',
+      'lab_tests_track_progress_fac',
+      'lab_tests_track_progress_ip',
+      'lab_tests_track_progress_op',
+      'lab_tests_track_progress_res',
+      'offers_mh_care_fac',
+      'offers_mh_care_ip',
+      'offers_mh_care_op',
+      'offers_mh_care_res',
+      'offers_ph_care_fac',
+      'offers_ph_care_ip',
+      'offers_ph_care_op',
+      'offers_ph_care_res',
+      'recovery_support_services',
+      'uses_ehr',
+    ];
+
+    // Go through the list and assign the appropriate icon classes
+    $icons = [];
+    foreach ($facilityFields as $fieldName) {
+      if ($fieldName == 'naloxone_training_offered') {
         //special handling for this one field
         if (isset($variables['facility']) && !empty($variables['facility']->get('naloxone_training_offered')->referencedEntities())) {
           //it exists
-          $bigIcons[$key] = $check;
+          $icons[$fieldName] = $check;
         }
-        else if (isset($variables['content'][$key][0])) {
-          $bigIcons[$key] = $check;
-        }
-        else {
-          $bigIcons[$key] = $eks;
-        } //end check if value in field
-      } else {
-        $currField = NULL;
-        if (isset($variables['content'][$key][0]['#markup'])) {
-          $currField = $variables['content'][$key][0]['#markup'];
+        else if (isset($variables['content'][$fieldName][0])) {
+          $icons[$fieldName] = $check;
         }
         else {
-          $field = isset($variables['facility'])
-            ? $variables['facility']->$key
-            : NULL;
-          $allowedValues = $field ? $field->getSetting('allowed_values') : NULL;
-          $currField = $allowedValues && $field->value && array_key_exists($field->value, $allowedValues) ? $allowedValues[$field->value] : NULL;
+          $icons[$fieldName] = $eks;
         }
+        continue;
+      }
 
-        if ($currField) {
-          if ($currField == 'Yes' || $currField == 'Onsite') {
-            $bigIcons[$key] = $check;
-          } else if ($currField == 'No' || $currField == 'Not Offered') {
-            $bigIcons[$key] = $eks;
-          } else if ($currField == 'Different Location' || $currField == 'Will Connect Patient with Care') {
-            $bigIcons[$key] = $dash;
-          } else {
-            $bigIcons[$key] = $nota;
-          }
-        } else {
-          $bigIcons[$key] = $nota;
-        }
+      $currField = NULL;
+      if (isset($variables['content'][$fieldName][0]['#markup'])) {
+        $currField = $variables['content'][$fieldName][0]['#markup'];
+      } else {
+        $field = isset($variables['facility'])
+          ? $variables['facility']->$fieldName
+          : NULL;
+        $allowedValues = $field ? $field->getSetting('allowed_values') : NULL;
+        $currField = $allowedValues && array_key_exists($field->value, $allowedValues) ? $allowedValues[$field->value] : NULL;
+      }
+
+      // Default to Not available.
+      $icons[$fieldName] = $nota;
+      if ($currField == 'Yes' || $currField == 'Onsite') {
+        $icons[$fieldName] = $check;
+      }
+      if ($currField == 'No' || $currField == 'Not Offered') {
+        $icons[$fieldName] = $eks;
+      }
+      if ($currField == 'Different Location' || $currField == 'Will Connect Patient with Care') {
+        $icons[$fieldName] = $dash;
       }
     }
-    $variables['bigIcons'] = $bigIcons;
-    return $variables;
-  }
 
+    return $icons;
+  }
 }

@@ -211,7 +211,8 @@ function create_facility_entity_preprocess_facility_entity(&$variables) {
 
     /* Handle the top-level icons */
     //set up icons
-    $variables = \Drupal::service('icons.helper')->getVariables($variables);
+    $icons = \Drupal::service('icons.helper')->getIconClasses($variables);
+    $variables['bigIcons'] = $icons;
 
     /* Handle Positive/Negative Vocabularies */
     $variables['formattedASAMIntake'] = buildFormattedTaxonomy('intake_asam_measures', $variables);

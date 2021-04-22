@@ -210,14 +210,15 @@ function template_preprocess_professional_facility_template(&$variables) {
       // Add Tabs Variables.
       $variables = \Drupal::service('tabs.helper')->getVariables($variables, $user_type);
       /* Handle the top-level icons */
-      $variables = \Drupal::service('icons.helper')->getVariables($variables);
+      $icons = \Drupal::service('icons.helper')->getIconClasses($variables);
+      $variables['bigIcons'] = $icons;
 
       /* Handle Inpatient/Outpatient Office Hours */
       $ipHours = $variables['facility']->get('facility_hours_ip')->value;
-      $opHours = $variables['facility']->get('facility_hours_op')->value;
       if ($ipHours) {
         $variables['hours_ip'] = formatHours('facility_hours_ip', $variables);
       }
+      $opHours = $variables['facility']->get('facility_hours_op')->value;
       if ($opHours) {
         $variables['hours_op'] = formatHours('facility_hours_op', $variables);
       }
