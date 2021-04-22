@@ -480,7 +480,7 @@ nav.navbar.navbar-expand-md.navbar-light.fixed-top {
 }
 
 main {
-  margin-top: 65px;
+  padding-top: 65px;
   max-width: 100vw;
 }
 
@@ -740,7 +740,7 @@ ol.sp-list li::before {
   }
 
   main {
-    margin-top: 96px;
+    padding-top: 96px;
   }
 }
 
@@ -762,7 +762,7 @@ ol.sp-list li::before {
   }
 
   main {
-    margin-top: 105px;
+    padding-top: 105px;
   }
 
   #mobileSignUp {
@@ -950,12 +950,12 @@ header > .container > .flex-md-row {
 }
 
 main {
-  margin-top: 102px;
+  padding-top: 102px;
 }
 
 @media (min-width: 530px) {
   main {
-    margin-top: 112px;
+    padding-top: 112px;
   }
 }
 
@@ -968,7 +968,7 @@ main {
     margin-right: 0;
   }
   main {
-    margin-top: 114px;
+    padding-top: 114px;
   }
 }
 
@@ -980,7 +980,7 @@ main {
     margin-right: 3em;
   }
   main {
-    margin-top: 117px;
+    padding-top: 117px;
   }
 }
 
@@ -1004,7 +1004,7 @@ main {
     width: auto;
   }
   main {
-    margin-top: 122px;
+    padding-top: 122px;
   }
 }
 
