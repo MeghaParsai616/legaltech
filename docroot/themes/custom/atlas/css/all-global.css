@@ -1163,6 +1163,59 @@ body.user-logged-in.toolbar-horizontal.toolbar-tray-open .secondarynav {
   margin-top: 5px;
 }
 
+.reviews-pagination {
+  margin-top: 20px;
+}
+
+.reviews-pagination .pagination {
+  margin: 0 auto;
+  width: max-content;
+}
+
+.reviews-pagination .pagination li a {
+  color: #949598;
+  font-size: 18px;
+}
+
+.reviews-pagination .pagination li.page.active a {
+  pointer-events: none;
+  color: #0C867D;
+  font-weight: 800;
+}
+
+.reviews-pagination .pagination li.disabled a {
+  pointer-events: none;
+  display: none;
+}
+
+@media (min-width: 768px) {  
+  .reviews-pagination .pagination li a {
+    padding: 0 10px;
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 767px) {  
+  .reviews-pagination .pagination li a {
+    padding: 0 8px;
+  }
+
+  .reviews-pagination .pagination li.first a {
+    padding: 0 8px 0 0;
+  }
+  
+  .reviews-pagination .pagination li.last a {
+    padding: 0 0 0 8px;
+  }
+  
+  .reviews-pagination .pagination li.next a {
+    padding: 0 6px;
+  }
+  
+  .reviews-pagination .pagination li.prev a {
+    padding: 0 6px;
+  }
+}
 .quickedit-field p:last-child {
   margin-bottom: 0;
 }

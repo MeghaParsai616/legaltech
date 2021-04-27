@@ -44,6 +44,8 @@ facility-only:
   js:
     js/components/pagination.js: {}
     js/components/facility-only.js: {}
+  dependencies:
+    - atlas/pagination
 
 compare-only:
   css:
@@ -93,6 +95,8 @@ proffacil-only:
     js/components/sticky.js: {}
     js/components/pagination.js: {}
     js/components/proffacil-only.js: {}
+  dependencies:
+    - atlas/pagination
 
 webform:
   css:
@@ -110,6 +114,10 @@ scrollbar:
       /libraries/malihu-custom-scrollbar/jquery.mCustomScrollbar.css: {}
   js:
     /libraries/malihu-custom-scrollbar/jquery.mCustomScrollbar.js: {}
+
+pagination:
+  js:
+    /libraries/paginathing/paginathing.min.js: {}
 
 modal:
   css:

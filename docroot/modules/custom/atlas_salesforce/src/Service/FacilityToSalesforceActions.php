@@ -18,7 +18,7 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
   /** @var \Drupal\salesforce\Rest\RestClientInterface */
   protected $client;
 
-  /** @var Drupal\atlas_salesforce\Service\SalesforceActionsManager  */
+  /** @var \Drupal\atlas_salesforce\Service\SalesforceHelper  */
   protected $sfHelper;
 
   /** @var \Drupal\Core\Entity\EntityStorageInterface  */
@@ -146,7 +146,7 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
       $updated_entity->set('facility_webpage', $account->field('Website'));
 
       $treatment_type_tids = $this->sfHelper->getTermIds($account->field('Treatment_Type__c'), 'treatment_type');
-      $updated_entity->set('private_insurance_accepted', $treatment_type_tids);
+      $updated_entity->set('treatment_type', $treatment_type_tids);
 
       $address = $updated_entity->facility_address->first();
       $states = $this->subdivisionRepo->getList(['US']);
@@ -190,12 +190,17 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
     if (($account instanceof SObject) && $account->field('Sync_to_ATLAS__c') == TRUE) {
       $tids_private_insurance = $this->sfHelper->getTermIds($account->field('Private_Insurance_Accepted__c'), 'private_insurance_accepted');
       $tids_parent_organization = $this->sfHelper->getTermIds($account->field('Parent_Organization__c'), 'parent_organization');
-      $states = $this->subdivisionRepo->getAll('US');
+      $states = $this->subdivisionRepo->getList(['US']);
       $state_name = $account->field('BillingState');
       $state_code = array_search($state_name, $states);
       // First address line will be the BillingStreet value until the first comma.
       list($address_line1, $address_line2) = explode(',', $account->field('BillingStreet'), 2);
-
+      // Treatment type.
+      $treatment_type_tids = $this->sfHelper->getTermIds(
+        $account->field('Treatment_Type__c'),
+        'treatment_type'
+      );
+      // Create the new facility.
       $new_entity = $this->facilityStorage->create([
         'name' => $account->field('External_Facility_Name__c'),
         'attested' => $account->field('Attested__c'),
@@ -210,6 +215,7 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
         'facility_parent_organization' => $tids_parent_organization,
         'offers_sliding_fee_scale' => $account->field('Offers_Sliding_Fee_Scale__c'),
         'facility_email' => $account->field('Email__c'),
+        'treatment_type' => $treatment_type_tids,
         'facility_address' => [
           'country_code' => 'US',
           'address_line1' => $address_line1,
