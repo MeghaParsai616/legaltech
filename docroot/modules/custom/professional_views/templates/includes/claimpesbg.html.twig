@@ -1,10 +1,10 @@
 <div class="row bg-white contentblock pes borderBottom" id="jt-cd">
     <div class="container">
       <div class="row mb-lg-3">
-        {% if ('true' in showClaims) or ('hide' in showClaims) %}  
+        {% if ('true' in showClaims) or ('hide' in showClaims) %}
           <div class="col-12 col-lg-6 mt-lg-0 showClaims">
             <div class="row">
-              <h2 class="col mb-4">Claims-Based Measures: <small>Averages Across 
+              <h2 class="col mb-4">Claims-Based Measures: <small>Averages Across
                 {% if stateabbrev is not empty %}
                   {{ stateabbrev }}
                 {% else %}
@@ -98,13 +98,18 @@
           <div class="col-12 col-md-6 pesCol">
         {% endif %}
           <div class="row">
-            <h2 class="col mb-4">Patient Feedback: <small>Average Responses Across 
+            <h2 class="col mb-4">Patient Feedback: <small>Average Responses Across
               {% if stateabbrev is not empty %}
                 <span class="administrative-area">{{ stateabbrev }}</span>
               {% else %}
                 {% for key in user.payer_info.private_insurance_states|keys %}<span class="state-{{ key }} administrative-area">{{ key }}</span>{% endfor %}
-                {% endif %}</small></h2>
-            <div class="col-12 mb-2 text-right font-italic d-flex align-items-end justify-content-end">Data last updated {{ pes_state_info.date_submitted }}</div>
+                {% endif %}</small>
+            </h2>
+            <div class="col-12 mb-2 text-right font-italic d-flex align-items-end justify-content-end">
+              {% for key, date_submitted in pes_state_info.date_submitted %}
+                <span class="state-{{ key }}" style="">Data last updated {{ date_submitted }}</span>
+              {% endfor %}
+            </div>
           </div><!--pasted-->
           <div class="accordion evalaccordion" id="patientexp">
             <div class="card">
@@ -113,7 +118,7 @@
                   <button class="btn" type="button" data-toggle="collapse" data-target="#collapseEightpatientexp" aria-expanded="true" aria-controls="collapseEight">
                     <div class="row d-flex flex-row">
                       <div class="col-9 mt-auto font-weight-normal">
-                        <span class ="surveyanswer">Number of survey responses</span> 
+                        <span class ="surveyanswer">Number of survey responses</span>
                       </div>
                       <div class="col-3 mt-auto  stateavg">
                         <div class="row">
