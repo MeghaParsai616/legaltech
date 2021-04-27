@@ -371,6 +371,26 @@
 	margin-left: -1.5rem;
 }
 
+#searchAccordion .facility-location-search-form .distance {
+	margin-bottom: 20px;
+}
+
+#searchAccordion .facility-location-search-form .distance span {
+	display: inline-block;
+}
+
+#searchAccordion .facility-location-search-form .distance span#distanceastext {
+	margin: 0 10px;
+}
+
+#searchAccordion .facility-location-search-form .form-item {
+	margin-top: 0;
+}
+
+#searchAccordion .facility-location-search-form #edit-submit {
+	margin: 20px 0 25px;
+}
+
 /*#searchAccordion {
 	display: none;
 }*/
@@ -928,11 +948,11 @@ a.linkclass:not([href]):not([tabindex]):hover, a.linkclass:not([href]):not([tabi
 }
 #searchAccordion.collapse:not(.show) {
 	display: block;
-	height: 10.5rem;
+	height: 16rem;
 	overflow: hidden;
 }
 #searchAccordion.collapsing {
-	height: 11rem;
+	height: 16rem;
 }
 #searchAccordion .btn-link {
 	text-decoration: none;
