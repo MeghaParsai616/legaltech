@@ -1,0 +1,58 @@
+<div class='row bg-white contentblock data-download' id='jt-dd'>
+  <div class='container'>
+    <div class='row justify-content-center'>
+      <div class='col-md-12'>
+        <div class='row'>
+          <h2 class='mb-3 col-12'>
+            DATA FILES FOR DOWNLOAD:
+          </h2>
+        </div>
+        <div class='row'>
+          <div class='mt-2' id='stateselect' style='color: #0d867d; background: url(data:image/svg+xml,%3csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4 5"%3e%3cpath fill="%23343a40" d="M2 0L0 2h4zm0 5L0 3h4z"/%3e%3c/svg%3e) no-repeat right 0.75rem center/8px 10px; '>
+            <select class='custom-select' style='width: auto; display: inline-block; border-radius: 0; font-weight: 500; font-size:1em;     padding-right: 2em; padding-top: 3px;
+                              padding-bottom: 3px;'>
+              <option value='DE'>Delaware</option>
+              <option value='LA'>Louisiana</option>
+              <option value='MA'>Massachusetts</option>
+              <option value='NC'>North Carolina</option>
+              <option value='NY'>New York</option>
+              <option value='WV'>West Virginia</option>
+            </select>
+          </div>
+        </div>
+
+        <div class='row'>
+          <div class='col-12'>
+            <h3>Data Files</h3>
+            <ul>
+              {% for file in data.data_files %}
+                <li>
+                  <button class='download-toggle' id="{{ file.id }}" data-file="{{ file.data_file }}">{{ file.title }}</button>
+                </li>
+              {% endfor %}
+            </ul>
+            <h3>Survey Instruments</h3>
+            <ul>
+              <li>
+                <button class='download-toggle' data-file='/system/files/docs/ATLAS_PatientExperienceSurvey_ReferenceCopy.pdf'>ATLAS Patient Experience Survey</button>
+              </li>
+              <li>
+                <button class='download-toggle' data-file='/system/files/docs/ATLAS_FacilitySurvey_ReferenceCopy.pdf'>ATLAS Treatment Facility Survey</button>
+              </li>
+            </ul>
+            <h3>Data Dictionaries</h3>
+            <ul>
+              <li>
+                <button class='download-toggle' data-file='/system/files/docs/ATLAS_Patient_Experience_Survey_Data_Dictionary.csv'>ATLAS Patient Experience Survey Data Dictionary</button>
+              </li>
+              <li>
+                <button class='download-toggle' data-file='/system/files/docs/ATLAS_Treatment_Facility_Survey_Data_Dictionary.csv'>ATLAS Treatment Facility Survey Data Dictionary</button>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+

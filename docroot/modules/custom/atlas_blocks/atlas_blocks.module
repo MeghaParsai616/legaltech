@@ -1,0 +1,19 @@
+<?php
+
+/**
+ * Implements hook_theme().
+ */
+function atlas_blocks_theme($existing, $type, $theme, $path) {
+  return [
+    'data_files_download' => [
+      'variables' => [
+        'data' => NULL
+      ],
+    ],
+    'powerbi_iframe' => [
+      'variables' => [
+        'data' => NULL
+      ],
+    ],
+  ];
+}
