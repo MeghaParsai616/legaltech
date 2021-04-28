@@ -22,7 +22,6 @@
       {% include '@professional_views/includes/pes.html.twig' %}
     {% endif %}{# end check for pes #}
     {% include '@professional_views/includes/facil_bg.html.twig' %}
-    {% include '@professional_views/includes/single_dl.html.twig' %}
   {% elseif 'partner' in user_type %}
     {% set stateabbrev = user.partner_info.partner_state|keys|first %}
     {% if ('NC' not in stateabbrev) and ('LA' not in stateabbrev) %}
@@ -33,7 +32,6 @@
     {% include '@professional_views/includes/state_top.html.twig' %}
     {% include '@professional_views/includes/hqc.html.twig' %}
     {% include '@professional_views/includes/claimpesbg.html.twig' %}
-    {% include '@professional_views/includes/single_dl.html.twig' %}
   {% elseif 'payer' in user_type %}
     {% if user.payer_info.private_insurance_states|length > 1 %}
       {% set stateabbrev = '' %}
@@ -53,9 +51,5 @@
         {% set showClaims = 'hide' %}
       {% endif %}
     {% endif %}
-    {% include '@professional_views/includes/pay_top.html.twig' %}
-    {% include '@professional_views/includes/hqc.html.twig' %}
-    {% include '@professional_views/includes/claimpesbg.html.twig' %}
-    {% include '@professional_views/includes/multi_dl.html.twig' %}
   {% endif %}{# end check user type #}
 </article>

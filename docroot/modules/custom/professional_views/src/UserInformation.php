@@ -65,7 +65,7 @@ class UserInformation {
     $user_information['partner_info'] = [];
     if (in_array('partner', $user_information["user_type"])) {
       $role_field = in_array('partner_manager', $roles) ? 'field_partner_manager' : 'field_partner_designee';
-      $org_tid = $current_user->get($role_field)->getString();
+      $org_tid = $current_user->get($role_field)->target_id;
       $org_term = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->load($org_tid);
       $org_name = $org_term->label();
       $partner_state_tid = $org_term->get('field_partner_state')->getString();
