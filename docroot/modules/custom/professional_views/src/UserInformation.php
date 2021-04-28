@@ -6,15 +6,19 @@ namespace Drupal\professional_views;
  * Retrieve current user and get permissions and roles
  */
 class UserInformation {
+
+  public function __construct($account, $entity_type_manager) {
+    $this->account = $account;
+    $this->currentUser = $entity_type_manager->getStorage('user')->load($this->account->id());
+  }
   /**
    * Returns current user
    */
   public function getUserInformation() {
     $user_information = [];
-    $current_user = \Drupal\user\Entity\User::load(\Drupal::currentUser()->id());
 
     // Set array of roles
-    $roles = (array)$current_user->getRoles();
+    $roles = $this->account->getRoles();
     $user_information["roles"] = $roles;
 
     // Set user_type value
@@ -33,15 +37,19 @@ class UserInformation {
     $user_information["facility_manager"] = [];
     $user_information["facility_designee"] = [];
     if (in_array('facility', $user_information["user_type"])) {
-      $user_information['facility_manager'] = array_column($current_user->get('field_facility_manager')->getValue(), 'target_id');
-      $user_information['facility_designee'] = array_column($current_user->get('field_facility_designee')->getValue(), 'target_id');
+      $user_information['facility_manager'] = array_column(
+        $this->currentUser->get('field_facility_manager')->getValue(), 'target_id'
+      );
+      $user_information['facility_designee'] = array_column(
+        $this->currentUser->get('field_facility_designee')->getValue(), 'target_id'
+      );
     }
 
     // Get payer field info
     $user_information['payer_info'] = [];
     if (in_array('payer', $user_information["user_type"])) {
       $role_field = in_array('payer_manager', $roles) ? 'field_payer_manager' : 'field_payer_designee';
-      $org_tid = $current_user->get($role_field)->getString();
+      $org_tid = $this->currentUser->get($role_field)->target_id;
       $org_term = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->load($org_tid);
       $org_name = $org_term->label();
       $payer_state_tid = (array)$org_term->get('field_payer_state')->getValue();
@@ -65,10 +73,10 @@ class UserInformation {
     $user_information['partner_info'] = [];
     if (in_array('partner', $user_information["user_type"])) {
       $role_field = in_array('partner_manager', $roles) ? 'field_partner_manager' : 'field_partner_designee';
-      $org_tid = $current_user->get($role_field)->target_id;
+      $org_tid = $this->currentUser->get($role_field)->target_id;
       $org_term = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->load($org_tid);
       $org_name = $org_term->label();
-      $partner_state_tid = $org_term->get('field_partner_state')->getString();
+      $partner_state_tid = $org_term->get('field_partner_state')->target_id;
       $term = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->load($partner_state_tid);
       $partner_state_name = $term->label();
       $partner_state[$partner_state_name] = $partner_state_tid;

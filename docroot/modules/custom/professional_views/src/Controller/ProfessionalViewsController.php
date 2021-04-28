@@ -3,10 +3,7 @@
 namespace Drupal\professional_views\Controller;
 
 use Drupal\Core\Access\AccessResult;
-use Drupal\Core\Cache\Cache;
 use Drupal\Core\Session\AccountInterface;
-use Drupal\Core\Entity\Entity\EntityViewDisplay;
-use Drupal\professional_views\PesAverages;
 use Drupal\professional_views\UserInformation;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Drupal\Core\Controller\ControllerBase;
@@ -15,37 +12,22 @@ use Drupal\create_pes_entity\Service\PesFacilityHelper;
 use Drupal\create_pes_entity\Service\PesStateHelper;
 
 /**
- * Test Controllers
+ * Professional Views Controller.
  */
 Class ProfessionalViewsController extends ControllerBase {
   /**
-   * @var \Drupal\professional_views\Facility
-   * @var \Drupal\professional_views\FacilityPes
-   * @var \Drupal\professional_views\StatePes
-   * @var \Drupal\professional_views\PesAverages
    * @var \Drupal\professional_views\UserInformation
    */
-  private $getStatePes;
-  private $pesAverages;
-  private $userInformation;
+  protected $userInformation;
 
   /**
    * ProfessionalViewsController constructor.
    *
    * @param \Drupal\professional_views\PesAverages $pesAverages
    */
-  public function __construct(
-    FacilityHelper $facilityHelper,
-    PesFacilityHelper $pesFacilityHelper,
-    PesStateHelper $pesStateHelper,
-    pesAverages $pesAverages,
-    UserInformation $userInformation
-  ) {
-    $this->facilityHelper = $facilityHelper;
-    $this->pesFacilityHelper = $pesFacilityHelper;
-    $this->pesStateHelper = $pesStateHelper;
-    $this->pesAverages = $pesAverages;
+  public function __construct(UserInformation $userInformation, $block_manager) {
     $this->userInformation = $userInformation;
+    $this->blockManager = $block_manager;
   }
 
   /**
@@ -53,11 +35,8 @@ Class ProfessionalViewsController extends ControllerBase {
    */
   public static function create(ContainerInterface $container) {
     return new static(
-      $container->get('facility.helper'),
-      $container->get('pes.facility.helper'),
-      $container->get('pes.state.helper'),
-      $container->get('professional_views.pes_averages'),
       $container->get('professional_views.get_user_information'),
+      $container->get('plugin.manager.block'),
     );
   }
 
@@ -67,23 +46,20 @@ Class ProfessionalViewsController extends ControllerBase {
    * @return array
    */
   public function professionalFacility($type, $id) {
-    // TODO:
-    return [
-      '#markdown' => '',
-    ];
+    $build['powerbi_block'] = $this->blockManager->createInstance('power_bi_block')->build();
+    $build['data_files_block'] = $this->blockManager->createInstance('data_files_for_download_block')->build();
+    return $build;
   }
 
   public function professionalPayer() {
-    // TODO: Is this being used?
+    // TODO: Is this code being used?
     $user_information = $this->userInformation->getUserInformation();
-    $current_user = \Drupal\user\Entity\User::load(\Drupal::currentUser()->id());
-    $roles = (array)$current_user->getRoles();
-
+    $roles = $this->currentUser->getRoles();
     $test_var = $user_information['payer_manager']['private_insurance_name'] ?? '';
 
     return [
       '#theme' => 'professional_payer_template',
-      '#current_user' => $current_user,
+      '#current_user' => $this->currentUser,
       '#roles' => $roles,
       '#user_information' => $user_information,
       '#test_var' => $test_var,
@@ -108,15 +84,21 @@ Class ProfessionalViewsController extends ControllerBase {
     }
 
     if ($type === 'facility') {
-      return (in_array($id, $user['facility_manager']) || in_array($id, $user['facility_designee'])) ? AccessResult::allowed() : AccessResult::forbidden();
-    } elseif ($type === 'payer') {
-      return $id == $user['payer_info']['private_insurance_tid'] ? AccessResult::allowed() : AccessResult::forbidden();
-    } elseif ($type === 'partner') {
-      return $id == $user['partner_info']['partner_tid'] ? AccessResult::allowed() : AccessResult::forbidden();
-    } else {
-      return AccessResult::forbidden();
+      return (in_array($id, $user['facility_manager']) || in_array($id, $user['facility_designee']))
+        ? AccessResult::allowed()
+        : AccessResult::forbidden();
     }
-
+    if ($type === 'payer') {
+      return isset($user['payer_info']['private_insurance_tid']) && $id == $user['payer_info']['private_insurance_tid']
+        ? AccessResult::allowed()
+        : AccessResult::forbidden();
+    }
+    if ($type === 'partner') {
+      return $id == $user['partner_info']['partner_tid']
+        ? AccessResult::allowed()
+        : AccessResult::forbidden();
+    }
+    return AccessResult::forbidden();
   }
 
 }

@@ -7,9 +7,6 @@ services:
     class: Drupal\professional_views\StatePes
   professional_views.get_user_information:
     class: Drupal\professional_views\UserInformation
-  icons.helper:
-    class: Drupal\professional_views\Service\IconsHelper
-  accreditation.helper:
-    class: Drupal\professional_views\Service\AccreditationHelper
-  tabs.helper:
-    class: Drupal\professional_views\Service\TabsHelper
+    arguments:
+      - '@current_user'
+      - '@entity_type.manager'
