@@ -80,7 +80,7 @@ class DataFilesForDownloadBlock extends BlockBase implements ContainerFactoryPlu
   }
 
   protected function getSingleFiles() {
-    $state = $this->getStateCode();
+    $state = strtolower($this->getStateCode());
     return [
       [
         'data_file' => '/system/files/'.  $state . '/' . $state . '_pes_csv.csv',
@@ -88,7 +88,7 @@ class DataFilesForDownloadBlock extends BlockBase implements ContainerFactoryPlu
         'title' => 'Patient Experience Data',
       ],
       [
-        'data_file' => '/system/files/'.  $state . '/' . $state . 'tfs_csv.csv',
+        'data_file' => '/system/files/'.  $state . '/' . $state . '_tfs_csv.csv',
         'id' => '',
         'title' => 'Treatment Facility Survey Data',
       ],

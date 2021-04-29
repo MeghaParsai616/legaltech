@@ -76,7 +76,6 @@ Class ProfessionalViewsController extends ControllerBase {
    *   The access result.
    */
   public function accessView($type, $id, AccountInterface $account) {
-      return AccessResult::allowed();
     $user = $this->userInformation->getUserInformation();
 
     if (in_array('administrator', $user['roles'])) {

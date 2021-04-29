@@ -7,9 +7,14 @@ namespace Drupal\professional_views;
  */
 class UserInformation {
 
-  public function __construct($account, $entity_type_manager) {
+  public function __construct(
+    $account,
+    $entity_type_manager,
+    $current_route_match
+  ) {
     $this->account = $account;
     $this->currentUser = $entity_type_manager->getStorage('user')->load($this->account->id());
+    $this->currentRoute = $current_route_match;
   }
   /**
    * Returns current user
@@ -90,6 +95,53 @@ class UserInformation {
     }
 
     return $user_information;
+  }
+
+  /**
+   * Returns a role based on the current path and assigned roles and role priority.
+   *
+   * @return string
+   */
+  public function getProfessionalViewRole() {
+    $roles = $this->account->getRoles();
+    $type = $this->currentRoute->getParameters()->get('type');
+    if ($type == 'facility') {
+      return $this->getFacilityRole($roles);
+    }
+    if ($type == 'partner') {
+      return $this->getPartnerRole($roles);
+    }
+    if ($type == 'payer') {
+      return $this->getPayerRole($roles);
+    }
+    return '';
+  }
+
+  protected function getFacilityRole($roles) {
+    if (in_array('facility_manager', $roles)) {
+      return 'facility_manager';
+    }
+    if (in_array('facility_designee', $roles)) {
+      return 'facility_designee';
+    }
+  }
+
+  protected function getPartnerRole($roles) {
+    if (in_array('partner_manager', $roles)) {
+      return 'partner_manager';
+    }
+    if (in_array('partner_designee', $roles)) {
+      return 'partner_designee';
+    }
+  }
+
+  protected function getPayerRole($roles) {
+    if (in_array('payer_manager', $roles)) {
+      return 'payer_manager';
+    }
+    if (in_array('payer_designee', $roles)) {
+      return 'payer_designee';
+    }
   }
 
 }
