@@ -5,6 +5,7 @@ namespace Drupal\atlas_blocks\Plugin\Block;
 use Drupal\Core\Block\BlockBase;
 use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
 use Drupal\Core\Session\AccountInterface;
+use Drupal\user\Entity\User;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
@@ -28,9 +29,17 @@ class PowerBiBlock extends BlockBase implements ContainerFactoryPluginInterface 
    * @param mixed $plugin_definition
    * @param \Drupal\Core\Session\AccountInterface $account
    */
-  public function __construct(array $configuration, $plugin_id, $plugin_definition, AccountInterface $account) {
+  public function __construct(
+    array $configuration, $plugin_id, $plugin_definition,
+    AccountInterface $account,
+    $user_information,
+    $current_route_match
+  ) {
     parent::__construct($configuration, $plugin_id, $plugin_definition);
     $this->account = $account;
+    $this->userInfo = $user_information;
+    $this->currentRoute = $current_route_match;
+    $this->currentUser = User::load($account->id());
   }
 
   /**
@@ -46,19 +55,27 @@ class PowerBiBlock extends BlockBase implements ContainerFactoryPluginInterface 
       $configuration,
       $plugin_id,
       $plugin_definition,
-      $container->get('current_user')
+      $container->get('current_user'),
+      $container->get('professional_views.get_user_information'),
+      $container->get('current_route_match')
     );
   }
   /**
    * {@inheritdoc}
    */
   public function build() {
-    $uid = $this->account->id();
-    $role = $this->getUserRole();
+    $role = $this->userInfo->getProfessionalViewRole();
+    if (!$role) {
+      return [
+        '#markup' => ''
+      ];
+    }
+
+    $uuid = $this->currentUser->uuid();
     $iframe = [];
     $iframe['url'] = 'https://atlas-powerbi-shatterproof.azurewebsites.net';
     $iframe['user'] = [
-      'id' => $uid,
+      'id' => $uuid,
       'role' => $role,
     ];
     $data['iframe'] = $iframe;
@@ -70,10 +87,6 @@ class PowerBiBlock extends BlockBase implements ContainerFactoryPluginInterface 
         'context' => 'url'
       ],
     ];
-  }
-
-  public function getUserRole() {
-    return 'partner_manager';
   }
 
 }
