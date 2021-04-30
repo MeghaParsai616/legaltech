@@ -33,9 +33,16 @@ class DataFilesForDownloadBlock extends BlockBase implements ContainerFactoryPlu
    * @param mixed $plugin_definition
    * @param \Drupal\Core\Session\AccountInterface $account
    */
-  public function __construct(array $configuration, $plugin_id, $plugin_definition, AccountInterface $account) {
+  public function __construct(
+    array $configuration, $plugin_id, $plugin_definition,
+    AccountInterface $account,
+    $user_information,
+    $states_helper
+    ) {
     parent::__construct($configuration, $plugin_id, $plugin_definition);
     $this->account = $account;
+    $this->userInfo = $user_information->getUserInformation();
+    $this->statesHelper = $states_helper;
   }
 
   /**
@@ -51,7 +58,9 @@ class DataFilesForDownloadBlock extends BlockBase implements ContainerFactoryPlu
       $configuration,
       $plugin_id,
       $plugin_definition,
-      $container->get('current_user')
+      $container->get('current_user'),
+      $container->get('professional_views.get_user_information'),
+      $container->get('states.helper'),
     );
   }
   /**
@@ -61,14 +70,17 @@ class DataFilesForDownloadBlock extends BlockBase implements ContainerFactoryPlu
     $this->userType = \Drupal::routeMatch()->getParameters()->get('type');
 
     $files = [];
-    if ($this->userType !== 'payer') {
-      $files = $this->getSingleFiles();
+    $states = [];
+    if ($this->userType == 'payer') {
+      $files = $this->getMultiFiles();
+      $states = $this->getPayerStates();
     }
     else {
-      $files = $this->getMultiFiles();
+      $files = $this->getSingleFiles();
     }
 
     $data['data_files'] = $files;
+    $data['states'] = $states;
 
     return [
       '#theme' => 'data_files_download',
@@ -126,11 +138,11 @@ class DataFilesForDownloadBlock extends BlockBase implements ContainerFactoryPlu
     }
 
     if ($this->userType === 'payer') {
-      return $this->getPayerState();
+      return array_key_first($this->getPayerStates());
     }
 
     if ($this->userType === 'partner') {
-      return $this->getPartnerState();
+      return array_key_first($this->getPartnerStates());
     }
   }
 
@@ -158,14 +170,24 @@ class DataFilesForDownloadBlock extends BlockBase implements ContainerFactoryPlu
     return $stateCode;
   }
 
-  protected function getPayerState() {
-    $user_info = \Drupal::service('professional_views.get_user_information')->getUserInformation();
-    return array_key_first($user_info['payer_info']['private_insurance_states']);
+  protected function getFirstPayerState() {
+    return array_key_first($this->userInfo['payer_info']['private_insurance_states']);
   }
 
-  protected function getPartnerState() {
-    $user_info = \Drupal::service('professional_views.get_user_information')->getUserInformation();
-    return array_key_first($user_info['partner_info']['partner_state']);
+  protected function getFirstPartnerState() {
+    return array_key_first($this->userInfo['partner_info']['partner_state']);
+  }
+
+  protected function getPayerStates() {
+    $states = $this->userInfo['payer_info']['private_insurance_states'] ?? [];
+    $state_codes = array_keys($states);
+    return $this->statesHelper->getStateNames($state_codes);
+  }
+
+  protected function getPartnerStates() {
+    $states = $this->userInfo['partner_info']['partner_state'] ?? [];
+    $state_codes = array_keys($states);
+    return $this->statesHelper->getStateNames($state_codes);
   }
 
 }
