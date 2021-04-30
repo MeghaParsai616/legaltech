@@ -7,19 +7,17 @@
             DATA FILES FOR DOWNLOAD:
           </h2>
         </div>
-        <div class='row'>
-          <div class='mt-2' id='stateselect' style='color: #0d867d; background: url(data:image/svg+xml,%3csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4 5"%3e%3cpath fill="%23343a40" d="M2 0L0 2h4zm0 5L0 3h4z"/%3e%3c/svg%3e) no-repeat right 0.75rem center/8px 10px; '>
-            <select class='custom-select' style='width: auto; display: inline-block; border-radius: 0; font-weight: 500; font-size:1em;     padding-right: 2em; padding-top: 3px;
-                              padding-bottom: 3px;'>
-              <option value='DE'>Delaware</option>
-              <option value='LA'>Louisiana</option>
-              <option value='MA'>Massachusetts</option>
-              <option value='NC'>North Carolina</option>
-              <option value='NY'>New York</option>
-              <option value='WV'>West Virginia</option>
-            </select>
+        {% if data.states is not empty %}
+          <div class='row'>
+            <div class='mt-2' id='stateselect'>
+              <select>
+                {% for key, state in data.states %}
+                  <option value={{ key }}>{{ state }}</option>
+                {% endfor %}
+              </select>
+            </div>
           </div>
-        </div>
+        {% endif %}
 
         <div class='row'>
           <div class='col-12'>
