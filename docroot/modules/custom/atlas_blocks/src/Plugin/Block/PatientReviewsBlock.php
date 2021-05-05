@@ -37,6 +37,10 @@ class PatientReviewsBlock extends BlockBase implements BlockPluginInterface {
       $facility = $currentRoute->getParameters()->get('facility_entity');
     }
 
+    if (empty($facility)) {
+      return [];
+    }
+
     $patientExperienceData = [];
     $patientFeedbackData = [];
     $salesforceId = $facility->salesforce_id->value ?? '';
