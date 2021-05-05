@@ -84,7 +84,11 @@ function create_facility_entity_preprocess_facility_entity(&$variables) {
   //provide the sfid
   $salesforceId = $entity->salesforce_id->value;
   $variables['salesforce_id'] = $salesforceId;
-  $variables['facility_updated'] = $entity->survey_date->date->format('m/d/Y');
+
+  $variables['facility_updated'] = '';
+  if (!empty($entity->survey_date->date)) {
+    $variables['facility_updated'] = $entity->survey_date->date->format('m/d/Y');
+  }
 
   //check if it's attested
   if ($variables['content']['attested'][0]['#markup'] == 'On') {
