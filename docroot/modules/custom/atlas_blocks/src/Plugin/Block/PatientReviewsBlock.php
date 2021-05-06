@@ -113,7 +113,7 @@ class PatientReviewsBlock extends BlockBase implements BlockPluginInterface {
       '#theme' => 'patient_reviews',
       '#data' => $patientReviewsData,
       '#cache' => array(
-        'tags' => ['pes_list'],
+        'tags' => ['pes_list', 'facility_entity_list'],
         'contexts' => ['url'],
       ),
     ];
@@ -126,8 +126,10 @@ class PatientReviewsBlock extends BlockBase implements BlockPluginInterface {
    */
   public function getCacheTags() {
     return Cache::mergeTags(
-      parent::getCacheTags(),
-      ['pes_list']
+      parent::getCacheTags(), [
+        'pes_list',
+        'facility_entity_list',
+      ]
     );
   }
 
@@ -135,6 +137,8 @@ class PatientReviewsBlock extends BlockBase implements BlockPluginInterface {
    * {@inheritdoc}
    */
   public function getCacheContexts()  {
-    return Cache::mergeContexts(parent::getCacheContexts(), ['url']);
+    return Cache::mergeContexts(parent::getCacheContexts(), [
+      'url'
+    ]);
   }
 }
