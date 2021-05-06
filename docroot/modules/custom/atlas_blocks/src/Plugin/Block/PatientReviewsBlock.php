@@ -4,6 +4,7 @@ namespace Drupal\atlas_blocks\Plugin\Block;
 
 use Drupal\Core\Block\BlockBase;
 use Drupal\Core\Block\BlockPluginInterface;
+use Drupal\Core\Cache\Cache;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\views\Views;
 
@@ -118,5 +119,22 @@ class PatientReviewsBlock extends BlockBase implements BlockPluginInterface {
     ];
 
     return $build;
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public function getCacheTags() {
+    return Cache::mergeTags(
+      parent::getCacheTags(),
+      ['pes_list']
+    );
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public function getCacheContexts()  {
+    return Cache::mergeContexts(parent::getCacheContexts(), ['url']);
   }
 }
