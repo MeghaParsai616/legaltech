@@ -183,10 +183,19 @@ class SalesforceHelper {
     return $names;
   }
 
-  public function getTermIds($values, $vid) {
+  public function getTermIds($values, $vid) : array {
     $tids = [];
+    if (empty(trim($values))) {
+      return [];
+    }
+
     $items = explode(';', $values);
     foreach ($items as $item) {
+      // Ignore empty strings.
+      if (empty(trim($item))) {
+        continue;
+      }
+
       $tid = $this->getTermId($item, $vid);
       if (!empty($tid)) {
         $tids[] = $tid;
