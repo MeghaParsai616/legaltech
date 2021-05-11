@@ -1,5 +1,5 @@
-name: Atlas Search customizations
-description: Customize Atlas solr search.
+name: ATLAS Search customizations
+description: ATLAS Search customizations
 package: Custom
 type: module
 version: 1.0
