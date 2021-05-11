@@ -75,7 +75,7 @@ class PesPatientExperienceSurveyForm extends FormBase {
 
         $form['intro-1'] = [
           '#type' => 'item',
-          '#markup' => $this->t('<h2 class="mt-5">Leave a Review MOD1</h2><p>Thank you for submitting anonymous feedback on the services you received at this addiction treatment facility. This information will help potential patients learn more about the facility and help the facility identify opportunities for improvement.</p>'),
+          '#markup' => $this->t('<h2 class="mt-5">Leave a Review</h2><p>Thank you for submitting anonymous feedback on the services you received at this addiction treatment facility. This information will help potential patients learn more about the facility and help the facility identify opportunities for improvement.</p>'),
         ];
 
         $form['intro-2'] = [
