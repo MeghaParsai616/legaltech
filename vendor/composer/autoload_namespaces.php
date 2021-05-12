@@ -10,7 +10,6 @@ return array(
     'Stiphle' => array($vendorDir . '/davedevelopment/stiphle/src'),
     'Stack' => array($vendorDir . '/stack/builder/src'),
     'Solarium\\' => array($vendorDir . '/solarium/solarium/library'),
-    'PEAR' => array($vendorDir . '/pear/pear_exception'),
     'OAuth\\Unit' => array($vendorDir . '/lusitanian/oauth/tests'),
     'OAuth' => array($vendorDir . '/lusitanian/oauth/src'),
     'EasyRdf_' => array($vendorDir . '/easyrdf/easyrdf/lib'),

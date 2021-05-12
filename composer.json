@@ -29,7 +29,7 @@
     "drupal/office_hours": "^1.2",
     "drupal/migrate_spreadsheet": "^1.1",
     "drupal/admin_toolbar": "^1.0",
-    "drupal/core-recommended": "^8.8",
+    "drupal/core-recommended": "^8.9.15",
     "drush/drush": "^8.1",
     "drupal/pathauto": "^1.8",
     "drupal/geocoder": "^3.7",
