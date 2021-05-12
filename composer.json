@@ -28,7 +28,7 @@
     "drupal/migrate_tools": "^4.5",
     "drupal/office_hours": "^1.2",
     "drupal/migrate_spreadsheet": "^1.1",
-    "drupal/admin_toolbar": "^1.0",
+    "drupal/admin_toolbar": "^2.0",
     "drupal/core-recommended": "^8.9.15",
     "drush/drush": "^8.1",
     "drupal/pathauto": "^1.8",
