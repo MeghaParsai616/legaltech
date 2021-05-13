@@ -1,0 +1,13 @@
+type: module
+name: Search API Solr Multilingual
+description: 'Support Multilingual search within Search API Solr'
+core_version_requirement: ^8.9 || ^9
+package: Search
+dependencies:
+  - drupal:language
+  - search_api_solr:search_api_solr
+
+# Information added by Drupal.org packaging script on 2021-02-15
+version: '8.x-1.3'
+project: 'search_api_solr_multilingual'
+datestamp: 1613390512

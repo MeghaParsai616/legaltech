@@ -1475,49 +1475,41 @@
     },
     {
         "name": "drupal/acquia_connector",
-        "version": "1.26.0",
-        "version_normalized": "1.26.0.0",
+        "version": "3.0.3",
+        "version_normalized": "3.0.3.0",
         "source": {
             "type": "git",
             "url": "https://git.drupalcode.org/project/acquia_connector.git",
-            "reference": "8.x-1.26"
+            "reference": "3.0.3"
         },
         "dist": {
             "type": "zip",
-            "url": "https://ftp.drupal.org/files/projects/acquia_connector-8.x-1.26.zip",
-            "reference": "8.x-1.26",
-            "shasum": "632932100c3d2946a11055c472c7e6dbfc1269bd"
+            "url": "https://ftp.drupal.org/files/projects/acquia_connector-3.0.3.zip",
+            "reference": "3.0.3",
+            "shasum": "ca5e42dd283313227a5e0d99d628c15d70112477"
         },
         "require": {
-            "drupal/core": "^8.8 || ^9",
+            "drupal/core": "^8.9 || ^9",
             "ext-json": "*"
-        },
-        "require-dev": {
-            "acquia/coding-standards": "^0.4.1",
-            "dealerdirect/phpcodesniffer-composer-installer": "^0.5.0",
-            "drupal/acquia_search": "*",
-            "drupal/search_api": "^1.17",
-            "drupal/search_api_solr": "~1.0"
         },
         "type": "drupal-module",
         "extra": {
             "drupal": {
-                "version": "8.x-1.26",
-                "datestamp": "1617213585",
+                "version": "3.0.3",
+                "datestamp": "1618428132",
                 "security-coverage": {
                     "status": "covered",
                     "message": "Covered by Drupal's security advisory policy"
                 }
             },
             "branch-alias": {
-                "dev-8.x-1.x": "1.x-dev"
+                "dev-3.x": "3.x-dev"
             },
             "drush": {
                 "services": {
-                    "drush.services.yml": "^9"
+                    "drush.services.yml": "^9 || ^10"
                 }
-            },
-            "phpcodesniffer-search-depth": 4
+            }
         },
         "installation-source": "dist",
         "notification-url": "https://packages.drupal.org/8/downloads",
@@ -1582,6 +1574,82 @@
         "homepage": "https://www.drupal.org/project/acquia_connector",
         "support": {
             "source": "https://git.drupalcode.org/project/acquia_connector"
+        }
+    },
+    {
+        "name": "drupal/acquia_search",
+        "version": "2.1.24",
+        "version_normalized": "2.1.24.0",
+        "source": {
+            "type": "git",
+            "url": "https://git.drupalcode.org/project/acquia_search.git",
+            "reference": "2.1.24"
+        },
+        "dist": {
+            "type": "zip",
+            "url": "https://ftp.drupal.org/files/projects/acquia_search-2.1.24.zip",
+            "reference": "2.1.24",
+            "shasum": "3daf8aae53a437b099db6dcbb67706996390b54e"
+        },
+        "require": {
+            "cweagans/composer-patches": "^1.6.7",
+            "drupal/acquia_connector": "^3",
+            "drupal/core": "^8.9 || ^9",
+            "drupal/search_api": "^1.17",
+            "drupal/search_api_solr": "^1.9",
+            "drupal/search_api_solr_multilingual": "1.3"
+        },
+        "type": "drupal-module",
+        "extra": {
+            "drupal": {
+                "version": "2.1.24",
+                "datestamp": "1614298962",
+                "security-coverage": {
+                    "status": "covered",
+                    "message": "Covered by Drupal's security advisory policy"
+                }
+            },
+            "branch-alias": {
+                "dev-2.x": "2.x-dev"
+            },
+            "enable-patching": true,
+            "patches": {
+                "drupal/search_api_solr_multilingual": {
+                    "Issue 3029421: Remove handler schema/fieldtypes checking": "https://www.drupal.org/files/issues/2020-06-05/3029421-4-Remove-check-on-Acquia-Search.patch"
+                }
+            }
+        },
+        "installation-source": "dist",
+        "notification-url": "https://packages.drupal.org/8/downloads",
+        "license": [
+            "GPL-2.0-or-later"
+        ],
+        "authors": [
+            {
+                "name": "Nick_vh",
+                "homepage": "https://www.drupal.org/user/122682"
+            },
+            {
+                "name": "acquia",
+                "homepage": "https://www.drupal.org/user/1231722"
+            },
+            {
+                "name": "dmitrii",
+                "homepage": "https://www.drupal.org/user/411965"
+            },
+            {
+                "name": "japerry",
+                "homepage": "https://www.drupal.org/user/45640"
+            },
+            {
+                "name": "pwolanin",
+                "homepage": "https://www.drupal.org/user/49851"
+            }
+        ],
+        "description": "Provides integration between your Drupal site and Acquia's hosted search service",
+        "homepage": "https://www.drupal.org/project/acquia_search",
+        "support": {
+            "source": "https://git.drupalcode.org/project/acquia_search"
         }
     },
     {
@@ -4644,21 +4712,21 @@
     },
     {
         "name": "drupal/search_api",
-        "version": "1.16.0",
-        "version_normalized": "1.16.0.0",
+        "version": "1.19.0",
+        "version_normalized": "1.19.0.0",
         "source": {
             "type": "git",
             "url": "https://git.drupalcode.org/project/search_api.git",
-            "reference": "8.x-1.16"
+            "reference": "8.x-1.19"
         },
         "dist": {
             "type": "zip",
-            "url": "https://ftp.drupal.org/files/projects/search_api-8.x-1.16.zip",
-            "reference": "8.x-1.16",
-            "shasum": "59bf49fd506d532b0da62e30165d06057ab90013"
+            "url": "https://ftp.drupal.org/files/projects/search_api-8.x-1.19.zip",
+            "reference": "8.x-1.19",
+            "shasum": "5654e9d02117e28c585d89a25ea3cc40d20c5019"
         },
         "require": {
-            "drupal/core": "^8.7.4"
+            "drupal/core": "^8.8 || ^9"
         },
         "conflict": {
             "drupal/search_api_solr": "2.* || 3.0 || 3.1"
@@ -4676,8 +4744,8 @@
         "type": "drupal-module",
         "extra": {
             "drupal": {
-                "version": "8.x-1.16",
-                "datestamp": "1588361091",
+                "version": "8.x-1.19",
+                "datestamp": "1612192040",
                 "security-coverage": {
                     "status": "covered",
                     "message": "Covered by Drupal's security advisory policy"
@@ -4692,7 +4760,7 @@
         "installation-source": "dist",
         "notification-url": "https://packages.drupal.org/8/downloads",
         "license": [
-            "GPL-2.0+"
+            "GPL-2.0-or-later"
         ],
         "authors": [
             {
@@ -4789,23 +4857,28 @@
     },
     {
         "name": "drupal/search_api_solr",
-        "version": "1.5.0",
-        "version_normalized": "1.5.0.0",
+        "version": "1.10.0",
+        "version_normalized": "1.10.0.0",
         "source": {
             "type": "git",
             "url": "https://git.drupalcode.org/project/search_api_solr.git",
-            "reference": "8.x-1.5"
+            "reference": "8.x-1.10"
         },
         "dist": {
             "type": "zip",
-            "url": "https://ftp.drupal.org/files/projects/search_api_solr-8.x-1.5.zip",
-            "reference": "8.x-1.5",
-            "shasum": "a8b276e93a229cf108a73d028738a3f6ccfd1d6d"
+            "url": "https://ftp.drupal.org/files/projects/search_api_solr-8.x-1.10.zip",
+            "reference": "8.x-1.10",
+            "shasum": "102f5ab2eed75593c2cc30dae71db57ac9485a9a"
         },
         "require": {
-            "drupal/core": "~8.0",
-            "drupal/search_api": "~1.3",
-            "solarium/solarium": "3.8.*"
+            "drupal/core": "^8.9 || ^9",
+            "drupal/search_api": "^1.19",
+            "solarium/solarium": "^6.0"
+        },
+        "conflict": {
+            "drupal/acquia_connector": "<1.24 || ^2",
+            "drupal/acquia_search_solr": "*",
+            "drupal/search_api_pantheon": "<1.1"
         },
         "require-dev": {
             "drupal/facets": "1.x-dev",
@@ -4821,12 +4894,15 @@
         "type": "drupal-module",
         "extra": {
             "drupal": {
-                "version": "8.x-1.5",
-                "datestamp": "1592392104",
+                "version": "8.x-1.10",
+                "datestamp": "1614330588",
                 "security-coverage": {
                     "status": "covered",
                     "message": "Covered by Drupal's security advisory policy"
                 }
+            },
+            "branch-alias": {
+                "dev-8.x-1.x": "1.x-dev"
             }
         },
         "installation-source": "dist",
@@ -4866,6 +4942,64 @@
             "source": "http://git.drupal.org/project/search_api_solr.git",
             "issues": "https://www.drupal.org/project/issues/search_api_solr",
             "irc": "irc://irc.freenode.org/drupal-search-api"
+        }
+    },
+    {
+        "name": "drupal/search_api_solr_multilingual",
+        "version": "1.3.0",
+        "version_normalized": "1.3.0.0",
+        "source": {
+            "type": "git",
+            "url": "https://git.drupalcode.org/project/search_api_solr_multilingual.git",
+            "reference": "8.x-1.3"
+        },
+        "dist": {
+            "type": "zip",
+            "url": "https://ftp.drupal.org/files/projects/search_api_solr_multilingual-8.x-1.3.zip",
+            "reference": "8.x-1.3",
+            "shasum": "57a9e0ce9f9bace2651a38bae18ae71c1522743f"
+        },
+        "require": {
+            "drupal/core": "^8.9 || ^9",
+            "drupal/search_api_solr": "^1.8",
+            "maennchen/zipstream-php": "0.4.*"
+        },
+        "type": "drupal-module",
+        "extra": {
+            "drupal": {
+                "version": "8.x-1.3",
+                "datestamp": "1613390509",
+                "security-coverage": {
+                    "status": "covered",
+                    "message": "Covered by Drupal's security advisory policy"
+                }
+            },
+            "branch-alias": {
+                "dev-8.x-1.x": "1.x-dev"
+            },
+            "patches_applied": {
+                "Issue 3029421: Remove handler schema/fieldtypes checking": "https://www.drupal.org/files/issues/2020-06-05/3029421-4-Remove-check-on-Acquia-Search.patch"
+            }
+        },
+        "installation-source": "dist",
+        "notification-url": "https://packages.drupal.org/8/downloads",
+        "license": [
+            "GPL-2.0-or-later"
+        ],
+        "authors": [
+            {
+                "name": "cspitzlay",
+                "homepage": "https://www.drupal.org/user/419305"
+            },
+            {
+                "name": "mkalkbrenner",
+                "homepage": "https://www.drupal.org/user/124705"
+            }
+        ],
+        "description": "Offers an implementation of the Search API that uses an Apache Solr server for indexing content.",
+        "homepage": "https://www.drupal.org/project/search_api_solr_multilingual",
+        "support": {
+            "source": "https://git.drupalcode.org/project/search_api_solr_multilingual"
         }
     },
     {
@@ -6941,6 +7075,60 @@
         ]
     },
     {
+        "name": "maennchen/zipstream-php",
+        "version": "v0.4.1",
+        "version_normalized": "0.4.1.0",
+        "source": {
+            "type": "git",
+            "url": "https://github.com/maennchen/ZipStream-PHP.git",
+            "reference": "89e0cdb3c9ecabef4da988852003781a7802afb7"
+        },
+        "dist": {
+            "type": "zip",
+            "url": "https://api.github.com/repos/maennchen/ZipStream-PHP/zipball/89e0cdb3c9ecabef4da988852003781a7802afb7",
+            "reference": "89e0cdb3c9ecabef4da988852003781a7802afb7",
+            "shasum": ""
+        },
+        "require": {
+            "ext-mbstring": "*",
+            "php": ">= 5.6"
+        },
+        "require-dev": {
+            "phpunit/phpunit": "4.3.*"
+        },
+        "time": "2016-09-13T10:29:17+00:00",
+        "type": "library",
+        "installation-source": "dist",
+        "autoload": {
+            "psr-4": {
+                "ZipStream\\": "src/"
+            }
+        },
+        "notification-url": "https://packagist.org/downloads/",
+        "license": [
+            "MIT"
+        ],
+        "authors": [
+            {
+                "name": "Paul Duncan",
+                "email": "pabs@pablotron.org"
+            },
+            {
+                "name": "Jesse Donat",
+                "email": "donatj@gmail.com"
+            },
+            {
+                "name": "Jonatan Männchen",
+                "email": "jonatan@maennchen.ch"
+            }
+        ],
+        "description": "ZipStream is a library for dynamically streaming dynamic zip files from PHP without writing to the disk at all on the server.",
+        "keywords": [
+            "stream",
+            "zip"
+        ]
+    },
+    {
         "name": "markbaker/complex",
         "version": "1.4.8",
         "version_normalized": "1.4.8.0",
@@ -8119,6 +8307,54 @@
         ]
     },
     {
+        "name": "psr/event-dispatcher",
+        "version": "1.0.0",
+        "version_normalized": "1.0.0.0",
+        "source": {
+            "type": "git",
+            "url": "https://github.com/php-fig/event-dispatcher.git",
+            "reference": "dbefd12671e8a14ec7f180cab83036ed26714bb0"
+        },
+        "dist": {
+            "type": "zip",
+            "url": "https://api.github.com/repos/php-fig/event-dispatcher/zipball/dbefd12671e8a14ec7f180cab83036ed26714bb0",
+            "reference": "dbefd12671e8a14ec7f180cab83036ed26714bb0",
+            "shasum": ""
+        },
+        "require": {
+            "php": ">=7.2.0"
+        },
+        "time": "2019-01-08T18:20:26+00:00",
+        "type": "library",
+        "extra": {
+            "branch-alias": {
+                "dev-master": "1.0.x-dev"
+            }
+        },
+        "installation-source": "dist",
+        "autoload": {
+            "psr-4": {
+                "Psr\\EventDispatcher\\": "src/"
+            }
+        },
+        "notification-url": "https://packagist.org/downloads/",
+        "license": [
+            "MIT"
+        ],
+        "authors": [
+            {
+                "name": "PHP-FIG",
+                "homepage": "http://www.php-fig.org/"
+            }
+        ],
+        "description": "Standard interfaces for event handling.",
+        "keywords": [
+            "events",
+            "psr",
+            "psr-14"
+        ]
+    },
+    {
         "name": "psr/http-client",
         "version": "1.0.1",
         "version_normalized": "1.0.1.0",
@@ -8167,6 +8403,60 @@
             "http-client",
             "psr",
             "psr-18"
+        ]
+    },
+    {
+        "name": "psr/http-factory",
+        "version": "1.0.1",
+        "version_normalized": "1.0.1.0",
+        "source": {
+            "type": "git",
+            "url": "https://github.com/php-fig/http-factory.git",
+            "reference": "12ac7fcd07e5b077433f5f2bee95b3a771bf61be"
+        },
+        "dist": {
+            "type": "zip",
+            "url": "https://api.github.com/repos/php-fig/http-factory/zipball/12ac7fcd07e5b077433f5f2bee95b3a771bf61be",
+            "reference": "12ac7fcd07e5b077433f5f2bee95b3a771bf61be",
+            "shasum": ""
+        },
+        "require": {
+            "php": ">=7.0.0",
+            "psr/http-message": "^1.0"
+        },
+        "time": "2019-04-30T12:38:16+00:00",
+        "type": "library",
+        "extra": {
+            "branch-alias": {
+                "dev-master": "1.0.x-dev"
+            }
+        },
+        "installation-source": "dist",
+        "autoload": {
+            "psr-4": {
+                "Psr\\Http\\Message\\": "src/"
+            }
+        },
+        "notification-url": "https://packagist.org/downloads/",
+        "license": [
+            "MIT"
+        ],
+        "authors": [
+            {
+                "name": "PHP-FIG",
+                "homepage": "http://www.php-fig.org/"
+            }
+        ],
+        "description": "Common interfaces for PSR-7 HTTP message factories",
+        "keywords": [
+            "factory",
+            "http",
+            "message",
+            "psr",
+            "psr-17",
+            "psr-7",
+            "request",
+            "response"
         ]
     },
     {
@@ -8438,44 +8728,45 @@
     },
     {
         "name": "solarium/solarium",
-        "version": "3.8.1",
-        "version_normalized": "3.8.1.0",
+        "version": "6.1.1",
+        "version_normalized": "6.1.1.0",
         "source": {
             "type": "git",
             "url": "https://github.com/solariumphp/solarium.git",
-            "reference": "c353babec89fdbe8c64054bfec8e77bcb5da6705"
+            "reference": "a161014dea4799c46adeb542d0a25ec334dcccc2"
         },
         "dist": {
             "type": "zip",
-            "url": "https://api.github.com/repos/solariumphp/solarium/zipball/c353babec89fdbe8c64054bfec8e77bcb5da6705",
-            "reference": "c353babec89fdbe8c64054bfec8e77bcb5da6705",
+            "url": "https://api.github.com/repos/solariumphp/solarium/zipball/a161014dea4799c46adeb542d0a25ec334dcccc2",
+            "reference": "a161014dea4799c46adeb542d0a25ec334dcccc2",
             "shasum": ""
         },
         "require": {
-            "php": ">=5.3.2",
-            "symfony/event-dispatcher": "~2.3|~3.0"
+            "ext-json": "*",
+            "php": "^7.3 || ^8.0",
+            "psr/event-dispatcher": "^1.0",
+            "psr/http-client": "^1.0",
+            "psr/http-factory": "^1.0",
+            "symfony/event-dispatcher-contracts": "^1.0 || ^2.0"
         },
         "require-dev": {
-            "guzzlehttp/guzzle": "^3.8 || ^6.2",
-            "phpunit/phpunit": "~3.7",
-            "satooshi/php-coveralls": "~1.0",
-            "squizlabs/php_codesniffer": "~1.4",
-            "zendframework/zendframework1": "~1.12"
+            "escapestudios/symfony2-coding-standard": "^3.11",
+            "guzzlehttp/guzzle": "^7.2",
+            "nyholm/psr7": "^1.2",
+            "php-http/guzzle7-adapter": "^0.1",
+            "phpstan/extension-installer": "^1.0",
+            "phpstan/phpstan": "^0.12",
+            "phpstan/phpstan-phpunit": "^0.12",
+            "phpunit/phpunit": "^8.5 || ^9.4",
+            "roave/security-advisories": "dev-master",
+            "symfony/event-dispatcher": "^4.3 || ^5.0"
         },
-        "suggest": {
-            "minimalcode/search": "Query builder compatible with Solarium, allows simplified solr-query handling"
-        },
-        "time": "2017-02-02T13:32:22+00:00",
+        "time": "2021-02-05T13:03:56+00:00",
         "type": "library",
-        "extra": {
-            "branch-alias": {
-                "dev-develop": "3.3.x-dev"
-            }
-        },
         "installation-source": "dist",
         "autoload": {
-            "psr-0": {
-                "Solarium\\": "library/"
+            "psr-4": {
+                "Solarium\\": "src/"
             }
         },
         "notification-url": "https://packagist.org/downloads/",
@@ -8485,7 +8776,7 @@
         "authors": [
             {
                 "name": "See GitHub contributors",
-                "homepage": "https://github.com/basdenooijer/solarium/contributors"
+                "homepage": "https://github.com/solariumphp/solarium/contributors"
             }
         ],
         "description": "PHP Solr client",
@@ -9325,6 +9616,84 @@
         ],
         "description": "Symfony EventDispatcher Component",
         "homepage": "https://symfony.com",
+        "funding": [
+            {
+                "url": "https://symfony.com/sponsor",
+                "type": "custom"
+            },
+            {
+                "url": "https://github.com/fabpot",
+                "type": "github"
+            },
+            {
+                "url": "https://tidelift.com/funding/github/packagist/symfony/symfony",
+                "type": "tidelift"
+            }
+        ]
+    },
+    {
+        "name": "symfony/event-dispatcher-contracts",
+        "version": "v2.4.0",
+        "version_normalized": "2.4.0.0",
+        "source": {
+            "type": "git",
+            "url": "https://github.com/symfony/event-dispatcher-contracts.git",
+            "reference": "69fee1ad2332a7cbab3aca13591953da9cdb7a11"
+        },
+        "dist": {
+            "type": "zip",
+            "url": "https://api.github.com/repos/symfony/event-dispatcher-contracts/zipball/69fee1ad2332a7cbab3aca13591953da9cdb7a11",
+            "reference": "69fee1ad2332a7cbab3aca13591953da9cdb7a11",
+            "shasum": ""
+        },
+        "require": {
+            "php": ">=7.2.5",
+            "psr/event-dispatcher": "^1"
+        },
+        "suggest": {
+            "symfony/event-dispatcher-implementation": ""
+        },
+        "time": "2021-03-23T23:28:01+00:00",
+        "type": "library",
+        "extra": {
+            "branch-alias": {
+                "dev-main": "2.4-dev"
+            },
+            "thanks": {
+                "name": "symfony/contracts",
+                "url": "https://github.com/symfony/contracts"
+            }
+        },
+        "installation-source": "dist",
+        "autoload": {
+            "psr-4": {
+                "Symfony\\Contracts\\EventDispatcher\\": ""
+            }
+        },
+        "notification-url": "https://packagist.org/downloads/",
+        "license": [
+            "MIT"
+        ],
+        "authors": [
+            {
+                "name": "Nicolas Grekas",
+                "email": "p@tchwork.com"
+            },
+            {
+                "name": "Symfony Community",
+                "homepage": "https://symfony.com/contributors"
+            }
+        ],
+        "description": "Generic abstractions related to dispatching event",
+        "homepage": "https://symfony.com",
+        "keywords": [
+            "abstractions",
+            "contracts",
+            "decoupling",
+            "interfaces",
+            "interoperability",
+            "standards"
+        ],
         "funding": [
             {
                 "url": "https://symfony.com/sponsor",
