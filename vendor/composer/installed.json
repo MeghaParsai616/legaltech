@@ -3508,18 +3508,18 @@
     },
     {
         "name": "drupal/honeypot",
-        "version": "2.0.0",
-        "version_normalized": "2.0.0.0",
+        "version": "2.0.1",
+        "version_normalized": "2.0.1.0",
         "source": {
             "type": "git",
             "url": "https://git.drupalcode.org/project/honeypot.git",
-            "reference": "2.0.0"
+            "reference": "2.0.1"
         },
         "dist": {
             "type": "zip",
-            "url": "https://ftp.drupal.org/files/projects/honeypot-2.0.0.zip",
-            "reference": "2.0.0",
-            "shasum": "6f8701f5be173595318e6afe9ff744edb324f85c"
+            "url": "https://ftp.drupal.org/files/projects/honeypot-2.0.1.zip",
+            "reference": "2.0.1",
+            "shasum": "c29d248c0fdcdf733a31b9214355acfa73716632"
         },
         "require": {
             "drupal/core": "^8.0 || ^9.0"
@@ -3527,8 +3527,8 @@
         "type": "drupal-module",
         "extra": {
             "drupal": {
-                "version": "2.0.0",
-                "datestamp": "1588105107",
+                "version": "2.0.1",
+                "datestamp": "1597855128",
                 "security-coverage": {
                     "status": "covered",
                     "message": "Covered by Drupal's security advisory policy"
@@ -3682,28 +3682,28 @@
     },
     {
         "name": "drupal/leaflet",
-        "version": "1.36.0",
-        "version_normalized": "1.36.0.0",
+        "version": "1.46.0",
+        "version_normalized": "1.46.0.0",
         "source": {
             "type": "git",
             "url": "https://git.drupalcode.org/project/leaflet.git",
-            "reference": "8.x-1.36"
+            "reference": "8.x-1.46"
         },
         "dist": {
             "type": "zip",
-            "url": "https://ftp.drupal.org/files/projects/leaflet-8.x-1.36.zip",
-            "reference": "8.x-1.36",
-            "shasum": "e214cda64e7141709010ecb80c83ada747345e0d"
+            "url": "https://ftp.drupal.org/files/projects/leaflet-8.x-1.46.zip",
+            "reference": "8.x-1.46",
+            "shasum": "82da6a309b29c5e7cdcd54f4602379450982c317"
         },
         "require": {
-            "drupal/core": "^8 || ^9",
+            "drupal/core": "^8.8 || ^9",
             "drupal/geofield": "^1.0"
         },
         "type": "drupal-module",
         "extra": {
             "drupal": {
-                "version": "8.x-1.36",
-                "datestamp": "1587388724",
+                "version": "8.x-1.46",
+                "datestamp": "1605466674",
                 "security-coverage": {
                     "status": "covered",
                     "message": "Covered by Drupal's security advisory policy"
@@ -4284,27 +4284,27 @@
     },
     {
         "name": "drupal/office_hours",
-        "version": "1.2.0",
-        "version_normalized": "1.2.0.0",
+        "version": "1.3.0",
+        "version_normalized": "1.3.0.0",
         "source": {
             "type": "git",
             "url": "https://git.drupalcode.org/project/office_hours.git",
-            "reference": "8.x-1.2"
+            "reference": "8.x-1.3"
         },
         "dist": {
             "type": "zip",
-            "url": "https://ftp.drupal.org/files/projects/office_hours-8.x-1.2.zip",
-            "reference": "8.x-1.2",
-            "shasum": "8d5e98536fd11fe84be6d81768944c463970f7fc"
+            "url": "https://ftp.drupal.org/files/projects/office_hours-8.x-1.3.zip",
+            "reference": "8.x-1.3",
+            "shasum": "92f3501b72de9bfce282981d8f1b2eec18822c29"
         },
         "require": {
-            "drupal/core": "*"
+            "drupal/core": "^8 || ^9"
         },
         "type": "drupal-module",
         "extra": {
             "drupal": {
-                "version": "8.x-1.2",
-                "datestamp": "1561108381",
+                "version": "8.x-1.3",
+                "datestamp": "1592488115",
                 "security-coverage": {
                     "status": "covered",
                     "message": "Covered by Drupal's security advisory policy"
@@ -5085,18 +5085,18 @@
     },
     {
         "name": "drupal/token",
-        "version": "1.7.0",
-        "version_normalized": "1.7.0.0",
+        "version": "1.9.0",
+        "version_normalized": "1.9.0.0",
         "source": {
             "type": "git",
             "url": "https://git.drupalcode.org/project/token.git",
-            "reference": "8.x-1.7"
+            "reference": "8.x-1.9"
         },
         "dist": {
             "type": "zip",
-            "url": "https://ftp.drupal.org/files/projects/token-8.x-1.7.zip",
-            "reference": "8.x-1.7",
-            "shasum": "c7e3a3757282e4c94e3c1fff08d01e22155cb853"
+            "url": "https://ftp.drupal.org/files/projects/token-8.x-1.9.zip",
+            "reference": "8.x-1.9",
+            "shasum": "a5d234382a1a0e4ba61d4c7a2fa10671ca656be4"
         },
         "require": {
             "drupal/core": "^8.8 || ^9"
@@ -5104,8 +5104,8 @@
         "type": "drupal-module",
         "extra": {
             "drupal": {
-                "version": "8.x-1.7",
-                "datestamp": "1589314266",
+                "version": "8.x-1.9",
+                "datestamp": "1608284866",
                 "security-coverage": {
                     "status": "covered",
                     "message": "Covered by Drupal's security advisory policy"
@@ -5120,7 +5120,7 @@
         "installation-source": "dist",
         "notification-url": "https://packages.drupal.org/8/downloads",
         "license": [
-            "GPL-2.0+"
+            "GPL-2.0-or-later"
         ],
         "authors": [
             {
