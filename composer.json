@@ -23,7 +23,7 @@
     "drupal/console": "^1",
     "drupal/geofield": "^1.8",
     "drupal/geolocation": "^3.0",
-    "drupal/leaflet": "^1.36",
+    "drupal/leaflet": "^2.1.13",
     "drupal/migrate_plus": "^5.0",
     "drupal/migrate_tools": "^4.5",
     "drupal/office_hours": "^1.2",

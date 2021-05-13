@@ -6,7 +6,7 @@ package: Geofield
 dependencies:
   - leaflet:leaflet
 
-# Information added by Drupal.org packaging script on 2020-11-15
-version: '8.x-1.46'
+# Information added by Drupal.org packaging script on 2021-03-08
+version: '2.1.13'
 project: 'leaflet'
-datestamp: 1605466676
+datestamp: 1615195093
