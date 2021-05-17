@@ -35,7 +35,7 @@
     "drupal/geocoder": "^3.7",
     "drupal/acquia_connector": "^3",
     "drupal/search_api": "^1.16",
-    "drupal/search_api_solr": "^1.0",
+    "drupal/search_api_solr": "^4",
     "drupal/search_api_location": "^1.0@alpha",
     "drupal/facets": "^1.4",
     "drupal/geofield_map": "^2.65",
@@ -67,7 +67,7 @@
     "drupal/salesforce": "^4.1",
     "drupal/dynamic_entity_reference": "^2.0",
     "drupal/typed_data": "^1.0@alpha",
-    "drupal/acquia_search": "^2"
+    "drupal/acquia_search": "^3"
   },
   "require-dev": {
     "drupal/devel": "^1.0",

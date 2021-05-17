@@ -2,11 +2,14 @@
 
 namespace Drupal\acquia_search\EventSubscriber;
 
-use Drupal\acquia_connector\CryptConnector;
-use Drupal\acquia_connector\Helper\Storage;
+use Drupal\acquia_search\AcquiaCryptConnector;
+use Drupal\acquia_search\Helper\Flood;
+use Drupal\acquia_search\Helper\Runtime;
+use Drupal\acquia_search\Helper\Storage;
 use Drupal\Component\Utility\Crypt;
 use Drupal\search_api_solr\Solarium\EventDispatcher\EventProxy;
 use Solarium\Core\Client\Adapter\AdapterHelper;
+use Solarium\Core\Client\Client;
 use Solarium\Core\Client\Response;
 use Solarium\Core\Event\Events;
 use Solarium\Core\Plugin\AbstractPlugin;
@@ -14,14 +17,18 @@ use Solarium\Exception\HttpException;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
 /**
- * Extends Solarium plugin: authenticate, etc.
+ * Class SearchSubscriber.
+ *
+ * Extends Solarium plugin for the Acquia Search module: authenticate, etc.
+ *
+ * @package Drupal\acquia_search\EventSubscriber
  */
 class SearchSubscriber extends AbstractPlugin implements EventSubscriberInterface {
 
   /**
-   * Solarium client.
+   * {@inheritdoc}
    *
-   * @var \Solarium\Core\Client\Client
+   * @var \Solarium\Client
    */
   protected $client;
 
@@ -63,20 +70,39 @@ class SearchSubscriber extends AbstractPlugin implements EventSubscriberInterfac
    *   PreExecuteRequest event.
    */
   public function preExecuteRequest(EventProxy $event) {
-    // If no client exists, its not an acquia solr server.
-    if (!$this->client) {
-      return;
-    }
 
     /** @var \Solarium\Core\Client\Request $request */
     $request = $event->getRequest();
+
+    if (!($this->client instanceof Client)) {
+      return;
+    }
+
+    // Run Flood control checks.
+    if (!Flood::isAllowed($request->getHandler())) {
+      // If request should be blocked, show an error message.
+      $message = 'The Acquia Search flood control mechanism has blocked a Solr query due to API usage limits. You should retry in a few seconds. Contact the site administrator if this message persists.';
+      \Drupal::messenger()->addError($message);
+
+      // Build a static response which avoids a network request to Solr.
+      $response = new Response($message, ['HTTP/1.1 429 Too Many Requests']);
+      $event->setResponse($response);
+      $event->stopPropagation();
+      return;
+    }
     $request->addParam('request_id', uniqid(), TRUE);
+    if ($request->getFileUpload()) {
+      $helper = new AdapterHelper();
+      $body = $helper->buildUploadBodyFromRequest($request);
+      $request->setRawData($body);
+    }
+
     // If we're hosted on Acquia, and have an Acquia request ID,
     // append it to the request so that we map Solr queries to Acquia search
     // requests.
     if (isset($_ENV['HTTP_X_REQUEST_ID'])) {
       $xid = empty($_ENV['HTTP_X_REQUEST_ID']) ? '-' : $_ENV['HTTP_X_REQUEST_ID'];
-      $request->addParam('x-request-id', $xid);
+      $request->addParam('x-request-id', $xid, TRUE);
     }
     $endpoint = $this->client->getEndpoint();
     $this->uri = AdapterHelper::buildUri($request, $endpoint);
@@ -91,9 +117,10 @@ class SearchSubscriber extends AbstractPlugin implements EventSubscriberInterfac
       $raw_post_data = $path . $query;
     }
 
-    $cookie = $this->calculateAuthCookie($raw_post_data, $this->nonce, time());
+    $cookie = $this->calculateAuthCookie($raw_post_data, $this->nonce);
     $request->addHeader('Cookie: ' . $cookie);
-    $request->addHeader('User-Agent: ' . 'acquia_search/' . \Drupal::config('acquia_search.settings')->get('version'));
+    $request->addHeader('User-Agent: ' . 'acquia_search/' . Storage::getVersion());
+
   }
 
   /**
@@ -105,19 +132,26 @@ class SearchSubscriber extends AbstractPlugin implements EventSubscriberInterfac
    * @throws \Solarium\Exception\HttpException
    */
   public function postExecuteRequest(EventProxy $event) {
-    // If no client exists, its not an acquia solr server.
-    if (!$this->client) {
+    if (!($this->client instanceof Client)) {
       return;
     }
 
     $response = $event->getResponse();
+
     if ($response->getStatusCode() != 200) {
-      throw new HttpException($response->getStatusMessage());
+      throw new HttpException(
+        $response->getStatusMessage(),
+        $response->getStatusCode(),
+        $response->getBody()
+      );
     }
+
     if ($event->getRequest()->getHandler() == 'admin/ping') {
       return;
     }
+
     $this->authenticateResponse($event->getResponse(), $this->nonce, $this->uri);
+
   }
 
   /**
@@ -136,24 +170,29 @@ class SearchSubscriber extends AbstractPlugin implements EventSubscriberInterfac
    * @throws \Solarium\Exception\HttpException
    */
   protected function authenticateResponse(Response $response, $nonce, $url) {
+
     $hmac = $this->extractHmac($response->getHeaders());
     if (!$this->validateResponse($hmac, $nonce, $response->getBody())) {
       throw new HttpException('Authentication of search content failed url: ' . $url);
     }
+
     return $response;
+
   }
 
   /**
    * Look in the headers and get the hmac_digest out.
    *
-   * @param mixed $headers
+   * @param array $headers
    *   Headers array.
    *
    * @return string
    *   Hmac_digest or empty string.
    */
-  public function extractHmac($headers) {
+  public function extractHmac(array $headers): string {
+
     $reg = [];
+
     if (is_array($headers)) {
       foreach ($headers as $value) {
         if (stristr($value, 'pragma') && preg_match("/hmac_digest=([^;]+);/i", $value, $reg)) {
@@ -161,7 +200,9 @@ class SearchSubscriber extends AbstractPlugin implements EventSubscriberInterfac
         }
       }
     }
+
     return '';
+
   }
 
   /**
@@ -182,10 +223,13 @@ class SearchSubscriber extends AbstractPlugin implements EventSubscriberInterfac
    *   TRUE if response is valid.
    */
   public function validateResponse($hmac, $nonce, $string, $derived_key = NULL, $env_id = NULL) {
+
     if (empty($derived_key)) {
       $derived_key = $this->getDerivedKey($env_id);
     }
+
     return $hmac == hash_hmac('sha1', $nonce . $string, $derived_key);
+
   }
 
   /**
@@ -197,91 +241,24 @@ class SearchSubscriber extends AbstractPlugin implements EventSubscriberInterfac
    * @param string $env_id
    *   Environment Id.
    *
-   * @return string
+   * @return string|null
    *   Derived Key.
    */
-  public function getDerivedKey($env_id = NULL) {
+  public function getDerivedKey($env_id = NULL): ?string {
+
     if (empty($env_id)) {
       $env_id = $this->client->getEndpoint()->getKey();
     }
 
-    // Get derived key for search v3 core if enabled.
-    $search_v3_enabled = \Drupal::config('acquia_search.settings')->get('search_v3_enabled');
-    if ($search_v3_enabled) {
-      $search_v3_index = $this->getSearchV3IndexKeys();
-      if ($search_v3_index) {
-        $this->derivedKey[$env_id] = CryptConnector::createDerivedKey($search_v3_index['product_policies']['salt'], $search_v3_index['key'], $search_v3_index['secret_key']);
-        return $this->derivedKey[$env_id];
-      }
+    // Get derived key for Acquia Search V3.
+    $search_v3_index = $this->getSearchIndexKeys();
+    if ($search_v3_index) {
+      $this->derivedKey[$env_id] = AcquiaCryptConnector::createDerivedKey($search_v3_index['product_policies']['salt'], $search_v3_index['key'], $search_v3_index['secret_key']);
+      return $this->derivedKey[$env_id];
     }
 
-    if (!isset($this->derivedKey[$env_id])) {
-      $server = $this->client->getEndpoint();
+    return NULL;
 
-      // If derived_key comes from configuration, use that.
-      // @todo make sure the derived_key doesnt make it permanently into the DB.
-      if (!empty($server->getOption('derived_key'))) {
-        return $server->getOption('derived_key');
-      }
-
-      $acquia_index_id = $server->getOption('index_id');
-      $storage = new Storage();
-      $key = $storage->getKey();
-
-      // See if we need to overwrite these values.
-      // @todo Fix Implement the derived key per solr environment storage.
-      // In any case, this is equal for all subscriptions. Also
-      // even if the search sub is different, the main subscription should be
-      // active.
-      $derived_key_salt = $this->getDerivedKeySalt();
-
-      // We use a salt from acquia.com in key derivation since this is a shared
-      // value that we could change on the AN side if needed to force any
-      // or all clients to use a new derived key.  We also use a string
-      // ('solr') specific to the service, since we want each service using a
-      // derived key to have a separate one.
-      if (empty($derived_key_salt) || empty($key) || empty($acquia_index_id)) {
-        // Expired or invalid subscription - don't continue.
-        $this->derivedKey[$env_id] = '';
-      }
-      elseif (!isset($this->derivedKey[$env_id])) {
-        $this->derivedKey[$env_id] = CryptConnector::createDerivedKey($derived_key_salt, $acquia_index_id, $key);
-      }
-    }
-
-    return $this->derivedKey[$env_id];
-  }
-
-  /**
-   * Returns the subscription's salt used to generate the derived key.
-   *
-   * The salt is stored in a system variable so that this module can continue
-   * connecting to Acquia Search even when the subscription data is not
-   * available.
-   * The most common reason for subscription data being unavailable is a failed
-   * heartbeat connection to rpc.acquia.com.
-   *
-   * Acquia Connector versions <= 7.x-2.7 pulled the derived key salt directly
-   * from the subscription data. In order to allow for seamless upgrades, this
-   * function checks whether the system variable exists and sets it with the
-   * data in the subscription if it doesn't.
-   *
-   * @return string
-   *   The derived key salt.
-   *
-   * @see http://drupal.org/node/1784114
-   */
-  public function getDerivedKeySalt() {
-    $salt = \Drupal::config('acquia_search.settings')->get('derived_key_salt');
-    if (!$salt) {
-      // If the variable doesn't exist, set it using the subscription data.
-      $subscription = \Drupal::state()->get('acquia_subscription_data');
-      if (isset($subscription['derived_key_salt'])) {
-        \Drupal::configFactory()->getEditable('acquia_search.settings')->set('derived_key_salt', $subscription['derived_key_salt'])->save();
-        $salt = $subscription['derived_key_salt'];
-      }
-    }
-    return $salt;
   }
 
   /**
@@ -291,8 +268,6 @@ class SearchSubscriber extends AbstractPlugin implements EventSubscriberInterfac
    *   Data string.
    * @param string $nonce
    *   Nonce.
-   * @param int $time
-   *   Request time.
    * @param string $derived_key
    *   Derived key.
    * @param string $env_id
@@ -301,47 +276,42 @@ class SearchSubscriber extends AbstractPlugin implements EventSubscriberInterfac
    * @return string
    *   Auth cookie string.
    */
-  public function calculateAuthCookie($string, $nonce, $time, $derived_key = NULL, $env_id = NULL) {
+  public function calculateAuthCookie($string, $nonce, $derived_key = NULL, $env_id = NULL) {
+
     if (empty($derived_key)) {
       $derived_key = $this->getDerivedKey($env_id);
     }
+
     if (empty($derived_key)) {
       // Expired or invalid subscription - don't continue.
       return '';
     }
-    else {
-      return 'acquia_solr_time=' . $time . '; acquia_solr_nonce=' . $nonce . '; acquia_solr_hmac=' . hash_hmac('sha1', $time . $nonce . $string, $derived_key) . ';';
-    }
+
+    $time = time();
+
+    $hmac = hash_hmac('sha1', $time . $nonce . $string, $derived_key);
+
+    return sprintf('acquia_solr_time=%s; acquia_solr_nonce=%s; acquia_solr_hmac=%s;', $time, $nonce, $hmac);
+
   }
 
   /**
-   * Fetches the search v3 index keys.
+   * Fetches the Acquia Search v3 index keys.
    *
    * @return array|null
-   *   Search v3 index keys, NULL if unavailable.
+   *   Search v3 index keys.
    */
-  public function getSearchV3IndexKeys() {
-    $core_service = acquia_search_get_core_service();
+  public function getSearchIndexKeys(): ?array {
+
+    $core_service = Runtime::getPreferredSearchCoreService();
+
+    // Preferred core isn't available - you have to configure it using settings
+    // described in the README.txt.
     if (!$core_service->isPreferredCoreAvailable()) {
-      return;
-    }
-    $core = $core_service->getPreferredCore();
-    // Check the core version to see if it's v2 or v3 core.
-    if (empty($core['version']) || $core['version'] !== 'v3') {
-      return;
+      return NULL;
     }
 
-    $search_v3_client = acquia_search_get_v3_client();
-    if (!$search_v3_client) {
-      return;
-    }
-
-    $storage = new Storage();
-    $acquia_identifier = $storage->getIdentifier();
-    $search_v3_index = $search_v3_client->getKeys($core['core_id'], $acquia_identifier);
-    if (is_array($search_v3_index) && !empty($search_v3_index)) {
-      return $search_v3_index;
-    }
+    return $core_service->getPreferredCore()['data'];
 
   }
 
