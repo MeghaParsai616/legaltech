@@ -1,0 +1,7 @@
+atlas_blocks.facility_name_autocomplete:
+  path: '/facility-search/autocomplete/name'
+  defaults:
+    _controller: '\Drupal\atlas_blocks\Controller\AutocompleteController::facilityName'
+    _format: json
+  requirements:
+    _permission: 'access content'

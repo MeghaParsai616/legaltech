@@ -11,6 +11,17 @@ use Drupal\Core\Url;
  */
 class FacilitySearchForm extends FormBase {
 
+  const DISTANCE_OPTIONS = [
+    '-' => '-',
+    '4.82' => '3',
+    '8.04' => '5',
+    '16.09' => '10',
+    '40.23' => '25',
+    '80.47' => '50',
+    '160.934' => '100',
+    '321.869' => '200',
+  ];
+
   public function getFormId() {
     return 'facility_location_search_form';
   }
@@ -19,28 +30,29 @@ class FacilitySearchForm extends FormBase {
     $query_string = \Drupal::request()->query->all();
     $distance = $query_string['latlon']['from'] ?? '8.04';
     $location = $query_string['latlon']['value'] ?? '';
-    $distance_options = [
-      '-' => '-',
-      '4.82' => '3',
-      '8.04' => '5',
-      '16.09' => '10',
-      '40.23' => '25',
-      '80.47' => '50',
-      '160.934' => '100',
-      '321.869' => '200',
-    ];
+    $name = $query_string['name'] ?? '';
     $form['distance'] = [
       '#type' => 'select',
-      '#options' => $distance_options,
+      '#options' => self::DISTANCE_OPTIONS,
       '#default_value' => $distance,
       '#prefix' => $this->t('Within') . '<span id="distanceastext">',
       '#suffix' => '</span>' . $this->t('miles of'),
     ];
     $form['location'] = [
       '#type' => 'textfield',
-      '#title' => $this->t('Location'),
+      '#title' => '',
       '#placeholder' => $this->t('Address, ZIP, City, or State'),
       '#default_value' => $location,
+    ];
+    $form['or'] = [
+      '#markup' => '<div>or</div>',
+    ];
+    $form['name'] = [
+      '#type' => 'textfield',
+      '#title' => '',
+      '#placeholder' => $this->t('Facility Name'),
+      '#default_value' => $name,
+      '#autocomplete_route_name' => 'atlas_blocks.facility_name_autocomplete',
     ];
     $form['submit'] = [
       '#type' => 'submit',
@@ -50,21 +62,42 @@ class FacilitySearchForm extends FormBase {
   }
 
   public function submitForm(array &$form, FormStateInterface $form_state) {
-    $values = $form_state->getValues();
-    $distance = $values['distance'] ?? '-';
-    $location = $values['location'] ?? '';
-    $route_name = \Drupal::routeMatch()->getRouteName();
-    $query_string = array_merge(\Drupal::request()->query->all(), [
-      'latlon' => [
-        'distance' => [
-          'from' => $distance,
-        ],
-        'value' => $location
-      ],
-    ]);
+    $route_name = "view.facility_search_view.page_1";
+    $query_string = $this->getQueryString($form, $form_state);
     $url = Url::fromRoute($route_name, [], [
       'query' => $query_string,
     ]);
     $form_state->setRedirectUrl($url);
   }
+
+  public function getQueryString($form, $form_state) {
+    $values = $form_state->getValues();
+    $distance = $values['distance'] ?? '-';
+    $location = $values['location'] ?? '';
+    $name = $values['name'] ?? '';
+    $insurance = $values['insurance'] ?? '';
+
+    $query_items = [];
+    if ($location) {
+      $query_items['latlon'] = [
+        'distance' => [
+          'from' => $distance,
+        ],
+        'value' => $location
+      ];
+    }
+    if ($name) {
+      $query_items['name'] = $name;
+    }
+    if ($insurance) {
+      $query_items['f'] = [
+        'pi:' . $insurance,
+      ];
+    }
+
+    // Add query items to the current request.
+    $query_string = array_merge(\Drupal::request()->query->all(), $query_items);
+    return $query_string;
+  }
+
 }
