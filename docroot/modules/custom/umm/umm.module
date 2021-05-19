@@ -36,7 +36,7 @@ function umm_preprocess_user(&$variables){
         $dcount = $user_storage->getQuery()
           ->condition('status', 1)
           ->condition('roles', 'facility_designee')
-          ->condition('field_facility_designee.entity:facility_entity.id', $fid)
+          ->condition('field_facility_designee', $fid)
           ->count()->execute();
         $temp['fid'] = $fid;
         $temp['name'] = $fname;

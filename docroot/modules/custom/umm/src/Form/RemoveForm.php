@@ -38,7 +38,7 @@ class RemoveForm extends FormBase {
       $users = $user_storage->getQuery()
         ->condition('status', 1)
         ->condition('roles', 'facility_designee')
-        ->condition('field_facility_designee.entity:facility_entity.id', $eid)
+        ->condition('field_facility_designee', $eid)
         ->execute();
       $matchingUsers = User::loadMultiple($users);
     }else if($type == 'payer'){
@@ -52,7 +52,7 @@ class RemoveForm extends FormBase {
       $users = $user_storage->getQuery()
         ->condition('status', 1)
         ->condition('roles', 'partner_designee')
-        ->condition('field_partner_designee.entity:taxonomy_term.tid', $eid)
+        ->condition('field_partner_designee', $eid)
         ->execute();
       $matchingUsers = User::loadMultiple($users);
     }
