@@ -45,7 +45,7 @@ class RemoveForm extends FormBase {
       $users = $user_storage->getQuery()
         ->condition('status', 1)
         ->condition('roles', 'payer_designee')
-        ->condition('field_payer_designee.entity:taxonomy_term.tid', $eid)
+        ->condition('field_payer_designee', $eid)
         ->execute();
       $matchingUsers = User::loadMultiple($users);
     }else if($type == 'partner'){
