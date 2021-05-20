@@ -21,8 +21,8 @@ class FacilitySearchFormHome extends FacilitySearchForm {
     // Reorder the initial form.
     $home_form['location'] = $form['location'];
     $home_form['distance'] = $form['distance'];
-    $home_form['distance']['#suffix'] = '</span>' . $this->t('miles');
-    // Add the insurance field.
+    $home_form['distance']['#suffix'] = '</span><span class="miles">miles<span></div>';
+    // Get the insurance options.
     $insurance_accepted = \Drupal::service('entity_type.manager')
       ->getStorage('taxonomy_term')
       ->loadTree('private_insurance_accepted');
@@ -30,17 +30,20 @@ class FacilitySearchFormHome extends FacilitySearchForm {
     foreach ($insurance_accepted as $insurance) {
       $insurance_options[$insurance->tid] = $insurance->name;
     }
+    // Insurance field note.
     $tooltip_message = 'Call your health plan to make sure the facility you select is currently in
       network and understand your coverage options. Information on this website is reported by the
       facility and does not guarantee coverage.';
     $infodot = '<a class="infodot" data-toggle="tooltip" data-html="true" title data-original-title="'
       . $tooltip_message
       . '"><i class="fa fa-info-circle" aria-hidden="true"></i></a>';
+    // Insurance fields.
     $home_form['insurance'] = [
       '#type' => 'select',
       '#options' => $insurance_options,
       '#empty_option' => $this->t('Insurance (Optional)'),
-      '#suffix' => Markup::create('<div class="text-left">A note on insurance '.  $infodot . '</div>'),
+      '#prefix' => '<div class="insurance">',
+      '#suffix' => Markup::create('<div class="text-left">A note on insurance '.  $infodot . '</div></div><span class="or">or</span>'),
     ];
 
     // Add the remaining fields.

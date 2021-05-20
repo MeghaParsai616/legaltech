@@ -4,7 +4,7 @@
 
   $(document).ready(function(){
     //init insurance typeahead
-    $('.combobox').combobox({bsVersion: '4'});
+    $('#edit-insurance').combobox({bsVersion: '4'});
 
     //handle search button
     $('#homeSearch').click(function(){

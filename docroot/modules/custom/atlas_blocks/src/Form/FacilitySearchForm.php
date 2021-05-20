@@ -35,7 +35,7 @@ class FacilitySearchForm extends FormBase {
       '#type' => 'select',
       '#options' => self::DISTANCE_OPTIONS,
       '#default_value' => $distance,
-      '#prefix' => $this->t('Within') . '<span id="distanceastext">',
+      '#prefix' => '<div class="distance"><span class="within">Within</span><span id="distanceastext">',
       '#suffix' => '</span>' . $this->t('miles of'),
     ];
     $form['location'] = [
