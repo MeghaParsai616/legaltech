@@ -742,6 +742,14 @@ function checkForSubstring($arr,$string){
 function pesAverages($peses, $field, $optno){
   //build an array of the values for this field
   $temp = array();
+
+  if (count($peses) < 20) {
+    for ($i = 1; $i <= $optno; $i++) {
+      $percentages[$i] = 'Pending Data';
+    }
+    return $percentages;
+  }
+
   foreach($peses as $pes){
     $curr = $pes->get($field)->value;
     //we only want the ones that are not -7
@@ -775,6 +783,14 @@ function facilRatings($peses, $denominator){
     'low' => 0,
     'avg' => 0
   );
+  // Don't return results when there are less than 20 PESes.
+  if (count($peses) < 20) {
+    foreach ($temp as $key => $item) {
+      $ratings[$key] = 'Pending Data';
+    }
+    return $ratings;
+  }
+
   foreach($peses as $pes){
     $curr = $pes->get('facility_rating')->value;
     //sort the ratings into the three categories
