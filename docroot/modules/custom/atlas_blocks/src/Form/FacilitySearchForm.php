@@ -46,6 +46,9 @@ class FacilitySearchForm extends FormBase {
       '#type' => 'submit',
       '#value' => $this->t('Search'),
     ];
+    // Disable cache.
+    $form['#cache'] = ['max-age' => 0];
+
     return $form;
   }
 
@@ -67,4 +70,9 @@ class FacilitySearchForm extends FormBase {
     ]);
     $form_state->setRedirectUrl($url);
   }
+
+  public function getCacheMaxAge() {
+    return 0;
+  }
+
 }
