@@ -6,6 +6,7 @@ use Drupal\atlas_endpoints\Service\PesMassagerInterface;
 use Drupal\Core\Datetime\DrupalDateTime;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Session\AccountProxyInterface;
+use Drupal\create_pes_entity\Service\NlpClient;
 use Drupal\create_pes_entity\Service\PesHelper;
 use Drupal\rest\Plugin\ResourceBase;
 use Drupal\rest\ResourceResponse as RestResourceResponse;
@@ -63,7 +64,8 @@ class PesEndpoint extends ResourceBase {
     RequestStack $request_stack,
     EntityTypeManagerInterface $entity_type_manager,
     PesMassagerInterface $massager,
-    PesHelper $pes_helper
+    PesHelper $pes_helper,
+    NlpClient $nlp_client
   ) {
     parent::__construct($configuration, $plugin_id, $plugin_definition, $serializer_formats, $logger);
     $this->currentUser = $current_user;
@@ -72,6 +74,7 @@ class PesEndpoint extends ResourceBase {
     $this->pesStorage = $entity_type_manager->getStorage('pes');
     $this->massager = $massager;
     $this->pesHelper = $pes_helper;
+    $this->nlpClient = $nlp_client;
   }
 
   /**
@@ -88,11 +91,15 @@ class PesEndpoint extends ResourceBase {
       $container->get('request_stack'),
       $container->get('entity_type.manager'),
       $container->get('pes.massager'),
-      $container->get('pes.facility.helper')
+      $container->get('pes.facility.helper'),
+      $container->get('pes.nlp_client')
     );
   }
 
   public function post($body) {
+    $this->log('Headers: ', $this->requestStack->headers->all());
+    $this->log('Resource: PES<br>Method: POST', $body);
+
     // Initial validation.
     $isValid = $this->validate($body);
     if (!$isValid) {
@@ -126,12 +133,25 @@ class PesEndpoint extends ResourceBase {
     $timestamp = \Drupal::time()->getRequestTime();
     $date = DrupalDateTime::createFromTimestamp($timestamp, 'UTC')->format("Y-m-d");
     $lastPesId = $this->pesHelper->getLastId() + 1;
+
+    // Natural Language Processor.
+    $edited_review = '';
+    if (!empty($data['text_review'])) {
+      // Making a variable to use more than once.
+      $edited_review = $this->nlpClient->parse($data['text_review']);
+    }
+    $nlp_or_human_review = 0;
+    if (!empty($edited_review)) {
+      $nlp_or_human_review = 1;
+    }
+
     $newPes = $this->pesStorage->create([
       'date_submitted' => $date,
       'name' => 'PES response-' . $lastPesId,
       'facility_salesforce_id' => $data['salesforce_id'],
       'facility_rating' => $data['facility_rating'] ?? 0,
       'text_review_raw' => $data['text_review'] ?? '',
+      'text_review_edited' => $edited_review,
       'respondent_type' => $data['respondent_type'] ?? '_none',
       'extent_helped' => $data['extent_helped'] ?? '_none',
       'ability_to_deal' => $data['ability_to_deal'],
@@ -140,9 +160,10 @@ class PesEndpoint extends ResourceBase {
       'staff_showed_respect' => $data['staff_showed_respect'] ?? '_none',
       'info_on_services' => $data['info_on_services'] ?? '_none',
       'length_of_treatment' => $data['length_of_treatment'] ?? '_none',
-      'nlp_or_human_review' => $data['nlp_or_human_review'] ?? '_none',
+      'nlp_or_human_review' => $nlp_or_human_review,
       'pes_state' => $data['pes_state'] ?? '',
     ]);
+
     return $newPes;
   }
 
