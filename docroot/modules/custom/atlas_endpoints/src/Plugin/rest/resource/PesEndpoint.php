@@ -118,10 +118,11 @@ class PesEndpoint extends ResourceBase {
 
   protected function validate($data) {
     $valid = TRUE;
-    if (!isset($data['#19']) || empty($data['#19'])) {
-      $this->error['message'] = 'Salesforce ID not found.';
-      $valid = FALSE;
-    }
+    // TODO: Restore this validation.
+    // if (!isset($data['#19']) || empty($data['#19'])) {
+    //   $this->error['message'] = 'Salesforce ID not found.';
+    //   $valid = FALSE;
+    // }
     if (!isset($data['#16']) || empty($data['#16'][0])) {
       $this->error['message'] = 'Terms of service have not been accepted.';
       $valid = FALSE;
