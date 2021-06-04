@@ -11,3 +11,6 @@ services:
     class: Drupal\atlas_endpoints\Service\FormJsonEncoder
     tags:
       - { name: encoder, format: form }
+
+  pes.massager:
+    class: Drupal\atlas_endpoints\Service\AlchemerToPesMassager

@@ -2,14 +2,14 @@
 
 namespace Drupal\atlas_endpoints\Plugin\rest\resource;
 
+use Drupal\atlas_endpoints\Service\PesMassagerInterface;
 use Drupal\Core\Datetime\DrupalDateTime;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Session\AccountProxyInterface;
+use Drupal\create_pes_entity\Service\PesHelper;
 use Drupal\rest\Plugin\ResourceBase;
 use Drupal\rest\ResourceResponse as RestResourceResponse;
-use Exception;
 use Psr\Log\LoggerInterface;
-use stdClass;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\HttpFoundation\RequestStack;
 
@@ -47,7 +47,6 @@ class PesEndpoint extends ResourceBase {
    * @var array
    */
   protected $error = [
-    'code' => 0,
     'message' => '',
   ];
 
@@ -62,13 +61,17 @@ class PesEndpoint extends ResourceBase {
     LoggerInterface $logger,
     AccountProxyInterface $current_user,
     RequestStack $request_stack,
-    EntityTypeManagerInterface $entity_type_manager
+    EntityTypeManagerInterface $entity_type_manager,
+    PesMassagerInterface $massager,
+    PesHelper $pes_helper
   ) {
     parent::__construct($configuration, $plugin_id, $plugin_definition, $serializer_formats, $logger);
     $this->currentUser = $current_user;
     $this->requestStack = $request_stack->getCurrentRequest();
     $this->logger = $logger;
     $this->pesStorage = $entity_type_manager->getStorage('pes');
+    $this->massager = $massager;
+    $this->pesHelper = $pes_helper;
   }
 
   /**
@@ -84,22 +87,20 @@ class PesEndpoint extends ResourceBase {
       $container->get('current_user'),
       $container->get('request_stack'),
       $container->get('entity_type.manager'),
+      $container->get('pes.massager'),
+      $container->get('pes.facility.helper')
     );
   }
 
   public function post($body) {
-    $this->log('Headers: ', $this->requestStack->headers->all());
-    $error = [];
-    $response = [];
-    $this->log('Resource: PES<br>Method: POST', $body);
     // Initial validation.
     $isValid = $this->validate($body);
     if (!$isValid) {
       return new RestResourceResponse(['error' => $this->getLastError()]);
     }
     // Prepare data for being saved.
-    $massaged = $this->massage($body);
-    $pes = $this->addPes($massaged);
+    $massaged = $this->massager->massage($body);
+    $pes = $this->createPes($massaged);
     $pes->save();
 
     $output['status'] = 'processed';
@@ -109,53 +110,25 @@ class PesEndpoint extends ResourceBase {
   }
 
   protected function validate($data) {
-    return TRUE;
     $valid = TRUE;
-    if (!isset($data['salesforce_id'])) {
-      $this->error['code'] = 100;
+    if (!isset($data['#19']) || empty($data['#19'])) {
       $this->error['message'] = 'Salesforce ID not found.';
       $valid = FALSE;
     }
-    if (!isset($data['survey_data'])) {
-      $this->error['code'] = 110;
-      $this->error['message'] = 'Survey data not found.';
-      $valid = FALSE;
-    }
-    // Required Question IDs.
-    $requiredIds = [
-      5,
-    ];
-    if (!$this->keysExist($requiredIds, $data['survey_data'])) {
-      $this->error['code'] = 120;
-      $this->error['message'] = 'Missing required questions.';
+    if (!isset($data['#16']) || empty($data['#16'][0])) {
+      $this->error['message'] = 'Terms of service have not been accepted.';
       $valid = FALSE;
     }
     return $valid;
   }
 
-  protected function massage($data) {
-    $massaged['salesforce_id'] = '001f4000015kHeYAAU';
-    $massaged['facility_rating'] = '10';
-    $massaged['text_review'] = 'REVIEW';
-    $massaged['respondent_type'] = '1'; // Patient
-    $massaged['extent_helped'] = '1'; // Helped not at all
-    $massaged['ability_to_deal'] = '1'; // Much worse able to deal with problems
-    $massaged['talked_including_family'] = '1'; // Yes
-    $massaged['treatment_right_away'] = '1'; // Never able to get treatment right away
-    $massaged['staff_showed_respect'] = '1'; // Staff never showed respect
-    $massaged['info_on_services'] = '1'; // Info provided
-    $massaged['length_of_treatment'] = '1'; // Less than 1 week
-    $massaged['pes_state'] = 2229;
-    return $massaged;
-  }
-
-  protected function addPes(array $data) {
+  protected function createPes(array $data) {
     $timestamp = \Drupal::time()->getRequestTime();
     $date = DrupalDateTime::createFromTimestamp($timestamp, 'UTC')->format("Y-m-d");
-    $pesId = ''; // Get the last PES ID and add 1
+    $lastPesId = $this->pesHelper->getLastId() + 1;
     $newPes = $this->pesStorage->create([
       'date_submitted' => $date,
-      'name' => 'PES response-' . $pesId,
+      'name' => 'PES response-' . $lastPesId,
       'facility_salesforce_id' => $data['salesforce_id'],
       'facility_rating' => $data['facility_rating'] ?? 0,
       'text_review_raw' => $data['text_review'] ?? '',
@@ -170,7 +143,6 @@ class PesEndpoint extends ResourceBase {
       'nlp_or_human_review' => $data['nlp_or_human_review'] ?? '_none',
       'pes_state' => $data['pes_state'] ?? '',
     ]);
-    $newPes->save();
     return $newPes;
   }
 
