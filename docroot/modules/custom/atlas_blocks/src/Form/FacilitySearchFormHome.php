@@ -52,4 +52,11 @@ class FacilitySearchFormHome extends FacilitySearchForm {
     return $home_form;
   }
 
+  public function getQueryString($form, $form_state) {
+    $query =  parent::getQueryString($form, $form_state);
+    // Enable the Quality Data Provided filter by default.
+    $query['f'][0] = 'at:1';
+    return $query;
+  }
+
 }

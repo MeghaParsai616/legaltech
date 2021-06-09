@@ -28,7 +28,7 @@ class FacilitySearchForm extends FormBase {
 
   public function buildForm(array $form, FormStateInterface $form_state) {
     $query_string = \Drupal::request()->query->all();
-    $distance = $query_string['latlon']['from'] ?? '8.04';
+    $distance = $query_string['latlon']['distance']['from'] ?? '8.04';
     $location = $query_string['latlon']['value'] ?? '';
     $name = $query_string['name'] ?? '';
     $form['distance'] = [
