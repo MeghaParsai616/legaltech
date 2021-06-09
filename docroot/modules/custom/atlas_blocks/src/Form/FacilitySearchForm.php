@@ -17,7 +17,7 @@ class FacilitySearchForm extends FormBase {
 
   public function buildForm(array $form, FormStateInterface $form_state) {
     $query_string = \Drupal::request()->query->all();
-    $distance = $query_string['latlon']['from'] ?? '8.04';
+    $distance = $query_string['latlon']['distance']['from'] ?? '8.04';
     $location = $query_string['latlon']['value'] ?? '';
     $distance_options = [
       '-' => '-',
@@ -33,7 +33,7 @@ class FacilitySearchForm extends FormBase {
       '#type' => 'select',
       '#options' => $distance_options,
       '#default_value' => $distance,
-      '#prefix' => '<div class="distance"><span>Within</span><span id="distanceastext">',
+      '#prefix' => '<div class="distance"><span class="within">Within</span><span id="distanceastext">',
       '#suffix' => '</span><span>miles of<span></div>',
     ];
     $form['location'] = [
