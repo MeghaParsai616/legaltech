@@ -53,22 +53,46 @@ class FacilitySearchForm extends FormBase {
   }
 
   public function submitForm(array &$form, FormStateInterface $form_state) {
-    $values = $form_state->getValues();
-    $distance = $values['distance'] ?? '-';
-    $location = $values['location'] ?? '';
-    $route_name = \Drupal::routeMatch()->getRouteName();
-    $query_string = array_merge(\Drupal::request()->query->all(), [
-      'latlon' => [
-        'distance' => [
-          'from' => $distance,
-        ],
-        'value' => $location
-      ],
-    ]);
+    $route_name = "view.facility_search_view.page_1";
+    $query_string = $this->getQueryString($form, $form_state);
     $url = Url::fromRoute($route_name, [], [
       'query' => $query_string,
     ]);
     $form_state->setRedirectUrl($url);
+  }
+
+  public function getQueryString($form, $form_state) {
+    $query_items = [];
+    $values = $form_state->getValues();
+    $distance = $values['distance'] ?? '-';
+    $location = $values['location'] ?? '';
+    $name = $values['name'] ?? '';
+    $insurance = $values['insurance'] ?? '';
+    $query = \Drupal::request()->query->all();
+
+    unset($query['latlon']);
+    if ($location) {
+      $query_items['latlon'] = [
+        'distance' => [
+          'from' => $distance,
+        ],
+        'value' => $location
+      ];
+    }
+
+    unset($query['name']);
+    if ($name) {
+      $query_items['name'] = $name;
+    }
+
+    if ($insurance) {
+      $query_items['f'] = [
+        'pi:' . $insurance,
+      ];
+    }
+
+    // Add query items to the current request.
+    return array_merge($query, $query_items);
   }
 
   public function getCacheMaxAge() {
