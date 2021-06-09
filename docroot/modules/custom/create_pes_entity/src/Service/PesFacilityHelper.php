@@ -29,12 +29,13 @@ class PesFacilityHelper extends PesHelper {
     return $this->pesStorage->loadMultiple($pesIds);
   }
 
-  public function getQuery($column) {
+  public function getColumnQuery($column) {
     $salesforceId = $this->facility->salesforce_id->value;
     $database = \Drupal::database();
     $query = $database->select('pes', 'p');
     $query->addExpression('COUNT(' . $column . ')', 'pesCount');
     $query->addField('p', $column, 'pesColumn');
+    $query->condition('status', '1');
     $query->condition('p.facility_salesforce_id', $salesforceId);
     $query->condition('facility_rating', 0, '>=');
     $query->condition('p.' . $column, 0, '>');
@@ -78,14 +79,28 @@ class PesFacilityHelper extends PesHelper {
     return $count;
   }
 
-  public function getAverages($column = '') {
-    $total = $this->count();
-    $query = $this->getQuery($column);
+  public function getGroupedCount($column) {
+    $query = $this->getColumnQuery($column);
     $result = $query->execute();
 
-    $averages = [];
+    $count = [];
     foreach ($result as $row) {
-      $averages[$row->pesColumn] = round($row->pesCount / $total * 100);
+      $count[$row->pesColumn] = $row->pesCount;
+    }
+    return $count;
+  }
+
+  public function getAverages($column = '') {
+    $grouped_count = $this->getGroupedCount($column);
+    // Get the total number of PES entities.
+    $total = 0;
+    foreach ($grouped_count as $key => $count) {
+      $total += $count;
+    }
+    // Format averages.
+    $averages = [];
+    foreach ($grouped_count as $key => $count) {
+      $averages[$key] = round($count / $total * 100);
     }
     return $averages;
   }
@@ -99,7 +114,7 @@ class PesFacilityHelper extends PesHelper {
     ];
 
     $column = 'facility_rating';
-    $query = $this->getQuery($column);
+    $query = $this->getColumnQuery($column);
     $result = $query->execute();
     $totalCount = 0;
     foreach ($result as $row) {
