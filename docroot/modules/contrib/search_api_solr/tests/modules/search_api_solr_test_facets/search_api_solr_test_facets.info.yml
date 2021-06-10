@@ -8,10 +8,10 @@ dependencies:
   - drupal:taxonomy
   - drupal:views
   - facets
-core: 8.x
+core_version_requirement: ^8.8 || ^9
 hidden: true
 
-# Information added by Drupal.org packaging script on 2020-05-23
-version: '8.x-1.5'
+# Information added by Drupal.org packaging script on 2021-02-05
+version: '4.1.11'
 project: 'search_api_solr'
-datestamp: 1590238568
+datestamp: 1612532150

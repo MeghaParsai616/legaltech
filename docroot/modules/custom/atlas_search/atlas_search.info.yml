@@ -1,0 +1,6 @@
+name: ATLAS Search customizations
+description: ATLAS Search customizations
+package: Custom
+type: module
+version: 1.0
+core: 8.x
