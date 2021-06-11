@@ -2,6 +2,7 @@
 
 namespace Drupal\atlas_blocks\Form;
 
+use Drupal\Component\Utility\Html;
 use Drupal\Core\Form\FormBase;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Url;
@@ -93,6 +94,14 @@ class FacilitySearchForm extends FormBase {
 
     // Add query items to the current request.
     return array_merge($query, $query_items);
+  }
+
+  public function clean($text) {
+    $s = Html::escape($text);
+    $s = str_replace("'", ' ', $s);
+    $s = preg_replace('/[\/\-]/', ' ', $s);
+    $s = preg_replace('/[^A-Za-z0-9\s]/', '', $s);
+    return $s;
   }
 
   public function getCacheMaxAge() {
