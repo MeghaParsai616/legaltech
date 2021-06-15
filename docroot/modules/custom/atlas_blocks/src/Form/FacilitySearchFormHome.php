@@ -54,8 +54,12 @@ class FacilitySearchFormHome extends FacilitySearchForm {
 
   public function getQueryString($form, $form_state) {
     $query =  parent::getQueryString($form, $form_state);
-    // Enable the Quality Data Provided filter by default.
-    $query['f'][0] = 'at:1';
+
+    // Enable the Quality Data Provided (Attested) filter by default,
+    // Except when the facility name filter is provided.
+    if (!isset($query['name'])) {
+      $query['f'][0] = 'at:1';
+    }
     return $query;
   }
 

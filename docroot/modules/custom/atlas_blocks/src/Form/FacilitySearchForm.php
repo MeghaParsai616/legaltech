@@ -95,6 +95,15 @@ class FacilitySearchForm extends FormBase {
       ];
     }
 
+    // Remove the Attested filter when the name filter is provided.
+    if (isset($query_items['name']) && isset($query['f'])) {
+      foreach ($query['f'] as $key => $item) {
+        if ($item == 'at:1') {
+          unset($query['f'][$key]);
+        }
+      }
+    }
+
     // Add query items to the current request.
     $query_string = array_merge(\Drupal::request()->query->all(), $query_items);
     return $query_string;
