@@ -39,15 +39,21 @@ Class AutocompleteController extends ControllerBase {
     $query->keys(['ss_name' => $name]);
     $results = $query->execute();
 
+    $memo = [];
     $matches = [];
     foreach ($results as $result) {
       $value = $result->getField('name')->getValues();
       $text = $value[0]->getText();
-      $match = [
-        'value' => $text,
-        'label' => $text,
-      ];
-      $matches[] = $match;
+      // Prevent duplicates.
+      $key = md5(serialize($text));
+      if (!isset($memo[$key])) {
+        $memo[$key] = $text;
+        $match = [
+          'value' => $text,
+          'label' => $text,
+        ];
+        $matches[] = $match;
+      }
     }
 
     return new JsonResponse($matches);
