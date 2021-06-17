@@ -1,9 +1,15 @@
 pes.pe_survey:
-  path: '/PatientExperienceSurvey'
+  path: '/PatientExperienceSurveyOld'
   defaults:
     _form: 'Drupal\create_pes_entity\Form\PesPatientExperienceSurveyForm'
     _title: 'Patient Experience Survey'
   requirements:
     _permission: 'access content'
-    
-  
+
+pes.survey:
+  path: 'PatientExperienceSurvey'
+  defaults:
+    _controller: '\Drupal\create_pes_entity\Controller\PatientExperienceSurveyController::index'
+    _title: 'Patient Experience Survey'
+  requirements:
+    _permission: 'access content'
