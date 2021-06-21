@@ -41,7 +41,7 @@ Class PatientExperienceSurveyController extends ControllerBase {
    * @return array
    */
   public function index() {
-    $build['powerbi_block'] = $this->blockManager->createInstance('patient_experience_survey_block')->build();
+    $build['pes_block'] = $this->blockManager->createInstance('patient_experience_survey_block')->build();
     return $build;
   }
 
