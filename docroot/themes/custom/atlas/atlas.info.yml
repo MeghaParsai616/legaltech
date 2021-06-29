@@ -13,6 +13,7 @@ regions:
   help: Help
   highlighted: Highlighted
   breadcrumb: Breadcrumb
+  content_top: 'Content Top'
   content: Content
   search_sidebar: 'Search sidebar'
   footer_first: 'Footer first'

@@ -75,6 +75,15 @@
     {% if page.breadcrumb %}
       {{ page.breadcrumb }}
     {% endif %}
+    {% if page.content_top %}
+    <div class="linearGradBottom row">
+      <div class="container">
+        <div class="row">
+          {{ page.content_top }}
+        </div>
+      </div>
+    </div>
+    {% endif %}
     {{ page.content }}
   </div>
 </main>

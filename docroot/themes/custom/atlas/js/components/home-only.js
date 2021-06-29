@@ -4,8 +4,8 @@
 
   $(document).ready(function(){
     //init insurance typeahead
-    $('.combobox').combobox({bsVersion: '4'});
-  
+    $('#edit-insurance').combobox({bsVersion: '4'});
+
     //handle search button
     $('#homeSearch').click(function(){
       var extraParams = buildParams();
@@ -30,13 +30,20 @@
 
   });
 
-  $('.infodot').tooltip({
-      trigger: 'click'
-  });
-  $('.infodot').on('show.bs.tooltip', function(){
-    //only show one tooltip at a time
-    $('.tooltip').not(this).hide();
-  });
+  Drupal.behaviors.tooltips = {
+    attach: function (context, settings) {
+      console.log("ENTRA");
+
+      $('.infodot').tooltip({
+        trigger: 'click'
+      });
+      $('.infodot').on('show.bs.tooltip', function () {
+        //only show one tooltip at a time
+        $('.tooltip').not(this).hide();
+      });
+    }
+  }
+
 
   //allow dismissal when clicking outside the tooltip
   $(document).on('click', function(e){

@@ -1219,3 +1219,30 @@ body.user-logged-in.toolbar-horizontal.toolbar-tray-open .secondarynav {
 .quickedit-field p:last-child {
   margin-bottom: 0;
 }
+.ui-menu .ui-menu-item {
+  font-size: 14px;
+  line-height: 20px;
+}
+.ui-menu .ui-menu-item + .ui-menu-item {
+  margin-top: 8px;
+}
+.ui-widget.ui-widget-content {
+  padding: 15px;
+  border: 1px solid rgba(0,0,0,0.15);
+  border-radius: 5px;
+  max-width: 450px;
+}
+.ui-menu .ui-menu-item-wrapper {
+  color: #0C867D;
+  font-size: 14px;
+  line-height: 20px;
+  transform: none !important;
+  padding: 0 !important;
+  margin: 0;
+}
+.ui-state-active, .ui-widget-content .ui-state-active, .ui-widget-header .ui-state-active, a.ui-button:active, .ui-button:active, .ui-button.ui-state-active:hover {
+  border: 0;
+  background: transparent;
+  color: #61BDB0;
+  text-decoration: underline;
+}
