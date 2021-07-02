@@ -1,42 +1,46 @@
 <?php
 
-use Drupal\Core\Form\FormStateInterface;
+/**
+ * @file
+ * Umm module file.
+ */
+
 use Drupal\Core\Render\Element;
-use Drupal\Core\Entity\EntityTypeManager;
 use Drupal\user\Entity\User;
 
 /**
- * Implements template_preprocess_user()
- * Add umm form to user page
+ * Implements template_preprocess_user().
+ *
+ * Add umm form to user page.
  */
-function umm_preprocess_user(&$variables){
+function umm_preprocess_user(&$variables) {
   $variables['user'] = $variables['elements']['#user'];
-  foreach(Element::children($variables['elements']) as $key){
+  foreach (Element::children($variables['elements']) as $key) {
     $variables['content'][$key] = $variables['elements'][$key];
   }
 
-  $portals = array();
-  $entityArray = array();
+  $portals = [];
+  $entityArray = [];
 
-  //get current user info
-  $currentUser = \Drupal\user\Entity\User::load(\Drupal::currentUser()->id());
+  // Get current user info.
+  $currentUser = User::load(\Drupal::currentUser()->id());
   $userRoles = $currentUser->getRoles();
-  //prepare for designee count query
+  // Prepare for designee count query.
   $user_storage = \Drupal::entityTypeManager()->getStorage('user');
-  //handle the manager stuff
-  if(in_array('facility_manager', $userRoles)){
-    //get their facilities
+  // Handle the manager stuff.
+  if (in_array('facility_manager', $userRoles)) {
+    // Get their facilities.
     $userFacils = $currentUser->get('field_facility_manager')->referencedEntities();
     if (!empty($userFacils)) {
-      $port = array();
+      $port = [];
       foreach ($userFacils as $facil) {
-        $temp = array();
+        $temp = [];
         $fid = $facil->id();
         $fname = $facil->getName();
         $dcount = $user_storage->getQuery()
           ->condition('status', 1)
           ->condition('roles', 'facility_designee')
-          ->condition('field_facility_designee.entity:facility_entity.id', $fid)
+          ->condition('field_facility_designee.target_id', $fid)
           ->count()->execute();
         $temp['fid'] = $fid;
         $temp['name'] = $fname;
@@ -50,13 +54,14 @@ function umm_preprocess_user(&$variables){
         array_push($portals, $port);
       }
     }
-  }else if(in_array('partner_manager', $userRoles)){
-    //get their org
+  }
+  elseif (in_array('partner_manager', $userRoles)) {
+    // Get their org.
     $userOrg = $currentUser->get('field_partner_manager')->referencedEntities();
     if (!empty($userOrg)) {
-      $port = array();
+      $port = [];
       foreach ($userOrg as $org) {
-        $temp = array();
+        $temp = [];
         $oid = $org->id();
         $oname = $org->getName();
         $temp['oid'] = $oid;
@@ -71,13 +76,14 @@ function umm_preprocess_user(&$variables){
         array_push($portals, $port);
       }
     }
-  }else if(in_array('payer_manager', $userRoles)){
-    //get their org
+  }
+  elseif (in_array('payer_manager', $userRoles)) {
+    // Get their org.
     $userOrg = $currentUser->get('field_payer_manager')->referencedEntities();
     if (!empty($userOrg)) {
-      $port = array();
+      $port = [];
       foreach ($userOrg as $org) {
-        $temp = array();
+        $temp = [];
         $oid = $org->id();
         $oname = $org->getName();
         $dcount = $user_storage->getQuery()
@@ -99,11 +105,11 @@ function umm_preprocess_user(&$variables){
     }
   }//end check which manager
 
-  //also handle designee portals
-  if(in_array('facility_designee', $userRoles)){
+  // Also handle designee portals.
+  if (in_array('facility_designee', $userRoles)) {
     $userOrg = $currentUser->get('field_facility_designee')->referencedEntities();
     if (!empty($userOrg)) {
-      $port = array();
+      $port = [];
       foreach ($userOrg as $org) {
         $oid = $org->id();
         $oname = $org->getName();
@@ -114,10 +120,10 @@ function umm_preprocess_user(&$variables){
       }
     }
   }
-  if(in_array('partner_designee', $userRoles)){
+  if (in_array('partner_designee', $userRoles)) {
     $userOrg = $currentUser->get('field_partner_designee')->referencedEntities();
     if (!empty($userOrg)) {
-      $port = array();
+      $port = [];
       foreach ($userOrg as $org) {
         $oid = $org->id();
         $oname = $org->getName();
@@ -128,10 +134,10 @@ function umm_preprocess_user(&$variables){
       }
     }
   }
-  if(in_array('payer_designee', $userRoles)){
+  if (in_array('payer_designee', $userRoles)) {
     $userOrg = $currentUser->get('field_payer_designee')->referencedEntities();
     if (!empty($userOrg)) {
-      $port = array();
+      $port = [];
       foreach ($userOrg as $org) {
         $oid = $org->id();
         $oname = $org->getName();
@@ -173,12 +179,13 @@ function umm_form_user_form_alter(&$form, $form_state, $form_id) {
   }
 }
 
- /**
-  * Implements hook_form_FORM_ID_alter().
-  * Add forgot password link.
-  */
+/**
+ * Implements hook_form_FORM_ID_alter().
+ *
+ * Add forgot password link.
+ */
 function umm_form_user_login_form_alter(&$form, $form_state, $form_id) {
-  $form['pass']['#suffix'] = '<div class="forgot-pw"><a href="/user/password">Forgot Password</a></div>';
+  $form['pass']['#suffix'] = '<div class="forgot-pw"><a href="/user/password">' . t('Forgot Password.') . '</a></div>';
 }
 
 /**
@@ -206,136 +213,18 @@ function umm_local_tasks_alter(&$local_tasks) {
 function umm_mail($key, &$message, $params) {
   switch ($key) {
     case 'additional_designee':
-      $message['subject'] = t('You have been added to @org_name on ATLAS', array('@org_name' => $params['org_name']));
-      $message['body'][] = t("@first_name @last_name,\r\n@manager_name has added you to @org_name on www.treatmentATLAS.org. When you log in to your account, you should see a link to this additional portal.\r\nThis does not require any changes to your username or password.\r\n-- ATLAS team", array('@first_name' => $params['first_name'], '@last_name' => $params['last_name'], '@manager_name' => $params['manager_name'], '@org_name' => $params['org_name']));
+      $message['subject'] = t('You have been added to @org_name on ATLAS', ['@org_name' => $params['org_name']]);
+      $message['body'][] = t("@first_name @last_name,\r\n@manager_name has added you to @org_name on www.treatmentATLAS.org. When you log in to your account, you should see a link to this additional portal.\r\nThis does not require any changes to your username or password.\r\n-- ATLAS team", ['@first_name' => $params['first_name'], '@last_name' => $params['last_name'], '@manager_name' => $params['manager_name'], '@org_name' => $params['org_name']]);
       break;
+
     case 'deactivated':
-      $message['subject'] = t('You have been removed from @org_name on ATLAS', array('@org_name' => $params['org_name']));
-      $message['body'][] = t("@first_name @last_name,\r\nYour account for www.treatmentATLAS.org has been deactivated because you are no longer connected to a @type account.\r\nIf you have questions or concerns about this change to your account, please contact ATLAS@shatterproof.org.\r\n-- ATLAS team", array('@first_name' => $params['first_name'], '@last_name' => $params['last_name'], '@type' => $params['type']));
+      $message['subject'] = t('You have been removed from @org_name on ATLAS', ['@org_name' => $params['org_name']]);
+      $message['body'][] = t("@first_name @last_name,\r\nYour account for www.treatmentATLAS.org has been deactivated because you are no longer connected to a @type account.\r\nIf you have questions or concerns about this change to your account, please contact ATLAS@shatterproof.org.\r\n-- ATLAS team", ['@first_name' => $params['first_name'], '@last_name' => $params['last_name'], '@type' => $params['type']]);
       break;
+
     case 'removed':
-      $message['subject'] = t('You have been removed from @org_name on ATLAS', array('@org_name' => $params['org_name']));
-      $message['body'][] = t("@first_name @last_name,\r\n@manager_name has removed you from @org_name on www.treatmentATLAS.org. You should still have access to any other portals connected to your account at this time.\r\nIf you have questions or concerns about this change to your account, please contact @manager_name: @manager_email.\r\n-- ATLAS team", array('@first_name' => $params['first_name'], '@last_name' => $params['last_name'], '@org_name' => $params['org_name'], '@manager_name' => $params['manager_name'], '@manager_email' => $params['manager_email']));
+      $message['subject'] = t('You have been removed from @org_name on ATLAS', ['@org_name' => $params['org_name']]);
+      $message['body'][] = t("@first_name @last_name,\r\n@manager_name has removed you from @org_name on www.treatmentATLAS.org. You should still have access to any other portals connected to your account at this time.\r\nIf you have questions or concerns about this change to your account, please contact @manager_name: @manager_email.\r\n-- ATLAS team", ['@first_name' => $params['first_name'], '@last_name' => $params['last_name'], '@org_name' => $params['org_name'], '@manager_name' => $params['manager_name'], '@manager_email' => $params['manager_email']]);
       break;
   }
 }
-
- /**
-  * Implements hook_form_FORM_ID_alter().
-  * Alter the registration form for our purposes.
-
- function umm_form_user_register_form_alter(&$form, FormStateInterface $form_state, $form_id) {
-  $form['intro'] = array(
-    '#type' => 'item',
-        '#markup' => '<h2>ONLY FOR ATLAS DATA CONTRIBUTORS</h2><p>Do you work at a <strong>facility</strong>, <strong>state</strong>, or <strong>payer</strong> (i.e., insurance company) who contributed data to ATLAS? You are eligible to access customized views of the data. Complete the fields below to get started.</p>',
-        '#weight' => -99,
-    );
-    //Role:
-    $form['role'] = [
-      '#type' => 'radios',
-      '#title' => t('Role:'),
-      '#options' => [0 => t('Facility'), 1 => t('State'), 2 => t('Payer')],
-      '#required' => TRUE,
-    ];
-    //Name fields:
-    $form['first_name'] = [
-      '#type'=>'textfield',
-      '#title'=>t('First name:'),
-      '#required'=>TRUE,
-    ];
-    $form['last_name'] = [
-      '#type'=>'textfield',
-      '#title'=>t('Last name:'),
-      '#required'=>TRUE,
-    ];
-
-    //State:
-    //get the terms out of the states vocabulary
-    $terms = \Drupal::entityManager()->getStorage('taxonomy_term')->loadTree('states');
-    $stateOptions = array();
-  foreach ($terms as $term) {
-    $stateOptions[$term->tid] = $term->name;
-  }
-  $form['nonpayer_container'] = [
-      '#type' => 'container',
-      '#attributes' => [
-        'class' => 'nonpayer',
-      ],
-      '#states' => [
-        //Show unless Payer role is selected
-        'visible' => [
-          ':input[name="role"]' => [
-            ['value' => '1'],
-            ['value' => '0'],
-          ],
-        ],
-    //Required if a role other than Payer is selected
-        'required' => [
-          ':input[name="role"]' => [
-            ['value' => '0'],
-            ['value' => '1'],
-          ],
-        ],
-      ],
-    ];
-    $form['nonpayer_container']['nonpayer_state'] = [
-      '#type'=>'radios',
-      '#title'=>t('State:'),
-      '#options'=>$stateOptions,
-      '#states'=>[
-        //Required if a role other than Payer is selected
-          'required' => [
-            ':input[name="role"]' => [
-              ['value' => '0'],
-              ['value' => '1'],
-            ],
-          ],
-      ],
-    ];
-  $form['payer_container'] = [
-      '#type' => 'container',
-      '#attributes' => [
-        'class' => 'payer',
-      ],
-      '#states' => [
-        //Hide unless Payer role is selected
-        'visible' => [
-          ':input[name="role"]' => ['value' => '2'],
-        ],
-      ],
-    ];
-    $form['payer_container']['payer_state'] = [
-      '#type'=>'checkboxes',
-      '#title'=>t('State (select all states included in your network):'),
-      '#options'=>$stateOptions,
-      '#states'=> [
-        //Optional unless Payer role is selected
-          'required' => [
-            ':input[name="role"]' => ['value' => '2'],
-          ],
-      ],
-    ];
-    //there is a bug where the asterisk doesn't show up for this. Add some CSS to add it to the .fieldset-legend
-    //if the parent fieldset is .required. And make sure the requiredness (or not) is being enforced. There have
-    //been issues with this as well.
-
-    //Organization:
-    $orgOptions = array();
-    $form['organization'] = [
-      '#type'=>'select',
-        '#title' => t('Organization:'),
-        '#options' => [$orgOptions],
-        '#empty_option' => t('Select...'),
-    ];
-
-    $form['org_info'] = [
-      '#type'=>'item',
-      '#markup'=>'Don\'t see your organization in the list? Email <a href="mailto:atlas@shatterproof.org">ATLAS@shatterproof.org</a> to request access. Note: Access is only given to Facilities, State Entities, or Payers who contributed data or partnered with Shatterproof in outreach efforts to implement ATLAS.',
-    ];
-    $form['job_title'] = [
-      '#type'=>'textfield',
-      '#title'=>t('Job title:'),
-      '#required'=>FALSE,
-    ];
- }//end registration form alter
-  */

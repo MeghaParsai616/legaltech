@@ -30,40 +30,42 @@ class RemoveForm extends FormBase {
    * @return array
    *   The render array defining the elements of the form.
    */
-  public function buildForm(array $form, FormStateInterface $form_state, $eid='', $type='', $oname='') {
+  public function buildForm(array $form, FormStateInterface $form_state, $eid = '', $type = '', $oname = '') {
 
     $user_storage = \Drupal::entityTypeManager()->getStorage('user');
 
-    if($type == 'facility'){
+    if ($type == 'facility') {
       $users = $user_storage->getQuery()
         ->condition('status', 1)
         ->condition('roles', 'facility_designee')
-        ->condition('field_facility_designee.entity:facility_entity.id', $eid)
+        ->condition('field_facility_designee.target_id', $eid)
         ->execute();
       $matchingUsers = User::loadMultiple($users);
-    }else if($type == 'payer'){
+    }
+    elseif ($type == 'payer') {
       $users = $user_storage->getQuery()
         ->condition('status', 1)
         ->condition('roles', 'payer_designee')
-        ->condition('field_payer_designee.entity:taxonomy_term.tid', $eid)
+        ->condition('field_payer_designee.target_id', $eid)
         ->execute();
       $matchingUsers = User::loadMultiple($users);
-    }else if($type == 'partner'){
+    }
+    elseif ($type == 'partner') {
       $users = $user_storage->getQuery()
         ->condition('status', 1)
         ->condition('roles', 'partner_designee')
-        ->condition('field_partner_designee.entity:taxonomy_term.tid', $eid)
+        ->condition('field_partner_designee.target_id', $eid)
         ->execute();
       $matchingUsers = User::loadMultiple($users);
     }
 
-    $designees = array();
-    foreach($matchingUsers as $userMatch){
-      $designees[$userMatch->id()] = array(
+    $designees = [];
+    foreach ($matchingUsers as $userMatch) {
+      $designees[$userMatch->id()] = [
         'fName' => $userMatch->get('field_first_name')->value,
         'lName' => $userMatch->get('field_last_name')->value,
         'email' => $userMatch->get('mail')->value,
-      );
+      ];
     }
 
     $header = [
@@ -81,9 +83,9 @@ class RemoveForm extends FormBase {
       '#attributes' => ['class' => ['table table-striped']],
     ];
 
-    $form_state->set('eid',$eid);
-    $form_state->set('type',$type);
-    $form_state->set('oname',$oname);
+    $form_state->set('eid', $eid);
+    $form_state->set('type', $type);
+    $form_state->set('oname', $oname);
 
     $form['actions'] = [
       '#type' => 'actions',
@@ -108,7 +110,6 @@ class RemoveForm extends FormBase {
    */
   protected static $instanceId;
 
-
   /**
    * Getter method for Form ID.
    *
@@ -116,12 +117,13 @@ class RemoveForm extends FormBase {
    *   The unique ID of the form defined by this class.
    */
   public function getFormId() {
-    if(empty(self::$instanceId)){
+    if (empty(self::$instanceId)) {
       self::$instanceId = 1;
-    }else {
+    }
+    else {
       self::$instanceId++;
     }
-    return 'umm_remove_form_'.self::$instanceId;
+    return 'umm_remove_form_' . self::$instanceId;
   }
 
   /**
@@ -150,61 +152,63 @@ class RemoveForm extends FormBase {
     $type = $form_state->get('type');
     $oname = $form_state->get('oname');
     $lang = \Drupal::languageManager()->getCurrentLanguage()->getId();
-    if(is_array($uids)){
+    if (is_array($uids)) {
       $uids = array_filter($uids);
     }
-    foreach($uids as $key => $val){
+    foreach ($uids as $key => $val) {
       $user = User::load($val);
-      //remove their association
-      if ($user->hasField('field_'.$type.'_designee')) {
-        $items = $user->get('field_'.$type.'_designee');
+      // Remove their association.
+      if ($user->hasField('field_' . $type . '_designee')) {
+        $items = $user->get('field_' . $type . '_designee');
         for ($i = 0; $i < $items->count(); $i++) {
           if ($items->get($i)->target_id == $eid) {
             $items->removeItem($i);
-            //decrement the counter as removeItem() also does a rekey()
+            // Decrement the counter as removeItem() also does a rekey()
             $i--;
           }
         }
       }
-      //do they need the role anymore?
-      if($user->get('field_'.$type.'_designee')->isEmpty()){
-        //there's nothing left in their designee field; remove the role
-        if($user->hasRole($type.'_designee')){
-          $user->removeRole($type.'_designee');
+      // Do they need the role anymore?
+      if ($user->get('field_' . $type . '_designee')->isEmpty()) {
+        // there's nothing left in their designee field; remove the role.
+        if ($user->hasRole($type . '_designee')) {
+          $user->removeRole($type . '_designee');
         }
       }
-      //get ready for mail
+      // Get ready for mail.
       $mailManager = \Drupal::service('plugin.manager.mail');
       $params['first_name'] = $user->get('field_first_name')->value;
       $params['last_name'] = $user->get('field_last_name')->value;
       $params['org_name'] = $oname;
       $email = $user->getEmail();
-      //do they need to be deactivated?
-      if(!$user->hasRole('administrator') && !$user->hasRole('content')){
-        //may need to add admin-type roles to the above check in the future if more are added
+      // Do they need to be deactivated?
+      if (!$user->hasRole('administrator') && !$user->hasRole('content')) {
+        // May need to add admin-type roles to the above check in the future if more are added.
         $fdesignee = $user->get('field_facility_designee');
         $fmanager = $user->get('field_facility_manager');
         $ptdesignee = $user->get('field_partner_designee');
         $ptmanager = $user->get('field_partner_manager');
         $pydesignee = $user->get('field_payer_designee');
         $pymanager = $user->get('field_payer_manager');
-        if($fdesignee->isEmpty() && $ptdesignee->isEmpty() && $pydesignee->isEmpty() && $fmanager->isEmpty() && $ptmanager->isEmpty() && $pymanager->isEmpty()){
-          //they aren't associated with any other entities so we can safely deactivate them
-          $user->set('status',0);
-          //send them an email to let them know
-          if($type == 'partner'){
+        if ($fdesignee->isEmpty() && $ptdesignee->isEmpty() && $pydesignee->isEmpty() && $fmanager->isEmpty() && $ptmanager->isEmpty() && $pymanager->isEmpty()) {
+          // They aren't associated with any other entities so we can safely deactivate them.
+          $user->set('status', 0);
+          // Send them an email to let them know.
+          if ($type == 'partner') {
             $params['type'] = 'state partner';
-          }else{
+          }
+          else {
             $params['type'] = $type;
           }
           $mailManager->mail('umm', 'deactivated', $email, $lang, $params, $send = TRUE);
-        }else{
-          //they still have one of the other professional role items, so just let them know about this one
-          $currentUser = \Drupal\user\Entity\User::load(\Drupal::currentUser()->id());
+        }
+        else {
+          // They still have one of the other professional role items, so just let them know about this one.
+          $currentUser = User::load(\Drupal::currentUser()->id());
           $mfname = $currentUser->get('field_first_name')->value;
           $mlname = $currentUser->get('field_last_name')->value;
           $memail = $currentUser->getEmail();
-          $params['manager_name'] = $mfname.' '.$mlname;
+          $params['manager_name'] = $mfname . ' ' . $mlname;
           $params['manager_email'] = $memail;
         }
       }//end check for non-professional user role
