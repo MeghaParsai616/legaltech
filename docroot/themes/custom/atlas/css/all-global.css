@@ -1247,48 +1247,48 @@ body.user-logged-in.toolbar-horizontal.toolbar-tray-open .secondarynav {
   text-decoration: underline;
 }
 
-#block-gtraslate-language-selector {
+#block-gtranslate-language-selector {
   padding-left: 3px;
   position: relative;
   z-index: 2;
 }
 
 @media (min-width: 576px) {
-  #block-gtraslate-language-selector {
+  #block-gtranslate-language-selector {
     padding-left: 18px;
   }
 }
 
 @media (min-width: 768px) {
-  #block-gtraslate-language-selector {
+  #block-gtranslate-language-selector {
     padding-left: 22px;
   }
 }
 
 @media (min-width: 992px) {
-  #block-gtraslate-language-selector {
+  #block-gtranslate-language-selector {
     padding-left: 10px;
   }
 }
 
 @media (min-width: 992px) {
-  #block-gtraslate-language-selector .gtranslate {
+  #block-gtranslate-language-selector .gtranslate {
     position: relative;
     top: -3px;
   }
 }
 
-#block-gtraslate-language-selector ul {
+#block-gtranslate-language-selector ul {
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
-#block-gtraslate-language-selector ul li {
+#block-gtranslate-language-selector ul li {
   display: inline-block;
 }
 
-#block-gtraslate-language-selector a {
+#block-gtranslate-language-selector a {
   color: #60C5B7;
   font-size: 16px !important;
   font-weight: 700;
@@ -1296,7 +1296,7 @@ body.user-logged-in.toolbar-horizontal.toolbar-tray-open .secondarynav {
   text-transform: capitalize;
 }
 
-#block-gtraslate-language-selector a:hover {
+#block-gtranslate-language-selector a:hover {
   color: rgba(0,0,0,.5);
   text-decoration: none;
 }
