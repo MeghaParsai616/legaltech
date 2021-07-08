@@ -142,7 +142,7 @@ curl_setopt($ch, CURLOPT_HEADER, true);
 curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
 curl_setopt($ch, CURLOPT_SSLVERSION, CURL_SSLVERSION_TLSv1_2);
 curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
-curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 1);
+curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 2);
 
 switch($_SERVER['REQUEST_METHOD']) {
     case 'POST': {
@@ -163,7 +163,7 @@ switch($_SERVER['REQUEST_METHOD']) {
 
 // Debug
 if($debug or isset($_GET['enable_debug'])) {
-    $fh = fopen('debug.txt', 'a');
+    $fh = fopen('../sites/default/files/gtranslate_debug.txt', 'a');
     curl_setopt($ch, CURLOPT_VERBOSE, true);
     curl_setopt($ch, CURLOPT_STDERR, $fh);
 }
