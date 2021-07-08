@@ -163,7 +163,7 @@ switch($_SERVER['REQUEST_METHOD']) {
 
 // Debug
 if($debug or isset($_GET['enable_debug'])) {
-    $fh = fopen('../sites/default/files/gtranlate_debug.txt', 'a');
+    $fh = fopen('../sites/default/files/gtranslate_debug.txt', 'a');
     curl_setopt($ch, CURLOPT_VERBOSE, true);
     curl_setopt($ch, CURLOPT_STDERR, $fh);
 }
