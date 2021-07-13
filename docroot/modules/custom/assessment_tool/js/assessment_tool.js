@@ -14,7 +14,7 @@
   	function formReset() {
         console.log("formreset");
         renderTheTool(document.getElementById('assessment'));
-        
+
         $('#assessment').on('select2:select', function(e) {
           //console.log('select item added');
           substanceChange(this);
@@ -245,17 +245,28 @@
         $('#find-treatment').show();
       }
 
-
+  function renderTheTool(siteOnPageForTheTool) {
+    var sJWT = drupalSettings.jwt;
+    AssessmentTool.setCanvas(siteOnPageForTheTool);
+    AssessmentTool.setApiToken(sJWT);
+    AssessmentTool.render('s');
+    // Once we get the assessment form, we'll send it to
+    // the assessment/translate for translation.
+    AssessmentTool.setRenderCallback((response) => {
+      if (window.location.pathname === '/es/assessment') {
+        $.ajax({
+          url: "/assessment/translate",
+          method: "POST",
+          data: { html: response.data }
+        }).done(function (data) {
+          $(siteOnPageForTheTool).html(data);
+        });
+      }
+    });
+  }
 
 })(jQuery, Drupal, drupalSettings);
 
-function renderTheTool(siteOnPageForTheTool)
-{
-	var sJWT = drupalSettings.jwt;
-	AssessmentTool.setCanvas( siteOnPageForTheTool );
-	AssessmentTool.setApiToken( sJWT );
-	AssessmentTool.render( 's' );
-}
 
 
 function getATResults()
@@ -264,11 +275,11 @@ function getATResults()
 		document.getElementById("statusText").innerHTML = "Assessment Results are:"
 		var treatmentType = document.querySelectorAll(".triage-u6s51o-recommend-type")[0].innerText.trim();
 		var additionalServices = document.querySelectorAll(".triage-u6s51o-recommend-type")[1].innerText.trim();
-	
+
 		document.querySelector("#ATResults-TT").innerHTML = "<b> " + treatmentType + "</b>";
 		document.querySelector("#ATResults-AS").innerHTML = "<b> " + additionalServices + "</b>";
 	}
-	else 
+	else
 	{
 		document.getElementById("statusText").innerHTML = "Take the Assessment first"
 		document.querySelector("#searchUrl").innerHTML = "<b> " + window.location.href + "</b>";
