@@ -51,7 +51,7 @@ class AssessmentToolController extends ControllerBase {
    * Returns the posted html as an standalone page.
    */
   public function translate() {
-    $content = \Drupal::request()->request->get('data');
+    $content = \Drupal::request()->request->get('html');
     $response = new HtmlResponse($content, 200, [
       'Content-Type' => 'text/html; charset=UTF-8',
     ]);
