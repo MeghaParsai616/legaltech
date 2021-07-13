@@ -8,9 +8,16 @@ assessment_tool.assessment:
   options:
     no_cache: 'TRUE'
 
-assessment_tool.translate:
-  path: '/assessment/translate'
+assessment_tool.translate_form:
+  path: '/assessment/translateForm'
   defaults:
-    _controller: '\Drupal\assessment_tool\Controller\AssessmentToolController::translate'
+    _controller: '\Drupal\assessment_tool\Controller\AssessmentToolController::translateForm'
+  requirements:
+    _permission: 'access content'
+
+assessment_tool.translate_result:
+  path: '/assessment/translateResult'
+  defaults:
+    _controller: '\Drupal\assessment_tool\Controller\AssessmentToolController::translateResult'
   requirements:
     _permission: 'access content'

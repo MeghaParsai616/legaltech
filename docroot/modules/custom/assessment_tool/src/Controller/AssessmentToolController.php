@@ -48,14 +48,29 @@ class AssessmentToolController extends ControllerBase {
   }
 
   /**
+   * Sends the assessment form to Gtranslate for translation.
+   *
+   * @return void
+   */
+  public function translateForm() {
+    return $this->translateHtml();
+  }
+
+  /**
+   * Sends the assessment response to Gtranslate for translation.
+   */
+  public function translateResult() {
+    return $this->translateHtml();
+  }
+
+  /**
    * Returns the posted html as an standalone page.
    */
-  public function translate() {
+  protected function translateHtml() {
     $content = \Drupal::request()->request->get('html');
     $response = new HtmlResponse($content, 200, [
       'Content-Type' => 'text/html; charset=UTF-8',
     ]);
-
     return $response;
   }
 

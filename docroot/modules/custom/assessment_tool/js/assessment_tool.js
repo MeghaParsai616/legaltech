@@ -250,12 +250,23 @@
     AssessmentTool.setCanvas(siteOnPageForTheTool);
     AssessmentTool.setApiToken(sJWT);
     AssessmentTool.render('s');
-    // Once we get the assessment form, we'll send it to
+    // Once we get the assessment form, we send it to
     // the assessment/translate for translation.
     AssessmentTool.setRenderCallback((response) => {
       if (window.location.pathname === '/es/assessment') {
         $.ajax({
-          url: "/es/assessment/translate",
+          url: "/es/assessment/translateForm",
+          method: "POST",
+          data: { html: response.data }
+        }).done(function (data) {
+          $(siteOnPageForTheTool).html(data);
+        });
+      }
+    });
+    AssessmentTool.setSubmitCallback((response) => {
+      if (window.location.pathname === '/es/assessment') {
+        $.ajax({
+          url: "/es/assessment/translateResult",
           method: "POST",
           data: { html: response.data }
         }).done(function (data) {
