@@ -255,7 +255,7 @@
     AssessmentTool.setRenderCallback((response) => {
       if (window.location.pathname === '/es/assessment') {
         $.ajax({
-          url: "/assessment/translate",
+          url: "/es/assessment/translate",
           method: "POST",
           data: { html: response.data }
         }).done(function (data) {
