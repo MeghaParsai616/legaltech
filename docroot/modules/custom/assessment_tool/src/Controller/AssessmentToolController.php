@@ -3,6 +3,7 @@
 namespace Drupal\assessment_tool\Controller;
 
 use Drupal\Core\Controller\ControllerBase;
+use Drupal\Core\Render\HtmlResponse;
 use \Firebase\JWT\JWT;
 
 /**
@@ -44,4 +45,14 @@ Class AssessmentToolController extends ControllerBase {
       ),
     ];
   }
+
+  public function translate() {
+    $content = \Drupal::request()->request->get('data');
+    $response = new HtmlResponse($content, 200, [
+      'Content-Type' => 'text/html; charset=UTF-8',
+    ]);
+
+    return $response;
+  }
+
 }

@@ -7,3 +7,10 @@ assessment_tool.assessment:
     _permission: 'access content'
   options:
     no_cache: 'TRUE'
+
+assessment_tool.translate:
+  path: '/assessment/translate'
+  defaults:
+    _controller: '\Drupal\assessment_tool\Controller\AssessmentToolController::translate'
+  requirements:
+    _permission: 'access content'
