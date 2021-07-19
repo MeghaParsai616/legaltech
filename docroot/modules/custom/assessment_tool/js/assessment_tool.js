@@ -12,8 +12,17 @@
     "": ""
   }
 
+  function getCurrentLanguage() {
+    var language = 'en';
+    // TODO: Change this to be more generic.
+    if (window.location.pathname === '/es/assessment') {
+      return language = 'es';
+    }
+    return language;
+  }
+
   function translate(str) {
-    if (typeof translations['es'] !== 'undefined' && translations['es'][str]) {
+    if (getCurrentLanguage() === 'es' && typeof translations['es'] !== 'undefined' && translations['es'][str]) {
       str = translations['es'][str];
     }
     return str;
@@ -273,7 +282,7 @@
     // Once we get the assessment form, we send it to
     // the assessment/translate for translation.
     AssessmentTool.setRenderCallback((response) => {
-      if (window.location.pathname === '/es/assessment') {
+      if (getCurrentLanguage() === 'es') {
         $.ajax({
           url: "/es/assessment/translateResult",
           method: "POST",
@@ -285,7 +294,7 @@
       }
     });
     AssessmentTool.setSubmitCallback((response) => {
-      if (window.location.pathname === '/es/assessment') {
+      if (getCurrentLanguage() === 'es') {
         $.ajax({
           url: "/es/assessment/translateResult",
           method: "POST",
