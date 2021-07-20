@@ -13,12 +13,7 @@
   }
 
   function getCurrentLanguage() {
-    var language = 'en';
-    // TODO: Change this to be more generic.
-    if (window.location.pathname === '/es/assessment') {
-      return language = 'es';
-    }
-    return language;
+    return document.getElementsByTagName('html')[0].getAttribute('lang');
   }
 
   function translate(str) {
