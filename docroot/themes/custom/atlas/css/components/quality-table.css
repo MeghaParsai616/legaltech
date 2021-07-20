@@ -49,6 +49,13 @@ a.small.align-self-end {
   transition: 300ms all;
 }
 
+html[lang="es"] .answ > a.small::after {
+  content: "+ ver más";
+  color: #3F63AC !important;
+  font-weight: 600;
+  transition: 300ms all;
+}
+
 .answ > a.small:hover::after {
   color: #60C5B7 !important;
 }
@@ -58,9 +65,19 @@ a.small.align-self-end {
   content: "+ see more";
 }
 
+html[lang="es"] .answ > a.small[aria-expanded="false"]::after,
+html[lang="es"] .groupsserved + .answ > a.small::after {
+  content: "+ ver más";
+}
+
 .answ > a.small[aria-expanded=true]::after,
 .groupsserved.expanded + .answ > a.small:after {
   content: "- see less";
+}
+
+html[lang="es"] .answ > a.small[aria-expanded=true]::after,
+html[lang="es"] .groupsserved.expanded + .answ > a.small:after {
+  content: "- ver menos";
 }
 
 [id^=qualityCare] .surveypct {
