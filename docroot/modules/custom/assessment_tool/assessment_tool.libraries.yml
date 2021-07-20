@@ -1,6 +1,6 @@
 assessment-tool:
   version: 1.x
-  js: 
+  js:
     js/assessment_tool.js: {}
     js/select2.min.js: {}
     js/html2pdf.bundle.min.js: {}
@@ -12,8 +12,9 @@ assessment-tool:
     - core/jquery
     - core/jquery.once
     - core/drupalSettings
+    - atlas/global-styling
 
 openbeds-assessment-tool:
-  js: 
+  js:
     https://api.treatmentconnection.com/assessment/assets/assessment.tool.js: { type: external }
     # https://pfs-prep-api.openbeds.cloud/assessment/assets/assessment.tool.js: { type: external }

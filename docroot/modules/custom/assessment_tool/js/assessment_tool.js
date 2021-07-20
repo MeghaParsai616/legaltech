@@ -1,7 +1,10 @@
-(function ($, Drupal, drupalSettings) {
+var ATLAS = ATLAS || {};
 
-  var translations = [];
-  translations['es'] = {
+(function ($, Drupal, drupalSettings, ATLAS) {
+
+  'use strict';
+
+  ATLAS.translations['es'] = {
     "Results": "Resultados",
     "Save Results": "Guardar",
     "Assessment Results": "Resultados",
@@ -10,20 +13,8 @@
     "Please seek help immediately for your medical issues. Please call the National Suicide Prevention Lifeline at <a href=\"tel:1-800-273-8255\" class=\"phone\">1-800-273-TALK</a> (8255) to speak with a counselor now or begin immediate assessment at a Hospital Inpatient program.": "Por favor, busque ayuda inmediatamente para tratar sus problemas médicos. Por favor, llame a la Línea Nacional de Prevención del Suicidio en <a href=\"tel:1-800-273-8255\" class=\"phone\">1-800-273-TALK</a> (8255) para hablar con un consejero ahora o comenzar una evaluación inmediata en un programa de hospitalización.",
     "Call <a href=\"tel:911\" class=\"phone\">911</a> or go to your nearest hospital": "Llame al <a href=\"tel:911\" class=\"phone\">911</a> o acuda a su hospital más cercano",
     "": ""
-  }
+  };
 
-  function getCurrentLanguage() {
-    return document.getElementsByTagName('html')[0].getAttribute('lang');
-  }
-
-  function translate(str) {
-    if (getCurrentLanguage() === 'es' && typeof translations['es'] !== 'undefined' && translations['es'][str]) {
-      str = translations['es'][str];
-    }
-    return str;
-  }
-
-  'use strict';
   Drupal.behaviors.jsTest = {
     attach: function (context, settings) {
     }
@@ -82,7 +73,7 @@
                 $('.select2-search__field').attr('placeholder','Substances').width('auto');
               }
               if($node.find('.triage-u6s51o-result-panel').length){
-              	$('#assessment-title').text(translate('Assessment Results'));
+              	$('#assessment-title').text(ATLAS.t('Assessment Results'));
               	if($node.find('#atna-print-button').length === 0){
               		formCompleted();
               	}
@@ -91,7 +82,7 @@
                 $.each($('.assessment-popup p'), function(){
                   var popupText = $(this).text();
                   if(popupText.indexOf('nearest hospital') >= 0){
-                    $(this).html(translate('Call <a href="tel:911" class="phone">911</a> or go to your nearest hospital'));
+                    $(this).html(ATLAS.t('Call <a href="tel:911" class="phone">911</a> or go to your nearest hospital'));
                   }
                 });
               }
@@ -117,18 +108,18 @@
         //console.log("formcomplete");
         var resultHeader = $(".triage-u6s51o-result-panel-header").first();
         var resultRepeat = $(".triage-u6s51o-navigation button");
-        resultHeader.append('<button id="atna-print-button" class="btn btn-success" data-category="ATNA Results" data-action="Print Results">' + translate("Save Results") +'</button>');
+        resultHeader.append('<button id="atna-print-button" class="btn btn-success" data-category="ATNA Results" data-action="Print Results">' + ATLAS.t("Save Results") +'</button>');
         /*resultHeader.on("click", "button", function() {
           window.print();
         });*/
         var typeCheck = document.querySelectorAll('.triage-u6s51o-recommend-type')[0].innerText.toLowerCase().trim();
         if(typeCheck.indexOf('early') === -1 ){
-        	$('.triage-u6s51o-result-panel-body').first().append('<div class="mt-3 text-center"><button id="find-treatment" class="btn btn-success btn-lg">' + translate('Find Treatment Now') + '</button></div>');
+        	$('.triage-u6s51o-result-panel-body').first().append('<div class="mt-3 text-center"><button id="find-treatment" class="btn btn-success btn-lg">' + ATLAS.t('Find Treatment Now') + '</button></div>');
         }
-        $('.triage-u6s51o-result-panel-body > p:first-child').text(translate('Based on your responses, seek further evaluation at programs that provide the following treatment types and additional services.'));
+        $('.triage-u6s51o-result-panel-body > p:first-child').text(ATLAS.t('Based on your responses, seek further evaluation at programs that provide the following treatment types and additional services.'));
         var helpText = $('.triage-u6s51o-result-panel-body .triage-u6s51o-table + p b').text().toLowerCase();
         if(helpText.indexOf('1-800-273-talk') >= 0){
-          $('.triage-u6s51o-result-panel-body .triage-u6s51o-table + p b').html(translate('Please seek help immediately for your medical issues. Please call the National Suicide Prevention Lifeline at <a href="tel:1-800-273-8255" class="phone">1-800-273-TALK</a> (8255) to speak with a counselor now or begin immediate assessment at a Hospital Inpatient program.'));
+          $('.triage-u6s51o-result-panel-body .triage-u6s51o-table + p b').html(ATLAS.t('Please seek help immediately for your medical issues. Please call the National Suicide Prevention Lifeline at <a href="tel:1-800-273-8255" class="phone">1-800-273-TALK</a> (8255) to speak with a counselor now or begin immediate assessment at a Hospital Inpatient program.'));
         }
 
         if($('.triage-u6s51o-main-container').hasClass('third-person')){
@@ -243,7 +234,7 @@
         var mm = String(today.getMonth() + 1).padStart(2, '0');
         var yyyy = today.getFullYear();
         today = mm + '/' + dd + '/' + yyyy;
-        quizResults = pageHeader + '<div style="display: flex; justify-content: space-between;"><h4>' + translate('Results') + '</h4><span>' + today + '</span></div>' + quizResults;
+        quizResults = pageHeader + '<div style="display: flex; justify-content: space-between;"><h4>' + ATLAS.t('Results') + '</h4><span>' + today + '</span></div>' + quizResults;
         $(quizResults).appendTo(htmlPDF);
         $(pageBreak).appendTo(htmlPDF);
 
@@ -277,7 +268,7 @@
     // Once we get the assessment form, we send it to
     // the assessment/translate for translation.
     AssessmentTool.setRenderCallback((response) => {
-      if (getCurrentLanguage() === 'es') {
+      if (ATLAS.currentLanguage === 'es') {
         $.ajax({
           url: "/es/assessment/translateResult",
           method: "POST",
@@ -289,7 +280,7 @@
       }
     });
     AssessmentTool.setSubmitCallback((response) => {
-      if (getCurrentLanguage() === 'es') {
+      if (ATLAS.currentLanguage === 'es') {
         $.ajax({
           url: "/es/assessment/translateResult",
           method: "POST",
@@ -302,7 +293,7 @@
     });
   }
 
-})(jQuery, Drupal, drupalSettings);
+})(jQuery, Drupal, drupalSettings, ATLAS);
 
 
 

@@ -1,4 +1,26 @@
-(function ($, Drupal) {
+var ATLAS = ATLAS || {};
+
+(function ($, Drupal, ATLAS) {
+  var getCurrentLanguage = function () {
+    return document.getElementsByTagName('html')[0].getAttribute('lang');
+  };
+
+  var getLanguagePrefix = function () {
+    return getCurrentLanguage() !== 'en' ? '/' + getCurrentLanguage() : '';
+  }
+
+  var translate = function(str) {
+    if (ATLAS.currentLanguage === 'es' && typeof ATLAS.translations['es'] !== 'undefined' && ATLAS.translations['es'][str]) {
+      str = ATLAS.translations['es'][str];
+    }
+    return str;
+  }
+
+  ATLAS.currentLanguage = getCurrentLanguage();
+  ATLAS.languagePrefix = getLanguagePrefix();
+  ATLAS.t = translate;
+  ATLAS.translations = [];
+  ATLAS.translations['es'] = {}
 
   //keep track of browser width
   var phone = true;
@@ -142,7 +164,7 @@
   }//end updateCompareLink
 
   function buildCompareLink(data){
-    var baseurl = window.location.origin+'/compare-facilities?';
+    var baseurl = window.location.origin + ATLAS.languagePrefix + '/compare-facilities?';
     var params = '';
     //go over them but we're only gonna do the checked ones
     var count = 0;
@@ -407,4 +429,4 @@
     //console.log('value of phone is '+phone);
   }//end widthChange
 
-})(jQuery, Drupal);
+})(jQuery, Drupal, ATLAS);
