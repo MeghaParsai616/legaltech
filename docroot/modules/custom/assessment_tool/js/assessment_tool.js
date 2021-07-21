@@ -24,7 +24,6 @@ ATLAS.translations = {
 
   'use strict';
 
-
   Drupal.behaviors.jsTest = {
     attach: function (context, settings) {
     }
