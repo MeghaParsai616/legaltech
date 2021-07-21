@@ -9,11 +9,8 @@ var ATLAS = ATLAS || {};
     return getCurrentLanguage() !== 'en' ? '/' + getCurrentLanguage() : '';
   }
 
-  var translate = function(str) {
-    if (ATLAS.currentLanguage === 'es' && typeof ATLAS.translations['es'] !== 'undefined' && ATLAS.translations['es'][str]) {
-      str = ATLAS.translations['es'][str];
-    }
-    return str;
+  var translate = function(str_key) {
+    return ATLAS.translations[str_key];
   }
 
   ATLAS.currentLanguage = getCurrentLanguage();

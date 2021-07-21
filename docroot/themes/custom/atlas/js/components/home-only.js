@@ -32,7 +32,6 @@
 
   Drupal.behaviors.tooltips = {
     attach: function (context, settings) {
-      console.log("ENTRA");
 
       $('.infodot').tooltip({
         trigger: 'click'

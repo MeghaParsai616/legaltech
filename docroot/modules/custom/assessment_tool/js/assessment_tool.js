@@ -4,15 +4,24 @@ var ATLAS = ATLAS || {};
 
   'use strict';
 
-  ATLAS.translations['es'] = {
-    "Results": "Resultados",
-    "Save Results": "Guardar",
-    "Assessment Results": "Resultados",
-    "Based on your responses, seek further evaluation at programs that provide the following treatment types and additional services.": "Basándose en sus respuestas, busque una evaluación addicional en los programas que ofrecen los siguientes tipos de tratamiento y servicios adicionales.",
-    "Find Treatment Now": "Encuentra un tratamiento",
-    "Please seek help immediately for your medical issues. Please call the National Suicide Prevention Lifeline at <a href=\"tel:1-800-273-8255\" class=\"phone\">1-800-273-TALK</a> (8255) to speak with a counselor now or begin immediate assessment at a Hospital Inpatient program.": "Por favor, busque ayuda inmediatamente para tratar sus problemas médicos. Por favor, llame a la Línea Nacional de Prevención del Suicidio en <a href=\"tel:1-800-273-8255\" class=\"phone\">1-800-273-TALK</a> (8255) para hablar con un consejero ahora o comenzar una evaluación inmediata en un programa de hospitalización.",
-    "Call <a href=\"tel:911\" class=\"phone\">911</a> or go to your nearest hospital": "Llame al <a href=\"tel:911\" class=\"phone\">911</a> o acuda a su hospital más cercano",
-    "": ""
+  ATLAS.translations = {
+    "call_or_go_to_your_nearest_hospital": "Call <a href=\"tel:911\" class=\"phone\">911</a> or go to your nearest hospital",
+    "results": "Results",
+    "save_results": "Save Results",
+    "assessment_results": "Assessment Results",
+    "based_on_your_responses": "Based on your responses, seek further evaluation at programs that provide the following treatment types and additional services.",
+    "please_seek_help_immediately": "Please seek help immediately for your medical issues. Please call the National Suicide Prevention Lifeline at <a href=\"tel:1-800-273-8255\" class=\"phone\">1-800-273-TALK</a> (8255) to speak with a counselor now or begin immediate assessment at a Hospital Inpatient program.",
+    "find_treatment_now": "Find Treatment Now",
+    "gt_translate_keys": [
+      "call",
+      "save_results",
+      "results",
+      "assessment_results",
+      "based_on_your_responses",
+      "find_treatment_now",
+      { "key": "please_seek_help_immediately", "format": "html" },
+      { "key": "call_or_go_to_your_nearest_hospital", "format": "html" }
+    ]
   };
 
   Drupal.behaviors.jsTest = {
@@ -73,7 +82,7 @@ var ATLAS = ATLAS || {};
                 $('.select2-search__field').attr('placeholder','Substances').width('auto');
               }
               if($node.find('.triage-u6s51o-result-panel').length){
-              	$('#assessment-title').text(ATLAS.t('Assessment Results'));
+              	$('#assessment-title').text(ATLAS.t('assessment_results'));
               	if($node.find('#atna-print-button').length === 0){
               		formCompleted();
               	}
@@ -82,7 +91,7 @@ var ATLAS = ATLAS || {};
                 $.each($('.assessment-popup p'), function(){
                   var popupText = $(this).text();
                   if(popupText.indexOf('nearest hospital') >= 0){
-                    $(this).html(ATLAS.t('Call <a href="tel:911" class="phone">911</a> or go to your nearest hospital'));
+                    $(this).html(ATLAS.t('call_or_go_to_your_nearest_hospital'));
                   }
                 });
               }
@@ -108,18 +117,18 @@ var ATLAS = ATLAS || {};
         //console.log("formcomplete");
         var resultHeader = $(".triage-u6s51o-result-panel-header").first();
         var resultRepeat = $(".triage-u6s51o-navigation button");
-        resultHeader.append('<button id="atna-print-button" class="btn btn-success" data-category="ATNA Results" data-action="Print Results">' + ATLAS.t("Save Results") +'</button>');
+        resultHeader.append('<button id="atna-print-button" class="btn btn-success" data-category="ATNA Results" data-action="Print Results">' + ATLAS.t("save_results") +'</button>');
         /*resultHeader.on("click", "button", function() {
           window.print();
         });*/
         var typeCheck = document.querySelectorAll('.triage-u6s51o-recommend-type')[0].innerText.toLowerCase().trim();
         if(typeCheck.indexOf('early') === -1 ){
-        	$('.triage-u6s51o-result-panel-body').first().append('<div class="mt-3 text-center"><button id="find-treatment" class="btn btn-success btn-lg">' + ATLAS.t('Find Treatment Now') + '</button></div>');
+        	$('.triage-u6s51o-result-panel-body').first().append('<div class="mt-3 text-center"><button id="find-treatment" class="btn btn-success btn-lg">' + ATLAS.t('find_treatment_now') + '</button></div>');
         }
-        $('.triage-u6s51o-result-panel-body > p:first-child').text(ATLAS.t('Based on your responses, seek further evaluation at programs that provide the following treatment types and additional services.'));
+        $('.triage-u6s51o-result-panel-body > p:first-child').text(ATLAS.t('based_on_your_responses'));
         var helpText = $('.triage-u6s51o-result-panel-body .triage-u6s51o-table + p b').text().toLowerCase();
         if(helpText.indexOf('1-800-273-talk') >= 0){
-          $('.triage-u6s51o-result-panel-body .triage-u6s51o-table + p b').html(ATLAS.t('Please seek help immediately for your medical issues. Please call the National Suicide Prevention Lifeline at <a href="tel:1-800-273-8255" class="phone">1-800-273-TALK</a> (8255) to speak with a counselor now or begin immediate assessment at a Hospital Inpatient program.'));
+          $('.triage-u6s51o-result-panel-body .triage-u6s51o-table + p b').html(ATLAS.t('please_seek_help_immediately'));
         }
 
         if($('.triage-u6s51o-main-container').hasClass('third-person')){
@@ -234,7 +243,7 @@ var ATLAS = ATLAS || {};
         var mm = String(today.getMonth() + 1).padStart(2, '0');
         var yyyy = today.getFullYear();
         today = mm + '/' + dd + '/' + yyyy;
-        quizResults = pageHeader + '<div style="display: flex; justify-content: space-between;"><h4>' + ATLAS.t('Results') + '</h4><span>' + today + '</span></div>' + quizResults;
+        quizResults = pageHeader + '<div style="display: flex; justify-content: space-between;"><h4>' + ATLAS.t('results') + '</h4><span>' + today + '</span></div>' + quizResults;
         $(quizResults).appendTo(htmlPDF);
         $(pageBreak).appendTo(htmlPDF);
 
