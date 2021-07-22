@@ -16,8 +16,6 @@ var ATLAS = ATLAS || {};
   ATLAS.currentLanguage = getCurrentLanguage();
   ATLAS.languagePrefix = getLanguagePrefix();
   ATLAS.t = translate;
-  ATLAS.translations = [];
-  ATLAS.translations['es'] = {}
 
   //keep track of browser width
   var phone = true;
