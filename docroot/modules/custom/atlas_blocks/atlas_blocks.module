@@ -15,5 +15,10 @@ function atlas_blocks_theme($existing, $type, $theme, $path) {
         'data' => NULL
       ],
     ],
+    'pes_iframe' => [
+      'variables' => [
+        'data' => NULL
+      ],
+    ],
   ];
 }
