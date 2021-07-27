@@ -2,10 +2,12 @@
 
 namespace Drupal\atlas_endpoints\Plugin\rest\resource;
 
+use Drupal\atlas_endpoints\Service\AlchemerToPesMassager;
 use Drupal\atlas_endpoints\Service\PesMassagerInterface;
 use Drupal\Core\Datetime\DrupalDateTime;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Session\AccountProxyInterface;
+use Drupal\create_facility_entity\Service\FacilityHelper;
 use Drupal\create_pes_entity\Service\NlpClient;
 use Drupal\create_pes_entity\Service\PesHelper;
 use Drupal\rest\Plugin\ResourceBase;
@@ -15,7 +17,7 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\HttpFoundation\RequestStack;
 
 /**
- * Provides a resource to work with PES entities
+ * Provides a resource to work with PES entities.
  *
  * @RestResource(
  *   id = "pes_resource",
@@ -41,6 +43,13 @@ class PesEndpoint extends ResourceBase {
    * @var \Symfony\Component\HttpFoundation\RequestStack
    */
   protected $requestStack;
+
+  /**
+   * PES data massager.
+   *
+   * @var Drupal\atlas_endpoints\Service\PesMassagerInterface
+   */
+  protected  $massager;
 
   /**
    * The error.
@@ -162,7 +171,8 @@ class PesEndpoint extends ResourceBase {
       'info_on_services' => $data['info_on_services'] ?? '_none',
       'length_of_treatment' => $data['length_of_treatment'] ?? '_none',
       'nlp_or_human_review' => $nlp_or_human_review,
-      'pes_state' => $data['pes_state'] ?? '',
+      'pes_state' => $data['pes_state'],
+      'session_id' => session_id(),
     ]);
 
     return $newPes;

@@ -14,3 +14,4 @@ services:
 
   pes.massager:
     class: Drupal\atlas_endpoints\Service\AlchemerToPesMassager
+    arguments: ['@facility.helper']

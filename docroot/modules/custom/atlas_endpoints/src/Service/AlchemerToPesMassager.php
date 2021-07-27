@@ -3,13 +3,20 @@
 namespace Drupal\atlas_endpoints\Service;
 
 use Drupal\Component\Utility\Html;
+use Drupal\create_facility_entity\Service\FacilityHelper;
 
 /**
  * Alchemer to PES massager.
  */
-class AlchemerToPesMassager implements PesMassagerInterface{
+class AlchemerToPesMassager implements PesMassagerInterface {
 
   protected $data = [];
+
+  protected $facility;
+
+  public function __construct(FacilityHelper $facility_helper) {
+    $this->facilityHelper = $facility_helper;
+  }
 
   /**
    * {@inheritdoc}
@@ -17,8 +24,11 @@ class AlchemerToPesMassager implements PesMassagerInterface{
   public function massage(array $data) : array {
     // Remove unwanted characters.
     $this->data = $this->sanitize($data);
+    $sfid = $this->getSalesforceId();
     // Massage.
-    $massaged['salesforce_id'] = $this->getSalesforceId();
+    $massaged['salesforce_id'] = $sfid;
+    $this->facility = $this->getFacility($sfid);
+
     $massaged['facility_rating'] = $this->getFacilityRating();
     $massaged['text_review'] = $this->getTextReview();
     $massaged['respondent_type'] = $this->getRespondentType();
@@ -30,9 +40,13 @@ class AlchemerToPesMassager implements PesMassagerInterface{
     $massaged['info_on_services'] = $this->getInfoOnServices();
     $massaged['length_of_treatment'] = $this->getLengthOfTreatment();
     $massaged['nlp_or_human_review'] = '_none';
-    $massaged['pes_state'] = '';
+    $massaged['pes_state'] = $this->getFacilityState($sfid);
     // TODO: Terms of service #16.
     return $massaged;
+  }
+
+  protected function getFacility($sfid) {
+    return $this->facilityHelper->loadBySfid($sfid);
   }
 
   protected function getSalesforceId() {
@@ -60,6 +74,17 @@ class AlchemerToPesMassager implements PesMassagerInterface{
     ];
     $key = $this->getMappedKey($map, $value);
     return $key ?? 77;
+  }
+
+  protected function getFacilityState() {
+    $state = NULL;
+    if (empty($this->facility)) {
+      return;
+    }
+    if (!empty($this->facility) && !$this->facility->facility_state->isEmpty()) {
+      $state = $this->facility->facility_state->entity;
+    }
+    return $state;
   }
 
   protected function getRespondentType() {
