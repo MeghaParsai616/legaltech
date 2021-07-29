@@ -164,7 +164,7 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
       $updated_entity->facility_address->set(0, $address);
 
       $state_tid = $this->sfHelper->getTermId($state_code, 'state', 'field_state_code');
-      $updated_entity->set('state', $state_tid);
+      $updated_entity->set('facility_state', $state_tid);
 
       $private_insurance_tids = $this->sfHelper->getTermIds($account->field('Private_Insurance_Accepted__c'), 'private_insurance_accepted');
       $updated_entity->set('private_insurance_accepted', $private_insurance_tids);
@@ -229,7 +229,7 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
           'administrative_area' => $state_code,
           'postal_code' => $account->field('BillingPostalCode'),
         ],
-        'state' => $state_tid,
+        'facility_state' => $state_tid,
         'status' => $account->field('Active_ATLAS_Facility__c'),
       ]);
     }
