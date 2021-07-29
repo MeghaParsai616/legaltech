@@ -8,9 +8,10 @@
 /**
  * Populate State Codes.
  */
-function atlas_endpoints_update_8001() {
+function atlas_endpoints_update_8002() {
   $terms = \Drupal::service('entity_type.manager')->getStorage('taxonomy_term')->loadByProperties(['vid' => 'state']);
   foreach ($terms as $term) {
-    $term->field_state_code = $term->name; $term->save();
+    $term->field_state_code = $term->name;
+    $term->save();
   }
 }
