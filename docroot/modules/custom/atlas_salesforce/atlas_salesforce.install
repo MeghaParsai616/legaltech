@@ -1,0 +1,13 @@
+<?php
+
+/**
+ * @file
+ * Update functions for the atlas_salesforce module.
+ */
+
+/**
+ * Change the atlas_salesforce module's weight.
+ */
+function atlas_salesforce_update_8003() {
+  module_set_weight('atlas_salesforce', 10);
+}

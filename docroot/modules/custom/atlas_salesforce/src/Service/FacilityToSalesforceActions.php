@@ -163,6 +163,9 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
       $address->set('postal_code', $account->field('BillingPostalCode'));
       $updated_entity->facility_address->set(0, $address);
 
+      $state_tid = $this->sfHelper->getTermId($state_code, 'state', 'field_state_code');
+      $updated_entity->set('state', $state_tid);
+
       $private_insurance_tids = $this->sfHelper->getTermIds($account->field('Private_Insurance_Accepted__c'), 'private_insurance_accepted');
       $updated_entity->set('private_insurance_accepted', $private_insurance_tids);
 
@@ -193,6 +196,7 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
       $states = $this->subdivisionRepo->getList(['US']);
       $state_name = $account->field('BillingState');
       $state_code = array_search($state_name, $states);
+      $state_tid = $this->sfHelper->getTermId($state_code, 'state', 'field_state_code');
       // First address line will be the BillingStreet value until the first comma.
       list($address_line1, $address_line2) = explode(',', $account->field('BillingStreet'), 2);
       // Treatment type.
@@ -200,6 +204,7 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
         $account->field('Treatment_Type__c'),
         'treatment_type'
       );
+
       // Create the new facility.
       $new_entity = $this->facilityStorage->create([
         'name' => $account->field('External_Facility_Name__c'),
@@ -224,6 +229,7 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
           'administrative_area' => $state_code,
           'postal_code' => $account->field('BillingPostalCode'),
         ],
+        'state' => $state_tid,
         'status' => $account->field('Active_ATLAS_Facility__c'),
       ]);
     }
