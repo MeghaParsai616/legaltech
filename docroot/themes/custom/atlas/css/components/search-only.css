@@ -948,11 +948,11 @@ a.linkclass:not([href]):not([tabindex]):hover, a.linkclass:not([href]):not([tabi
 }
 #searchAccordion.collapse:not(.show) {
 	display: block;
-	height: 16rem;
+	height: 23.5rem;
 	overflow: hidden;
 }
 #searchAccordion.collapsing {
-	height: 16rem;
+	height: 23.5rem;
 }
 #searchAccordion .btn-link {
 	text-decoration: none;
