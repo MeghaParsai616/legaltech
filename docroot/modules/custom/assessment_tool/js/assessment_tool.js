@@ -16,7 +16,7 @@ var ATLAS = ATLAS || {};
   });
 
   	function formReset() {
-        console.log("formreset");
+        // console.log("formreset");
         renderTheTool(document.getElementById('assessment'));
 
         $('#assessment').on('select2:select', function(e) {
@@ -54,7 +54,7 @@ var ATLAS = ATLAS || {};
             $nodes.each(function() {
               var $node = $(this);
               if($node.find('.triage-u6s51o-multi-select').length){
-                console.log('select2 init');
+                // console.log('select2 init');
               	$(".triage-u6s51o-multi-select").select2({
     		          placeholder: "Substances",
                   width: '100%'
@@ -257,19 +257,16 @@ var ATLAS = ATLAS || {};
     // Once we get the assessment form, we send it to
     // the assessment/translate for translation.
     AssessmentTool.setRenderCallback((response) => {
-      if (ATLAS.currentLanguage === 'es') {
         $.ajax({
-          url: "/es/assessment/translateResult",
+          url: "/assessment/translateResult",
           method: "POST",
           data: { html: response.data }
         }).done(function (data) {
           $(siteOnPageForTheTool).html(data);
           ChunkTool.init();
         });
-      }
     });
     AssessmentTool.setSubmitCallback((response) => {
-      if (ATLAS.currentLanguage === 'es') {
         $.ajax({
           url: "/es/assessment/translateResult",
           method: "POST",
@@ -278,7 +275,6 @@ var ATLAS = ATLAS || {};
           $(siteOnPageForTheTool).html(data);
           ChunkTool.init();
         });
-      }
     });
   }
 
