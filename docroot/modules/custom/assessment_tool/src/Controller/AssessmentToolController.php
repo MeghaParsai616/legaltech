@@ -36,6 +36,7 @@ class AssessmentToolController extends ControllerBase {
 
     // $jwt = JWT::encode($payload, base64_decode(strtr($key, '-_', '+/')), 'HS256');
     $jwt = JWT::encode($payload, $key);
+    $gtranslate_pro = isset($_ENV['AH_SITE_ENVIRONMENT']) && $_ENV['AH_SITE_ENVIRONMENT'] == 'prod';
 
     return [
       '#theme' => 'assessment_template',
@@ -46,6 +47,7 @@ class AssessmentToolController extends ControllerBase {
         ],
         'drupalSettings' => [
           'jwt' => $this->t($jwt),
+          'gtranslate_pro' => $gtranslate_pro
         ],
       ],
     ];
