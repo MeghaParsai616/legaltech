@@ -1,114 +1,151 @@
 {
-  "name": "acquia/acquia-ra-composer",
-  "description": "Project json for Acquia Remote Administration Composer builds",
+  "name": "centretek/drupal",
   "type": "project",
-  "license": "proprietary",
+  "require": {
+    "php": ">=7.1",
+    "ext-json": "*",
+    "composer-plugin-api": "^2.0",
+    "ctek/ctek_common": "^2.0",
+    "ctek/ctek_metatag_route": "^1.0",
+    "ctek/ctek_schema": "^1.0",
+    "cweagans/composer-patches": "^1.7",
+    "drupal/acquia_connector": "^3",
+    "drupal/acquia_search": "^3.0.4",
+    "drupal/address": "^1.9",
+    "drupal/advanced_cors": "^1.2",
+    "drupal/admin_toolbar": "^3.0",
+    "drupal/block_class": "^1.3",
+    "drupal/bu": "^2.0",
+    "drupal/captcha": "^1.2",
+    "drupal/ckeditor_entity_link": "^1.2",
+    "drupal/config_direct_save": "^2.0",
+    "drupal/core-composer-scaffold": "^9",
+    "drupal/core-recommended": "^9",
+    "drupal/date_popup": "^1.1",
+    "drupal/dynamic_entity_reference": "^2.0@alpha",
+    "drupal/editor_advanced_link": "^2.0",
+    "drupal/email_registration": "^1.1",
+    "drupal/entity_usage": "^2.0@beta",
+    "drupal/entityqueue": "^1.2",
+    "drupal/facets": "^1.8",
+    "drupal/facets_block": "^1.03",
+    "drupal/field_group": "^3.1",
+    "drupal/focal_point": "^1.5",
+    "drupal/geocoder": "^3.20",
+    "drupal/geofield": "^1.34",
+    "drupal/geofield_map": "^2.70",
+    "drupal/geolocation": "^3.7",
+    "drupal/google_tag": "^1.4",
+    "drupal/gtranslate": "^1.14",
+    "drupal/honeypot": "^2.0",
+    "drupal/image_style_quality": "^1.4",
+    "drupal/imce": "^2.4",
+    "drupal/jsonapi_extras": "^3.19",
+    "drupal/jsonapi_role_access": "^1.0",
+    "drupal/leaflet": "^2.1.14",
+    "drupal/link_attributes": "^1.11",
+    "drupal/linkit": "^6.0@beta",
+    "drupal/mailsystem": "^4.3",
+    "drupal/memcache": "^2.3",
+    "drupal/menu_link_attributes": "^1.2",
+    "drupal/metatag": "^1.16",
+    "drupal/migrate_plus": "^5.1",
+    "drupal/migrate_source_csv": "^3.4",
+    "drupal/migrate_spreadsheet": "^2.0.1",
+    "drupal/migrate_tools": "^5.0",
+    "drupal/new_relic_rpm": "^2.1",
+    "drupal/office_hours": "^1.5",
+    "drupal/paragraphs": "^1.12",
+    "drupal/path_redirect_import": "^1.0@beta",
+    "drupal/pathauto": "^1.8",
+    "drupal/queue_mail": "^1.3",
+    "drupal/rabbit_hole": "^1.0@beta",
+    "drupal/recaptcha": "^3",
+    "drupal/redirect": "^1.6",
+    "drupal/restui": "^1.20",
+    "drupal/salesforce": "^5.0@alpha",
+    "drupal/search_api": "^1.20",
+    "drupal/search_api_solr": "^4.2",
+    "drupal/search_api_location": "^1.0@alpha",
+    "drupal/simple_oauth": "^5.0",
+    "drupal/simple_sitemap": "^4.0@alpha",
+    "drupal/smart_trim": "^1.3",
+    "drupal/svg_image": "^1.14",
+    "drupal/swiftmailer": "^2.0",
+    "drupal/token": "^1.9",
+    "drupal/typed_data": "^1.0@alpha",
+    "drupal/webform": "^6.0.4",
+    "drupal/webform_views": "^5.0@alpha",
+    "drush/drush": "^10.5.0",
+    "firebase/php-jwt": "^5.4",
+    "geocoder-php/google-maps-provider": "^4.6",
+    "geocoder-php/mapbox-provider": "^1.3",
+    "geocoder-php/nominatim-provider": "^5.5",
+    "oomphinc/composer-installers-extender": "^2",
+    "vlucas/phpdotenv": "^3.6",
+    "webflo/drupal-finder": "^1.2.2",
+    "webmozart/path-util": "^2.3",
+    "zaporylie/composer-drupal-optimizations": "^1.2"
+  },
+  "conflict": {
+    "drupal/drupal": "*"
+  },
+  "minimum-stability": "dev",
+  "prefer-stable": true,
+  "config": {
+    "sort-packages": true
+  },
+  "autoload": {},
+  "scripts": {
+    "post-install-cmd": [
+      "find docroot vendor -name '.git' | xargs rm -rf",
+      "find docroot vendor -name '.gitignore' | xargs rm -rf"
+    ],
+    "post-update-cmd": [
+      "find docroot vendor -name '.git' | xargs rm -rf",
+      "find docroot vendor -name '.gitignore' | xargs rm -rf"
+    ],
+    "post-drupal-scaffold-cmd": [
+      "./patches/apply-patch.sh ./patches/.editorconfig-remove-indentation-silliness.patch 0",
+      "cd docroot && ../patches/apply-patch.sh ../patches/core-logging.patch 1",
+      "cd docroot && ../patches/apply-patch.sh ../patches/htaccess-force-ssl.patch 1"
+    ]
+  },
+  "extra": {
+    "drupal-scaffold": {
+      "locations": {
+        "web-root": "docroot"
+      }
+    },
+    "installer-types": ["root"],
+    "installer-paths": {
+      "docroot/core": ["type:drupal-core"],
+      "docroot/libraries/{$name}": ["type:drupal-library"],
+      "docroot/modules/contrib/{$name}": ["type:drupal-module"],
+      "docroot/modules/custom/{$name}": ["type:drupal-custom-module"],
+      "docroot/profiles/contrib/{$name}": ["type:drupal-profile"],
+      "docroot/themes/contrib/{$name}": ["type:drupal-theme"],
+      "drush/Commands/{$name}": ["type:drupal-drush"],
+      ".{$name}": ["type:root"]
+    }
+  },
   "repositories": [
     {
       "type": "composer",
       "url": "https://packages.drupal.org/8"
     },
     {
-      "type": "composer",
-      "url": "https://asset-packagist.org"
-    }
-  ],
-  "require": {
-    "composer/installers": "^1.0",
-    "cweagans/composer-patches": "^1.6.0",
-    "drupal-composer/drupal-scaffold": "^2.0.0",
-    "drupal/address": "^1.B8",
-    "drupal/config_direct_save": "^2.0",
-    "drupal/config_installer": "^1.0",
-    "drupal/console": "^1",
-    "drupal/geofield": "^1.8",
-    "drupal/geolocation": "^3.0",
-    "drupal/leaflet": "^2.1.13",
-    "drupal/migrate_plus": "^5.0",
-    "drupal/migrate_tools": "^4.5",
-    "drupal/office_hours": "^1.2",
-    "drupal/migrate_spreadsheet": "^1.1",
-    "drupal/admin_toolbar": "^2.0",
-    "drupal/core-recommended": "^8.9.15",
-    "drush/drush": "^8.1",
-    "drupal/pathauto": "^1.8",
-    "drupal/geocoder": "^3.7",
-    "drupal/acquia_connector": "^3",
-    "drupal/search_api": "^1.16",
-    "drupal/search_api_solr": "^4",
-    "drupal/search_api_location": "^1.0@alpha",
-    "drupal/facets": "^1.4",
-    "drupal/geofield_map": "^2.65",
-    "geocoder-php/nominatim-provider": "^5.2",
-    "drupal/facets_block": "^1.3",
-    "geocoder-php/mapbox-provider": "^1.1",
-    "drupal/honeypot": "^2.0",
-    "drupal/paragraphs": "^1.12",
-    "drupal/google_tag": "^1.4",
-    "geocoder-php/google-maps-provider": "^4.5",
-    "drupal/date_popup": "^1.1",
-    "drupal/metatag": "^1.13",
-    "drupal/ckeditor_entity_link": "^1.2",
-    "drupal/editor_advanced_link": "^1.8",
-    "firebase/php-jwt": "^5.2",
-    "drupal/new_relic_rpm": "^1.3",
-    "drupal/bu": "^2.0",
-    "drupal/email_registration": "^1.1",
-    "drupal/webform": "^5.26",
-    "drupal/webform_views": "^5.0",
-    "drupal/swiftmailer": "^2.0@beta",
-    "drupal/mailsystem": "^4.3",
-    "drupal/queue_mail": "^1.3",
-    "drupal/mass_pwreset": "^1.0@alpha",
-    "drupal/jsonapi_extras": "^3.16",
-    "drupal/simple_oauth": "^5.0",
-    "drupal/jsonapi_role_access": "^1.0",
-    "drupal/migrate_source_csv": "^3.4",
-    "drupal/salesforce": "^4.1",
-    "drupal/dynamic_entity_reference": "^2.0",
-    "drupal/typed_data": "^1.0@alpha",
-    "drupal/acquia_search": "^3",
-    "drupal/gtranslate": "^1.14"
-  },
-  "require-dev": {
-    "drupal/devel": "^1.0",
-    "drupal/stage_file_proxy": "^1.0"
-  },
-  "conflict": {
-    "drupal/core": "7.*"
-  },
-  "minimum-stability": "dev",
-  "prefer-stable": true,
-  "extra": {
-    "installer-paths": {
-      "docroot/core": ["type:drupal-core"],
-      "docroot/libraries/{$name}": ["type:drupal-library"],
-      "docroot/modules/contrib/{$name}": ["type:drupal-module"],
-      "docroot/profiles/contrib/{$name}": ["type:drupal-profile"],
-      "docroot/themes/contrib/{$name}": ["type:drupal-theme"]
+      "type": "vcs",
+      "url": "git@bitbucket.org:centretek/ctek_common.git"
     },
-    "enable-patching": true,
-    "patches": {
-      "drupal/[module_name]": {
-        "Note regarding the nature of the patch being applied": "https://www.drupal.org/files/issues/[patch_name].patch"
-      }
+    {
+      "type": "vcs",
+      "url": "git@bitbucket.org:centretek/ctek_metatag_route.git"
     },
-    "drupal-scaffold": {
-      "excludes": [
-        ".htaccess",
-        "robots.txt"
-      ]
+    {
+      "type": "vcs",
+      "url": "git@bitbucket.org:centretek/ctek_schema.git"
     }
-  },
-  "scripts": {
-    "post-install-cmd": [
-      "@composer drupal-scaffold"
-    ],
-    "post-update-cmd": [
-      "@composer drupal-scaffold"
-    ],
-    "drupal-scaffold": [
-      "DrupalComposer\\DrupalScaffold\\Plugin::scaffold"
-    ]
-  }
+  ]
+
 }
