@@ -1,0 +1,13 @@
+uuid: a1a50ad2-1e3c-4492-a430-b845e9579281
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+_core:
+  default_config_hash: RGJ-UbDnHW8Rl896xx_e5P5oicshdn4nGjEgwfi4uNw
+name: 'Behavioral therapies_RES'
+vid: behavioral_therapies_res
+description: 'Behavioral therapies_RES vocabulary'
+weight: 0

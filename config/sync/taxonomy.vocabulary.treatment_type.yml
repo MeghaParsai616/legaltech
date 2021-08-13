@@ -1,0 +1,13 @@
+uuid: 1d1db764-8044-48d6-91da-329a19c13813
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+_core:
+  default_config_hash: B6JYhwh8_Pp9F3mfphVy63xS9VGIH_2fl_BmaUc1FGg
+name: 'Treatment Type'
+vid: treatment_type
+description: 'Treatment Type vocabulary'
+weight: 0

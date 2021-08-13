@@ -1,0 +1,13 @@
+uuid: bd485673-6b28-4931-8a11-2a061dfb2438
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+_core:
+  default_config_hash: xkPt-vuRWtB6VMbTxSr4iAhoY7OaBkAOEESvPQdqU1Y
+name: 'Facility Features'
+vid: facility_features
+description: 'Facility Features vocabulary'
+weight: 0

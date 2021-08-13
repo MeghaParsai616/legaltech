@@ -1,0 +1,14 @@
+uuid: 7dac2c6d-a2bc-45f0-a9f4-c99d37a38b80
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.payer_designee
+  module:
+    - user
+id: user_remove_role_action.payer_designee
+label: 'Remove the Payer Designee role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: payer_designee

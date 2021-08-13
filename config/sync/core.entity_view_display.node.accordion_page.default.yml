@@ -1,0 +1,95 @@
+uuid: 98082727-692a-4908-b481-a17c468a7612
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.accordion_page.body
+    - field.field.node.accordion_page.field_accordion
+    - field.field.node.accordion_page.field_after_accordion
+    - field.field.node.accordion_page.field_hero_image
+    - field.field.node.accordion_page.field_hero_image_anchor
+    - field.field.node.accordion_page.field_hero_image_text
+    - field.field.node.accordion_page.field_meta_tags
+    - field.field.node.accordion_page.field_use_hero_image
+    - node.type.accordion_page
+  module:
+    - entity_reference_revisions
+    - image
+    - metatag
+    - text
+    - user
+id: node.accordion_page.default
+targetEntityType: node
+bundle: accordion_page
+mode: default
+content:
+  body:
+    label: hidden
+    type: text_default
+    weight: 101
+    settings: {  }
+    third_party_settings: {  }
+    region: content
+  field_accordion:
+    type: entity_reference_revisions_entity_view
+    weight: 102
+    label: hidden
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    region: content
+  field_after_accordion:
+    weight: 107
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    type: text_default
+    region: content
+  field_hero_image:
+    weight: 103
+    label: hidden
+    settings:
+      image_style: ''
+    third_party_settings: {  }
+    type: image_url
+    region: content
+  field_hero_image_anchor:
+    weight: 104
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    type: string
+    region: content
+  field_hero_image_text:
+    weight: 105
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    type: text_default
+    region: content
+  field_meta_tags:
+    weight: 108
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    type: metatag_empty_formatter
+    region: content
+  field_use_hero_image:
+    weight: 106
+    label: hidden
+    settings:
+      format: default
+      format_custom_false: ''
+      format_custom_true: ''
+    third_party_settings: {  }
+    type: boolean
+    region: content
+  links:
+    weight: 100
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+hidden:
+  search_api_excerpt: true

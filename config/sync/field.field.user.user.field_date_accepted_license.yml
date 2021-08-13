@@ -1,0 +1,21 @@
+uuid: a777e012-722c-4ff6-8c9f-48c5026ddbcd
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.user.field_date_accepted_license
+  module:
+    - datetime
+    - user
+id: user.user.field_date_accepted_license
+field_name: field_date_accepted_license
+entity_type: user
+bundle: user
+label: 'Date/Time License Agreement Acceptance'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

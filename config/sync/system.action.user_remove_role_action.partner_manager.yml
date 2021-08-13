@@ -1,0 +1,14 @@
+uuid: 06633553-ab15-4790-b497-644472640300
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.partner_manager
+  module:
+    - user
+id: user_remove_role_action.partner_manager
+label: 'Remove the Partner Manager role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: partner_manager

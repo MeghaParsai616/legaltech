@@ -1,0 +1,28 @@
+uuid: 38da0027-276a-495a-94ae-327e60d7cc6c
+langcode: en
+status: true
+dependencies:
+  config:
+    - facets_summary.facets_summary.facility_search_facet_summary
+  module:
+    - facets_summary
+    - system
+  theme:
+    - atlas
+id: facilitysearchfacetsummary
+theme: atlas
+region: content
+weight: -15
+provider: null
+plugin: 'facets_summary_block:facility_search_facet_summary'
+settings:
+  id: 'facets_summary_block:facility_search_facet_summary'
+  label: 'Applied filters:'
+  provider: facets_summary
+  label_display: visible
+visibility:
+  request_path:
+    id: request_path
+    pages: /facility-search
+    negate: false
+    context_mapping: {  }

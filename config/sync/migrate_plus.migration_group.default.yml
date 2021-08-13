@@ -1,0 +1,10 @@
+uuid: bf9db56a-8d69-4b4e-aca2-63412cf9e6da
+langcode: en
+status: true
+dependencies: {  }
+id: default
+label: Default
+description: 'A container for any migrations not explicitly assigned to a group.'
+source_type: null
+module: null
+shared_configuration: null

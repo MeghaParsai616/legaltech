@@ -1,0 +1,14 @@
+uuid: 5c77c9f4-a886-4d97-a8f5-1705c5fdfac7
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.partner_designee
+  module:
+    - user
+id: user_remove_role_action.partner_designee
+label: 'Remove the Partner Designee role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: partner_designee

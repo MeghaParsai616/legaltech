@@ -1,0 +1,23 @@
+uuid: 134663a5-cb2e-402b-8710-a03e5d0a1ffe
+langcode: en
+status: true
+dependencies:
+  config:
+    - facets.facet.medications_for_opioid_use_disorder
+  module:
+    - facets
+  theme:
+    - atlas
+id: medicationsforopioidusedisorderoud
+theme: atlas
+region: search_sidebar
+weight: -13
+provider: null
+plugin: 'facet_block:medications_for_opioid_use_disorder'
+settings:
+  id: 'facet_block:medications_for_opioid_use_disorder'
+  label: 'Medications for Opioid Use Disorder (OUD)'
+  provider: facets
+  label_display: visible
+  block_id: medicationsforopioidusedisorderoud
+visibility: {  }

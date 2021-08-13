@@ -1,0 +1,25 @@
+uuid: 01719a86-159b-4da6-81fd-da7f78a0fc78
+langcode: en
+status: false
+dependencies:
+  module:
+    - system
+  theme:
+    - atlas
+id: gtranslate_language_selector
+theme: atlas
+region: secondary_menu
+weight: -20
+provider: null
+plugin: gtranslate_language_block
+settings:
+  id: null
+  label: 'Gtranslate Language Selector'
+  provider: null
+  label_display: '0'
+visibility:
+  request_path:
+    id: request_path
+    pages: /es/assessment
+    negate: false
+    context_mapping: {  }

@@ -1,0 +1,26 @@
+uuid: a5616988-6f69-4112-b635-1630aca53adb
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.user.field_facility_designee
+  module:
+    - user
+id: user.user.field_facility_designee
+field_name: field_facility_designee
+entity_type: user
+bundle: user
+label: 'Facility Designee'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:facility_entity'
+  handler_settings:
+    target_bundles: null
+    sort:
+      field: _none
+    auto_create: false
+field_type: entity_reference

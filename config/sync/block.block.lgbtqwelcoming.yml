@@ -1,0 +1,23 @@
+uuid: fe01f126-8dfa-46e6-a1c7-da703f992238
+langcode: en
+status: true
+dependencies:
+  config:
+    - facets.facet.lgbtq_welcoming
+  module:
+    - facets
+  theme:
+    - atlas
+id: lgbtqwelcoming
+theme: atlas
+region: search_sidebar
+weight: -8
+provider: null
+plugin: 'facet_block:lgbtq_welcoming'
+settings:
+  id: 'facet_block:lgbtq_welcoming'
+  label: 'LGBTQ+ Welcoming'
+  provider: facets
+  label_display: visible
+  block_id: lgbtqwelcoming
+visibility: {  }

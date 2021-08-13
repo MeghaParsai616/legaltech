@@ -1,0 +1,26 @@
+uuid: 623a9a66-b6c0-46bf-99ca-243aa91a9d39
+langcode: en
+status: true
+dependencies:
+  module:
+    - atlas_blocks
+    - system
+  theme:
+    - atlas
+id: patientreviewsblock
+theme: atlas
+region: content
+weight: 0
+provider: null
+plugin: patient_reviews_block
+settings:
+  id: patient_reviews_block
+  label: 'Patient Reviews Block'
+  provider: atlas_blocks
+  label_display: '0'
+visibility:
+  request_path:
+    id: request_path
+    pages: '/facility/*'
+    negate: false
+    context_mapping: {  }

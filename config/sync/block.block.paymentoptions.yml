@@ -1,0 +1,23 @@
+uuid: 229b5cfe-00e5-4393-b95a-dfe081d49fdd
+langcode: en
+status: true
+dependencies:
+  config:
+    - facets.facet.payment_options
+  module:
+    - facets
+  theme:
+    - atlas
+id: paymentoptions
+theme: atlas
+region: search_sidebar
+weight: -18
+provider: null
+plugin: 'facet_block:payment_options'
+settings:
+  id: 'facet_block:payment_options'
+  label: 'Payment Options'
+  provider: facets
+  label_display: visible
+  block_id: paymentoptions
+visibility: {  }

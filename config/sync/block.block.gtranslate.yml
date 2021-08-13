@@ -1,0 +1,26 @@
+uuid: 45af77d4-dcc5-4f50-a1d2-ed917ce46da9
+langcode: en
+status: false
+dependencies:
+  module:
+    - gtranslate
+    - system
+  theme:
+    - atlas
+id: gtranslate
+theme: atlas
+region: footer_third
+weight: -16
+provider: null
+plugin: gtranslate_block
+settings:
+  id: gtranslate_block
+  label: GTranslate
+  provider: gtranslate
+  label_display: '0'
+visibility:
+  request_path:
+    id: request_path
+    pages: /assessment
+    negate: false
+    context_mapping: {  }

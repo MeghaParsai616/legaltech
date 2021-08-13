@@ -1,0 +1,13 @@
+uuid: 798861a1-9340-4720-b3b5-68c42682a46c
+langcode: en
+status: true
+dependencies:
+  module:
+    - atlas_salesforce
+id: atlas_salesforce
+label: 'ATLAS Salesforce'
+provider: atlas_salesforce_oauth
+provider_settings:
+  consumer_key: 3MVG9zlTNB8o8BA0T.Q0TgJOqZnCzXsyjUGTvLMN.sbPesOeFScfZGDoJUAUF0LcFLYBTOCU3PvmoNhw_jPHW
+  consumer_secret: 2FF1255CD4FABF1DC382973E9DD82913A6621D697C73E37DBE58039B24569A2F
+  login_url: 'https://login.salesforce.com'

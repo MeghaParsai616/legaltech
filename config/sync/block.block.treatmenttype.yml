@@ -1,0 +1,23 @@
+uuid: 18ece454-dd18-4312-9eaa-cfe4257a4c1b
+langcode: en
+status: true
+dependencies:
+  config:
+    - facets.facet.treatment_type
+  module:
+    - facets
+  theme:
+    - atlas
+id: treatmenttype
+theme: atlas
+region: search_sidebar
+weight: -16
+provider: null
+plugin: 'facet_block:treatment_type'
+settings:
+  id: 'facet_block:treatment_type'
+  label: 'Treatment Type'
+  provider: facets
+  label_display: visible
+  block_id: treatmenttype
+visibility: {  }

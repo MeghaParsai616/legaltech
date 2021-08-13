@@ -1,0 +1,21 @@
+uuid: a965dd12-2736-41aa-856b-d026fd888b4a
+langcode: en
+status: true
+dependencies:
+  module:
+    - atlas_licensing
+  theme:
+    - atlas
+id: licensemodalblock
+theme: atlas
+region: footer_third
+weight: -19
+provider: null
+plugin: license_modal_block
+settings:
+  id: license_modal_block
+  label: 'License Modal Block'
+  provider: atlas_licensing
+  label_display: visible
+  license_node: '76'
+visibility: {  }

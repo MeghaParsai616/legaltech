@@ -1,0 +1,27 @@
+definitions:
+  contact__site_page:
+    weight: -46
+    enabled: false
+    menu_name: footer
+    parent: ''
+    expanded: false
+  standard__front_page:
+    weight: -44
+    enabled: false
+    menu_name: main
+    parent: ''
+    expanded: false
+  user__page:
+    weight: -48
+    menu_name: secondary-menu
+    parent: ''
+    expanded: false
+    enabled: true
+  user__logout:
+    enabled: true
+    menu_name: secondary-menu
+    parent: ''
+    expanded: false
+    weight: -47
+_core:
+  default_config_hash: o4bYR9ZupWb3AsOIizTUG4g-nu1mdJqA59UB7QT-ifQ

@@ -1,0 +1,8 @@
+uuid: 8921130f-9a92-4ae2-a749-743db6ab23fe
+langcode: en
+status: true
+dependencies: {  }
+id: review_date
+label: 'Review Date'
+locked: false
+pattern: 'F j, Y'

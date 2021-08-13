@@ -1,0 +1,9 @@
+uuid: 500d5ef9-1f97-4499-a8f5-3282770eca6b
+langcode: en
+status: true
+dependencies: {  }
+id: payer_manager
+label: 'Payer Manager'
+weight: 6
+is_admin: null
+permissions: {  }

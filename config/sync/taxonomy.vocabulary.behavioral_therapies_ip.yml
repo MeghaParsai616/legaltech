@@ -1,0 +1,13 @@
+uuid: f25e316f-36f7-430b-bdc6-58ce66a44dfe
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+_core:
+  default_config_hash: AR-lyu0qwkjO-ST8N3S8GstCcnuMW3Csc9bvexRC2Vs
+name: 'Behavioral therapies_IP'
+vid: behavioral_therapies_ip
+description: 'Behavioral therapies_IP vocabulary'
+weight: 0

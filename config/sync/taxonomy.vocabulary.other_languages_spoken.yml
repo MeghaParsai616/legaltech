@@ -1,0 +1,13 @@
+uuid: bddc90ac-992d-4fff-94d2-69be3d76e7b0
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+_core:
+  default_config_hash: YCGkUi1prFjSs13rczjp3YPXRZKiydeiXZJFSNO73ms
+name: 'Other Languages Spoken'
+vid: other_languages_spoken
+description: 'Other Languages Spoken vocabulary'
+weight: 0

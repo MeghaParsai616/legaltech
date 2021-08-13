@@ -1,0 +1,25 @@
+uuid: 3e400207-25cb-421a-9018-61f39cd2e279
+langcode: en
+status: false
+dependencies:
+  content:
+    - 'block_content:basic:d99dd36c-a85a-4ef0-9c9f-3de0a7907e96'
+  module:
+    - block_content
+  theme:
+    - atlas
+id: footerlinks
+theme: atlas
+region: footer_first
+weight: -17
+provider: null
+plugin: 'block_content:d99dd36c-a85a-4ef0-9c9f-3de0a7907e96'
+settings:
+  id: 'block_content:d99dd36c-a85a-4ef0-9c9f-3de0a7907e96'
+  label: 'Footer Links'
+  provider: block_content
+  label_display: '0'
+  status: true
+  info: ''
+  view_mode: full
+visibility: {  }

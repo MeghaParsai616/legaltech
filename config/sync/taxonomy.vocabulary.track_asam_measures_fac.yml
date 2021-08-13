@@ -1,0 +1,13 @@
+uuid: 09bf278d-baf8-46eb-adba-1480cbb9420a
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+_core:
+  default_config_hash: JpDK_953g4gZZAg-k72DYrWCV2qzef2XAaz2IznSKXI
+name: 'Track ASAM measures_fac'
+vid: track_asam_measures_fac
+description: 'Track ASAM measures_fac vocabulary'
+weight: 0

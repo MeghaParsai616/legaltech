@@ -1,0 +1,13 @@
+uuid: 855acba4-835e-420b-908a-c4a17b84a4f6
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+_core:
+  default_config_hash: IxezPYF0SHt6kHOTx6HAb3pwSCAMglrDJwcD2toY1NE
+name: 'Offers testing_IP'
+vid: offers_testing_ip
+description: 'Offers testing_IP vocabulary'
+weight: 0

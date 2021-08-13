@@ -1,0 +1,23 @@
+uuid: 3c7f49da-0a94-4cf8-af18-8c9441a2788a
+langcode: en
+status: true
+dependencies:
+  config:
+    - facets.facet.attested
+  module:
+    - facets
+  theme:
+    - atlas
+id: attested
+theme: atlas
+region: search_sidebar
+weight: -20
+provider: null
+plugin: 'facet_block:attested'
+settings:
+  id: 'facet_block:attested'
+  label: Attested
+  provider: facets
+  label_display: visible
+  block_id: attested
+visibility: {  }

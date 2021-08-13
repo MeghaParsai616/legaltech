@@ -1,0 +1,8 @@
+uuid: d570fc0d-e506-41f8-a084-d4870564c6e9
+langcode: en
+status: true
+dependencies: {  }
+id: secondary-menu
+label: 'Secondary menu'
+description: 'User links, contact, compare'
+locked: false

@@ -1,0 +1,31 @@
+uuid: dbac3bd5-febb-4414-ba00-9029e80d35f0
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:a341d0dd-02bf-413f-b14a-e51beda1d1a5'
+  module:
+    - block_content
+    - system
+  theme:
+    - atlas
+id: onemergency
+theme: atlas
+region: content_top
+weight: -18
+provider: null
+plugin: 'block_content:a341d0dd-02bf-413f-b14a-e51beda1d1a5'
+settings:
+  id: 'block_content:a341d0dd-02bf-413f-b14a-e51beda1d1a5'
+  label: 'On Emergency'
+  provider: block_content
+  label_display: '0'
+  status: true
+  info: ''
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    pages: '<front>'
+    negate: false
+    context_mapping: {  }
