@@ -33,19 +33,9 @@
               <h2>Welcome back, {{ content.field_first_name }}!</h2>
               {% if portals is not empty %}
                 <h3 class='mt-4'>View Your ATLAS Portal(s)</h3>
-                {% if portals|length > 1 %}
-                  <ul class='sp-list'>
-                    {% for portal in portals %}
-                      <li>
-                        <a href='/professional/{{ portal.type }}/{{ portal.eid }}'>{{ portal.name }}</a>
-                      </li>
-                    {% endfor %}
-                  </ul>
-                {% else %}
                   <a class='btn btn-success portal-btn'
                      href='/professional/{{ portals.0.type }}/{{ portals.0.eid }}'>{{ portals.0.name }}
 									</a>
-                {% endif %}
               {% endif %}
               {% if manages is not empty %}
                 <h3 class='mt-4'>Manage Your Organization's Portal Account(s)</h3>
