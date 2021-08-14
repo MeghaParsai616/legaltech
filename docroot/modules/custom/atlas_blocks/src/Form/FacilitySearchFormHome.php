@@ -58,8 +58,18 @@ class FacilitySearchFormHome extends FacilitySearchForm {
     // Enable the Quality Data Provided (Attested) filter by default,
     // Except when the facility name filter is provided.
     if (!isset($query['name'])) {
-      $query['f'][0] = 'at:1';
+      $query['f'][] = 'at:1';
     }
+
+    $insurance = $form_state->getValue('insurance');
+    \Drupal::logger('boogie')->alert($insurance);
+
+    if (!isset($query['insurance']) && $insurance) {
+      $query_items['f'][] = [
+        'pi:' . $insurance,
+      ];
+    }
+
     return $query;
   }
 
