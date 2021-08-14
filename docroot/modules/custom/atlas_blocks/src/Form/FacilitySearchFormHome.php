@@ -64,7 +64,7 @@ class FacilitySearchFormHome extends FacilitySearchForm {
     $insurance = $form_state->getValue('insurance');
     \Drupal::logger('boogie')->alert($insurance);
 
-    if (!isset($query['insurance']) && $insurance) {
+    if ( $insurance) {
       $query_items['f'][] = [
         'pi:' . $insurance,
       ];
