@@ -134,8 +134,8 @@ var ATLAS = ATLAS || {};
     var tdist = $('#treatmentDistance').val();
     var builtURL = 'https://treatmentatlas.org/';
     console.log(window.location.pathname);
-    if(window.location.pathname.indexOf('es/') != -1){
-      builtURL += 'es/'
+    if(window.location.pathname.indexOf('es/') !== -1){
+      builtURL += 'es/';
     } else {
       console.log('DEBUG: Not Spanish');
       console.log('Would be: ' + builtURL + 'es/');
@@ -143,7 +143,7 @@ var ATLAS = ATLAS || {};
     builtURL += 'facility-search?';
     console.log(builtURL);
     //var builtURL = 'https://atlasdev.prod.acquia-sites.com/facility-search?';
-    if(tloc != ''){
+    if(tloc !== ''){
       builtURL = builtURL+'latlon[distance][from]='+tdist+'&latlon[value]='+tloc+'&f[0]=at:1'+extraParams;
     }else{
       builtURL = builtURL+'f[0]=at:1'+extraParams;
@@ -207,7 +207,7 @@ var ATLAS = ATLAS || {};
       var selectStatus = false;
     }
 
-    if(selectStatus == true && radioStatus == true){
+    if(selectStatus === true && radioStatus === true){
       $('#triage-u6s51o-next-btn').removeAttr('disabled');
       $('#triage-u6s51o-next-btn + div').addClass('triage-u6s51o-hidden');
     }else{
@@ -304,8 +304,8 @@ var ATLAS = ATLAS || {};
 
 function getATResults()
 {
-  if(document.querySelector(".triage-u6s51o-result-panel") != null) {
-    document.getElementById("statusText").innerHTML = "Assessment Results are:"
+  if(document.querySelector(".triage-u6s51o-result-panel") !== null) {
+    document.getElementById("statusText").innerHTML = "Assessment Results are:";
     var treatmentType = document.querySelectorAll(".triage-u6s51o-recommend-type")[0].innerText.trim();
     var additionalServices = document.querySelectorAll(".triage-u6s51o-recommend-type")[1].innerText.trim();
 
@@ -314,7 +314,7 @@ function getATResults()
   }
   else
   {
-    document.getElementById("statusText").innerHTML = "Take the Assessment first"
+    document.getElementById("statusText").innerHTML = "Take the Assessment first";
     document.querySelector("#searchUrl").innerHTML = "<b> " + window.location.href + "</b>";
   }
 }
