@@ -32,9 +32,8 @@
             {% if content %}
               <h2>Welcome back, {{ content.field_first_name }}!</h2>
               {% if portals is not empty %}
-                <h3 class='mt-4'>View Your ATLAS Portal(s)</h3>
                   <a class='btn btn-success portal-btn'
-                     href='/professional/{{ portals.0.type }}/{{ portals.0.eid }}'>View ATLAS Portal(s)
+                     href='/professional/{{ portals.0.type }}/{{ portals.0.eid }}'>View Your ATLAS Portal
 									</a>
               {% endif %}
               {% if manages is not empty %}
