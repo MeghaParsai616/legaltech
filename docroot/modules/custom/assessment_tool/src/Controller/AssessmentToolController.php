@@ -145,11 +145,11 @@ class AssessmentToolController extends ControllerBase {
 
         // Wrap the strings in appropriate classes
         $firstPersonNode = $dom->createElement('span')
-          ->setAttribute('class', $firstPersonClass)
-          ->appendChild($dom->createTextNode($firstPersonString));
+          ->setAttribute('class', $firstPersonClass);
+        $firstPersonNode->appendChild($dom->createTextNode($firstPersonString));
         $thirdPersonNode = $dom->createElement('span')
-          ->setAttribute('class', $thirdPersonClass)
-          ->appendChild($dom->createTextNode($thirdPersonString));
+          ->setAttribute('class', $thirdPersonClass);
+        $thirdPersonNode->appendChild($dom->createTextNode($thirdPersonString));
 
         while ($p->hasChildNodes()) {
           $p->removeChild($p->firstChild);
