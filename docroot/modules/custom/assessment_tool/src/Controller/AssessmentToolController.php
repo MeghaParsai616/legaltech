@@ -142,12 +142,22 @@ class AssessmentToolController extends ControllerBase {
             }
           }
         }
+
         // Wrap the strings in appropriate classes
-        $firstPersonString = "<span class=\"$firstPersonClass\">$firstPersonString</span>";
-        $thirdPersonString = "<span class=\"$thirdPersonClass\">$thirdPersonString</span>";
+        $firstPersonNode = $dom->createElement('span')
+          ->setAttribute('class', $firstPersonClass)
+          ->appendChild($dom->createTextNode($firstPersonString));
+        $thirdPersonNode = $dom->createElement('span')
+          ->setAttribute('class', $thirdPersonClass)
+          ->appendChild($dom->createTextNode($thirdPersonString));
+
+        while ($p->hasChildNodes()) {
+          $p->removeChild($p->firstChild);
+        }
 
         // Replace the inner html of the parent with our newly crafted spans
-        $this->setInnerHTML($p, $firstPersonString.$thirdPersonString);
+        $p->appendChild($firstPersonNode);
+        $p->appendChild($thirdPersonNode);
       }
     }
 
