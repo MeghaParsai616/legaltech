@@ -50,7 +50,7 @@ class AssessmentToolController extends ControllerBase {
         ],
         'drupalSettings' => [
           'jwt' => $this->t($jwt),
-          'gtranslate_pro' => $gtranslate_pro
+          'gtranslate_pro' => $gtranslate_pro,
         ],
       ],
     ];
@@ -84,10 +84,9 @@ class AssessmentToolController extends ControllerBase {
   }
 
   /**
-   * Rewrite sentences containing embedded pronoun spans as individual sentences.
-   *  Ex:
-   *      Yesterday <span class="first-person> I </span><span class="third-person> they </span> went to the store.
-   *  Becomes:
+   * Rewrite sentences containing embedded pronoun spans as individual
+   * sentences. Ex: Yesterday <span class="first-person> I </span><span
+   * class="third-person> they </span> went to the store. Becomes:
    *      <span class="first-person> Yesterday I went to the store.</span>
    *      <span class="third-person> Yesterday they went to the store </span>
    *
@@ -105,8 +104,12 @@ class AssessmentToolController extends ControllerBase {
       $nodes = $xpath->query("//*[contains(concat(' ', normalize-space(@class), ' '), ' $firstPersonClass ')]");
       // Get the parent, which is the full sentence.
       $parents = [];
+      /** @var DOMElement $n */
       foreach ($nodes as $n) {
-        $parents[$n->parentNode->getNodePath()] = $n->parentNode;
+        $question_id = $n->parentNode->getAttribute('for');
+        if (!array_key_exists($question_id, $parents)) {
+          $parents[$question_id] = $n->parentNode;
+        }
       }
 
       // Refactor parents into individual first-person and third-person
