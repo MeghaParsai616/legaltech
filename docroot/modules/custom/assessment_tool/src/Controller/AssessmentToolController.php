@@ -77,7 +77,7 @@ class AssessmentToolController extends ControllerBase {
    */
   protected function translateHtml() {
     $content = \Drupal::request()->request->get('html');
-    $content = $this->rewritePronounsAsSentence($content);
+//    $content = $this->rewritePronounsAsSentence($content);
     return new HtmlResponse($content, 200, [
       'Content-Type' => 'text/html; charset=UTF-8',
     ]);
