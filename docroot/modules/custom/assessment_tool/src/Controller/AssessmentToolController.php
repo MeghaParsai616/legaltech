@@ -108,6 +108,7 @@ class AssessmentToolController extends ControllerBase {
       foreach ($nodes as $n) {
         $parents[$n->parentNode->getNodePath()] = $n->parentNode;
       }
+      $parents = [];
 
       // Refactor parents into individual first-person and third-person
       // sentences for translation purposes
