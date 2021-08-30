@@ -95,6 +95,8 @@ class AssessmentToolController extends ControllerBase {
    */
   function rewritePronounsAsSentence($html) {
     $dom = new DOMDocument();
+    $dom->recover = true;
+    $dom->strictErrorChecking = false;
     if ($dom->loadHTML($html)) {
       $firstPersonClass="first-person";
       $thirdPersonClass="third-person";
@@ -105,6 +107,7 @@ class AssessmentToolController extends ControllerBase {
 
       // Refactor parents into individual first-person and third-person
       // sentences for translation purposes
+      /** @var DOMElement $p */
       foreach ($parents as $p) {
         $firstPersonString = '';
         $thirdPersonString = '';
