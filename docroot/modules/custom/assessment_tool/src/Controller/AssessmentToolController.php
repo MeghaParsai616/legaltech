@@ -100,15 +100,8 @@ class AssessmentToolController extends ControllerBase {
       $thirdPersonClass="third-person";
       $xpath = new DomXPath($dom);
 
-      // Find elements with `first-person` class
-      $nodes = $xpath->query("//*[contains(concat(' ', normalize-space(@class), ' '), ' $firstPersonClass ')]");
-      // Get the parent, which is the full sentence.
-      $parents = [];
-      /** @var DOMElement $n */
-      foreach ($nodes as $n) {
-        $parents[$n->parentNode->getNodePath()] = $n->parentNode;
-      }
-      $parents = [];
+      // Find parents of elements with `first-person` class
+      $parents = $xpath->query("//*[contains(concat(' ', normalize-space(@class), ' '), ' $firstPersonClass ')]/parent::*");
 
       // Refactor parents into individual first-person and third-person
       // sentences for translation purposes
