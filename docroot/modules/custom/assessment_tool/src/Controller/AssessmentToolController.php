@@ -106,10 +106,7 @@ class AssessmentToolController extends ControllerBase {
       $parents = [];
       /** @var DOMElement $n */
       foreach ($nodes as $n) {
-        $question_id = $n->parentNode->getAttribute('for');
-        if (!array_key_exists($question_id, $parents)) {
-          $parents[$question_id] = $n->parentNode;
-        }
+        $parents[$n->parentNode->getNodePath()] = $n->parentNode;
       }
 
       // Refactor parents into individual first-person and third-person
