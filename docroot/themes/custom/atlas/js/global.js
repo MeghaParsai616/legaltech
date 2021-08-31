@@ -1,14 +1,26 @@
 var ATLAS = ATLAS || {};
 
 ATLAS.translations = {
-  "outpatient": "Outpatient Treatment Only",
-  "inpatient": "Inpatient Treatment Only",
-  "residential": "Residential Treatment Only",
+  "outpatient": "Outpatient",
+  "inpatient": "Inpatient",
+  "residential": "Residential",
+  "outpatient_program": "Outpatient program",
+  "inpatient_program": "Inpatient program",
+  "residential_program": "Residential program",
+  "outpatient_facility": "Outpatient Treatment Only",
+  "inpatient_facility": "Inpatient Treatment Only",
+  "residential_facility": "Residential Treatment Only",
   "all_facility": "All Facility Treatment Types",
   "gt_translate_keys": [
     "outpatient",
     "inpatient",
     "residential",
+    "outpatient_program",
+    "inpatient_program",
+    "residential_program",
+    "outpatient_facility",
+    "inpatient_facility",
+    "residential_facility",
     "all_facility",
   ]
 };
@@ -20,11 +32,11 @@ ATLAS.translations = {
 
   var getLanguagePrefix = function () {
     return getCurrentLanguage() !== 'en' ? '/' + getCurrentLanguage() : '';
-  }
+  };
 
   var translate = function(str_key) {
     return ATLAS.translations[str_key];
-  }
+  };
 
   ATLAS.currentLanguage = getCurrentLanguage();
   ATLAS.languagePrefix = getLanguagePrefix();
@@ -136,13 +148,13 @@ ATLAS.translations = {
         var active = data[i].actve;
         //assign human-readable data label
         if(loc == 'op'){
-          var fullloc = ATLAS.translations.outpatient;
+          var fullloc = ATLAS.t('outpatient_facility');
         }else if(loc == 'ip'){
-          var fullloc = ATLAS.translations.inpatient;
+          var fullloc = ATLAS.t('inpatient_facility');
         }else if(loc == 'res'){
-          var fullloc = ATLAS.translations.residential;
+          var fullloc = ATLAS.t('residential_facility');
         }else if(loc == 'fac'){
-          var fullloc = ATLAS.translations.all_facility;
+          var fullloc = ATLAS.t('all_facility');
         }
         //build and add the row
         $('#modalTable tbody').append('<tr><td><div class="custom-control custom-checkbox"><input type="checkbox" class="custom-control-input" id="active-'+fid+'-'+loc+'"><label class="custom-control-label" for="active-'+fid+'-'+loc+'"></label></div></td><td><a href="'+alias+'" target="_blank">'+name+'</td><td><span class="d-none">'+loc+'</span> '+fullloc+'</td><td><a class="set-session" data-fid="'+fid+'" data-loc="'+loc+'" data-action="remove"><i class="fas fa-trash text-danger"></i></a></td></tr>');
@@ -209,11 +221,11 @@ ATLAS.translations = {
         //assign human-readable data label
         var fullloc = '';
         if(loc == 'op'){
-          fullloc = 'Outpatient';
+          fullloc = Atlas.t('outpatient');
         }else if(loc == 'ip'){
-          fullloc = 'Inpatient';
+          fullloc = Atlas.t('inpatient');
         }else if(loc == 'res'){
-          fullloc = 'Residential';
+          fullloc = Atlas.t('residential');
         }
         //build and add the tag
         if(fullloc != ''){
@@ -389,14 +401,14 @@ ATLAS.translations = {
     if($(this).data('action') == 'choose'){
       //fill in the radios
       var locstring = $(this).data('loc');
-      if(locstring.indexOf('Inpatient') !== -1){
-        $('#loc-selection fieldset').append('<div class="custom-control custom-checkbox"><input type="checkbox" id="ip" name="locchoice" class="custom-control-input"><label class="custom-control-label" for="ip">Inpatient program</label></div>');
+      if(locstring.indexOf(Atlas.t('inpatient')) !== -1){
+        $('#loc-selection fieldset').append('<div class="custom-control custom-checkbox"><input type="checkbox" id="ip" name="locchoice" class="custom-control-input"><label class="custom-control-label" for="ip">' + Atlas.t('inpatient_program') + '</label></div>');
       }
-      if(locstring.indexOf('Outpatient') !== -1){
-        $('#loc-selection fieldset').append('<div class="custom-control custom-checkbox"><input type="checkbox" id="op" name="locchoice" class="custom-control-input"><label class="custom-control-label" for="op">Outpatient program</label></div>');
+      if(locstring.indexOf(Atlas.t('outpatient')) !== -1){
+        $('#loc-selection fieldset').append('<div class="custom-control custom-checkbox"><input type="checkbox" id="op" name="locchoice" class="custom-control-input"><label class="custom-control-label" for="op">' + Atlas.t('outpatient_program') + '</label></div>');
       }
-      if(locstring.indexOf('Residential') !== -1){
-        $('#loc-selection fieldset').append('<div class="custom-control custom-checkbox"><input type="checkbox" id="res" name="locchoice" class="custom-control-input"><label class="custom-control-label" for="res">Residential program</label></div>');
+      if(locstring.indexOf(Atlas.t('residential')) !== -1){
+        $('#loc-selection fieldset').append('<div class="custom-control custom-checkbox"><input type="checkbox" id="res" name="locchoice" class="custom-control-input"><label class="custom-control-label" for="res">' + Atlas.t('residential_program') + '</label></div>');
       }
       //put the fid in
       $('#loc-selection button').data('fid',$(this).data('fid'));
