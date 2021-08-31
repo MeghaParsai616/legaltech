@@ -109,41 +109,36 @@ class AssessmentToolController extends ControllerBase {
       // sentences for translation purposes
       /** @var DOMElement $p */
       foreach ($parents as $p) {
-        $firstPersonString = '';
-        $thirdPersonString = '';
+        $firstPersonNode = $dom->createElement('span');
+        $firstPersonNode->setAttribute('class', $firstPersonClass);
+        $thirdPersonNode = $dom->createElement('span');
+        $thirdPersonNode->setAttribute('class', $thirdPersonClass);
         //Check if child is text or a first/third element
         foreach ($p->childNodes as $child) {
           if ($child instanceof DOMText) {
             // Add text to both strings
-            $firstPersonString .= $child->textContent;
-            $thirdPersonString .= $child->textContent;
+            $firstPersonNode->appendChild($dom->createTextNode($child->textContent));
+            $thirdPersonNode->appendChild($dom->createTextNode($child->textContent));
           }
           elseif ($child instanceof DOMElement) {
             $childClass = $child->getAttribute('class');
             if ($childClass == $firstPersonClass) {
               // Add the first person pronoun
-              $firstPersonString .= $child->textContent;
+              $firstPersonNode->appendChild($dom->createTextNode($child->textContent));
             }
             elseif ($childClass == $thirdPersonClass) {
               // Add the third person pronoun
               $thirdPersonString .= $child->textContent;
+              $thirdPersonNode->appendChild($dom->createTextNode($child->textContent));
             }
             else{
               // In case the api html structure is modified to include
               // other elements, let's just add them untouched.
-              $firstPersonString .= $child->textContent;
-              $thirdPersonString .= $child->textContent;
+              $firstPersonNode->appendChild($child);
+              $thirdPersonNode->appendChild($child);
             }
           }
         }
-
-        // Wrap the strings in appropriate classes
-        $firstPersonNode = $dom->createElement('span');
-        $firstPersonNode->setAttribute('class', $firstPersonClass);
-        $firstPersonNode->appendChild($dom->createTextNode($firstPersonString));
-        $thirdPersonNode = $dom->createElement('span');
-        $thirdPersonNode->setAttribute('class', $thirdPersonClass);
-        $thirdPersonNode->appendChild($dom->createTextNode($thirdPersonString));
 
         while ($p->hasChildNodes()) {
           $p->removeChild($p->firstChild);
