@@ -1,5 +1,18 @@
 var ATLAS = ATLAS || {};
 
+ATLAS.translations = {
+  "outpatient": "Outpatient Treatment Only",
+  "inpatient": "Inpatient Treatment Only",
+  "residential": "Residential Treatment Only",
+  "all_facility": "All Facility Treatment Types",
+  "gt_translate_keys": [
+    "outpatient",
+    "inpatient",
+    "residential",
+    "all_facility",
+  ]
+};
+
 (function ($, Drupal, ATLAS) {
   var getCurrentLanguage = function () {
     return document.getElementsByTagName('html')[0].getAttribute('lang');
@@ -123,13 +136,13 @@ var ATLAS = ATLAS || {};
         var active = data[i].actve;
         //assign human-readable data label
         if(loc == 'op'){
-          var fullloc = 'Outpatient Treatment Only';
+          var fullloc = ATLAS.translations.outpatient;
         }else if(loc == 'ip'){
-          var fullloc = 'Inpatient Treatment Only';
+          var fullloc = ATLAS.translations.inpatient;
         }else if(loc == 'res'){
-          var fullloc = 'Residential Treatment Only';
+          var fullloc = ATLAS.translations.residential;
         }else if(loc == 'fac'){
-          var fullloc = 'All Facility Treatment Types';
+          var fullloc = ATLAS.translations.all_facility;
         }
         //build and add the row
         $('#modalTable tbody').append('<tr><td><div class="custom-control custom-checkbox"><input type="checkbox" class="custom-control-input" id="active-'+fid+'-'+loc+'"><label class="custom-control-label" for="active-'+fid+'-'+loc+'"></label></div></td><td><a href="'+alias+'" target="_blank">'+name+'</td><td><span class="d-none">'+loc+'</span> '+fullloc+'</td><td><a class="set-session" data-fid="'+fid+'" data-loc="'+loc+'" data-action="remove"><i class="fas fa-trash text-danger"></i></a></td></tr>');
