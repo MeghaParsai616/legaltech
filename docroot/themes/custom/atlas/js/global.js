@@ -221,11 +221,11 @@ ATLAS.translations = {
         //assign human-readable data label
         var fullloc = '';
         if(loc == 'op'){
-          fullloc = Atlas.t('outpatient');
+          fullloc = ATLAS.t('outpatient');
         }else if(loc == 'ip'){
-          fullloc = Atlas.t('inpatient');
+          fullloc = ATLAS.t('inpatient');
         }else if(loc == 'res'){
-          fullloc = Atlas.t('residential');
+          fullloc = ATLAS.t('residential');
         }
         //build and add the tag
         if(fullloc != ''){
@@ -401,14 +401,14 @@ ATLAS.translations = {
     if($(this).data('action') == 'choose'){
       //fill in the radios
       var locstring = $(this).data('loc');
-      if(locstring.indexOf(Atlas.t('inpatient')) !== -1){
-        $('#loc-selection fieldset').append('<div class="custom-control custom-checkbox"><input type="checkbox" id="ip" name="locchoice" class="custom-control-input"><label class="custom-control-label" for="ip">' + Atlas.t('inpatient_program') + '</label></div>');
+      if(locstring.indexOf(ATLAS.t('inpatient')) !== -1){
+        $('#loc-selection fieldset').append('<div class="custom-control custom-checkbox"><input type="checkbox" id="ip" name="locchoice" class="custom-control-input"><label class="custom-control-label" for="ip">' + ATLAS.t('inpatient_program') + '</label></div>');
       }
-      if(locstring.indexOf(Atlas.t('outpatient')) !== -1){
-        $('#loc-selection fieldset').append('<div class="custom-control custom-checkbox"><input type="checkbox" id="op" name="locchoice" class="custom-control-input"><label class="custom-control-label" for="op">' + Atlas.t('outpatient_program') + '</label></div>');
+      if(locstring.indexOf(ATLAS.t('outpatient')) !== -1){
+        $('#loc-selection fieldset').append('<div class="custom-control custom-checkbox"><input type="checkbox" id="op" name="locchoice" class="custom-control-input"><label class="custom-control-label" for="op">' + ATLAS.t('outpatient_program') + '</label></div>');
       }
-      if(locstring.indexOf(Atlas.t('residential')) !== -1){
-        $('#loc-selection fieldset').append('<div class="custom-control custom-checkbox"><input type="checkbox" id="res" name="locchoice" class="custom-control-input"><label class="custom-control-label" for="res">' + Atlas.t('residential_program') + '</label></div>');
+      if(locstring.indexOf(ATLAS.t('residential')) !== -1){
+        $('#loc-selection fieldset').append('<div class="custom-control custom-checkbox"><input type="checkbox" id="res" name="locchoice" class="custom-control-input"><label class="custom-control-label" for="res">' + ATLAS.t('residential_program') + '</label></div>');
       }
       //put the fid in
       $('#loc-selection button').data('fid',$(this).data('fid'));
