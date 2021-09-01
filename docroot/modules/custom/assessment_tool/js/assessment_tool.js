@@ -289,7 +289,7 @@ var ATLAS = ATLAS || {};
 function getATResults()
 {
 	if(document.querySelector(".triage-u6s51o-result-panel") != null) {
-		document.getElementById("statusText").innerHTML = "Assessment Results are:"
+		document.getElementById("statusText").innerHTML = ATLAS.t('assessment_results_are');
 		var treatmentType = document.querySelectorAll(".triage-u6s51o-recommend-type")[0].innerText.trim();
 		var additionalServices = document.querySelectorAll(".triage-u6s51o-recommend-type")[1].innerText.trim();
 
@@ -298,7 +298,7 @@ function getATResults()
 	}
 	else
 	{
-		document.getElementById("statusText").innerHTML = "Take the Assessment first"
+		document.getElementById("statusText").innerHTML = ATLAS.t('take_assessment');
 		document.querySelector("#searchUrl").innerHTML = "<b> " + window.location.href + "</b>";
 	}
 }

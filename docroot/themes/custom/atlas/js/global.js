@@ -1,30 +1,5 @@
 var ATLAS = ATLAS || {};
 
-ATLAS.translations = {
-  "outpatient": "Outpatient",
-  "inpatient": "Inpatient",
-  "residential": "Residential",
-  "outpatient_program": "Outpatient program",
-  "inpatient_program": "Inpatient program",
-  "residential_program": "Residential program",
-  "outpatient_facility": "Outpatient Treatment Only",
-  "inpatient_facility": "Inpatient Treatment Only",
-  "residential_facility": "Residential Treatment Only",
-  "all_facility": "All Facility Treatment Types",
-  "gt_translate_keys": [
-    "outpatient",
-    "inpatient",
-    "residential",
-    "outpatient_program",
-    "inpatient_program",
-    "residential_program",
-    "outpatient_facility",
-    "inpatient_facility",
-    "residential_facility",
-    "all_facility",
-  ]
-};
-
 (function ($, Drupal, ATLAS) {
   var getCurrentLanguage = function () {
     return document.getElementsByTagName('html')[0].getAttribute('lang');
@@ -246,7 +221,7 @@ ATLAS.translations = {
       }//end loop over elements
     }else{
       //add the no selections message
-      $('.compare-tags').append('<div class="btn btn-secondary placeholder"><span class="small"><span>You have not yet added facilities to Compare. Select facilities below using the Add to Compare button.</span></span></div>');
+      $('.compare-tags').append('<div class="btn btn-secondary placeholder"><span class="small"><span>' + ATLAS.t('no_compare_facilities') + '</span></span></div>');
     }//end check for facilities
   }//end updateSearchTags
 
