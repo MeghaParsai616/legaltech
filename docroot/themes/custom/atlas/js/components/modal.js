@@ -7,7 +7,7 @@
 
   function buildDownload(button) {
     const url = button.getAttribute("data-file");
-    const embed = ATLAS.t('before_you_download');
+    const embed = ATLAS.t('before_you_download_pre') + url + ATLAS.t('before_you_download_post');
 
     return embed;
   }
