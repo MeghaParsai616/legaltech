@@ -1,5 +1,3 @@
-var ATLAS = ATLAS || {};
-
 (function ($, Drupal, ATLAS) {
   function stringToHTML(str) {
     let parser = new DOMParser();

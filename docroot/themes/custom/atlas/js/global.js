@@ -1,5 +1,3 @@
-var ATLAS = ATLAS || {};
-
 (function ($, Drupal, ATLAS) {
   var getCurrentLanguage = function () {
     return document.getElementsByTagName('html')[0].getAttribute('lang');
