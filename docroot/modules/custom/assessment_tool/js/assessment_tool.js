@@ -10,244 +10,253 @@ var ATLAS = ATLAS || {};
   }
   //do the special multiselect
   $(document).ready(function(){
-  	//renderTheTool(document.getElementById('assessment'));
-  	formReset();
+    //renderTheTool(document.getElementById('assessment'));
+    formReset();
 
   });
 
-  	function formReset() {
-        console.log("formreset");
-        renderTheTool(document.getElementById('assessment'));
+  function formReset() {
+    // console.log("formreset");
+    renderTheTool(document.getElementById('assessment'));
 
-        $('#assessment').on('select2:select', function(e) {
-          //console.log('select item added');
-          substanceChange(this);
+    $('#assessment').on('select2:select', function(e) {
+      //console.log('select item added');
+      substanceChange(this);
+      handleSelectNext();
+    });
+    $('#assessment').on('select2:unselect', function(e) {
+      //console.log('select item removed');
+      handleSelectNext();
+    });
+    $('#assessment').on('change', 'input[name="q3"]', function(){handleSelectNext(true);});
+    document.addEventListener('click',function(e){
+      if(e.target && (e.target.id == 'triage-u6s51o-next-btn' || e.target.id == 'triage-u6s51o-back-btn')){
+        //get which chunk
+        var currChunk = $('.triage-u6s51o-form-chunk.current').data('chunk');
+        document.body.scrollTop = document.documentElement.scrollTop = 0;
+        //manage buttons for chunk 1
+        if(currChunk == 1){
           handleSelectNext();
-        });
-        $('#assessment').on('select2:unselect', function(e) {
-          //console.log('select item removed');
-          handleSelectNext();
-        });
-        $('#assessment').on('change', 'input[name="q3"]', function(){handleSelectNext(true);});
-        document.addEventListener('click',function(e){
-          if(e.target && (e.target.id == 'triage-u6s51o-next-btn' || e.target.id == 'triage-u6s51o-back-btn')){
-            //get which chunk
-            var currChunk = $('.triage-u6s51o-form-chunk.current').data('chunk');
-            document.body.scrollTop = document.documentElement.scrollTop = 0;
-            //manage buttons for chunk 1
-            if(currChunk == 1){
-              handleSelectNext();
+        }
+      }
+    });
+  }
+
+  // This MutationObserver will monitor the div we're using to
+  // contain the form and the result. We can't hijack their validation
+  // and we can't just make the switch on form submit, so we have to
+  // look for an indicator of the successful HTML being added to the DOM.
+  var observer = new MutationObserver(function(mutations) {
+    mutations.forEach(function(mutation) {
+      var newNodes = mutation.addedNodes; // this is a NodeList
+      if( newNodes !== null ) { // Did we add new nodes?
+        var $nodes = $(newNodes);
+        $nodes.each(function() {
+          var $node = $(this);
+          if($node.find('.triage-u6s51o-multi-select').length){
+            // console.log('select2 init');
+            $(".triage-u6s51o-multi-select").select2({
+              placeholder: "Substances",
+              width: '100%'
+            });
+            $('.select2-search__field').attr('placeholder','Substances').width('auto');
+          }
+          if($node.find('.triage-u6s51o-result-panel').length){
+            $('#assessment-title').text(ATLAS.t('assessment_results'));
+            if($node.find('#atna-print-button').length === 0){
+              formCompleted();
             }
           }
-        });
-      }
-
-      // This MutationObserver will monitor the div we're using to
-      // contain the form and the result. We can't hijack their validation
-      // and we can't just make the switch on form submit, so we have to
-      // look for an indicator of the successful HTML being added to the DOM.
-      var observer = new MutationObserver(function(mutations) {
-        mutations.forEach(function(mutation) {
-          var newNodes = mutation.addedNodes; // this is a NodeList
-          if( newNodes !== null ) { // Did we add new nodes?
-            var $nodes = $(newNodes);
-            $nodes.each(function() {
-              var $node = $(this);
-              if($node.find('.triage-u6s51o-multi-select').length){
-                console.log('select2 init');
-              	$(".triage-u6s51o-multi-select").select2({
-    		          placeholder: "Substances",
-                  width: '100%'
-    		        });
-                $('.select2-search__field').attr('placeholder','Substances').width('auto');
-              }
-              if($node.find('.triage-u6s51o-result-panel').length){
-              	$('#assessment-title').text(ATLAS.t('assessment_results'));
-              	if($node.find('#atna-print-button').length === 0){
-              		formCompleted();
-              	}
-              }
-              if($node.find('.assessment-popup').length){
-                $.each($('.assessment-popup p'), function(){
-                  var popupText = $(this).text();
-                  if(popupText.indexOf('nearest hospital') >= 0){
-                    $(this).html(ATLAS.t('call_or_go_to_your_nearest_hospital'));
-                  }
-                });
-              }
-              if($node.find('.triage-u6s51o-table-logo-right').length){
-                $('.triage-u6s51o-table-logo-right').prepend('<p>Developed by:</p>');
+          if($node.find('.assessment-popup').length){
+            $.each($('.assessment-popup p'), function(){
+              var popupText = $(this).text();
+              if(popupText.indexOf('nearest hospital') >= 0){
+                $(this).html(ATLAS.t('call_or_go_to_your_nearest_hospital'));
               }
             });
           }
+          if($node.find('.triage-u6s51o-table-logo-right').length){
+            $('.triage-u6s51o-table-logo-right').prepend('<p>Developed by:</p>');
+          }
         });
-      });
-
-      // Config for MutationObserver
-      var config = {
-        attributes: true,
-        childList: true,
-        characterData: true
-      };
-
-      var theAssessment = document.getElementById("assessment");
-      observer.observe(theAssessment, config);
-
-      function formCompleted() {
-        //console.log("formcomplete");
-        var resultHeader = $(".triage-u6s51o-result-panel-header").first();
-        var resultRepeat = $(".triage-u6s51o-navigation button");
-        resultHeader.append('<button id="atna-print-button" class="btn btn-success" data-category="ATNA Results" data-action="Print Results">' + ATLAS.t("save_results") +'</button>');
-        /*resultHeader.on("click", "button", function() {
-          window.print();
-        });*/
-        var typeCheck = document.querySelectorAll('.triage-u6s51o-recommend-type')[0].innerText.toLowerCase().trim();
-        if(typeCheck.indexOf('early') === -1 ){
-        	$('.triage-u6s51o-result-panel-body').first().append('<div class="mt-3 text-center"><button id="find-treatment" class="btn btn-success btn-lg">' + ATLAS.t('find_treatment_now') + '</button></div>');
-        }
-        $('.triage-u6s51o-result-panel-body > p:first-child').text(ATLAS.t('based_on_your_responses'));
-        var helpText = $('.triage-u6s51o-result-panel-body .triage-u6s51o-table + p b').text().toLowerCase();
-        if(helpText.indexOf('1-800-273-talk') >= 0){
-          $('.triage-u6s51o-result-panel-body .triage-u6s51o-table + p b').html(ATLAS.t('please_seek_help_immediately'));
-        }
-
-        if($('.triage-u6s51o-main-container').hasClass('third-person')){
-          $('.triage-u6s51o-result-response .first-person').hide();
-        }else{
-          $('.triage-u6s51o-result-response .third-person').hide();
-        }
-
-        $('#atna-print-button').on('click', function() {
-          $('#find-treatment').hide();
-          generatePDF();
-        });
-      }//end formCompleted
-
-      $('#assessment').on('click', '#find-treatment', function(e){
-      	showFind(e);
-      });
-
-      $('#findTreatmentBtn').click(function(){
-      	var extraParams = buildParams();
-      	//get location stuff
-      	var tloc = $('#treatmentLocation').val().trim();
-      	var tdist = $('#treatmentDistance').val();
-      	var builtURL = 'https://treatmentatlas.org/facility-search?';
-        //var builtURL = 'https://atlasdev.prod.acquia-sites.com/facility-search?';
-      	if(tloc != ''){
-      		builtURL = builtURL+'latlon[distance][from]='+tdist+'&latlon[value]='+tloc+'&f[0]=at:1'+extraParams;
-      	}else{
-      		builtURL = builtURL+'f[0]=at:1'+extraParams;
-      	}
-      	var encodedURL = encodeURI(builtURL);
-      	//console.log('built: '+builtURL+', encoded: '+encodedURL);
-      	//window.location.href = encodedURL;
-        window.open(encodedURL, "_blank") || window.location.replace(encodedURL);
-      });//end on findTreatment click
-
-      function buildParams(){
-      	var allTypes = document.querySelectorAll('.triage-u6s51o-recommend-type')[0].innerText.toLowerCase().trim();
-      	var tType = allTypes.split('\n');
-      	var other = document.querySelectorAll('.triage-u6s51o-recommend-type')[1].innerText.toLowerCase().trim();
-      	var builtParams = '';
-      	var params = [];
-      	//console.log('tType: '+tType);
-      	//console.log('other: '+other);
-		    if($.inArray('residential treatment', tType) !== -1){
-      		params.push('tt:1925');
-      	}
-      	if(($.inArray('outpatient treatment', tType) !== -1) || ($.inArray('outpatient services', tType) !== -1)){
-      		params.push('tt:1922');
-      	}
-      	if(($.inArray('intensive outpatient', tType) !== -1) || ($.inArray('intensive outpatient treatment', tType) !== -1)){
-      		params.push('tt:1923');
-      	}
-      	if($.inArray('hospital inpatient treatment', tType) !== -1){
-      		params.push('tt:1924');
-      	}
-      	if(other.indexOf('mental health monitoring') !== -1 || other.indexOf('mental health treatment') !== -1){
-      		params.push('cc:2214');
-      	}
-      	if(other.indexOf('physical health monitoring') !== -1 || other.indexOf('physical health treatment') !== -1){
-      		params.push('cc:2215');
-      	}
-      	if(other.indexOf('medications for opioid use disorder') !== -1){
-      		params.push('mo:2216');
-      	}
-      	if(other.indexOf('medications for alcohol use disorder') !== -1){
-      		params.push('ma:2221');
-      	}
-
-      	for (var i = 0; i < params.length; i++) {
-      		var inc = i+1;
-    		  builtParams = builtParams+'&f['+inc+']='+params[i];
-    		}
-    		//console.log('builtParams = '+builtParams);
-    		return builtParams;
-      }//end buildParams
-
-      function handleSelectNext(){
-        if(!$('input[name="q3"]:checked').val()){
-          var radioStatus = false;
-        }else{
-          var radioStatus = true;
-        }
-        if($('.triage-u6s51o-multi-select').find(':selected').length){
-          var selectStatus = true;
-        }else{
-          var selectStatus = false;
-        }
-
-        if(selectStatus == true && radioStatus == true){
-          $('#triage-u6s51o-next-btn').removeAttr('disabled');
-          $('#triage-u6s51o-next-btn + div').addClass('triage-u6s51o-hidden');
-        }else{
-          $('#triage-u6s51o-next-btn').prop('disabled','true');
-          $('#triage-u6s51o-next-btn + div').removeClass('triage-u6s51o-hidden');
-        }
-      }//end handleSelectNext
-
-
-      function generatePDF() {
-        var pageBreak = '<div style="page-break-after: always;"></div>';
-        var pageHeader = '<h3 style="height:100px;">Addiction Treatment Needs Assessment</h3>';
-        var quizResults = $(".triage-u6s51o-result-panel-body").first().html();
-        var quizAnswers = $(".triage-u6s51o-result-response").first().html();
-
-        var htmlPDF = document.createElement("div");
-        htmlPDF.setAttribute('id', 'pdfResults');
-
-        // page 1.
-        var today = new Date();
-        var dd = String(today.getDate()).padStart(2, '0');
-        var mm = String(today.getMonth() + 1).padStart(2, '0');
-        var yyyy = today.getFullYear();
-        today = mm + '/' + dd + '/' + yyyy;
-        quizResults = pageHeader + '<div style="display: flex; justify-content: space-between;"><h4>' + ATLAS.t('results') + '</h4><span>' + today + '</span></div>' + quizResults;
-        $(quizResults).appendTo(htmlPDF);
-        $(pageBreak).appendTo(htmlPDF);
-
-        // page 2.
-        quizAnswers = pageHeader + quizAnswers;
-        $(quizAnswers).appendTo(htmlPDF);
-        $(pageBreak).appendTo(htmlPDF);
-
-        var opt = {
-          margin: 0.3,
-          filename: "treatmentatlas.pdf",
-          image: { type: "jpeg", quality: 0.98 },
-          html2canvas: { scale: 2 },
-          jsPDF: { unit: "in", format: "A4", orientation: "portrait" },
-        };
-
-        html2pdf()
-          .from(htmlPDF)
-          .set(opt)
-          .toPdf()
-          .save();
-
-        $('#find-treatment').show();
       }
+    });
+  });
+
+  // Config for MutationObserver
+  var config = {
+    attributes: true,
+    childList: true,
+    characterData: true
+  };
+
+  var theAssessment = document.getElementById("assessment");
+  observer.observe(theAssessment, config);
+
+  function formCompleted() {
+    //console.log("formcomplete");
+    var resultHeader = $(".triage-u6s51o-result-panel-header").first();
+    var resultRepeat = $(".triage-u6s51o-navigation button");
+    resultHeader.append('<button id="atna-print-button" class="btn btn-success" data-category="ATNA Results" data-action="Print Results">' + ATLAS.t("save_results") +'</button>');
+    /*resultHeader.on("click", "button", function() {
+      window.print();
+    });*/
+    var typeCheck = document.querySelectorAll('.triage-u6s51o-recommend-type')[0].innerText.toLowerCase().trim();
+    if(typeCheck.indexOf('early') === -1 ){
+      $('.triage-u6s51o-result-panel-body').first().append('<div class="mt-3 text-center"><button id="find-treatment" class="btn btn-success btn-lg">' + ATLAS.t('find_treatment_now') + '</button></div>');
+    }
+    $('.triage-u6s51o-result-panel-body > p:first-child').text(ATLAS.t('based_on_your_responses'));
+    var helpText = $('.triage-u6s51o-result-panel-body .triage-u6s51o-table + p b').text().toLowerCase();
+    if(helpText.indexOf('1-800-273-talk') >= 0){
+      $('.triage-u6s51o-result-panel-body .triage-u6s51o-table + p b').html(ATLAS.t('please_seek_help_immediately'));
+    }
+
+    if($('.triage-u6s51o-main-container').hasClass('third-person')){
+      $('.triage-u6s51o-result-response .first-person').hide();
+    }else{
+      $('.triage-u6s51o-result-response .third-person').hide();
+    }
+
+    $('#atna-print-button').on('click', function() {
+      $('#find-treatment').hide();
+      generatePDF();
+    });
+  }//end formCompleted
+
+  $('#assessment').on('click', '#find-treatment', function(e){
+    showFind(e);
+  });
+
+  $('#findTreatmentBtn').click(function(){
+    var extraParams = buildParams();
+    //get location stuff
+    var tloc = $('#treatmentLocation').val().trim();
+    var tdist = $('#treatmentDistance').val();
+    var builtURL = 'https://treatmentatlas.org/';
+    console.log(window.location.pathname);
+    if(window.location.pathname.indexOf('es/') !== -1){
+      builtURL += 'es/';
+    } else {
+      console.log('DEBUG: Not Spanish');
+      console.log('Would be: ' + builtURL + 'es/');
+    }
+    builtURL += 'facility-search?';
+    console.log(builtURL);
+    //var builtURL = 'https://atlasdev.prod.acquia-sites.com/facility-search?';
+    if(tloc !== ''){
+      builtURL = builtURL+'latlon[distance][from]='+tdist+'&latlon[value]='+tloc+'&f[0]=at:1'+extraParams;
+    }else{
+      builtURL = builtURL+'f[0]=at:1'+extraParams;
+    }
+    var encodedURL = encodeURI(builtURL);
+    //console.log('built: '+builtURL+', encoded: '+encodedURL);
+    //window.location.href = encodedURL;
+    window.open(encodedURL, "_blank") || window.location.replace(encodedURL);
+  });//end on findTreatment click
+
+  function buildParams(){
+    var allTypes = document.querySelectorAll('.triage-u6s51o-recommend-type')[0].innerText.toLowerCase().trim();
+    var tType = allTypes.split('\n');
+    var other = document.querySelectorAll('.triage-u6s51o-recommend-type')[1].innerText.toLowerCase().trim();
+    var builtParams = '';
+    var params = [];
+    //console.log('tType: '+tType);
+    //console.log('other: '+other);
+    if($.inArray('residential treatment', tType) !== -1){
+      params.push('tt:1925');
+    }
+    if(($.inArray('outpatient treatment', tType) !== -1) || ($.inArray('outpatient services', tType) !== -1)){
+      params.push('tt:1922');
+    }
+    if(($.inArray('intensive outpatient', tType) !== -1) || ($.inArray('intensive outpatient treatment', tType) !== -1)){
+      params.push('tt:1923');
+    }
+    if($.inArray('hospital inpatient treatment', tType) !== -1){
+      params.push('tt:1924');
+    }
+    if(other.indexOf('mental health monitoring') !== -1 || other.indexOf('mental health treatment') !== -1){
+      params.push('cc:2214');
+    }
+    if(other.indexOf('physical health monitoring') !== -1 || other.indexOf('physical health treatment') !== -1){
+      params.push('cc:2215');
+    }
+    if(other.indexOf('medications for opioid use disorder') !== -1){
+      params.push('mo:2216');
+    }
+    if(other.indexOf('medications for alcohol use disorder') !== -1){
+      params.push('ma:2221');
+    }
+
+    for (var i = 0; i < params.length; i++) {
+      var inc = i+1;
+      builtParams = builtParams+'&f['+inc+']='+params[i];
+    }
+    //console.log('builtParams = '+builtParams);
+    return builtParams;
+  }//end buildParams
+
+  function handleSelectNext(){
+    if(!$('input[name="q3"]:checked').val()){
+      var radioStatus = false;
+    }else{
+      var radioStatus = true;
+    }
+    if($('.triage-u6s51o-multi-select').find(':selected').length){
+      var selectStatus = true;
+    }else{
+      var selectStatus = false;
+    }
+
+    if(selectStatus === true && radioStatus === true){
+      $('#triage-u6s51o-next-btn').removeAttr('disabled');
+      $('#triage-u6s51o-next-btn + div').addClass('triage-u6s51o-hidden');
+    }else{
+      $('#triage-u6s51o-next-btn').prop('disabled','true');
+      $('#triage-u6s51o-next-btn + div').removeClass('triage-u6s51o-hidden');
+    }
+  }//end handleSelectNext
+
+
+  function generatePDF() {
+    var pageBreak = '<div style="page-break-after: always;"></div>';
+    var pageHeader = '<h3 style="height:100px;">Addiction Treatment Needs Assessment</h3>';
+    var quizResults = $(".triage-u6s51o-result-panel-body").first().html();
+    var quizAnswers = $(".triage-u6s51o-result-response").first().html();
+
+    var htmlPDF = document.createElement("div");
+    htmlPDF.setAttribute('id', 'pdfResults');
+
+    // page 1.
+    var today = new Date();
+    var dd = String(today.getDate()).padStart(2, '0');
+    var mm = String(today.getMonth() + 1).padStart(2, '0');
+    var yyyy = today.getFullYear();
+    today = mm + '/' + dd + '/' + yyyy;
+    quizResults = pageHeader + '<div style="display: flex; justify-content: space-between;"><h4>' + ATLAS.t('results') + '</h4><span>' + today + '</span></div>' + quizResults;
+    $(quizResults).appendTo(htmlPDF);
+    $(pageBreak).appendTo(htmlPDF);
+
+    // page 2.
+    quizAnswers = pageHeader + quizAnswers;
+    $(quizAnswers).appendTo(htmlPDF);
+    $(pageBreak).appendTo(htmlPDF);
+
+    var opt = {
+      margin: 0.3,
+      filename: "treatmentatlas.pdf",
+      image: { type: "jpeg", quality: 0.98 },
+      html2canvas: { scale: 2 },
+      jsPDF: { unit: "in", format: "A4", orientation: "portrait" },
+    };
+
+    html2pdf()
+      .from(htmlPDF)
+      .set(opt)
+      .toPdf()
+      .save();
+
+    $('#find-treatment').show();
+  }
 
   function renderTheTool(siteOnPageForTheTool) {
     var sJWT = drupalSettings.jwt;
@@ -257,28 +266,35 @@ var ATLAS = ATLAS || {};
     // Once we get the assessment form, we send it to
     // the assessment/translate for translation.
     AssessmentTool.setRenderCallback((response) => {
-      if (ATLAS.currentLanguage === 'es') {
-        $.ajax({
-          url: "/es/assessment/translateResult",
-          method: "POST",
-          data: { html: response.data }
-        }).done(function (data) {
-          $(siteOnPageForTheTool).html(data);
-          ChunkTool.init();
-        });
+      var translateUrl = '/assessment/translateResult';
+      if (ATLAS.currentLanguage === 'es' && drupalSettings.gtranslate_pro === true) {
+        console.log('gtranslate pro');
+        translateUrl = '/' + ATLAS.currentLanguage + translateUrl;
       }
+      $.ajax({
+        url: translateUrl,
+        method: "POST",
+        data: { html: response.data }
+      }).done(function (data) {
+        console.log(data);
+        $(siteOnPageForTheTool).html(data);
+        ChunkTool.init();
+      });
     });
     AssessmentTool.setSubmitCallback((response) => {
-      if (ATLAS.currentLanguage === 'es') {
-        $.ajax({
-          url: "/es/assessment/translateResult",
-          method: "POST",
-          data: { html: response.data }
-        }).done(function (data) {
-          $(siteOnPageForTheTool).html(data);
-          ChunkTool.init();
-        });
+      var translateUrl = '/assessment/translateResult';
+      if (ATLAS.currentLanguage === 'es' && drupalSettings.gtranslate_pro === true) {
+        console.log('gtranslate pro');
+        translateUrl = '/' + ATLAS.currentLanguage + translateUrl;
       }
+      $.ajax({
+        url: translateUrl,
+        method: "POST",
+        data: { html: response.data }
+      }).done(function (data) {
+        $(siteOnPageForTheTool).html(data);
+        ChunkTool.init();
+      });
     });
   }
 
@@ -304,15 +320,15 @@ function getATResults()
 }
 
 function showFind (e) {
-	var findModal  = document.getElementsByClassName('treatment-modal');
-	findModal[0].hidden = false;
-	document.body.classList.add("modal-open");
+  var findModal  = document.getElementsByClassName('treatment-modal');
+  findModal[0].hidden = false;
+  document.body.classList.add("modal-open");
 }
 
 function hideFind (e) {
-	var findModal  = document.getElementsByClassName('treatment-modal');
-	findModal[0].hidden = true;
-	document.body.classList.remove("modal-open");
+  var findModal  = document.getElementsByClassName('treatment-modal');
+  findModal[0].hidden = true;
+  document.body.classList.remove("modal-open");
 }
 
 function showButtonTooltip (wrapper) {
