@@ -7,6 +7,8 @@ config:
   php: '7.4'
   webroot: docroot
   composer_version: '1.10.22'
+  build:
+    run_scripts: false
 services:
   inbox:
     labels:
