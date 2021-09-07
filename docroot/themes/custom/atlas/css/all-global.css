@@ -834,6 +834,7 @@ ol.sp-list li::before {
 }*/
 body.toolbar-horizontal.toolbar-tray-open header.fixed-top {
   top: 79px;
+  z-index: 100;
 }
 
 /* Newer header */
