@@ -222,6 +222,7 @@ $html = str_ireplace('href="/' . $glang . '//', 'href="//', $html);
 $html = str_ireplace('action="/', 'action="/' . $glang . '/', $html);
 $html = str_ireplace('action="/' . $glang . '//', 'action="//', $html);
 $html = str_ireplace('action="//' . $_SERVER['HTTP_HOST'], 'action="//' . $_SERVER['HTTP_HOST'] . '/' . $glang, $html);
+$html = str_ireplace('<body class="', '<body class="gt-' . $glang . ' ', $html);
 
 // jReviews specific
 $html = str_ireplace('var s2AjaxUri = "/', 'var s2AjaxUri = "/'.$glang.'/', $html);
