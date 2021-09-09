@@ -105,6 +105,9 @@ if(isset($request_headers['Content-Type']) and strpos($request_headers['Content-
         unset($request_headers['content-length']);
 }
 
+// Force these pages not to be cached.
+$request_headers['cache-control'] = 'must-revalidate, no-cache, private';
+
 $headers = array();
 foreach($request_headers as $key => $val) {
     // remove cloudflare CF headers: CF-IPCountry, CF-Ray, etc...
