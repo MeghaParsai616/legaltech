@@ -15,6 +15,8 @@
   ATLAS.languagePrefix = getLanguagePrefix();
   ATLAS.t = translate;
 
+  console.log(ATLAS);
+
   //keep track of browser width
   var phone = true;
   var mq = window.matchMedia('(max-width: 768px)');
@@ -116,6 +118,9 @@
       for(var i = 0, len = data.length; i < len; ++i) {
         var fid = data[i].fid;
         var alias = data[i].alias;
+        if (ATLAS.languagePrefix !== 'en') {
+          alias = ATLAS.languagePrefix+'/'+alias;
+        }
         var loc = data[i].loc;
         var name = data[i].name;
         var active = data[i].actve;
