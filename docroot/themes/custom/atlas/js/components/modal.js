@@ -1,4 +1,4 @@
-(function ($, Drupal) {
+(function ($, Drupal, ATLAS) {
   function stringToHTML(str) {
     let parser = new DOMParser();
     let doc = parser.parseFromString(str, "text/html");
@@ -7,11 +7,7 @@
 
   function buildDownload(button) {
     const url = button.getAttribute("data-file");
-    const embed = '<h2>Before you download!</h2>\
-        <p>This information is proprietary information of Shatterproof, is subject to the Data License Terms and Conditions and may be used solely for internal business and/or research purposes, as described therein.</p>\
-        <p>Please review the <a href="/terms-and-conditions">Data License Terms and Conditions</a> before download, access and/or use of the information.</p>\
-        <p>The term of these Data License Terms and Conditions will renew automatically unless terminated earlier in accordance with the Data License Terms and Conditions.</p>\
-        <a class="btn btn-success btn-lg" href="'+url+'">Proceed to Download</a>';
+    const embed = ATLAS.t('before_you_download_pre') + url + ATLAS.t('before_you_download_post');
 
     return embed;
   }
@@ -99,4 +95,4 @@
     customModal("data-download", "download", downloadModal, appendDownload);
   }
 
-})(jQuery, Drupal);
+})(jQuery, Drupal, ATLAS);

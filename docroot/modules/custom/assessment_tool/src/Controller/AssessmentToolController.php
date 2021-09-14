@@ -2,6 +2,10 @@
 
 namespace Drupal\assessment_tool\Controller;
 
+use DOMDocument;
+use DOMElement;
+use DOMText;
+use DOMXPath;
 use Drupal\Core\Controller\ControllerBase;
 use Drupal\Core\Render\HtmlResponse;
 use Firebase\JWT\JWT;
@@ -32,6 +36,10 @@ class AssessmentToolController extends ControllerBase {
 
     // $jwt = JWT::encode($payload, base64_decode(strtr($key, '-_', '+/')), 'HS256');
     $jwt = JWT::encode($payload, $key);
+    $gtranslate_pro_envs = ['prod', 'test'];
+    $gtranslate_pro = isset($_ENV['AH_SITE_ENVIRONMENT']) &&
+      in_array($_ENV['AH_SITE_ENVIRONMENT'], $gtranslate_pro_envs);
+
 
     return [
       '#theme' => 'assessment_template',
@@ -42,6 +50,7 @@ class AssessmentToolController extends ControllerBase {
         ],
         'drupalSettings' => [
           'jwt' => $this->t($jwt),
+          'gtranslate_pro' => $gtranslate_pro,
         ],
       ],
     ];
@@ -68,10 +77,93 @@ class AssessmentToolController extends ControllerBase {
    */
   protected function translateHtml() {
     $content = \Drupal::request()->request->get('html');
-    $response = new HtmlResponse($content, 200, [
+    $content = $this->rewritePronounsAsSentence($content);
+    return new HtmlResponse($content, 200, [
       'Content-Type' => 'text/html; charset=UTF-8',
     ]);
-    return $response;
   }
 
+  /**
+   * Rewrite sentences containing embedded pronoun spans as individual
+   * sentences. Ex: Yesterday <span class="first-person> I </span><span
+   * class="third-person> they </span> went to the store. Becomes:
+   *      <span class="first-person> Yesterday I went to the store.</span>
+   *      <span class="third-person> Yesterday they went to the store </span>
+   *
+   * @param $html
+   * @return false|string
+   */
+  function rewritePronounsAsSentence($html) {
+    $dom = new DOMDocument();
+    $dom->recover = true;
+    $dom->strictErrorChecking = false;
+    if ($dom->loadHTML($html)) {
+      $firstPersonClass="first-person";
+      $thirdPersonClass="third-person";
+      $xpath = new DomXPath($dom);
+
+      // Find parents of elements with `first-person` class
+      $parents = $xpath->query("//*[contains(concat(' ', normalize-space(@class), ' '), ' $firstPersonClass ')]/parent::*");
+
+      // Refactor parents into individual first-person and third-person
+      // sentences for translation purposes
+      /** @var DOMElement $p */
+      foreach ($parents as $p) {
+        $firstPersonNode = $dom->createElement('span');
+        $firstPersonNode->setAttribute('class', $firstPersonClass);
+        $thirdPersonNode = $dom->createElement('span');
+        $thirdPersonNode->setAttribute('class', $thirdPersonClass);
+        //Check if child is text or a first/third element
+        foreach ($p->childNodes as $child) {
+          if ($child instanceof DOMText) {
+            // Add text to both strings
+            $firstPersonNode->appendChild($dom->createTextNode($child->textContent));
+            $thirdPersonNode->appendChild($dom->createTextNode($child->textContent));
+          }
+          elseif ($child instanceof DOMElement) {
+            $childClass = $child->getAttribute('class');
+            if ($childClass == $firstPersonClass) {
+              // Add the first person pronoun
+              $firstPersonNode->appendChild($dom->createTextNode($child->textContent));
+            }
+            elseif ($childClass == $thirdPersonClass) {
+              // Add the third person pronoun
+              $thirdPersonString .= $child->textContent;
+              $thirdPersonNode->appendChild($dom->createTextNode($child->textContent));
+            }
+            else{
+              // In case the api html structure is modified to include
+              // other elements, let's just add them untouched.
+              $firstPersonNode->appendChild($child);
+              $thirdPersonNode->appendChild($child);
+            }
+          }
+        }
+
+        while ($p->hasChildNodes()) {
+          $p->removeChild($p->firstChild);
+        }
+
+        // Replace the inner html of the parent with our newly crafted spans
+        $p->appendChild($firstPersonNode);
+        $p->appendChild($thirdPersonNode);
+      }
+    }
+
+    return $dom->saveHTML();
+  }
+
+  /**
+   * Helper function to replace inner html of an element in the dom
+   *
+   * @param $element
+   * @param $html
+   */
+   protected function setInnerHTML($element, $html){
+    $fragment = $element->ownerDocument->createDocumentFragment();
+    $fragment->appendXML($html);
+    $clone = $element->cloneNode(); // Get element copy without children
+    $clone->appendChild($fragment);
+    $element->parentNode->replaceChild($clone, $element);
+  }
 }

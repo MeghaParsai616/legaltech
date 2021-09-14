@@ -681,7 +681,7 @@ i.fa.fa-info-circle {
   -ms-flex-wrap: wrap;
   flex-wrap: wrap;
   margin: 20px 10px 0;
-  width: 185px;
+  /* width: 185px; SPATLAS-105, translations break with fixed width; */
 }
 
 #facility-location-search-form-home .or {
