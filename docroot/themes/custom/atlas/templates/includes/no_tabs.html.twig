@@ -104,7 +104,7 @@
                             <tbody>
                               <tr>
                                 <td>Payment<br>Options <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>Cash or self-payment is the option for individuals to pay for treatment directly—for example, with cash, credit, or debit—rather than using health insurance."><i class="fa fa-info-circle" aria-hidden="true"></i></a>:</td>
-                                <td>
+                                <td class="facilitypaytable--payment">
                                   {% if content.payment_options_full['#items'].getValue() %}
                                     {{ content.payment_options_full }}
                                   {% else %}
@@ -114,7 +114,7 @@
                               </tr>
                               <tr>
                                 <td>Insurance<br>Accepted <a class="infodot" data-toggle="tooltip" data-html="true" title="" data-original-title="<button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>×</span></button>Call your health plan to make sure this facility is currently in network and understand your coverage options. Information on this website is reported by the facility and does not guarantee coverage."><i class="fa fa-info-circle" aria-hidden="true"></i></a>:</td>
-                                <td>
+                                <td class="facilitypaytable--insurance">
                                   {% if content.payment_options_full['#items'].getValue() %}
                                     {% if content.private_insurance_accepted['#items'].getValue() %}
                                       {{ content.private_insurance_accepted }}
