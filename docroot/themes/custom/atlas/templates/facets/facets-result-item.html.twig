@@ -16,10 +16,11 @@
  * @ingroup themeable
  */
 #}
-<span class="facet-item__value">{{ value }}</span>
+{% set class = (value == '_none' or value == '' or value == 'Private Insurance Not Accepted' ? '' : 'notraslate') %}
+<span class="facet-item__value {{ class }}">{{ value }}</span>
 {% if is_active %}
   <i class="facet-item__status js-facet-deactivate fas fa-times"></i>
 {% endif %}
 {% if show_count %}
-  <span class="facet-item__count">({{ count }})</span>
+  <span class="facet-item__count {{ class }}">({{ count }})</span>
 {% endif %}
