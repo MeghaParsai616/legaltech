@@ -19,3 +19,7 @@ regions:
   footer_first: 'Footer first'
   footer_second: 'Footer second'
   footer_third: 'Footer third'
+libraries-override:
+  facets/drupal.facets.dropdown-widget:
+    js:
+      js/dropdown-widget.js: js/components/dropdown-widget.js
