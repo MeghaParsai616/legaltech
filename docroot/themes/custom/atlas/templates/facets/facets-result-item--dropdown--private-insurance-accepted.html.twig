@@ -16,7 +16,7 @@
  * @ingroup themeable
  */
 #}
-{% set class = (value == '_none' or value == '' or value == 'Private Insurance Not Accepted' ? '' : 'notraslate') %}
+{% set class = (value == '_none' or value == '' or value == 'Private Insurance Not Accepted' ? '' : 'notranslate') %}
 <span class="facet-item__value {{ class }}">{{ value }}</span>
 {% if is_active %}
   <i class="facet-item__status js-facet-deactivate fas fa-times"></i>
