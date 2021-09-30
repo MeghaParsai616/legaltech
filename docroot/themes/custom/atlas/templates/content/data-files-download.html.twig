@@ -9,14 +9,16 @@
               DATA FILES FOR DOWNLOAD:
               </h2>
               {% if data.states is not empty %}
-              <div id='stateselect' style="display: inline-block;">
-                <select>
-                  {% for key, state in data.states %}
-                    <option value={{ key }}>{{ state }}</option>
-                  {% endfor %}
-                </select>
-              </div>
-            {% endif %}
+                <div class="payer">
+                  <div id='stateselect' style="display: inline-block;">
+                    <select>
+                      {% for key, state in data.states %}
+                        <option value={{ key }}>{{ state }}</option>
+                      {% endfor %}
+                    </select>
+                  </div>
+                </div>
+              {% endif %}
             </div>
           </div>
         </div>
