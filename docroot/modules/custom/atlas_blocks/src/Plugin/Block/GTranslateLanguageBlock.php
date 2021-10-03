@@ -170,7 +170,7 @@ class GTranslateLanguageBlock extends BlockBase {
       $block_content .= 'function gfg(name) {name=name.replace(/[\[]/,"\\\[").replace(/[\]]/,"\\\]");var regexS="[\\?&]"+name+"=([^&#]*)";var regex=new RegExp(regexS);var results=regex.exec(location.href);if(results==null)return "";return results[1];}';
     }
 
-    $block_content = '</script>';
+    $block_content .= '</script>';
     return $block_content;
   }
 
@@ -211,7 +211,7 @@ class GTranslateLanguageBlock extends BlockBase {
       }
       $block_content .= 'function gfg(name) {name=name.replace(/[\[]/,"\\\[").replace(/[\]]/,"\\\]");var regexS="[\\?&]"+name+"=([^&#]*)";var regex=new RegExp(regexS);var results=regex.exec(location.href);if(results==null)return "";return results[1];}';
     }
-    $block_content = '</script>';
+    $block_content .= '</script>';
     return $block_content;
   }
 
