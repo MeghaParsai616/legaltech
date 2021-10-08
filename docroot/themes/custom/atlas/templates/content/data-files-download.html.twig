@@ -1,0 +1,56 @@
+<div class='row bg-white contentblock data-download' id='jt-dd'>
+  <div class='container'>
+    <div class='row justify-content-center'>
+      <div class='col-md-12'>
+        <div class='row'>
+          <h2 class='mb-3 col-12'>
+            DATA FILES FOR DOWNLOAD:
+          </h2>
+        </div>
+        {% if data.states is not empty %}
+          <div class='row'>
+            <div class='mt-2' id='stateselect'>
+              <select>
+                {% for key, state in data.states %}
+                  <option value={{ key }}>{{ state }}</option>
+                {% endfor %}
+              </select>
+            </div>
+          </div>
+        {% endif %}
+
+        <div class='row'>
+          <div class='col-12'>
+            <h3>Data Files</h3>
+            <ul>
+              {% for file in data.data_files %}
+                <li>
+                  <button class='download-toggle' id="{{ file.id }}" data-file="{{ file.data_file }}">{{ file.title }}</button>
+                </li>
+              {% endfor %}
+            </ul>
+            <h3>Survey Instruments</h3>
+            <ul>
+              <li>
+                <button class='download-toggle' data-file='/system/files/docs/ATLAS_PatientExperienceSurvey_ReferenceCopy.pdf'>ATLAS Patient Experience Survey</button>
+              </li>
+              <li>
+                <button class='download-toggle' data-file='/system/files/docs/ATLAS_FacilitySurvey_ReferenceCopy.pdf'>ATLAS Treatment Facility Survey</button>
+              </li>
+            </ul>
+            <h3>Data Dictionaries</h3>
+            <ul>
+              <li>
+                <button class='download-toggle' data-file='/system/files/docs/ATLAS_Patient_Experience_Survey_Data_Dictionary.csv'>ATLAS Patient Experience Survey Data Dictionary</button>
+              </li>
+              <li>
+                <button class='download-toggle' data-file='/system/files/docs/ATLAS_Treatment_Facility_Survey_Data_Dictionary.csv'>ATLAS Treatment Facility Survey Data Dictionary</button>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
