@@ -843,6 +843,11 @@ header {
   border-bottom: 1px solid #60C5B7;
   padding-top: 1.5rem;
 }
+@media (max-width: 991px) {
+  header {
+    padding: 2.5rem 0 1rem !important;
+  }
+}
 header:after {
   content: '';
   position: absolute;
@@ -862,6 +867,17 @@ header > .container > .flex-md-row {
   padding-left: 15px;
   position: relative;
   width: 70%;
+}
+@media (min-width: 768px) and (max-width: 991px) {
+  .navbar-brand {
+    width: 45%;
+  }
+}
+
+@media (max-width: 767px) {
+  .navbar-brand {
+    width: 150px;
+  }
 }
 .navbar-brand img {
   width: 100%;
@@ -1153,6 +1169,14 @@ body.user-logged-in.toolbar-horizontal.toolbar-tray-open .secondarynav {
 }
 .data-download ul li {
   color: #60C5B7;
+}
+
+.data-download #download-header {
+  display: flex;
+}
+
+.data-download #download-header h2 {
+  margin-right: 10px;
 }
 
 .path-user .field--name-field-date-accepted-license,

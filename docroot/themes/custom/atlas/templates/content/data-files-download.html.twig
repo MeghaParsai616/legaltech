@@ -3,21 +3,23 @@
     <div class='row justify-content-center'>
       <div class='col-md-12'>
         <div class='row'>
-          <h2 class='mb-3 col-12'>
-            DATA FILES FOR DOWNLOAD:
-          </h2>
-        </div>
-        {% if data.states is not empty %}
-          <div class='row'>
-            <div class='mt-2' id='stateselect'>
-              <select>
-                {% for key, state in data.states %}
-                  <option value={{ key }}>{{ state }}</option>
-                {% endfor %}
-              </select>
+          <div class="col-12">
+            <div id="download-header" class="mb-3">
+              <h2 style="display: inline-block;">
+              DATA FILES FOR DOWNLOAD:
+              </h2>
+              {% if data.states is not empty %}
+              <div id='stateselect' style="display: inline-block;">
+                <select>
+                  {% for key, state in data.states %}
+                    <option value={{ key }}>{{ state }}</option>
+                  {% endfor %}
+                </select>
+              </div>
+              {% endif %}
             </div>
           </div>
-        {% endif %}
+        </div>
 
         <div class='row'>
           <div class='col-12'>
