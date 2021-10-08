@@ -951,12 +951,12 @@ header > .container > .flex-md-row {
 }
 
 main {
-  padding-top: 102px;
+  padding-top: 122px;
 }
 
 @media (min-width: 530px) {
   main {
-    padding-top: 112px;
+    padding-top: 122px;
   }
 }
 
@@ -969,7 +969,7 @@ main {
     margin-right: 0;
   }
   main {
-    padding-top: 114px;
+    padding-top: 122px;
   }
 }
 
@@ -981,7 +981,7 @@ main {
     margin-right: 3em;
   }
   main {
-    padding-top: 117px;
+    padding-top: 157px;
   }
 }
 
@@ -1005,7 +1005,7 @@ main {
     width: auto;
   }
   main {
-    padding-top: 122px;
+    padding-top: 145px;
   }
 }
 
@@ -1300,4 +1300,116 @@ body.user-logged-in.toolbar-horizontal.toolbar-tray-open .secondarynav {
 #block-gtranslate-language-selector a:hover {
   color: rgba(0,0,0,.5);
   text-decoration: none;
+}
+
+#block-gtranslate-language-selector {
+  padding-left: 3px;
+  position: relative;
+  z-index: 2;
+}
+
+@media (min-width: 576px) {
+  #block-gtranslate-language-selector {
+    padding-left: 18px;
+  }
+}
+
+@media (min-width: 768px) {
+  #block-gtranslate-language-selector {
+    padding-left: 22px;
+  }
+}
+
+@media (min-width: 992px) {
+  #block-gtranslate-language-selector {
+    padding-left: 10px;
+  }
+}
+
+@media (min-width: 992px) {
+  #block-gtranslate-language-selector .gtranslate {
+    position: relative;
+    top: -3px;
+  }
+}
+
+#block-gtranslate-language-selector ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+#block-gtranslate-language-selector ul li {
+  display: inline-block;
+}
+
+#block-gtranslate-language-selector a {
+  color: #60C5B7;
+  font-size: 16px !important;
+  font-weight: 700;
+  margin-right: 10px;
+  text-transform: capitalize;
+}
+
+#block-gtranslate-language-selector a:hover {
+  color: rgba(0,0,0,.5);
+  text-decoration: none;
+}
+
+#block-gtraslate-language-selector {
+  padding-left: 3px;
+  position: relative;
+  z-index: 2;
+}
+
+@media (min-width: 576px) {
+  #block-gtraslate-language-selector {
+    padding-left: 18px;
+  }
+}
+
+@media (min-width: 768px) {
+  #block-gtraslate-language-selector {
+    padding-left: 22px;
+  }
+}
+
+@media (min-width: 992px) {
+  #block-gtraslate-language-selector {
+    padding-left: 10px;
+  }
+}
+
+@media (min-width: 992px) {
+  #block-gtraslate-language-selector .gtranslate {
+    position: relative;
+    top: -3px;
+  }
+}
+
+#block-gtraslate-language-selector ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+#block-gtraslate-language-selector ul li {
+  display: inline-block;
+}
+
+#block-gtraslate-language-selector a {
+  color: #60C5B7;
+  font-size: 16px !important;
+  font-weight: 700;
+  margin-right: 10px;
+  text-transform: capitalize;
+}
+
+#block-gtraslate-language-selector a:hover {
+  color: rgba(0,0,0,.5);
+  text-decoration: none;
+}
+
+#atlas-report {
+  margin-top: 20px;
 }
