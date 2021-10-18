@@ -1,0 +1,3 @@
+services:
+  states.helper:
+    class: Drupal\atlas_blocks\Service\StatesHelper

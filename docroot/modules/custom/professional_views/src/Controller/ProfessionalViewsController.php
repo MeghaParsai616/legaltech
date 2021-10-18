@@ -3,10 +3,7 @@
 namespace Drupal\professional_views\Controller;
 
 use Drupal\Core\Access\AccessResult;
-use Drupal\Core\Cache\Cache;
 use Drupal\Core\Session\AccountInterface;
-use Drupal\Core\Entity\Entity\EntityViewDisplay;
-use Drupal\professional_views\PesAverages;
 use Drupal\professional_views\UserInformation;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Drupal\Core\Controller\ControllerBase;
@@ -15,37 +12,22 @@ use Drupal\create_pes_entity\Service\PesFacilityHelper;
 use Drupal\create_pes_entity\Service\PesStateHelper;
 
 /**
- * Test Controllers
+ * Professional Views Controller.
  */
 Class ProfessionalViewsController extends ControllerBase {
   /**
-   * @var \Drupal\professional_views\Facility
-   * @var \Drupal\professional_views\FacilityPes
-   * @var \Drupal\professional_views\StatePes
-   * @var \Drupal\professional_views\PesAverages
    * @var \Drupal\professional_views\UserInformation
    */
-  private $getStatePes;
-  private $pesAverages;
-  private $userInformation;
+  protected $userInformation;
 
   /**
    * ProfessionalViewsController constructor.
    *
    * @param \Drupal\professional_views\PesAverages $pesAverages
    */
-  public function __construct(
-    FacilityHelper $facilityHelper,
-    PesFacilityHelper $pesFacilityHelper,
-    PesStateHelper $pesStateHelper,
-    pesAverages $pesAverages,
-    UserInformation $userInformation
-  ) {
-    $this->facilityHelper = $facilityHelper;
-    $this->pesFacilityHelper = $pesFacilityHelper;
-    $this->pesStateHelper = $pesStateHelper;
-    $this->pesAverages = $pesAverages;
+  public function __construct(UserInformation $userInformation, $block_manager) {
     $this->userInformation = $userInformation;
+    $this->blockManager = $block_manager;
   }
 
   /**
@@ -53,11 +35,8 @@ Class ProfessionalViewsController extends ControllerBase {
    */
   public static function create(ContainerInterface $container) {
     return new static(
-      $container->get('facility.helper'),
-      $container->get('pes.facility.helper'),
-      $container->get('pes.state.helper'),
-      $container->get('professional_views.pes_averages'),
       $container->get('professional_views.get_user_information'),
+      $container->get('plugin.manager.block'),
     );
   }
 
@@ -67,355 +46,20 @@ Class ProfessionalViewsController extends ControllerBase {
    * @return array
    */
   public function professionalFacility($type, $id) {
-    // set fields for facility pes averages
-    $pes_fields = [
-      'staff_showed_respect' => 4,
-      'treatment_right_away' => 4,
-      'ability_to_deal' => 5,
-      'extent_helped' => 4,
-      'info_on_services' => 2,
-      'talked_including_family' => 2
-    ];
-
-    if (!in_array($type, ['facility', 'payer', 'partner'])) {
-      throw new \Symfony\Component\HttpKernel\Exception\NotFoundHttpException();
-    }
-
-    $user = $this->userInformation->getUserInformation();
-    /* Count some stuff */
-    //attested facilities:
-    $facs_storage = \Drupal::entityTypeManager()->getStorage('facility_entity');
-    $attestedFacCount = $facs_storage->getQuery()
-      ->condition('status', '1')
-      ->condition('attested', '1')
-      ->count()->execute();
-
-    if ($type === 'facility') {
-      if (!is_numeric($id)) {
-        throw new \Symfony\Component\HttpKernel\Exception\NotFoundHttpException();
-      }
-
-      $facility_entity = $this->facilityHelper->load($id);
-
-      $survey_date = $facility_entity->survey_date->date->format('m/d/Y');
-      $map_display_options = EntityViewDisplay::collectRenderDisplay($facility_entity, 'default')->getComponent('field_facility_geofield');
-      $map = $facility_entity->field_facility_geofield->view($map_display_options);
-      $facility_state_tid = $facility_entity->get("facility_state")->getString();
-      $term = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->load($facility_state_tid);
-      $facility_state_name = $term->label();
-
-      /* Last Updated Date of Facility */
-      $facility_saved = date('m/d/Y', $facility_entity->changed->value);
-
-      $stateAttestedFacCount = $facs_storage->getQuery()
-        ->condition('status', '1')
-        ->condition('attested', '1')
-        ->condition('facility_state', $facility_state_tid)
-        ->count()->execute();
-      $medicaidCount = $facs_storage->getQuery()
-        ->condition('status', '1')
-        ->condition('attested', '1')
-        ->condition('facility_state', $facility_state_tid)
-        ->condition('payment_options', '2208')
-        ->count()->execute();
-      $payerDistribution[$facility_state_name]['medicaid'] = round(($medicaidCount/$stateAttestedFacCount)*100);
-      $medicareCount = $facs_storage->getQuery()
-        ->condition('status', '1')
-        ->condition('attested', '1')
-        ->condition('facility_state', $facility_state_tid)
-        ->condition('payment_options', '2209')
-        ->count()->execute();
-      $payerDistribution[$facility_state_name]['medicare'] = round(($medicareCount/$stateAttestedFacCount)*100);
-      $privateCount = $facs_storage->getQuery()
-        ->condition('status', '1')
-        ->condition('attested', '1')
-        ->condition('facility_state', $facility_state_tid)
-        ->condition('payment_options', '2210')
-        ->count()->execute();
-      $payerDistribution[$facility_state_name]['private'] = round(($privateCount/$stateAttestedFacCount)*100);
-      $cashCount = $facs_storage->getQuery()
-        ->condition('status', '1')
-        ->condition('attested', '1')
-        ->condition('facility_state', $facility_state_tid)
-        ->condition('payment_options', '2206')
-        ->count()->execute();
-      $payerDistribution[$facility_state_name]['cash'] = round(($cashCount/$stateAttestedFacCount)*100);
-
-      $pes_storage = \Drupal::entityTypeManager()->getStorage('pes');
-      $facility_pes = $this->pesFacilityHelper->use($facility_entity)->loadAll();
-      $state_pes = $this->pesStateHelper->use($facility_state_tid)->loadAll($facility_state_tid);
-      $state_pes_info['state_pes_count'] = count($state_pes);
-
-      $facsWithPES[$facility_state_name] = round(($state_pes_info['state_pes_count']/$stateAttestedFacCount)*100);
-
-      if (!empty($facility_pes)) {
-        $latestDate = reset($facility_pes)->date_submitted->value;
-        $facility_pes_info['date_submitted'] = date('m/d/Y', strtotime($latestDate));
-      } else {
-        $facility_pes_info['date_submitted'] = '01/31/2020';
-      }
-
-      $pes_facility_averages = $this->pesAverages->calculatePesAverages($pes_fields, $facility_pes);
-      $pes_facility_rating = $this->pesAverages->calculatePesRating($facility_pes);
-      $pes_state_averages[$facility_state_name] = $this->pesAverages->calculatePesAverages($pes_fields, $state_pes);
-      $pes_state_rating[$facility_state_name] = $this->pesAverages->calculatePesRating($state_pes);
-      $insuranceDistribution = NULL;
-      $careDistribution = NULL;
-    } elseif ($type === 'payer') {
-      foreach($user['payer_info']['private_insurance_states'] as $state => $tid) {
-        $state_pes = $this->pesStateHelper->use($tid)->loadAll();
-        $state_pes_info['state_pes_count'][$state] = count($state_pes);
-        $pes_state_averages[$state] = $this->pesAverages->calculatePesAverages($pes_fields, $state_pes);
-        $pes_state_rating[$state] = $this->pesAverages->calculatePesRating($state_pes);
-
-        //payer distribution:
-        $stateAttestedFacCount = $facs_storage->getQuery()
-          ->condition('status', '1')
-          ->condition('attested', '1')
-          ->condition('facility_state', $tid)
-          ->count()->execute();
-        $medicaidCount = $facs_storage->getQuery()
-          ->condition('status', '1')
-          ->condition('attested', '1')
-          ->condition('facility_state', $tid)
-          ->condition('payment_options', '2208')
-          ->count()->execute();
-        $payerDistribution[$state]['medicaid'] = round(($medicaidCount/$stateAttestedFacCount)*100);
-        $medicareCount = $facs_storage->getQuery()
-          ->condition('status', '1')
-          ->condition('attested', '1')
-          ->condition('facility_state', $tid)
-          ->condition('payment_options', '2209')
-          ->count()->execute();
-        $payerDistribution[$state]['medicare'] = round(($medicareCount/$stateAttestedFacCount)*100);
-        $privateCount = $facs_storage->getQuery()
-          ->condition('status', '1')
-          ->condition('attested', '1')
-          ->condition('facility_state', $tid)
-          ->condition('payment_options', '2210')
-          ->count()->execute();
-        $payerDistribution[$state]['private'] = round(($privateCount/$stateAttestedFacCount)*100);
-        $cashCount = $facs_storage->getQuery()
-          ->condition('status', '1')
-          ->condition('attested', '1')
-          ->condition('facility_state', $tid)
-          ->condition('payment_options', '2206')
-          ->count()->execute();
-        $payerDistribution[$state]['cash'] = round(($cashCount/$stateAttestedFacCount)*100);
-
-        //care distribution:
-        $op_arr = ['1922','1923'];
-        $outpatientCount = $facs_storage->getQuery()
-          ->condition('status', '1')
-          ->condition('attested', '1')
-          ->condition('facility_state', $tid)
-          ->condition('treatment_type', $op_arr, 'IN')
-          ->count()->execute();
-        $careDistribution[$state]['outpatient'] = round(($outpatientCount/$stateAttestedFacCount)*100);
-        $inpatientCount = $facs_storage->getQuery()
-          ->condition('status', '1')
-          ->condition('attested', '1')
-          ->condition('facility_state', $tid)
-          ->condition('treatment_type', '1924')
-          ->count()->execute();
-        $careDistribution[$state]['inpatient'] = round(($inpatientCount/$stateAttestedFacCount)*100);
-        $otpCount = $facs_storage->getQuery()
-          ->condition('status', '1')
-          ->condition('attested', '1')
-          ->condition('facility_state', $tid)
-          ->condition('treatment_type', '1926')
-          ->count()->execute();
-        $careDistribution[$state]['otp'] = round(($otpCount/$stateAttestedFacCount)*100);
-        $residentialCount = $facs_storage->getQuery()
-          ->condition('status', '1')
-          ->condition('attested', '1')
-          ->condition('facility_state', $tid)
-          ->condition('treatment_type', '1925')
-          ->count()->execute();
-        $careDistribution[$state]['residential'] = round(($residentialCount/$stateAttestedFacCount)*100);
-
-        $stateAllFacCount = $facs_storage->getQuery()
-          ->condition('status', '1')
-          ->condition('facility_state', $tid)
-          ->count()->execute();
-
-        $query = 'SELECT COUNT(DISTINCT(facility_salesforce_id)) as count FROM pes WHERE status = :value1 AND pes_state = :value2';
-        $relatedPESQuery = \Drupal::database()->query(
-          $query,
-          [
-            ':value1' => '1',
-            ':value2' => $tid,
-          ]
-        );
-
-        $relatedPES = $relatedPESQuery->fetchAll();
-        $pesCount = reset($relatedPES)->count;
-        $facsWithPES[$state] = round(($pesCount / $stateAllFacCount) * 100);
-
-        //the following should be for each state....
-        $latestDate = reset($state_pes)->date_submitted->value;
-        $state_pes_info['date_submitted'] = date('m/d/Y', strtotime($latestDate));
-      }
-
-      /* Get Insurance Plan Distribution */
-      $facPayerCount = $facs_storage->getQuery()
-        ->condition('status', '1')
-        ->condition('attested', '1')
-        ->condition('private_insurance_accepted', $id)
-        ->count()->execute();
-      $insuranceDistribution = round(($facPayerCount/$attestedFacCount)*100);
-
-      $facility_entity = NULL;
-      $facility_pes = NULL;
-      $survey_date = NULL;
-      $map = NULL;
-      $pes_facility_averages = NULL;
-      $pes_facility_rating = NULL;
-      $facility_pes_info = NULL;
-
-    } elseif ($type === 'partner') {
-      $state = key($user['partner_info']['partner_state']);
-      $tid = $user['partner_info']['partner_state'][$state];
-      $state_pes = $this->pesStateHelper->use($tid)->loadAll();
-      $statePesCount = count($state_pes);
-      $state_pes_info['state_pes_count'][$state] = $statePesCount;
-      $pes_state_averages[$state] = $this->pesAverages->calculatePesAverages($pes_fields, $state_pes);
-      $pes_state_rating[$state] = $this->pesAverages->calculatePesRating($state_pes);
-      $latestDate = reset($state_pes)->date_submitted->value;
-      $state_pes_info['date_submitted'] = date('m/d/Y', strtotime($latestDate));
-
-      $stateAttestedFacCount = $facs_storage->getQuery()
-          ->condition('status', '1')
-          ->condition('attested', '1')
-          ->condition('facility_state', $tid)
-          ->count()->execute();
-      $medicaidCount = $facs_storage->getQuery()
-          ->condition('status', '1')
-          ->condition('attested', '1')
-          ->condition('facility_state', $tid)
-          ->condition('payment_options', '2208')
-          ->count()->execute();
-      $payerDistribution[$state]['medicaid'] = round(($medicaidCount/$stateAttestedFacCount)*100);
-      $medicareCount = $facs_storage->getQuery()
-        ->condition('status', '1')
-        ->condition('attested', '1')
-        ->condition('facility_state', $tid)
-        ->condition('payment_options', '2209')
-        ->count()->execute();
-      $payerDistribution[$state]['medicare'] = round(($medicareCount/$stateAttestedFacCount)*100);
-      $privateCount = $facs_storage->getQuery()
-        ->condition('status', '1')
-        ->condition('attested', '1')
-        ->condition('facility_state', $tid)
-        ->condition('payment_options', '2210')
-        ->count()->execute();
-      $payerDistribution[$state]['private'] = round(($privateCount/$stateAttestedFacCount)*100);
-      $cashCount = $facs_storage->getQuery()
-        ->condition('status', '1')
-        ->condition('attested', '1')
-        ->condition('facility_state', $tid)
-        ->condition('payment_options', '2206')
-        ->count()->execute();
-      $payerDistribution[$state]['cash'] = round(($cashCount/$stateAttestedFacCount)*100);
-
-      //care distribution:
-      $op_arr = ['1922','1923'];
-      $outpatientCount = $facs_storage->getQuery()
-        ->condition('status', '1')
-        ->condition('attested', '1')
-        ->condition('facility_state', $tid)
-        ->condition('treatment_type', $op_arr, 'IN')
-        ->count()->execute();
-      $careDistribution[$state]['outpatient'] = round(($outpatientCount/$stateAttestedFacCount)*100);
-      $inpatientCount = $facs_storage->getQuery()
-        ->condition('status', '1')
-        ->condition('attested', '1')
-        ->condition('facility_state', $tid)
-        ->condition('treatment_type', '1924')
-        ->count()->execute();
-      $careDistribution[$state]['inpatient'] = round(($inpatientCount/$stateAttestedFacCount)*100);
-      $otpCount = $facs_storage->getQuery()
-        ->condition('status', '1')
-        ->condition('attested', '1')
-        ->condition('facility_state', $tid)
-        ->condition('treatment_type', '1926')
-        ->count()->execute();
-      $careDistribution[$state]['otp'] = round(($otpCount/$stateAttestedFacCount)*100);
-      $residentialCount = $facs_storage->getQuery()
-        ->condition('status', '1')
-        ->condition('attested', '1')
-        ->condition('facility_state', $tid)
-        ->condition('treatment_type', '1925')
-        ->count()->execute();
-      $careDistribution[$state]['residential'] = round(($residentialCount/$stateAttestedFacCount)*100);
-
-      $stateAllFacCount = $facs_storage->getQuery()
-        ->condition('status', '1')
-        ->condition('facility_state', $tid)
-        ->count()->execute();
-
-      $query = 'SELECT COUNT(DISTINCT(facility_salesforce_id)) as count FROM pes WHERE status = :value1 AND pes_state = :value2';
-      $relatedPESQuery = \Drupal::database()->query(
-        $query,
-        [
-          ':value1' => '1',
-          ':value2' => $tid,
-        ]
-      );
-
-      $relatedPES = $relatedPESQuery->fetchAll();
-      $pesCount = reset($relatedPES)->count;
-      $facsWithPES[$state] = round(($pesCount / $stateAllFacCount) * 100);
-
-      $facility_entity = NULL;
-      $facility_pes = NULL;
-      $survey_date = NULL;
-      $map = NULL;
-      $pes_facility_averages = NULL;
-      $pes_facility_rating = NULL;
-      $facility_pes_info = NULL;
-      $insuranceDistribution = NULL;
-    }
-
-    return [
-      '#theme' => 'professional_facility_template',
-      '#user' => $user,
-      '#user_type' => $type,
-      '#facility' => $facility_entity,
-      '#survey_date' => $survey_date,
-      '#map' => $map,
-      '#pes' => $facility_pes,
-      '#pes_facility_averages' => $pes_facility_averages,
-      '#pes_facility_rating' => $pes_facility_rating,
-      '#pes_state_averages' => $pes_state_averages,
-      '#pes_state_rating' => $pes_state_rating,
-      '#pes_state_info' => $state_pes_info,
-      '#facility_pes_info' => $facility_pes_info,
-      '#insurance_distribution' => $insuranceDistribution,
-      '#payer_distribution' => $payerDistribution,
-      '#care_distribution' => $careDistribution,
-      '#facility_pes_count' => $facsWithPES,
-      '#cache' => [
-        'keys' => ['professional-view'],
-        'contexts' => [
-          'url',
-        ],
-        'max-age' => Cache::PERMANENT,
-        'tags' => ['professional-view'],
-      ],
-    ];
+    $build['powerbi_block'] = $this->blockManager->createInstance('power_bi_block')->build();
+    $build['data_files_block'] = $this->blockManager->createInstance('data_files_for_download_block')->build();
+    return $build;
   }
 
   public function professionalPayer() {
+    // TODO: Is this code being used?
     $user_information = $this->userInformation->getUserInformation();
-    $current_user = \Drupal\user\Entity\User::load(\Drupal::currentUser()->id());
-    $roles = (array)$current_user->getRoles();
-
+    $roles = $this->currentUser->getRoles();
     $test_var = $user_information['payer_manager']['private_insurance_name'] ?? '';
 
     return [
       '#theme' => 'professional_payer_template',
-      '#current_user' => $current_user,
+      '#current_user' => $this->currentUser,
       '#roles' => $roles,
       '#user_information' => $user_information,
       '#test_var' => $test_var,
@@ -432,7 +76,6 @@ Class ProfessionalViewsController extends ControllerBase {
    *   The access result.
    */
   public function accessView($type, $id, AccountInterface $account) {
-      return AccessResult::allowed();
     $user = $this->userInformation->getUserInformation();
 
     if (in_array('administrator', $user['roles'])) {
@@ -440,15 +83,21 @@ Class ProfessionalViewsController extends ControllerBase {
     }
 
     if ($type === 'facility') {
-      return (in_array($id, $user['facility_manager']) || in_array($id, $user['facility_designee'])) ? AccessResult::allowed() : AccessResult::forbidden();
-    } elseif ($type === 'payer') {
-      return $id == $user['payer_info']['private_insurance_tid'] ? AccessResult::allowed() : AccessResult::forbidden();
-    } elseif ($type === 'partner') {
-      return $id == $user['partner_info']['partner_tid'] ? AccessResult::allowed() : AccessResult::forbidden();
-    } else {
-      return AccessResult::forbidden();
+      return (in_array($id, $user['facility_manager']) || in_array($id, $user['facility_designee']))
+        ? AccessResult::allowed()
+        : AccessResult::forbidden();
     }
-
+    if ($type === 'payer') {
+      return isset($user['payer_info']['private_insurance_tid']) && $id == $user['payer_info']['private_insurance_tid']
+        ? AccessResult::allowed()
+        : AccessResult::forbidden();
+    }
+    if ($type === 'partner') {
+      return $id == $user['partner_info']['partner_tid']
+        ? AccessResult::allowed()
+        : AccessResult::forbidden();
+    }
+    return AccessResult::forbidden();
   }
 
 }

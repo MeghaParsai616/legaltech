@@ -40,7 +40,7 @@ function umm_preprocess_user(&$variables) {
         $dcount = $user_storage->getQuery()
           ->condition('status', 1)
           ->condition('roles', 'facility_designee')
-          ->condition('field_facility_designee.target_id', $fid)
+          ->condition('field_facility_designee', $fid)
           ->count()->execute();
         $temp['fid'] = $fid;
         $temp['name'] = $fname;
@@ -89,7 +89,7 @@ function umm_preprocess_user(&$variables) {
         $dcount = $user_storage->getQuery()
           ->condition('status', 1)
           ->condition('roles', 'payer_designee')
-          ->condition('field_payer_designee.entity:taxonomy_term.tid', $oid)
+          ->condition('field_payer_designee', $oid)
           ->count()->execute();
         $temp['oid'] = $oid;
         $temp['name'] = $oname;
