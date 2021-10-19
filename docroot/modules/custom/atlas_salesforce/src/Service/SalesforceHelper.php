@@ -40,7 +40,7 @@ class SalesforceHelper {
       $result = $this->client->query($query);
     }
     catch (\Exception $e) {
-      $this->logger->warning($e->getMessage());
+      \Drupal::logger('atlas_salesforce')->warning($e->getMessage());
     }
 
     $sfids = [];
