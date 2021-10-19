@@ -1,0 +1,14 @@
+uuid: 2bb7b698-ee89-4acf-adf3-e6a67ff3caa7
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.facility_manager
+  module:
+    - user
+id: user_remove_role_action.facility_manager
+label: 'Remove the Facility Manager role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: facility_manager

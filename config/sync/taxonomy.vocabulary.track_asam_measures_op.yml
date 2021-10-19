@@ -1,0 +1,13 @@
+uuid: 81d85e24-e890-4100-aad9-09589a3d1b8b
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+_core:
+  default_config_hash: 6XV7WAl92pbbpWN6yxqUYS9Kc8kWMeSW3-wgPngUnqs
+name: 'Track ASAM measures_OP'
+vid: track_asam_measures_op
+description: 'Track ASAM measures_OP vocabulary'
+weight: 0

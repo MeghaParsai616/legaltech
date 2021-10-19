@@ -1,0 +1,25 @@
+uuid: 1ac54e56-08f2-4210-8f37-52f83a0e00f2
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:6c02ff58-ca0e-48f5-811e-bc6c95940994'
+  module:
+    - block_content
+  theme:
+    - atlas
+id: footerdisclaimer
+theme: atlas
+region: footer_third
+weight: -8
+provider: null
+plugin: 'block_content:6c02ff58-ca0e-48f5-811e-bc6c95940994'
+settings:
+  id: 'block_content:6c02ff58-ca0e-48f5-811e-bc6c95940994'
+  label: 'Footer Disclaimer'
+  provider: block_content
+  label_display: '0'
+  status: true
+  info: ''
+  view_mode: full
+visibility: {  }

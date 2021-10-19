@@ -1,0 +1,13 @@
+uuid: c8506891-313f-4257-a39e-8f130b04355b
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+_core:
+  default_config_hash: GLbVKFvCdJ0XyNl90lQnrW9DHUrCBN4knmpZWpeS88M
+name: 'Medications for Alcohol Use Disorder_search'
+vid: medications_for_alcohol_use_diso
+description: 'Medications for Alcohol Use Disorder_search vocabulary'
+weight: 0

@@ -1,0 +1,20 @@
+uuid: c2a3ed75-5540-49cf-87f4-8fa461fb6d9e
+langcode: en
+status: false
+dependencies:
+  module:
+    - gtranslate
+  theme:
+    - atlas
+id: gtranslate
+theme: atlas
+region: secondary_menu
+weight: -19
+provider: null
+plugin: gtranslate_block
+settings:
+  id: gtranslate_block
+  label: GTranslate
+  provider: gtranslate
+  label_display: '0'
+visibility: {  }

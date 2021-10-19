@@ -1,0 +1,13 @@
+uuid: 3c21045e-0437-43c7-8fb6-e41d14b7cd3f
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+_core:
+  default_config_hash: fWEvs32uxykDtcbgKSWE2T_FRY91pRXaAKKGm3uPIng
+name: Accreditation_OP
+vid: accreditation_op
+description: 'Accreditation_OP vocabulary'
+weight: 0

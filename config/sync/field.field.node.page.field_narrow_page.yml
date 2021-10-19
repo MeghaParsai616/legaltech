@@ -1,0 +1,23 @@
+uuid: 127be607-c7da-4955-a28e-60b0d2d70917
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_narrow_page
+    - node.type.page
+id: node.page.field_narrow_page
+field_name: field_narrow_page
+entity_type: node
+bundle: page
+label: 'Narrow Page'
+description: 'Check this box if this page''s content area should be narrower than normal.'
+required: false
+translatable: false
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

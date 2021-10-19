@@ -1,0 +1,9 @@
+uuid: 758e5251-98ce-4f00-826d-2d505cc3000e
+langcode: en
+status: true
+dependencies: {  }
+id: partner_designee
+label: 'Partner Designee'
+weight: 9
+is_admin: null
+permissions: {  }

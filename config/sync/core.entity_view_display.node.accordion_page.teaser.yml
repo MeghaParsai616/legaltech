@@ -1,0 +1,46 @@
+uuid: 5a7f0225-ca7d-45d0-ac16-88f7782d83f1
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.accordion_page.body
+    - field.field.node.accordion_page.field_accordion
+    - field.field.node.accordion_page.field_after_accordion
+    - field.field.node.accordion_page.field_hero_image
+    - field.field.node.accordion_page.field_hero_image_anchor
+    - field.field.node.accordion_page.field_hero_image_text
+    - field.field.node.accordion_page.field_meta_tags
+    - field.field.node.accordion_page.field_use_hero_image
+    - node.type.accordion_page
+  module:
+    - text
+    - user
+id: node.accordion_page.teaser
+targetEntityType: node
+bundle: accordion_page
+mode: teaser
+content:
+  body:
+    label: hidden
+    type: text_summary_or_trimmed
+    weight: 101
+    settings:
+      trim_length: 600
+    third_party_settings: {  }
+    region: content
+  links:
+    weight: 100
+    settings: {  }
+    third_party_settings: {  }
+    region: content
+hidden:
+  field_accordion: true
+  field_after_accordion: true
+  field_hero_image: true
+  field_hero_image_anchor: true
+  field_hero_image_text: true
+  field_meta_tags: true
+  field_use_hero_image: true
+  langcode: true
+  search_api_excerpt: true

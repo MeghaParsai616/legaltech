@@ -1,0 +1,31 @@
+uuid: ab685762-9751-454f-944b-29bc30605cb2
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:4f807494-d49d-4c18-b723-8841972208b7'
+  module:
+    - block_content
+    - system
+  theme:
+    - atlas
+id: takeassessment
+theme: atlas
+region: content_top
+weight: -21
+provider: null
+plugin: 'block_content:4f807494-d49d-4c18-b723-8841972208b7'
+settings:
+  id: 'block_content:4f807494-d49d-4c18-b723-8841972208b7'
+  label: 'Take Assessment'
+  provider: block_content
+  label_display: '0'
+  status: true
+  info: ''
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    pages: '<front>'
+    negate: false
+    context_mapping: {  }

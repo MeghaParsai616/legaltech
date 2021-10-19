@@ -1,0 +1,13 @@
+uuid: ce3963bd-0ca3-4394-9701-59e5f7b5c884
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+_core:
+  default_config_hash: 751Ajc_xDbtZyj90v5Bu-v1iA8cy2Byg1D9iadnBaS4
+name: 'PH staffing_fac'
+vid: ph_staffing_fac
+description: 'PH staffing_fac vocabulary'
+weight: 0

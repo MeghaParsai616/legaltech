@@ -1,0 +1,13 @@
+uuid: 5ae9d121-7905-47a9-88d8-d831df419eee
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+_core:
+  default_config_hash: Bm4FkHgX0AeF71hAQq1dvCKY00Jqf6SZgxCO6bpwQ2I
+name: 'PH staffing_OP'
+vid: ph_staffing_op
+description: 'PH staffing_OP vocabulary'
+weight: 0

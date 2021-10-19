@@ -1,0 +1,26 @@
+uuid: 319743c3-2e54-4c5b-aaf8-09785a7950f8
+langcode: en
+status: false
+dependencies:
+  module:
+    - atlas_blocks
+    - system
+  theme:
+    - atlas
+id: powerbiblock
+theme: atlas
+region: content
+weight: -14
+provider: null
+plugin: power_bi_block
+settings:
+  id: power_bi_block
+  label: 'PowerBI block'
+  provider: atlas_blocks
+  label_display: '0'
+visibility:
+  request_path:
+    id: request_path
+    pages: '/professional/*'
+    negate: false
+    context_mapping: {  }

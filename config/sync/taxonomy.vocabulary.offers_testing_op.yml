@@ -1,0 +1,13 @@
+uuid: 812ab2cf-445f-4330-86bc-7ae6d05b275b
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+_core:
+  default_config_hash: SyggPtxACaa74-X7zQa9y3FnDTcWLxrcyUD4JR-rgT0
+name: 'Offers testing_OP'
+vid: offers_testing_op
+description: 'Offers testing_OP vocabulary'
+weight: 0

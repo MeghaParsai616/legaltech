@@ -1,0 +1,13 @@
+uuid: 70bdbb3c-32c8-4513-aa53-5889cd47001d
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+_core:
+  default_config_hash: TJZ5SqmtvG9yPWyx2iYGdzS7qxX0N1-gHVuJATpry0Y
+name: 'Support services'
+vid: support_services
+description: 'Support services vocabulary'
+weight: 0

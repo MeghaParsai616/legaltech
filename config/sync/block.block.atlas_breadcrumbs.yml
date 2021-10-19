@@ -1,0 +1,22 @@
+uuid: d3b55ccb-4991-4aae-a819-4b18db8cf88b
+langcode: en
+status: false
+dependencies:
+  module:
+    - system
+  theme:
+    - atlas
+_core:
+  default_config_hash: oXUb3JZR2WW5VOdw4HrhRicCsq51mCgLfRyvheG68ck
+id: atlas_breadcrumbs
+theme: atlas
+region: breadcrumb
+weight: 0
+provider: null
+plugin: system_breadcrumb_block
+settings:
+  id: system_breadcrumb_block
+  label: Breadcrumbs
+  provider: system
+  label_display: '0'
+visibility: {  }

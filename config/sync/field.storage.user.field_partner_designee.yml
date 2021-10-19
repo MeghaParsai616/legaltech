@@ -1,0 +1,20 @@
+uuid: 9ad1f569-2d2b-4687-ac76-6ef4ff005428
+langcode: en
+status: true
+dependencies:
+  module:
+    - taxonomy
+    - user
+id: user.field_partner_designee
+field_name: field_partner_designee
+entity_type: user
+type: entity_reference
+settings:
+  target_type: taxonomy_term
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -1,0 +1,30 @@
+uuid: dbf83657-ab0d-496b-aa51-2d8091cbf4cc
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.user.field_partner_manager
+    - taxonomy.vocabulary.partners
+  module:
+    - user
+id: user.user.field_partner_manager
+field_name: field_partner_manager
+entity_type: user
+bundle: user
+label: 'Partner Manager'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      partners: partners
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

@@ -1,0 +1,21 @@
+uuid: 0e1e25dd-398a-424c-b513-42905adbeda0
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_hero_image_text
+    - node.type.page
+  module:
+    - text
+id: node.page.field_hero_image_text
+field_name: field_hero_image_text
+entity_type: node
+bundle: page
+label: 'Hero Image Text'
+description: 'The text that will appear over the hero image.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text

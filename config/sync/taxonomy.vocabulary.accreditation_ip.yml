@@ -1,0 +1,13 @@
+uuid: 464a21fa-10e7-4423-a888-b17a49b6ad02
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+_core:
+  default_config_hash: vXRdhTcTCeu_e7ZTX9yKxFn-mi2UyAweYL-P-qrebFU
+name: Accreditation_IP
+vid: accreditation_ip
+description: 'Accreditation_IP vocabulary'
+weight: 0

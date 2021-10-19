@@ -1,0 +1,14 @@
+uuid: f509da09-f689-4664-8b2c-29fa2a513c0e
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.payer_manager
+  module:
+    - user
+id: user_remove_role_action.payer_manager
+label: 'Remove the Payer Manager role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: payer_manager

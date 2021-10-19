@@ -1,0 +1,20 @@
+uuid: 0cd3644b-abad-4fbf-a2aa-a16cc9a96cf4
+langcode: en
+status: true
+dependencies:
+  module:
+    - create_facility_entity
+    - geofield
+id: facility_entity.field_facility_geofield
+field_name: field_facility_geofield
+entity_type: facility_entity
+type: geofield
+settings:
+  backend: geofield_backend_default
+module: geofield
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -1,0 +1,23 @@
+uuid: c4b55f40-b15a-4929-b36f-1d92810abd85
+langcode: en
+status: true
+dependencies:
+  config:
+    - facets.facet.other_languages_spoken
+  module:
+    - facets
+  theme:
+    - atlas
+id: otherlanguagesspoken
+theme: atlas
+region: search_sidebar
+weight: -9
+provider: null
+plugin: 'facet_block:other_languages_spoken'
+settings:
+  id: 'facet_block:other_languages_spoken'
+  label: 'Other Languages Spoken'
+  provider: facets
+  label_display: visible
+  block_id: otherlanguagesspoken
+visibility: {  }

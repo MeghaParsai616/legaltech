@@ -1,0 +1,13 @@
+uuid: 16117a7e-7ff8-46a3-a3bb-ce784646170a
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+_core:
+  default_config_hash: IBJ77UO1FLLzNQ8CwglWdLVKcGBBkb2p1fM1Hrzkfo0
+name: 'Age Specific Programming'
+vid: age_specific_programming
+description: 'Age Specific Programming vocabulary'
+weight: 0
