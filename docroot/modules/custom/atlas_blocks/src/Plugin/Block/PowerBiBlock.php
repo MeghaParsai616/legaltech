@@ -3,6 +3,7 @@
 namespace Drupal\atlas_blocks\Plugin\Block;
 
 use Drupal\Core\Block\BlockBase;
+use Drupal\Core\Cache\CacheableMetadata;
 use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
 use Drupal\Core\Session\AccountInterface;
 use Drupal\user\Entity\User;
@@ -80,13 +81,16 @@ class PowerBiBlock extends BlockBase implements ContainerFactoryPluginInterface 
     ];
     $data['iframe'] = $iframe;
 
-    return [
+    $build = [
       '#theme' => 'powerbi_iframe',
       '#data' => $data,
-      '#cache' => [
-        'context' => 'url'
-      ],
     ];
+
+    $cacheableMetadata = new CacheableMetadata();
+    $cacheableMetadata->addCacheContexts(['url', 'user']);
+    $cacheableMetadata->applyTo($build);
+
+    return $build;
   }
 
 }
