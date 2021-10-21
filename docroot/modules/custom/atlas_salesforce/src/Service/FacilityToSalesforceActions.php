@@ -2,6 +2,7 @@
 
 namespace Drupal\atlas_salesforce\Service;
 
+use Drupal\Core\Cache\Cache;
 use Drupal\Core\Entity\ContentEntityInterface;
 use Drupal\salesforce\Rest\RestException;
 use Drupal\salesforce\SObject;
@@ -58,6 +59,9 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
     $address = $entity->facility_address->first()->getValue();
     $city = $address['locality'];
     $state_name = $this->subdivisionRepo->getList(['US'])[$address['administrative_area']] ?? '';
+
+    $entity->save();
+    Cache::invalidateTags($entity->getCacheTags());
 
     try {
       $sf_values = $this->sfHelper->valueConvert($sf_object, [
@@ -154,7 +158,7 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
       $state_code = array_search($state_name, $states);
 
       // First address line will be the BillingStreet until the first comma.
-      list($address_line1, $address_line2) = explode(',', $account->field('BillingStreet'), 2);
+      [$address_line1, $address_line2] = explode(',', $account->field('BillingStreet'), 2);
       $address->set('address_line1', trim($address_line1));
       $address->set('address_line2', trim($address_line2));
 
@@ -198,7 +202,7 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
       $state_code = array_search($state_name, $states);
       $state_tid = $this->sfHelper->getTermId($state_code, 'state', 'field_state_code');
       // First address line will be the BillingStreet value until the first comma.
-      list($address_line1, $address_line2) = explode(',', $account->field('BillingStreet'), 2);
+      [$address_line1, $address_line2] = explode(',', $account->field('BillingStreet'), 2);
       // Treatment type.
       $treatment_type_tids = $this->sfHelper->getTermIds(
         $account->field('Treatment_Type__c'),
