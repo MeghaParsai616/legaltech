@@ -49,6 +49,9 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
       return;
     }
 
+    //$entity->save();
+    Cache::invalidateTags($entity->getCacheTags());
+
     $account = NULL;
     $sf_object = 'Account';
     $sf_sync_field = 'Id';
@@ -59,9 +62,6 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
     $address = $entity->facility_address->first()->getValue();
     $city = $address['locality'];
     $state_name = $this->subdivisionRepo->getList(['US'])[$address['administrative_area']] ?? '';
-
-    $entity->save();
-    Cache::invalidateTags($entity->getCacheTags());
 
     try {
       $sf_values = $this->sfHelper->valueConvert($sf_object, [
