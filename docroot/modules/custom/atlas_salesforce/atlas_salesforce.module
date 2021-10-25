@@ -7,7 +7,6 @@ use Drupal\Core\Entity\EntityInterface;
 * Implements hook_entity_update().
 */
 function atlas_salesforce_entity_update(EntityInterface $entity) {
-  Cache::invalidateTags($entity->getCacheTags());
   if ($entity->bundle() == 'facility_entity') {
     \Drupal::service('atlas2sf')->push($entity);
   }

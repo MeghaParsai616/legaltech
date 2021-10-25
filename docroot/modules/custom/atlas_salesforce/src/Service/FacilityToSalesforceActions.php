@@ -4,6 +4,7 @@ namespace Drupal\atlas_salesforce\Service;
 
 use Drupal\Core\Cache\Cache;
 use Drupal\Core\Entity\ContentEntityInterface;
+use Drupal\Core\Entity\EntityMalformedException;
 use Drupal\salesforce\Rest\RestException;
 use Drupal\salesforce\SObject;
 use Exception;
@@ -11,8 +12,6 @@ use Exception;
 const CRON_SYNC_PULL_LIMIT = 100;
 
 const CRON_SYNC_PUSH_LIMIT = 100;
-
-const PROD_BASE_PATH = 'https://www.treatmentatlas.org';
 
 class FacilityToSalesforceActions implements SalesforceActionsInterface {
 
@@ -49,14 +48,12 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
       return;
     }
 
-    //$entity->save();
-    Cache::invalidateTags($entity->getCacheTags());
-
     $account = NULL;
     $sf_object = 'Account';
     $sf_sync_field = 'Id';
     $sf_id = $entity->salesforce_id->value ?? '';
 
+    $atlas_url = $entity->toUrl()->setAbsolute(TRUE)->toString();
     $private_insurance_accepted = $this->sfHelper->getTermNames($entity->private_insurance_accepted);
     $treatment_type = $this->sfHelper->getTermNames($entity->treatment_type);
     $address = $entity->facility_address->first()->getValue();
@@ -73,7 +70,7 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
         'Phone' => $entity->facility_phone->value ?? '',
         'Mission_Statement__c' => $entity->facility_mission->value ?? '',
         'Website' => $entity->facility_webpage->value ?? '',
-        'ATLAS_URL__c' => PROD_BASE_PATH . $entity->toUrl()->toString() ?? '',
+        'ATLAS_URL__c' => $atlas_url ?? '',
         'Treatment_Type__c' => $treatment_type,
         'BillingStreet' => implode(', ', array_filter([trim($address['address_line1']), trim($address['address_line2'])])),
         'BillingCity' => $city,
