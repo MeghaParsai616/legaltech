@@ -21,3 +21,10 @@ function atlas_salesforce_update_8002() {
     $term->field_state_code = $term->name; $term->save();
   }
 }
+
+/**
+ * Change the atlas_salesforce module's weight.
+ */
+function atlas_salesforce_update_8004() {
+  module_set_weight('atlas_salesforce', 10);
+}
