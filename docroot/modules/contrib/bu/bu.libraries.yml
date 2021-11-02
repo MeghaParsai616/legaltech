@@ -8,5 +8,4 @@ bu.checker:
   js:
     js/bu.js: {}
   dependencies:
-    - core/jquery
-    - core/jquery.once
+    - core/drupal

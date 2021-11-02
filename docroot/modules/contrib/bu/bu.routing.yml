@@ -2,6 +2,6 @@ bu.admin_settings:
   path: '/admin/config/system/browser-update'
   defaults:
     _form: '\Drupal\bu\Form\SettingsForm'
-    _title: 'Browser-Update settings'
+    _title: 'Browser update settings'
   requirements:
     _permission: 'administer site configuration'

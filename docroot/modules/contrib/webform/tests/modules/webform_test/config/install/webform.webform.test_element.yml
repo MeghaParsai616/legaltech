@@ -1,4 +1,3 @@
-uuid: null
 langcode: en
 status: open
 dependencies:
@@ -64,7 +63,7 @@ elements: |
       '#default_value': |
         {textarea line 1}
         {textarea line 2}
-  
+        
     textfield:
       '#type': textfield
       '#title': textfield
@@ -131,10 +130,7 @@ elements: |
     range:
       '#type': range
       '#title': range
-      '#min': 0
-      '#max': 10
-      '#step': 1
-      '#default_value': 1
+      '#default_value': '1'
     tel:
       '#type': tel
       '#title': tel
@@ -206,7 +202,9 @@ elements: |
       '#selection_handler': 'default:user'
       '#selection_settings':
         include_anonymous: true
-      '#default_value': 1
+        filter:
+          type: _none
+      '#default_value': '1'
     entity_autocomplete_users:
       '#type': entity_autocomplete
       '#title': entity_autocomplete_users
@@ -215,6 +213,8 @@ elements: |
       '#selection_handler': 'default:user'
       '#selection_settings':
         include_anonymous: true
+        filter:
+          type: _none
       '#default_value':
         - 1
         - 2
@@ -238,7 +238,6 @@ elements: |
       '#default_value':
         - 1
         - 2
-  
 css: ''
 javascript: ''
 settings:

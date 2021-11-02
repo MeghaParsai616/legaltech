@@ -1,4 +1,4 @@
-(function ($, Drupal) {
+(function (Drupal) {
   'use strict';
 
   Drupal.behaviors.bu = {
@@ -33,7 +33,4 @@
       }
     }
   };
-})(jQuery, Drupal);
-
-
-
+})(Drupal);

@@ -7,7 +7,6 @@ use Drupal\acquia_search\Helper\Flood;
 use Drupal\acquia_search\Helper\Runtime;
 use Drupal\acquia_search\Helper\Storage;
 use Drupal\Component\Utility\Crypt;
-use Drupal\search_api_solr\Solarium\EventDispatcher\EventProxy;
 use Solarium\Core\Client\Adapter\AdapterHelper;
 use Solarium\Core\Client\Client;
 use Solarium\Core\Client\Response;
@@ -66,11 +65,11 @@ class SearchSubscriber extends AbstractPlugin implements EventSubscriberInterfac
   /**
    * Build Acquia Search Solr Authenticator.
    *
-   * @param \Drupal\search_api_solr\Solarium\EventDispatcher\EventProxy $event
+   * @param \Solarium\Core\Event\PreExecuteRequest|\Drupal\search_api_solr\Solarium\EventDispatcher\EventProxy $event
    *   PreExecuteRequest event.
    */
-  public function preExecuteRequest(EventProxy $event) {
-
+  public function preExecuteRequest($event) {
+    /** @var \Solarium\Core\Event\PreExecuteRequest $event */
     /** @var \Solarium\Core\Client\Request $request */
     $request = $event->getRequest();
 
@@ -126,16 +125,17 @@ class SearchSubscriber extends AbstractPlugin implements EventSubscriberInterfac
   /**
    * Validate response.
    *
-   * @param \Drupal\search_api_solr\Solarium\EventDispatcher\EventProxy $event
+   * @param \Solarium\Core\Event\PostExecuteRequest|\Drupal\search_api_solr\Solarium\EventDispatcher\EventProxy $event
    *   postExecuteRequest event.
    *
    * @throws \Solarium\Exception\HttpException
    */
-  public function postExecuteRequest(EventProxy $event) {
+  public function postExecuteRequest($event) {
     if (!($this->client instanceof Client)) {
       return;
     }
 
+    /** @var \Solarium\Core\Event\PostExecuteRequest $event */
     $response = $event->getResponse();
 
     if ($response->getStatusCode() != 200) {

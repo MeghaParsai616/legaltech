@@ -269,6 +269,14 @@ class WebformAddonsManager implements WebformAddonsManagerInterface {
       'category' => 'element',
     ];
 
+    // Element: Webform Javascript Field.
+    $projects['webform_javascript_field'] = [
+      'title' => $this->t('Webform Javascript Field'),
+      'description' => $this->t('Provides ability to specify JavaScript snippet for Webform components.'),
+      'url' => Url::fromUri('https://www.drupal.org/project/webform_javascript_field'),
+      'category' => 'element',
+    ];
+
     // Element: Webform Layout Container.
     $projects['webform_layout_container'] = [
       'title' => $this->t('Webform Layout Container'),
@@ -449,6 +457,14 @@ class WebformAddonsManager implements WebformAddonsManagerInterface {
       'category' => 'enhancement',
     ];
 
+    // Enhancement: Webform Entity Email.
+    $projects['webform_entity_email'] = [
+      'title' => $this->t('Webform Entity Email'),
+      'description' => $this->t('Allow send a node in a specific display mode.'),
+      'url' => Url::fromUri('https://www.drupal.org/project/webform_entity_email'),
+      'category' => 'enhancement',
+    ];
+
     // Enhancement: Webform Extra Field.
     $projects['webform_extra_field'] = [
       'title' => $this->t('Webform Extra Field'),
@@ -470,6 +486,15 @@ class WebformAddonsManager implements WebformAddonsManagerInterface {
       'title' => $this->t('Webform Feedback'),
       'description' => $this->t('Adds a lightbox like pop-up for a contact/feedback form based on webform.'),
       'url' => Url::fromUri('https://www.drupal.org/project/webform_feedback'),
+      'category' => 'enhancement',
+    ];
+
+
+    // Enhancement: Webform GeoIP Restriction.
+    $projects['webform_geoip_restriction'] = [
+      'title' => $this->t('Webform GeoIP Restriction'),
+      'description' => $this->t('Adds the possibility of restricting access to webforms by country using the geoip system.'),
+      'url' => Url::fromUri('https://www.drupal.org/project/webform_geoip_restriction'),
       'category' => 'enhancement',
     ];
 
@@ -679,6 +704,14 @@ class WebformAddonsManager implements WebformAddonsManagerInterface {
       'title' => $this->t('GitLab API with Library'),
       'description' => $this->t('Integrates your Drupal site into GitLab using the GitLab API.'),
       'url' => Url::fromUri('https://www.drupal.org/project/gitlab_api'),
+      'category' => 'integration',
+    ];
+
+    // Integrations: (Google) Datalayer Webform.
+    $projects['datalayer_webform'] = [
+      'title' => $this->t('(Google) Datalayer Webform'),
+      'description' => $this->t('Send datalayer events on Webform submission.'),
+      'url' => Url::fromUri('https://www.drupal.org/sandbox/mistermoper/3199908'),
       'category' => 'integration',
     ];
 
@@ -1005,10 +1038,18 @@ class WebformAddonsManager implements WebformAddonsManagerInterface {
       'category' => 'integration',
     ];
 
+    // Integrations: OS Tickets Webform Handler.
+    $projects['ostickets'] = [
+      'title' => $this->t('OS Tickets Webform Handler'),
+      'description' => $this->t('Provides a webform handler that will POST OS tickets on submissions.'),
+      'url' => Url::fromUri('https://www.drupal.org/project/ostickets'),
+      'category' => 'integration',
+    ];
+
     // Integrations: Webform Pardot.
     $projects['webform_pardot'] = [
       'title' => $this->t('Webform Pardot'),
-      'description' => $this->t('Links commerce products to webform elements.'),
+      'description' => $this->t('Provides a webform handler for posting submissions to Pardot.'),
       'url' => Url::fromUri('https://www.drupal.org/project/webform_pardot'),
       'category' => 'integration',
     ];
@@ -1016,7 +1057,7 @@ class WebformAddonsManager implements WebformAddonsManagerInterface {
     // Integrations: Webform Product.
     $projects['webform_product'] = [
       'title' => $this->t('Webform Product'),
-      'description' => $this->t('Provides a webform handler for posting submissions to Pardot.'),
+      'description' => $this->t('Links commerce products to webform elements.'),
       'url' => Url::fromUri('https://github.com/chx/webform_product'),
       'category' => 'integration',
     ];
@@ -1124,10 +1165,18 @@ class WebformAddonsManager implements WebformAddonsManagerInterface {
       'category' => 'mail',
     ];
 
+    // Mail: Flexmail.
+    $projects['flexmail'] = [
+      'title' => $this->t('Flexmail'),
+      'description' => $this->t('Provides Flexmail email service webform integration.'),
+      'url' => Url::fromUri('https://www.drupal.org/project/flexmail'),
+      'category' => 'mail',
+    ];
+
     // Mail: Mailboxlayer.
     $projects['mailboxlayer'] = [
       'title' => $this->t('Mailboxlayer'),
-      'description' => $this->t('Integrates the <a href=":href">Mailboxlayer API</a> with the Webforms.', [':href' => 'https://mailboxlayer.com']),
+      'description' => $this->t('Integrates the Mailboxlayer API with the Webforms.'),
       'url' => Url::fromUri('https://www.drupal.org/project/mailboxlayer'),
       'category' => 'mail',
     ];
@@ -1450,6 +1499,14 @@ class WebformAddonsManager implements WebformAddonsManagerInterface {
       'category' => 'submission',
     ];
 
+    // Submissions: Webform Submission Anonymisation.
+    $projects['webform_submission_anonymisation'] = [
+      'title' => $this->t('Webform Submission Anonymisation'),
+      'description' => $this->t('Remove personal datas from webform submissions.'),
+      'url' => Url::fromUri('https://www.drupal.org/project/webform_submission_anonymisation'),
+      'category' => 'submission',
+    ];
+
     // Submissions: Webform Submission Change History.
     $projects['webform_submission_change_history'] = [
       'title' => $this->t('Webform Submission Change History'),
@@ -1647,6 +1704,14 @@ class WebformAddonsManager implements WebformAddonsManagerInterface {
     // Web services.
     /**************************************************************************/
 
+    // Web services: Decoupled Kit.
+    $projects['decoupled_kit'] = [
+      'title' => $this->t('Decoupled Kit'),
+      'description' => $this->t('allows to solve some tasks of the decoupled Drupal.'),
+      'url' => Url::fromUri('https://www.drupal.org/project/decoupled_kit'),
+      'category' => 'web_services',
+    ];
+
     // Web services: Gatsby Drupal Webform.
     $projects['gatsby_drupal_webform'] = [
       'title' => $this->t('Gatsby Drupal Webform'),
@@ -1689,7 +1754,6 @@ class WebformAddonsManager implements WebformAddonsManagerInterface {
       'description' => $this->t('Provide revisions and moderation for Webforms.'),
       'url' => Url::fromUri('https://www.drupal.org/project/config_entity_revisions'),
       'category' => 'workflow',
-      'recommended' => TRUE,
     ];
 
     // Workflow: Maestro.
@@ -1698,7 +1762,6 @@ class WebformAddonsManager implements WebformAddonsManagerInterface {
       'description' => $this->t('A business process workflow solution that allows you to create and automate a sequence of tasks representing any business, document approval or collaboration process.'),
       'url' => Url::fromUri('https://www.drupal.org/project/maestro'),
       'category' => 'workflow',
-      'recommended' => TRUE,
     ];
 
     // Workflow: Workflows Field.
@@ -1707,8 +1770,16 @@ class WebformAddonsManager implements WebformAddonsManagerInterface {
       'description' => $this->t('A business process workflow solution that allows you to create and automate a sequence of tasks representing any business, document approval or collaboration process.'),
       'url' => Url::fromUri('https://www.drupal.org/project/workflows_field'),
       'category' => 'workflow',
-      'recommended' => TRUE,
     ];
+
+    // Workflow: Webform Workflows Element.
+    $projects['webform_workflows_element'] = [
+      'title' => $this->t('Webform Workflows Element'),
+      'description' => $this->t('provides a new element type for Webforms (D8+) that uses the core Workflows functionality to move submissions through a webform.'),
+      'url' => Url::fromUri('https://www.drupal.org/project/webform_workflows_element'),
+      'category' => 'workflow',
+    ];
+
 
     /**************************************************************************/
     // Development.
