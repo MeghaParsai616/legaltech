@@ -1,0 +1,14 @@
+uuid: 64a0d0ae-aa49-4876-aa91-bd7e96984402
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.facility_designee
+  module:
+    - user
+id: user_add_role_action.facility_designee
+label: 'Add the Facility Designee role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: facility_designee

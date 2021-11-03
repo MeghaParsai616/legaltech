@@ -1,0 +1,13 @@
+uuid: 7c5af221-9fb0-44b7-b01e-9e1e48c8b21e
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+_core:
+  default_config_hash: GWB8Tm74hFu8XZGpjEkFs7OpP7FgGvZbLZ27KafFNfg
+name: 'Offers testing_RES'
+vid: offers_testing_res
+description: 'Offers testing_RES vocabulary'
+weight: 0

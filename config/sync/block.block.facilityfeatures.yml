@@ -1,0 +1,23 @@
+uuid: 22d999a7-6408-47cc-95a7-a56692877c24
+langcode: en
+status: true
+dependencies:
+  config:
+    - facets.facet.facility_features
+  module:
+    - facets
+  theme:
+    - atlas
+id: facilityfeatures
+theme: atlas
+region: search_sidebar
+weight: -13
+provider: null
+plugin: 'facet_block:facility_features'
+settings:
+  id: 'facet_block:facility_features'
+  label: 'Facility Features'
+  provider: facets
+  label_display: visible
+  block_id: facilityfeatures
+visibility: {  }

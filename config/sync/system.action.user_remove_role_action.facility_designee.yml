@@ -1,0 +1,14 @@
+uuid: e8729863-41d5-4963-9da6-0e82c332e43c
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.facility_designee
+  module:
+    - user
+id: user_remove_role_action.facility_designee
+label: 'Remove the Facility Designee role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: facility_designee

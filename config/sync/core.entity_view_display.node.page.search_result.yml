@@ -1,0 +1,46 @@
+uuid: 8ed00082-2d21-470c-863d-36a247e2f1d5
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.search_result
+    - field.field.node.page.body
+    - field.field.node.page.field_basicpg
+    - field.field.node.page.field_hero_image
+    - field.field.node.page.field_hero_image_anchor
+    - field.field.node.page.field_hero_image_text
+    - field.field.node.page.field_narrow_page
+    - field.field.node.page.field_use_hero_image
+    - node.type.page
+  module:
+    - text
+    - user
+_core:
+  default_config_hash: gTB0Aw9yfUPvjMd_Pznb33eEqIGHqNQb5JtR3jZ18TE
+id: node.page.search_result
+targetEntityType: node
+bundle: page
+mode: search_result
+content:
+  body:
+    type: text_summary_or_trimmed
+    weight: 100
+    settings:
+      trim_length: 300
+    third_party_settings: {  }
+    label: hidden
+    region: content
+  links:
+    weight: 101
+    settings: {  }
+    third_party_settings: {  }
+    region: content
+hidden:
+  field_basicpg: true
+  field_hero_image: true
+  field_hero_image_anchor: true
+  field_hero_image_text: true
+  field_narrow_page: true
+  field_use_hero_image: true
+  langcode: true
+  search_api_excerpt: true

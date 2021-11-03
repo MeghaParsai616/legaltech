@@ -1,0 +1,10 @@
+uuid: 1eeb591b-6c32-42f6-9415-6d67a23ba4bd
+langcode: en
+status: true
+dependencies: {  }
+id: collapsible
+label: Collapsible
+icon_uuid: null
+icon_default: null
+description: 'A collapsible content item.'
+behavior_plugins: {  }

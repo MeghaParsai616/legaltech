@@ -1,0 +1,13 @@
+uuid: 8b75f123-02c8-47ef-a75e-58655a41bd99
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+_core:
+  default_config_hash: HIUjG-ubPMEiZ-KSAhJA_lvyU_wU3eFu-Y1d8IbJJUI
+name: 'Special Groups Served'
+vid: special_groups_served
+description: 'Special Groups Served vocabulary'
+weight: 0

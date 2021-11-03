@@ -1,0 +1,13 @@
+uuid: c7898007-69db-412f-92db-460a589b03f8
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+_core:
+  default_config_hash: x6T8RBEyF6bHTwdPLU6EXY7TZXW4Fc3njL3lq-78uE0
+name: 'PH staffing_IP'
+vid: ph_staffing_ip
+description: 'PH staffing_IP vocabulary'
+weight: 0

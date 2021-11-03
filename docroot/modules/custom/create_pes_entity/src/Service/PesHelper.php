@@ -94,4 +94,12 @@ class  PesHelper {
     return $temp;
   } //end facilityRatings
 
+  public function getLastId() {
+    $pesIds = $this->pesStorage->getQuery()
+      ->sort('id', 'DESC')
+      ->range(0, 1)
+      ->execute();
+    $pesId = reset($pesIds);
+    return $pesId;
+  }
 }

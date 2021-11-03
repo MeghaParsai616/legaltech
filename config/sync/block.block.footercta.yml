@@ -1,0 +1,25 @@
+uuid: 95a3de40-7cd8-4051-a29e-c169aefe98eb
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:c54f4f0f-2daf-4dcd-8fcd-649fc46d2d2b'
+  module:
+    - block_content
+  theme:
+    - atlas
+id: footercta
+theme: atlas
+region: footer_third
+weight: -9
+provider: null
+plugin: 'block_content:c54f4f0f-2daf-4dcd-8fcd-649fc46d2d2b'
+settings:
+  id: 'block_content:c54f4f0f-2daf-4dcd-8fcd-649fc46d2d2b'
+  label: 'Footer CTA'
+  provider: block_content
+  label_display: '0'
+  status: true
+  info: ''
+  view_mode: full
+visibility: {  }

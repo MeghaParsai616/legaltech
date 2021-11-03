@@ -1,0 +1,19 @@
+uuid: f7628de8-3bf7-4239-a3e2-7232152854f3
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_hero_image_anchor
+    - node.type.accordion_page
+id: node.accordion_page.field_hero_image_anchor
+field_name: field_hero_image_anchor
+entity_type: node
+bundle: accordion_page
+label: 'Hero Image Anchor'
+description: 'How to position the hero image. The remainder will be cropped from view. Format is "x y" where x can be left, right, or center and y can be top, center, or bottom. To always show the top center of the iamge, you would put "center top" (without quotes) in this box. If you put nothing, the image will default to "center center".'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,34 @@
+uuid: d1c4a91f-8942-41f7-aa3f-6e43e2c6c075
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_accordion
+    - node.type.accordion_page
+    - paragraphs.paragraphs_type.parent_collapsible
+  module:
+    - entity_reference_revisions
+id: node.accordion_page.field_accordion
+field_name: field_accordion
+entity_type: node
+bundle: accordion_page
+label: Accordion
+description: 'Add content that will be hidden until a heading is clicked.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    negate: 0
+    target_bundles:
+      parent_collapsible: parent_collapsible
+    target_bundles_drag_drop:
+      collapsible:
+        weight: 3
+        enabled: false
+      parent_collapsible:
+        enabled: true
+        weight: 4
+field_type: entity_reference_revisions

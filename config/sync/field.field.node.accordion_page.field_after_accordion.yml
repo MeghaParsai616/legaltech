@@ -1,0 +1,21 @@
+uuid: fcb18be5-8404-4a71-9655-242b6d366410
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_after_accordion
+    - node.type.accordion_page
+  module:
+    - text
+id: node.accordion_page.field_after_accordion
+field_name: field_after_accordion
+entity_type: node
+bundle: accordion_page
+label: 'After Accordion'
+description: 'This content will appear after the accordion.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

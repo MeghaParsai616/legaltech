@@ -1,0 +1,8 @@
+uuid: 8eba004e-704e-476d-9b5e-a9be506062a6
+langcode: en
+status: true
+dependencies: {  }
+name: Partners
+vid: partners
+description: 'State Partners'
+weight: 0

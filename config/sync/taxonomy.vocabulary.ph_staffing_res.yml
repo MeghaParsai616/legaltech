@@ -1,0 +1,13 @@
+uuid: 5548f40f-3213-4620-942c-c430cac02470
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+_core:
+  default_config_hash: CnBBT9_KdA4kMJAPlNxeLwezEsbSe3vW8hZ-nhbGPMU
+name: 'PH staffing_RES'
+vid: ph_staffing_res
+description: 'PH staffing_RES vocabulary'
+weight: 0

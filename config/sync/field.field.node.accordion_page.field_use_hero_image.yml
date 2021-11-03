@@ -1,0 +1,23 @@
+uuid: 2667f52d-0509-48d9-abc4-8a0198de4814
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_use_hero_image
+    - node.type.accordion_page
+id: node.accordion_page.field_use_hero_image
+field_name: field_use_hero_image
+entity_type: node
+bundle: accordion_page
+label: 'Use Hero Image'
+description: 'Should this page display a hero image before the content? Check if yes.'
+required: false
+translatable: true
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

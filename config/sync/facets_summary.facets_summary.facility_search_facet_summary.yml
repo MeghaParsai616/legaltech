@@ -1,0 +1,102 @@
+uuid: 8b2dde28-ade8-4522-8393-17cea6a4c7c8
+langcode: en
+status: true
+dependencies:
+  config:
+    - search_api.index.acquia_search_index
+    - views.view.facility_search_view
+  module:
+    - search_api
+id: facility_search_facet_summary
+name: 'facility search facet summary'
+facets:
+  age_specific_programming:
+    checked: true
+    label: 'Age-Specific Programming'
+    separator: ', '
+    weight: 0
+    show_count: false
+  attested:
+    checked: true
+    label: Attested
+    separator: ', '
+    weight: 0
+    show_count: false
+  coordinated_care_for_mental_and_physical_health:
+    checked: true
+    label: 'Coordinated Care for Mental and Physical Health'
+    separator: ', '
+    weight: 0
+    show_count: false
+  facility_features:
+    checked: true
+    label: 'Facility Features'
+    separator: ', '
+    weight: 0
+    show_count: false
+  lgbtq_welcoming:
+    checked: true
+    label: 'LGBTQ+ Welcoming'
+    separator: ', '
+    weight: 0
+    show_count: false
+  medications_for_alcohol_use_disorder:
+    checked: true
+    label: 'Medications for Alcohol Use Disorder (AUD)'
+    separator: ', '
+    weight: 0
+    show_count: false
+  medications_for_opioid_use_disorder:
+    checked: true
+    label: 'Medications for Opioid Use Disorder (OUD)'
+    separator: ', '
+    weight: 0
+    show_count: false
+  other_languages_spoken:
+    checked: true
+    label: 'Other Languages Spoken'
+    separator: ', '
+    weight: 0
+    show_count: false
+  payment_options:
+    checked: true
+    label: 'Payment Options'
+    separator: ', '
+    weight: 0
+    show_count: false
+  private_insurance_accepted:
+    checked: true
+    label: 'Private Insurance Accepted'
+    separator: ', '
+    weight: 0
+    show_count: false
+  special_groups_served:
+    checked: true
+    label: 'Special Groups Served'
+    separator: ', '
+    weight: 0
+    show_count: false
+  substance_focus:
+    checked: true
+    label: 'Substance Focus'
+    separator: ', '
+    weight: 0
+    show_count: false
+  treatment_type:
+    checked: true
+    label: 'Treatment Type'
+    separator: ', '
+    weight: 0
+    show_count: false
+facet_source_id: 'search_api:views_page__facility_search_view__page_1'
+processor_configs:
+  hide_when_not_rendered:
+    processor_id: hide_when_not_rendered
+    weights:
+      build: '45'
+    settings: {  }
+  show_count:
+    processor_id: show_count
+    weights:
+      build: '5'
+    settings: {  }

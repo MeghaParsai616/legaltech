@@ -1,0 +1,13 @@
+uuid: 26b8f490-e372-410a-9a49-0e71b64c8b8b
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+_core:
+  default_config_hash: nr8DOLx2HhByOmx2hUJoI7RJpXwvUoHYdg8Z34TUWts
+name: State
+vid: state
+description: 'State vocabulary'
+weight: 0

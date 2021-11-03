@@ -1,0 +1,23 @@
+uuid: b13b7f49-6075-4245-a514-5246dd9ea9ba
+langcode: en
+status: true
+dependencies:
+  config:
+    - facets.facet.private_insurance_accepted
+  module:
+    - facets
+  theme:
+    - atlas
+id: privateinsuranceaccepted
+theme: atlas
+region: search_sidebar
+weight: -15
+provider: null
+plugin: 'facet_block:private_insurance_accepted'
+settings:
+  id: 'facet_block:private_insurance_accepted'
+  label: 'Private Insurance Accepted'
+  provider: facets
+  label_display: visible
+  block_id: privateinsuranceaccepted
+visibility: {  }

@@ -1,0 +1,9 @@
+uuid: d94a7c30-f526-42ed-b5e9-30c25aa8ca10
+langcode: en
+status: true
+dependencies: {  }
+id: partner_manager
+label: 'Partner Manager'
+weight: 8
+is_admin: null
+permissions: {  }

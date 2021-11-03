@@ -1,0 +1,21 @@
+uuid: e7794f11-cc36-44e4-9ce9-7374f33b2030
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_basicpg
+    - node.type.page
+  module:
+    - metatag
+id: node.page.field_basicpg
+field_name: field_basicpg
+entity_type: node
+bundle: page
+label: 'Meta Tags'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: metatag

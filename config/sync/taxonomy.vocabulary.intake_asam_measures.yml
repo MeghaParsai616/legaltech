@@ -1,0 +1,13 @@
+uuid: e5c55aca-1675-4817-837b-5957b2a04ac3
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+_core:
+  default_config_hash: sJVue5C3o-X3GzXETz6cnSoq6O0Dl8jb_31mhH7XXnY
+name: 'Intake ASAM measures'
+vid: intake_asam_measures
+description: 'Intake ASAM measures vocabulary'
+weight: 0

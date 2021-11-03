@@ -5,8 +5,10 @@ namespace Drupal\atlas_blocks\Plugin\Block;
 use Drupal\Core\Block\BlockBase;
 use Drupal\Core\Block\BlockPluginInterface;
 use Drupal\Core\Cache\Cache;
-use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Entity\EntityTypeManagerInterface;
+use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
 use Drupal\views\Views;
+use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
  * Provides a 'Patient Reviews' block.
@@ -16,7 +18,36 @@ use Drupal\views\Views;
  *  admin_label = @Translation("Patient Reviews Block"),
  * )
  */
-class PatientReviewsBlock extends BlockBase implements BlockPluginInterface {
+class PatientReviewsBlock extends BlockBase implements BlockPluginInterface, ContainerFactoryPluginInterface {
+
+  /**
+   * @param array $configuration
+   * @param string $plugin_id
+   * @param mixed $plugin_definition
+   * @param \Drupal\Core\Session\AccountInterface $account
+   */
+  public function __construct(array $configuration, $plugin_id, $plugin_definition, EntityTypeManagerInterface $entity_type_manager) {
+    parent::__construct($configuration, $plugin_id, $plugin_definition);
+    $this->termStorage = $entity_type_manager->getStorage('taxonomy_term');
+  }
+
+  /**
+   * @param \Symfony\Component\DependencyInjection\ContainerInterface $container
+   * @param array $configuration
+   * @param string $plugin_id
+   * @param mixed $plugin_definition
+   *
+   * @return static
+   */
+  public static function create(ContainerInterface $container, array $configuration, $plugin_id, $plugin_definition) {
+    return new static(
+      $configuration,
+      $plugin_id,
+      $plugin_definition,
+      $container->get('entity_type.manager')
+    );
+  }
+
   /**
    * {@inheritdoc}
    */
@@ -67,11 +98,11 @@ class PatientReviewsBlock extends BlockBase implements BlockPluginInterface {
       $latestDate = $lastPes->get('date_submitted')->value;
       $dateSubmitted = date('m/d/Y', strtotime($latestDate));
       // Get state PES info
-      $stateId = $lastPes->get('pes_state')->target_id;
+      $stateId = $facility->facility_state->first()->target_id;
       $pesStateHelper = \Drupal::service('pes.state.helper')->use($stateId);
       $stateCount = $pesStateHelper->count();
       // TODO: get the real state abbrev
-      $stateAbbrev = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->load($stateId)->getName();
+      $stateAbbrev = $this->termStorage->load($stateId)->getName() ?: '';
       // Gather variables for facility patient experience.
       $patientExperienceData['showed_respect'] = $pesFacilityHelper->getAverages('staff_showed_respect');
       $patientExperienceData['immediate_treatment'] = $pesFacilityHelper->getAverages('treatment_right_away');

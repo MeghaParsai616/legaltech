@@ -1,0 +1,24 @@
+uuid: 029135cd-3141-4100-a390-f7e3aad06b0f
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.facility_entity.field_exported
+  module:
+    - create_facility_entity
+id: facility_entity.facility_entity.field_exported
+field_name: field_exported
+entity_type: facility_entity
+bundle: facility_entity
+label: Exported
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

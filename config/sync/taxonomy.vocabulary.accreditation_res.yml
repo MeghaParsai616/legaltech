@@ -1,0 +1,13 @@
+uuid: 13b77d76-7996-4f6f-86b0-be08ac253d20
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+_core:
+  default_config_hash: 9TQU9plSUCAqFnybE7bDxLqMlgIt1246Ka0TJ5RDU-4
+name: Accreditation_RES
+vid: accreditation_res
+description: 'Accreditation_RES vocabulary'
+weight: 0

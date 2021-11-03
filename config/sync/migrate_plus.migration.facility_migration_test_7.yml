@@ -1,0 +1,992 @@
+uuid: 19e09fde-e979-415b-ac34-bedeafd7c508
+langcode: en
+status: true
+dependencies: {  }
+id: facility_migration_test_7
+class: null
+field_plugin_method: null
+cck_plugin_method: null
+migration_tags: null
+migration_group: null
+label: 'Facility Excel data migration with all columns and rows'
+source:
+  plugin: spreadsheet
+  file: modules/custom/excel_data/sources/facility_tax4.xlsx
+  worksheet: data_sheet
+  origin: A3
+  header_row: 2
+  columns:
+    - id
+    - v2_1
+    - v2_14
+    - CaseID
+    - CaseID_PES
+    - v0_1
+    - v2_8
+    - v2_7
+    - v2_9
+    - v2_10
+    - v2_2
+    - v2_3
+    - v2_4
+    - v2_6
+    - v2_5
+    - v2_194
+    - v2_195
+    - accreditation_fac
+    - accreditation_ip
+    - accreditation_res
+    - accreditation_op
+    - substance_focus
+    - v2_165
+    - treatment_type
+    - age_specific_programming
+    - special_groups_served
+    - lgbtq_welcoming
+    - other_languages_spoken
+    - payment_options_full
+    - private_insurance_accepted
+    - v2_94
+    - v2_12
+    - v2_13
+    - v3_1
+    - v3_7
+    - no_beds_interim_services
+    - v4_8
+    - intake_asam_measures
+    - v8_16
+    - v8_23
+    - v8_30
+    - v8_31
+    - v8_32
+    - v8_33
+    - v8_24
+    - v8_5
+    - v8_6
+    - v8_25
+    - v8_29
+    - naloxone_training_offered
+    - v8_17
+    - v8_42
+    - v8_43
+    - v8_44
+    - v8_45
+    - v7_165
+    - behavioral_therapies_fac
+    - behavioral_therapies_ip
+    - behavioral_therapies_res
+    - behavioral_therapies_op
+    - track_asam_measures_fac
+    - track_asam_measures_ip
+    - track_asam_measures_res
+    - track_asam_measures_op
+    - mh_staffing_fac
+    - mh_staffing_ip
+    - mh_staffing_res
+    - mh_staffing_op
+    - v11_5
+    - v7_9
+    - v7_49
+    - v7_89
+    - v7_129
+    - v11_1
+    - v5_15b
+    - v5_8
+    - v5_30b
+    - v5_23
+    - v5_45b
+    - v5_38
+    - v5_60b
+    - v5_53
+    - v5_61
+    - v11_3
+    - v6_21b
+    - v6_42
+    - v6_63b
+    - v6_84
+    - v6_105b
+    - v6_126
+    - v6_147b
+    - v6_168
+    - v11_2
+    - v6_1b
+    - v6_43b
+    - v6_85b
+    - v6_127b
+    - v9_14
+    - ph_staffing_fac
+    - offers_testing_fac
+    - ph_staffing_ip
+    - offers_testing_ip
+    - ph_staffing_res
+    - offers_testing_res
+    - ph_staffing_op
+    - offers_testing_op
+    - support_services
+    - payment_options
+    - facility_features
+    - coordinated_care_for_mental_and_physical_health
+    - medications_for_opioid_use_disorder_search
+    - medications_for_alcohol_use_disorder_search
+  constants:
+    AUTHORED_BY: 1
+    SURVEY_DATE: '2020-01-31'
+    COUNTRY: US
+  row_index_column: 'Document Row Index'
+  keys:
+    id:
+      type: integer
+process:
+  user_id: constants/AUTHORED_BY
+  name: v2_1
+  facility_state:
+    -
+      plugin: skip_on_empty
+      source: v2_5
+      method: process
+    -
+      plugin: callback
+      callable: trim
+    -
+      plugin: entity_lookup
+      entity_type: taxonomy_term
+      value_key: name
+      bundle_key: vid
+      bundle: state
+      ignore_case: true
+  facility_mission: v2_14
+  case_id: CaseID
+  case_id_pes: CaseID_PES
+  attested: v0_1
+  survey_date:
+    plugin: format_date
+    source: constants/SURVEY_DATE
+    from_format: Y-m-d
+    to_format: Y-m-d
+  facility_email: v2_8
+  facility_phone: v2_7
+  facility_webpage: v2_9
+  facility_parent_organization:
+    -
+      plugin: skip_on_empty
+      source: v2_10
+      method: process
+    -
+      plugin: callback
+      callable: trim
+    -
+      plugin: entity_lookup
+      entity_type: taxonomy_term
+      value_key: name
+      bundle_key: vid
+      bundle: parent_organization
+      ignore_case: true
+  facility_address/address_line1: v2_2
+  facility_address/address_line2: v2_3
+  facility_address/locality: v2_4
+  facility_address/postal_code: v2_6
+  facility_address/administrative_area: v2_5
+  facility_address/country_code: constants/COUNTRY
+  field_facility_geofield:
+    -
+      plugin: geofield_latlon
+      source:
+        - v2_194
+        - v2_195
+  accreditation_fac:
+    -
+      plugin: skip_on_empty
+      source: accreditation_fac
+      method: process
+    -
+      plugin: explode
+      delimiter: '|'
+    -
+      plugin: callback
+      callable: trim
+    -
+      plugin: entity_lookup
+      entity_type: taxonomy_term
+      value_key: name
+      bundle_key: vid
+      bundle: accreditation_fac
+      ignore_case: true
+  accreditation_ip:
+    -
+      plugin: skip_on_empty
+      source: accreditation_ip
+      method: process
+    -
+      plugin: explode
+      delimiter: '|'
+    -
+      plugin: callback
+      callable: trim
+    -
+      plugin: entity_lookup
+      entity_type: taxonomy_term
+      value_key: name
+      bundle_key: vid
+      bundle: accreditation_ip
+      ignore_case: true
+  accreditation_res:
+    -
+      plugin: skip_on_empty
+      source: accreditation_res
+      method: process
+    -
+      plugin: explode
+      delimiter: '|'
+    -
+      plugin: callback
+      callable: trim
+    -
+      plugin: entity_lookup
+      entity_type: taxonomy_term
+      value_key: name
+      bundle_key: vid
+      bundle: accreditation_res
+      ignore_case: true
+  accreditation_op:
+    -
+      plugin: skip_on_empty
+      source: accreditation_op
+      method: process
+    -
+      plugin: explode
+      delimiter: '|'
+    -
+      plugin: callback
+      callable: trim
+    -
+      plugin: entity_lookup
+      entity_type: taxonomy_term
+      value_key: name
+      bundle_key: vid
+      bundle: accreditation_op
+      ignore_case: true
+  substance_focus:
+    -
+      plugin: skip_on_empty
+      source: substance_focus
+      method: process
+    -
+      plugin: explode
+      delimiter: '|'
+    -
+      plugin: callback
+      callable: trim
+    -
+      plugin: entity_lookup
+      entity_type: taxonomy_term
+      value_key: name
+      bundle_key: vid
+      bundle: substance_focus
+      ignore_case: true
+  tobacco_policy: v2_165
+  treatment_type:
+    -
+      plugin: skip_on_empty
+      source: treatment_type
+      method: process
+    -
+      plugin: explode
+      delimiter: '|'
+    -
+      plugin: callback
+      callable: trim
+    -
+      plugin: entity_lookup
+      entity_type: taxonomy_term
+      value_key: name
+      bundle_key: vid
+      bundle: treatment_type
+      ignore_case: true
+  age_specific_programming:
+    -
+      plugin: skip_on_empty
+      source: age_specific_programming
+      method: process
+    -
+      plugin: explode
+      delimiter: '|'
+    -
+      plugin: callback
+      callable: trim
+    -
+      plugin: entity_lookup
+      entity_type: taxonomy_term
+      value_key: name
+      bundle_key: vid
+      bundle: age_specific_programming
+      ignore_case: true
+  special_groups_served:
+    -
+      plugin: skip_on_empty
+      source: special_groups_served
+      method: process
+    -
+      plugin: explode
+      delimiter: '|'
+    -
+      plugin: callback
+      callable: trim
+    -
+      plugin: entity_lookup
+      entity_type: taxonomy_term
+      value_key: name
+      bundle_key: vid
+      bundle: special_groups_served
+      ignore_case: true
+  lgbtq_welcoming:
+    -
+      plugin: skip_on_empty
+      source: lgbtq_welcoming
+      method: process
+    -
+      plugin: explode
+      delimiter: '|'
+    -
+      plugin: callback
+      callable: trim
+    -
+      plugin: entity_lookup
+      entity_type: taxonomy_term
+      value_key: name
+      bundle_key: vid
+      bundle: lgbtq_welcoming
+      ignore_case: true
+  other_languages_spoken:
+    -
+      plugin: skip_on_empty
+      source: other_languages_spoken
+      method: process
+    -
+      plugin: explode
+      delimiter: '|'
+    -
+      plugin: callback
+      callable: trim
+    -
+      plugin: entity_lookup
+      entity_type: taxonomy_term
+      value_key: name
+      bundle_key: vid
+      bundle: other_languages_spoken
+      ignore_case: true
+  payment_options_full:
+    -
+      plugin: skip_on_empty
+      source: payment_options_full
+      method: process
+    -
+      plugin: explode
+      delimiter: '|'
+    -
+      plugin: callback
+      callable: trim
+    -
+      plugin: entity_lookup
+      entity_type: taxonomy_term
+      value_key: name
+      bundle_key: vid
+      bundle: payment_options_full
+      ignore_case: true
+  private_insurance_accepted:
+    -
+      plugin: skip_on_empty
+      source: private_insurance_accepted
+      method: process
+    -
+      plugin: explode
+      delimiter: '|'
+    -
+      plugin: callback
+      callable: trim
+    -
+      plugin: entity_lookup
+      entity_type: taxonomy_term
+      value_key: name
+      bundle_key: vid
+      bundle: private_insurance_accepted
+      ignore_case: true
+  offers_sliding_fee_scale: v2_94
+  facility_hours_op: v2_12
+  facility_hours_ip: v2_13
+  offers_same_day_appointments: v3_1
+  helps_if_no_beds: v3_7
+  no_beds_interim_services:
+    -
+      plugin: skip_on_empty
+      source: no_beds_interim_services
+      method: process
+    -
+      plugin: explode
+      delimiter: '|'
+    -
+      plugin: callback
+      callable: trim
+    -
+      plugin: entity_lookup
+      entity_type: taxonomy_term
+      value_key: name
+      bundle_key: vid
+      bundle: no_beds_interim_services
+      ignore_case: true
+  examines_six_factors_intake: v4_8
+  intake_asam_measures:
+    -
+      plugin: skip_on_empty
+      source: intake_asam_measures
+      method: process
+    -
+      plugin: explode
+      delimiter: '|'
+    -
+      plugin: callback
+      callable: trim
+    -
+      plugin: entity_lookup
+      entity_type: taxonomy_term
+      value_key: name
+      bundle_key: vid
+      bundle: intake_asam_measures
+      ignore_case: true
+  meds_for_oud: v8_16
+  methadone: v8_23
+  buprenorphine_w_naloxone: v8_30
+  buprenorphine_w_out_naloxone: v8_31
+  buprenorphine_injection: v8_32
+  buprenorphine_implant: v8_33
+  buprenorphine_any_form: v8_24
+  oral_naltrexone_oud: v8_5
+  injectable_naltrexone_oud: v8_6
+  naltrexone_any_form: v8_25
+  naloxone_available_onsite: v8_29
+  naloxone_training_offered:
+    -
+      plugin: skip_on_empty
+      source: naloxone_training_offered
+      method: process
+    -
+      plugin: explode
+      delimiter: '|'
+    -
+      plugin: callback
+      callable: trim
+    -
+      plugin: entity_lookup
+      entity_type: taxonomy_term
+      value_key: name
+      bundle_key: vid
+      bundle: naloxone_training_offered
+      ignore_case: true
+  meds_for_aud: v8_17
+  acamprosate: v8_42
+  oral_naltrexone_aud: v8_43
+  injectable_naltrexone_aud: v8_44
+  disulfiram: v8_45
+  offers_behavioral_therapy: v7_165
+  behavioral_therapies_fac:
+    -
+      plugin: skip_on_empty
+      source: behavioral_therapies_fac
+      method: process
+    -
+      plugin: explode
+      delimiter: '|'
+    -
+      plugin: callback
+      callable: trim
+    -
+      plugin: entity_lookup
+      entity_type: taxonomy_term
+      value_key: name
+      bundle_key: vid
+      bundle: behavioral_therapies_fac
+      ignore_case: true
+  behavioral_therapies_ip:
+    -
+      plugin: skip_on_empty
+      source: behavioral_therapies_ip
+      method: process
+    -
+      plugin: explode
+      delimiter: '|'
+    -
+      plugin: callback
+      callable: trim
+    -
+      plugin: entity_lookup
+      entity_type: taxonomy_term
+      value_key: name
+      bundle_key: vid
+      bundle: behavioral_therapies_ip
+      ignore_case: true
+  behavioral_therapies_res:
+    -
+      plugin: skip_on_empty
+      source: behavioral_therapies_res
+      method: process
+    -
+      plugin: explode
+      delimiter: '|'
+    -
+      plugin: callback
+      callable: trim
+    -
+      plugin: entity_lookup
+      entity_type: taxonomy_term
+      value_key: name
+      bundle_key: vid
+      bundle: behavioral_therapies_res
+      ignore_case: true
+  behavioral_therapies_op:
+    -
+      plugin: skip_on_empty
+      source: behavioral_therapies_op
+      method: process
+    -
+      plugin: explode
+      delimiter: '|'
+    -
+      plugin: callback
+      callable: trim
+    -
+      plugin: entity_lookup
+      entity_type: taxonomy_term
+      value_key: name
+      bundle_key: vid
+      bundle: behavioral_therapies_op
+      ignore_case: true
+  track_asam_measures_fac:
+    -
+      plugin: skip_on_empty
+      source: track_asam_measures_fac
+      method: process
+    -
+      plugin: explode
+      delimiter: '|'
+    -
+      plugin: callback
+      callable: trim
+    -
+      plugin: entity_lookup
+      entity_type: taxonomy_term
+      value_key: name
+      bundle_key: vid
+      bundle: track_asam_measures_fac
+      ignore_case: true
+  track_asam_measures_ip:
+    -
+      plugin: skip_on_empty
+      source: track_asam_measures_ip
+      method: process
+    -
+      plugin: explode
+      delimiter: '|'
+    -
+      plugin: callback
+      callable: trim
+    -
+      plugin: entity_lookup
+      entity_type: taxonomy_term
+      value_key: name
+      bundle_key: vid
+      bundle: track_asam_measures_ip
+      ignore_case: true
+  track_asam_measures_res:
+    -
+      plugin: skip_on_empty
+      source: track_asam_measures_res
+      method: process
+    -
+      plugin: explode
+      delimiter: '|'
+    -
+      plugin: callback
+      callable: trim
+    -
+      plugin: entity_lookup
+      entity_type: taxonomy_term
+      value_key: name
+      bundle_key: vid
+      bundle: track_asam_measures_res
+      ignore_case: true
+  track_asam_measures_op:
+    -
+      plugin: skip_on_empty
+      source: track_asam_measures_op
+      method: process
+    -
+      plugin: explode
+      delimiter: '|'
+    -
+      plugin: callback
+      callable: trim
+    -
+      plugin: entity_lookup
+      entity_type: taxonomy_term
+      value_key: name
+      bundle_key: vid
+      bundle: track_asam_measures_op
+      ignore_case: true
+  mh_staffing_fac:
+    -
+      plugin: skip_on_empty
+      source: mh_staffing_fac
+      method: process
+    -
+      plugin: explode
+      delimiter: '|'
+    -
+      plugin: callback
+      callable: trim
+    -
+      plugin: entity_lookup
+      entity_type: taxonomy_term
+      value_key: name
+      bundle_key: vid
+      bundle: mh_staffing_fac
+      ignore_case: true
+  mh_staffing_ip:
+    -
+      plugin: skip_on_empty
+      source: mh_staffing_ip
+      method: process
+    -
+      plugin: explode
+      delimiter: '|'
+    -
+      plugin: callback
+      callable: trim
+    -
+      plugin: entity_lookup
+      entity_type: taxonomy_term
+      value_key: name
+      bundle_key: vid
+      bundle: mh_staffing_ip
+      ignore_case: true
+  mh_staffing_res:
+    -
+      plugin: skip_on_empty
+      source: mh_staffing_res
+      method: process
+    -
+      plugin: explode
+      delimiter: '|'
+    -
+      plugin: callback
+      callable: trim
+    -
+      plugin: entity_lookup
+      entity_type: taxonomy_term
+      value_key: name
+      bundle_key: vid
+      bundle: mh_staffing_res
+      ignore_case: true
+  mh_staffing_op:
+    -
+      plugin: skip_on_empty
+      source: mh_staffing_op
+      method: process
+    -
+      plugin: explode
+      delimiter: '|'
+    -
+      plugin: callback
+      callable: trim
+    -
+      plugin: entity_lookup
+      entity_type: taxonomy_term
+      value_key: name
+      bundle_key: vid
+      bundle: mh_staffing_op
+      ignore_case: true
+  behavioral_therapy_at_loc: v11_5
+  individual_counseling_fac: v7_9
+  individual_counseling_ip: v7_49
+  individual_counseling_res: v7_89
+  individual_counseling_op: v7_129
+  tracking_questions_at_loc: v11_1
+  tracks_six_factors_fac: v5_15b
+  lab_tests_track_progress_fac: v5_8
+  tracks_six_factors_ip: v5_30b
+  lab_tests_track_progress_ip: v5_23
+  tracks_six_factors_res: v5_45b
+  lab_tests_track_progress_res: v5_38
+  tracks_six_factors_op: v5_60b
+  lab_tests_track_progress_op: v5_53
+  uses_ehr: v5_61
+  mental_health_questions_at_loc: v11_3
+  offers_mh_care_fac: v6_21b
+  meds_offered_for_mh_fac: v6_42
+  offers_mh_care_ip: v6_63b
+  meds_offered_for_mh_ip: v6_84
+  offers_mh_care_res: v6_105b
+  meds_offered_for_mh_res: v6_126
+  offers_mh_care_op: v6_147b
+  meds_offered_for_mh_op: v6_168
+  ph_questions_at_loc: v11_2
+  offers_ph_care_fac: v6_1b
+  offers_ph_care_ip: v6_43b
+  offers_ph_care_res: v6_85b
+  offers_ph_care_op: v6_127b
+  recovery_support_services: v9_14
+  ph_staffing_fac:
+    -
+      plugin: skip_on_empty
+      source: ph_staffing_fac
+      method: process
+    -
+      plugin: explode
+      delimiter: '|'
+    -
+      plugin: callback
+      callable: trim
+    -
+      plugin: entity_lookup
+      entity_type: taxonomy_term
+      value_key: name
+      bundle_key: vid
+      bundle: ph_staffing_fac
+      ignore_case: true
+  offers_testing_fac:
+    -
+      plugin: skip_on_empty
+      source: offers_testing_fac
+      method: process
+    -
+      plugin: explode
+      delimiter: '|'
+    -
+      plugin: callback
+      callable: trim
+    -
+      plugin: entity_lookup
+      entity_type: taxonomy_term
+      value_key: name
+      bundle_key: vid
+      bundle: offers_testing_fac
+      ignore_case: true
+  ph_staffing_ip:
+    -
+      plugin: skip_on_empty
+      source: ph_staffing_ip
+      method: process
+    -
+      plugin: explode
+      delimiter: '|'
+    -
+      plugin: callback
+      callable: trim
+    -
+      plugin: entity_lookup
+      entity_type: taxonomy_term
+      value_key: name
+      bundle_key: vid
+      bundle: ph_staffing_ip
+      ignore_case: true
+  offers_testing_ip:
+    -
+      plugin: skip_on_empty
+      source: offers_testing_ip
+      method: process
+    -
+      plugin: explode
+      delimiter: '|'
+    -
+      plugin: callback
+      callable: trim
+    -
+      plugin: entity_lookup
+      entity_type: taxonomy_term
+      value_key: name
+      bundle_key: vid
+      bundle: offers_testing_ip
+      ignore_case: true
+  ph_staffing_res:
+    -
+      plugin: skip_on_empty
+      source: ph_staffing_res
+      method: process
+    -
+      plugin: explode
+      delimiter: '|'
+    -
+      plugin: callback
+      callable: trim
+    -
+      plugin: entity_lookup
+      entity_type: taxonomy_term
+      value_key: name
+      bundle_key: vid
+      bundle: ph_staffing_res
+      ignore_case: true
+  offers_testing_res:
+    -
+      plugin: skip_on_empty
+      source: offers_testing_res
+      method: process
+    -
+      plugin: explode
+      delimiter: '|'
+    -
+      plugin: callback
+      callable: trim
+    -
+      plugin: entity_lookup
+      entity_type: taxonomy_term
+      value_key: name
+      bundle_key: vid
+      bundle: offers_testing_res
+      ignore_case: true
+  ph_staffing_op:
+    -
+      plugin: skip_on_empty
+      source: ph_staffing_op
+      method: process
+    -
+      plugin: explode
+      delimiter: '|'
+    -
+      plugin: callback
+      callable: trim
+    -
+      plugin: entity_lookup
+      entity_type: taxonomy_term
+      value_key: name
+      bundle_key: vid
+      bundle: ph_staffing_op
+      ignore_case: true
+  offers_testing_op:
+    -
+      plugin: skip_on_empty
+      source: offers_testing_op
+      method: process
+    -
+      plugin: explode
+      delimiter: '|'
+    -
+      plugin: callback
+      callable: trim
+    -
+      plugin: entity_lookup
+      entity_type: taxonomy_term
+      value_key: name
+      bundle_key: vid
+      bundle: offers_testing_op
+      ignore_case: true
+  support_services:
+    -
+      plugin: skip_on_empty
+      source: support_services
+      method: process
+    -
+      plugin: explode
+      delimiter: '|'
+    -
+      plugin: callback
+      callable: trim
+    -
+      plugin: entity_lookup
+      entity_type: taxonomy_term
+      value_key: name
+      bundle_key: vid
+      bundle: support_services
+      ignore_case: true
+  payment_options:
+    -
+      plugin: skip_on_empty
+      source: payment_options
+      method: process
+    -
+      plugin: explode
+      delimiter: '|'
+    -
+      plugin: callback
+      callable: trim
+    -
+      plugin: entity_lookup
+      entity_type: taxonomy_term
+      value_key: name
+      bundle_key: vid
+      bundle: payment_options
+      ignore_case: true
+  facility_features:
+    -
+      plugin: skip_on_empty
+      source: facility_features
+      method: process
+    -
+      plugin: explode
+      delimiter: '|'
+    -
+      plugin: callback
+      callable: trim
+    -
+      plugin: entity_lookup
+      entity_type: taxonomy_term
+      value_key: name
+      bundle_key: vid
+      bundle: facility_features
+      ignore_case: true
+  coordinated_care_for_mental_and:
+    -
+      plugin: skip_on_empty
+      source: coordinated_care_for_mental_and_physical_health
+      method: process
+    -
+      plugin: explode
+      delimiter: '|'
+    -
+      plugin: callback
+      callable: trim
+    -
+      plugin: entity_lookup
+      entity_type: taxonomy_term
+      value_key: name
+      bundle_key: vid
+      bundle: coordinated_care_for_mental_and
+      ignore_case: true
+  medications_for_opioid_use_disor:
+    -
+      plugin: skip_on_empty
+      source: medications_for_opioid_use_disorder_search
+      method: process
+    -
+      plugin: explode
+      delimiter: '|'
+    -
+      plugin: callback
+      callable: trim
+    -
+      plugin: entity_lookup
+      entity_type: taxonomy_term
+      value_key: name
+      bundle_key: vid
+      bundle: medications_for_opioid_use_disor
+      ignore_case: true
+  medications_for_alcohol_use_diso:
+    -
+      plugin: skip_on_empty
+      source: medications_for_alcohol_use_disorder_search
+      method: process
+    -
+      plugin: explode
+      delimiter: '|'
+    -
+      plugin: callback
+      callable: trim
+    -
+      plugin: entity_lookup
+      entity_type: taxonomy_term
+      value_key: name
+      bundle_key: vid
+      bundle: medications_for_alcohol_use_diso
+      ignore_case: true
+destination:
+  plugin: 'entity:facility_entity'
+  overwrite_properties:
+    - name
+migration_dependencies: null

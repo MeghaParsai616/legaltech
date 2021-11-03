@@ -1,0 +1,14 @@
+uuid: c97d62d0-5ac1-4b08-b69d-ebe599ac1cbd
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.content
+  module:
+    - user
+id: user_remove_role_action.content
+label: 'Remove the Content editor role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: content

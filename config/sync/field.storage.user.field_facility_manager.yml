@@ -1,0 +1,20 @@
+uuid: 4ec459ee-4de3-49c5-b1ab-8800cf729f75
+langcode: en
+status: true
+dependencies:
+  module:
+    - create_facility_entity
+    - user
+id: user.field_facility_manager
+field_name: field_facility_manager
+entity_type: user
+type: entity_reference
+settings:
+  target_type: facility_entity
+module: core
+locked: false
+cardinality: -1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false
