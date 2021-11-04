@@ -61,7 +61,6 @@ class GTranslateResponseSubscriber implements EventSubscriberInterface {
         setcookie('gt-no-cache', 1);
       }
     }
-    $something = 'test';
   }
 
   /**
