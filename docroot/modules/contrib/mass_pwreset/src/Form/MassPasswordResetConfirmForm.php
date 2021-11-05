@@ -21,7 +21,7 @@ class MassPasswordResetConfirmForm extends ConfirmFormBase {
    */
   public function __construct() {
     // Get batch data from private tempstore.
-    $tempstore = \Drupal::service('user.private_tempstore')->get('mass_pwreset');
+    $tempstore = \Drupal::service('tempstore.private')->get('mass_pwreset');
     $this->batchData = $tempstore->get('batch_data');
   }
 

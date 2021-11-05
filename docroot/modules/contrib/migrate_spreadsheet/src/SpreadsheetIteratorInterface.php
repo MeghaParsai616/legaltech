@@ -1,6 +1,10 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Drupal\migrate_spreadsheet;
+
+use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 
 /**
  * Provides an interface for spreadsheet iterators.
@@ -32,7 +36,7 @@ interface SpreadsheetIteratorInterface extends \Iterator {
    *
    * @return $this
    */
-  public function setConfiguration(array $configuration);
+  public function setConfiguration(array $configuration): self;
 
   /**
    * Gets the iterator configuration.
@@ -40,7 +44,7 @@ interface SpreadsheetIteratorInterface extends \Iterator {
    * @return array
    *   The iterator configuration as an associative array.
    */
-  public function getConfiguration();
+  public function getConfiguration(): array;
 
   /**
    * Gets the worksheet.
@@ -51,7 +55,7 @@ interface SpreadsheetIteratorInterface extends \Iterator {
    * @throws \InvalidArgumentException
    *   If an empty or invalid 'worksheet' has been passed.
    */
-  public function getWorksheet();
+  public function getWorksheet(): Worksheet;
 
   /**
    * Retrieves the top-left origin of data area.
@@ -59,7 +63,7 @@ interface SpreadsheetIteratorInterface extends \Iterator {
    * @return string
    *   The top-left cell of data area (such as A2 or B5).
    */
-  public function getOrigin();
+  public function getOrigin(): string;
 
   /**
    * Gets the list of columns.
@@ -72,7 +76,7 @@ interface SpreadsheetIteratorInterface extends \Iterator {
    *
    * @see \Drupal\migrate_spreadsheet\SpreadsheetIteratorInterface::setColumns()
    */
-  public function getColumns();
+  public function getColumns(): array;
 
   /**
    * Gets the list of columns that are composing the primary key.
@@ -83,23 +87,23 @@ interface SpreadsheetIteratorInterface extends \Iterator {
    * @throws \InvalidArgumentException
    *   If a key passed in 'keys' does not exist in the header.
    */
-  public function getKeys();
+  public function getKeys(): array;
 
   /**
    * Gets the header row index.
    *
-   * @return int
+   * @return int|null
    *   The header row index.
    */
-  public function getHeaderRow();
+  public function getHeaderRow(): ?int;
 
   /**
    * Gets the name of the row index column.
    *
-   * @return string
+   * @return string|null
    *   A name to be given to the column returning the numeric index of the row.
    */
-  public function getRowIndexColumn();
+  public function getRowIndexColumn(): ?string;
 
   /**
    * Retrieves a full list of headers.
@@ -112,7 +116,7 @@ interface SpreadsheetIteratorInterface extends \Iterator {
    * @throws \RuntimeException
    *   If a header cell is duplicated.
    */
-  public function getHeaders();
+  public function getHeaders(): array;
 
   /**
    * Gets the total number of rows in the worksheet.
@@ -120,7 +124,7 @@ interface SpreadsheetIteratorInterface extends \Iterator {
    * @return int
    *   The total number of rows in the worksheet.
    */
-  public function getRowsCount();
+  public function getRowsCount(): int;
 
   /**
    * Gets the total number of columns in the worksheet.
@@ -128,11 +132,11 @@ interface SpreadsheetIteratorInterface extends \Iterator {
    * @return int
    *   The total number of columns in the worksheet.
    */
-  public function getColumnsCount();
+  public function getColumnsCount(): int;
 
   /**
    * Clears the iterator internal, static cache.
    */
-  public function clearCache();
+  public function clearCache(): void;
 
 }

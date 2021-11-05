@@ -80,7 +80,7 @@ function mass_pwreset_batch_finished($success, $results, $operations) {
 
     // Display message to user.
     $message = t('Mass password reset batch finished resetting @count passwords.', ['@count' => $passwords_reset]);
-    drupal_set_message($message);
+    \Drupal::messenger()->addMessage($message);
 
     // Log password reset batch finished.
     $log_message = t('Mass password reset finished. @count passwords reset with roles: @roles', [
@@ -93,6 +93,6 @@ function mass_pwreset_batch_finished($success, $results, $operations) {
   else {
     // Log password reset batch failure.
     \Drupal::logger('mass_pwreset')->error(t('Mass password reset batch failed.'));
-    drupal_set_message(t('Password reset batch has failed.'), 'error');
+    \Drupal::messenger()->addError(t('Password reset batch has failed.'));
   }
 }

@@ -29,7 +29,7 @@ Class FacilityEditsController extends ControllerBase {
         ':sid' => $id,
       ])->fetchAllKeyed(0,0);
 
-    $terms = \Drupal::entityManager()->getStorage('taxonomy_term')->loadTree("private_insurance_accepted");
+    $terms = \Drupal::service('entity_type.manager')->getStorage('taxonomy_term')->loadTree("private_insurance_accepted");
     $facility_ins = [];
     foreach ($terms as $term) {
      if (in_array($term->tid, $facility_ins_tids)) {

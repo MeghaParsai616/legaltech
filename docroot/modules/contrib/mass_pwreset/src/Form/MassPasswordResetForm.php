@@ -165,7 +165,7 @@ class MassPasswordResetForm extends FormBase {
     ];
 
     // Store batch data in private tempstore.
-    $tempstore = \Drupal::service('user.private_tempstore')->get('mass_pwreset');
+    $tempstore = \Drupal::service('tempstore.private')->get('mass_pwreset');
     $tempstore->set('batch_data', $batch_data);
 
     // Redirect to the confirm form.

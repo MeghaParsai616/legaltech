@@ -140,7 +140,7 @@ class SimpleForm extends FormBase {
       $username = trim($username);
       
       //make a new user
-      $user = \Drupal\user\Entity\User::create();
+      $user = User::create();
       $user->setPassword($password);
       $user->enforceIsNew();
       $user->setEmail($email);
@@ -168,7 +168,7 @@ class SimpleForm extends FormBase {
       //check if they are blocked
       if($user->isActive()){
         //send them an email advising them of their new portal
-        $currentUser = \Drupal\user\Entity\User::load(\Drupal::currentUser()->id());
+        $currentUser = User::load(\Drupal::currentUser()->id());
         $mfname = $currentUser->get('field_first_name')->value;
         $mlname = $currentUser->get('field_last_name')->value;
         $mailManager = \Drupal::service('plugin.manager.mail');
@@ -183,7 +183,7 @@ class SimpleForm extends FormBase {
       }
 
       $updateacct = $user->save();
-      
+
       //send email
       
     }

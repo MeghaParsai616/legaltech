@@ -3,6 +3,7 @@
 
 namespace Drupal\atlas_blocks\Controller;
 
+use Drupal\search_api\Entity\Index;
 use Drupal\Core\Controller\ControllerBase;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -32,7 +33,7 @@ Class AutocompleteController extends ControllerBase {
    */
   public function facilityName(Request $request) {
     $name = $request->query->get('q');
-    $index = \Drupal\search_api\Entity\Index::load('acquia_search_index');
+    $index = Index::load('acquia_search_index');
     $query = $index->query([
       'limit' => 10,
     ]);

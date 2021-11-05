@@ -2,6 +2,7 @@
 
 namespace Drupal\professional_views;
 
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 /**
  * Retrieve facility entity
  */
@@ -16,7 +17,7 @@ class Facility {
     if ($entity = reset($facility_entities)) {
       $facility_entity = $entity;
     } else {
-      throw new \Symfony\Component\HttpKernel\Exception\NotFoundHttpException();
+      throw new NotFoundHttpException();
     }
 
     return ($facility_entity);

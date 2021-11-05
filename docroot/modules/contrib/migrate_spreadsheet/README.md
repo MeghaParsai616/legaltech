@@ -8,16 +8,8 @@ files. This source plugin uses the
 to read from the spreadsheet files.
 
 [The supported source
-files](https://github.com/PHPOffice/PhpSpreadsheet#file-formats-supported)
+files](https://phpspreadsheet.readthedocs.io/en/latest/#file-formats-supported)
 includes .ods, .xls, .xlsx, .csv.
-
-## Installing PHPSpreadsheet
-
-### Requirements
-
-Migrate Spreadsheet module requires PHP >= 5.6 due to its dependency on
-[PhpOffice/PhpSpreadsheet](https://github.com/PHPOffice/PhpSpreadsheet) library,
-which requires at least PHP 5.6.
 
 ### Get the code
 

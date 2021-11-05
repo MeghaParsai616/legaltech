@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types = 1);
+
 namespace Drupal\migrate_spreadsheet;
 
 use PhpOffice\PhpSpreadsheet\Cell\Coordinate;
@@ -41,7 +43,7 @@ class SpreadsheetIterator implements SpreadsheetIteratorInterface {
   /**
    * {@inheritdoc}
    */
-  public function key() {
+  public function key(): array {
     if (empty($keys = $this->getKeys())) {
       // If no keys were passed, use the spreadsheet current row position.
       if (!$this->getRowIndexColumn()) {
@@ -51,7 +53,7 @@ class SpreadsheetIterator implements SpreadsheetIteratorInterface {
     }
 
     return array_values(array_map(
-      function ($col_letter) {
+      function (string $col_letter) {
         $cell_reference = "$col_letter{$this->getAbsoluteRowIndex()}";
         if ($cell = $this->getWorksheet()->getCell($cell_reference, FALSE)) {
           return $cell->getValue();
@@ -66,14 +68,14 @@ class SpreadsheetIterator implements SpreadsheetIteratorInterface {
   /**
    * {@inheritdoc}
    */
-  public function valid() {
+  public function valid(): bool {
     return ($this->relativeRow >= 0) && ($this->getAbsoluteRowIndex() <= $this->getRowsCount());
   }
 
   /**
    * {@inheritdoc}
    */
-  public function rewind() {
+  public function rewind(): void {
     unset($this->absoluteRow);
     $this->relativeRow = 0;
   }
@@ -81,7 +83,7 @@ class SpreadsheetIterator implements SpreadsheetIteratorInterface {
   /**
    * {@inheritdoc}
    */
-  public function current() {
+  public function current(): array {
     $keys = $this->getKeys();
     $all_columns = $keys + $this->getColumns();
 
@@ -98,7 +100,7 @@ class SpreadsheetIterator implements SpreadsheetIteratorInterface {
     asort($all_columns);
 
     return array_map(
-      function ($col_letter) {
+      function (string $col_letter) {
         if ($col_letter === '@') {
           return $this->getAbsoluteRowIndex();
         }
@@ -115,7 +117,7 @@ class SpreadsheetIterator implements SpreadsheetIteratorInterface {
   /**
    * {@inheritdoc}
    */
-  public function next() {
+  public function next(): void {
     unset($this->absoluteRow);
     $this->relativeRow++;
   }
@@ -123,7 +125,7 @@ class SpreadsheetIterator implements SpreadsheetIteratorInterface {
   /**
    * {@inheritdoc}
    */
-  public function setConfiguration(array $configuration) {
+  public function setConfiguration(array $configuration): SpreadsheetIteratorInterface {
     // Unset cached values.
     $this->clearCache();
     $this->configuration = $configuration;
@@ -133,14 +135,14 @@ class SpreadsheetIterator implements SpreadsheetIteratorInterface {
   /**
    * {@inheritdoc}
    */
-  public function getConfiguration() {
+  public function getConfiguration(): array {
     return $this->configuration;
   }
 
   /**
    * {@inheritdoc}
    */
-  public function getWorksheet() {
+  public function getWorksheet(): Worksheet {
     if (!isset($this->cache['worksheet'])) {
       if (empty($this->configuration['worksheet']) || !$this->configuration['worksheet'] instanceof Worksheet) {
         throw new \InvalidArgumentException("No valid 'worksheet' configuration.");
@@ -153,7 +155,7 @@ class SpreadsheetIterator implements SpreadsheetIteratorInterface {
   /**
    * {@inheritdoc}
    */
-  public function getOrigin() {
+  public function getOrigin(): string {
     if (!isset($this->cache['origin'])) {
       $config = $this->getConfiguration();
       if (empty($config['origin'])) {
@@ -177,7 +179,7 @@ class SpreadsheetIterator implements SpreadsheetIteratorInterface {
   /**
    * {@inheritdoc}
    */
-  public function getColumns() {
+  public function getColumns(): array {
     if (!isset($this->cache['columns'])) {
       $headers = $this->getHeaders();
       if (empty($this->configuration['columns'])) {
@@ -201,7 +203,7 @@ class SpreadsheetIterator implements SpreadsheetIteratorInterface {
   /**
    * {@inheritdoc}
    */
-  public function getKeys() {
+  public function getKeys(): array {
     if (!isset($this->cache['keys'])) {
       $this->cache['keys'] = [];
       if (!empty($this->configuration['keys'])) {
@@ -220,9 +222,9 @@ class SpreadsheetIterator implements SpreadsheetIteratorInterface {
   /**
    * {@inheritdoc}
    */
-  public function getHeaderRow() {
+  public function getHeaderRow(): ?int {
     if (!isset($this->cache['header_row'])) {
-      $header_row = isset($this->configuration['header_row']) ? $this->configuration['header_row'] : NULL;
+      $header_row = $this->configuration['header_row'] ?? NULL;
       if ($header_row !== NULL && (!is_numeric($this->configuration['header_row']) || ($this->configuration['header_row'] < 1))) {
         throw new \InvalidArgumentException("Wrong header_row value '{$this->configuration['header_row']}'.");
       }
@@ -234,8 +236,8 @@ class SpreadsheetIterator implements SpreadsheetIteratorInterface {
   /**
    * {@inheritdoc}
    */
-  public function getRowIndexColumn() {
-    $column = empty($this->configuration['row_index_column']) ? NULL : $this->configuration['row_index_column'];
+  public function getRowIndexColumn(): ?string {
+    $column = $this->configuration['row_index_column'] ?? NULL;
     if ($column) {
       $headers = $this->getHeaders();
       if (isset($headers[$column])) {
@@ -248,7 +250,7 @@ class SpreadsheetIterator implements SpreadsheetIteratorInterface {
   /**
    * {@inheritdoc}
    */
-  public function getHeaders() {
+  public function getHeaders(): array {
     if (!isset($this->cache['headers'])) {
       // Get the first column index (one based, A is 1).
       $first_col_index = Coordinate::columnIndexFromString(Coordinate::coordinateFromString($this->getOrigin())[0]);
@@ -278,7 +280,7 @@ class SpreadsheetIterator implements SpreadsheetIteratorInterface {
   /**
    * {@inheritdoc}
    */
-  public function getRowsCount() {
+  public function getRowsCount(): int {
     if (!isset($this->cache['rows_count'])) {
       $this->cache['rows_count'] = $this->getWorksheet()->getHighestDataRow();
     }
@@ -288,7 +290,7 @@ class SpreadsheetIterator implements SpreadsheetIteratorInterface {
   /**
    * {@inheritdoc}
    */
-  public function getColumnsCount() {
+  public function getColumnsCount(): int {
     if (!isset($this->cache['columns_count'])) {
       $this->cache['columns_count'] = Coordinate::columnIndexFromString($this->getWorksheet()->getHighestDataColumn());
     }
@@ -298,7 +300,7 @@ class SpreadsheetIterator implements SpreadsheetIteratorInterface {
   /**
    * {@inheritdoc}
    */
-  public function clearCache() {
+  public function clearCache(): void {
     $this->cache = [];
   }
 
@@ -307,10 +309,13 @@ class SpreadsheetIterator implements SpreadsheetIteratorInterface {
    *
    * @return int
    *   The absolute row index.
+   *
+   * @throws \PhpOffice\PhpSpreadsheet\Exception
+   *   On wrong coordinate string.
    */
-  protected function getAbsoluteRowIndex() {
+  protected function getAbsoluteRowIndex(): int {
     if (!isset($this->absoluteRow)) {
-      $row = Coordinate::coordinateFromString($this->getOrigin())[1];
+      $row = (int) Coordinate::coordinateFromString($this->getOrigin())[1];
       $this->absoluteRow = $row + $this->relativeRow;
     }
     return $this->absoluteRow;

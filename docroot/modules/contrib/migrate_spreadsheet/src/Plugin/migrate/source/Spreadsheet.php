@@ -1,17 +1,21 @@
 <?php
 
+declare(strict_types = 1);
+
 namespace Drupal\migrate_spreadsheet\Plugin\migrate\source;
 
-use Drupal\Component\Plugin\ConfigurablePluginInterface;
+use Drupal\Component\Plugin\ConfigurableInterface;
+use Drupal\Component\Plugin\DependentPluginInterface;
 use Drupal\Component\Utility\NestedArray;
 use Drupal\Core\File\FileSystemInterface;
 use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
 use Drupal\migrate\MigrateException;
-use Drupal\migrate\Plugin\migrate\source\SourcePluginBase;
 use Drupal\migrate\Plugin\MigrationInterface;
+use Drupal\migrate\Plugin\migrate\source\SourcePluginBase;
 use Drupal\migrate_spreadsheet\SpreadsheetIterator;
 use Drupal\migrate_spreadsheet\SpreadsheetIteratorInterface;
 use PhpOffice\PhpSpreadsheet\IOFactory;
+use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
@@ -21,10 +25,10 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
  * spreadsheet files.
  *
  * @MigrateSource(
- *   id = "spreadsheet"
+ *   id = "spreadsheet",
  * )
  */
-class Spreadsheet extends SourcePluginBase implements ConfigurablePluginInterface, ContainerFactoryPluginInterface {
+class Spreadsheet extends SourcePluginBase implements ConfigurableInterface, DependentPluginInterface, ContainerFactoryPluginInterface {
 
   /**
    * The file system service.
@@ -73,7 +77,7 @@ class Spreadsheet extends SourcePluginBase implements ConfigurablePluginInterfac
   /**
    * {@inheritdoc}
    */
-  public static function create(ContainerInterface $container, array $configuration, $plugin_id, $plugin_definition, MigrationInterface $migration = NULL) {
+  public static function create(ContainerInterface $container, array $configuration, $plugin_id, $plugin_definition, MigrationInterface $migration = NULL): self {
     return new static(
       $configuration,
       $plugin_id,
@@ -87,7 +91,7 @@ class Spreadsheet extends SourcePluginBase implements ConfigurablePluginInterfac
   /**
    * {@inheritdoc}
    */
-  public function defaultConfiguration() {
+  public function defaultConfiguration(): array {
     return [
       'file' => NULL,
       'worksheet' => NULL,
@@ -102,7 +106,7 @@ class Spreadsheet extends SourcePluginBase implements ConfigurablePluginInterfac
   /**
    * {@inheritdoc}
    */
-  public function setConfiguration(array $configuration) {
+  public function setConfiguration(array $configuration): void {
     $this->configuration = NestedArray::mergeDeep(
       $this->defaultConfiguration(),
       $configuration
@@ -112,21 +116,21 @@ class Spreadsheet extends SourcePluginBase implements ConfigurablePluginInterfac
   /**
    * {@inheritdoc}
    */
-  public function getConfiguration() {
+  public function getConfiguration(): array {
     return $this->configuration;
   }
 
   /**
    * {@inheritdoc}
    */
-  public function __toString() {
+  public function __toString(): string {
     return $this->configuration['file'] . ':' . $this->configuration['worksheet'];
   }
 
   /**
    * {@inheritdoc}
    */
-  public function getIds() {
+  public function getIds(): array {
     $config = $this->getConfiguration();
 
     if (empty($config['keys'])) {
@@ -144,7 +148,7 @@ class Spreadsheet extends SourcePluginBase implements ConfigurablePluginInterfac
   /**
    * {@inheritdoc}
    */
-  public function fields() {
+  public function fields(): array {
     // No column headers provided in config, read worksheet for header row.
     if (!$columns = $this->getConfiguration()['columns']) {
       $this->initializeIterator();
@@ -160,7 +164,7 @@ class Spreadsheet extends SourcePluginBase implements ConfigurablePluginInterfac
   /**
    * {@inheritdoc}
    */
-  public function initializeIterator() {
+  public function initializeIterator(): SpreadsheetIteratorInterface {
     if (!$this->iteratorIsInitialized) {
       $configuration = $this->getConfiguration();
       $configuration['worksheet'] = $this->loadWorksheet();
@@ -186,7 +190,7 @@ class Spreadsheet extends SourcePluginBase implements ConfigurablePluginInterfac
    * @throws \Drupal\migrate\MigrateException
    *   When it's impossible to load the file or the worksheet does not exist.
    */
-  protected function loadWorksheet() {
+  protected function loadWorksheet(): Worksheet {
     $config = $this->getConfiguration();
 
     // Check that the file exists.
@@ -216,7 +220,6 @@ class Spreadsheet extends SourcePluginBase implements ConfigurablePluginInterfac
       // Advise the Reader of which worksheet we want to load.
       $reader->setLoadSheetsOnly($config['worksheet']);
 
-      /** @var \PhpOffice\PhpSpreadsheet\Spreadsheet $workbook */
       $workbook = $reader->load($file_path);
 
       return $workbook->getSheet(0);
@@ -230,7 +233,7 @@ class Spreadsheet extends SourcePluginBase implements ConfigurablePluginInterfac
   /**
    * {@inheritdoc}
    */
-  public function calculateDependencies() {
+  public function calculateDependencies(): array {
     return [];
   }
 

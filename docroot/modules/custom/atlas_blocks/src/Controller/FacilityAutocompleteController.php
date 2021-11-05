@@ -3,6 +3,7 @@
 
 namespace Drupal\atlas_blocks\Controller;
 
+use Drupal\search_api\Entity\Index;
 use Drupal\Component\Utility\Xss;
 use Drupal\Core\Controller\ControllerBase;
 use Drupal\Core\Entity\Element\EntityAutocomplete;
@@ -35,7 +36,7 @@ Class FacilityAutocompleteController extends ControllerBase {
    */
   public function handleAutocomplete(Request $request) {
     $name = $request->query->get('q');
-    $index = \Drupal\search_api\Entity\Index::load('acquia_search_index');
+    $index = Index::load('acquia_search_index');
     $query = $index->query([
       'limit' => 10,
     ]);

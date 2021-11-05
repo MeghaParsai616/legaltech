@@ -2,6 +2,7 @@
 
 namespace Drupal\create_pes_entity\Controller;
 
+use Drupal\Core\Link;
 use Drupal\Component\Utility\Xss;
 use Drupal\Core\Controller\ControllerBase;
 use Drupal\Core\DependencyInjection\ContainerInjectionInterface;
@@ -111,13 +112,17 @@ class PesEntityController extends ControllerBase implements ContainerInjectionIn
         // Use revision link to link to revisions that are not active.
         $date = $this->dateFormatter->format($revision->getRevisionCreationTime(), 'short');
         if ($vid != $pes->getRevisionId()) {
-          $link = $this->l($date, new Url('entity.pes.revision', [
+          // TODO: Drupal Rector Notice: Please delete the following comment after you've made any necessary changes.
+          // Please manually remove the `use LinkGeneratorTrait;` statement from this class.
+          $link = Link::fromTextAndUrl($date, new Url('entity.pes.revision', [
             'pes' => $pes->id(),
             'pes_revision' => $vid,
           ]));
         }
         else {
-          $link = $pes->link($date);
+          // TODO: Drupal Rector Notice: Please delete the following comment after you've made any necessary changes.
+          // Please confirm that `$pes` is an instance of `\Drupal\Core\Entity\EntityInterface`. Only the method name and not the class name was checked for this replacement, so this may be a false positive.
+          $link = $pes->toLink($date)->toString();
         }
 
         $row = [];

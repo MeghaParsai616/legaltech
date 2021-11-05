@@ -1,5 +1,6 @@
 <?php
 
+use Drupal\user\Entity\User;
 use Drupal\Core\StreamWrapper\StreamWrapperManager;
 
 /**
@@ -25,7 +26,7 @@ function professional_views_file_download($uri) {
   $scheme = StreamWrapperManager::getScheme($uri);
 
   if (in_array($scheme, ['private', 'temporary', 'session'])) {
-    $current_user = \Drupal\user\Entity\User::load(\Drupal::currentUser()->id());
+    $current_user = User::load(\Drupal::currentUser()->id());
     $roles = $current_user->getRoles();
     /*if (strpos($uri, 'ny')) {
       return [

@@ -1,10 +1,12 @@
 <?php
+
+use Drupal\search_api\Query\QueryInterface;
 /**
  * Implements hook_search_api_query_alter.
  *
  * @param \Drupal\search_api\Query\QueryInterface $query
  */
-function atlas_search_search_api_query_alter(\Drupal\search_api\Query\QueryInterface &$query) {
+function atlas_search_search_api_query_alter(QueryInterface &$query) {
   if ($query->getIndex()->getServerInstance()->supportsFeature('search_api_facets')) {
     /** @var \Drupal\facets\FacetManager\DefaultFacetManager $facet_manager */
     $facet_manager = \Drupal::service('facets.manager');

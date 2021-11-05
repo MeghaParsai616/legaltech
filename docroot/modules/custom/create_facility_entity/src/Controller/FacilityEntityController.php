@@ -2,6 +2,7 @@
 
 namespace Drupal\create_facility_entity\Controller;
 
+use Drupal\Core\Link;
 use Drupal\Component\Utility\Xss;
 use Drupal\Core\Controller\ControllerBase;
 use Drupal\Core\DependencyInjection\ContainerInjectionInterface;
@@ -111,13 +112,17 @@ class FacilityEntityController extends ControllerBase implements ContainerInject
         // Use revision link to link to revisions that are not active.
         $date = $this->dateFormatter->format($revision->getRevisionCreationTime(), 'short');
         if ($vid != $facility_entity->getRevisionId()) {
-          $link = $this->l($date, new Url('entity.facility_entity.revision', [
+          // TODO: Drupal Rector Notice: Please delete the following comment after you've made any necessary changes.
+          // Please manually remove the `use LinkGeneratorTrait;` statement from this class.
+          $link = Link::fromTextAndUrl($date, new Url('entity.facility_entity.revision', [
             'facility_entity' => $facility_entity->id(),
             'facility_entity_revision' => $vid,
           ]));
         }
         else {
-          $link = $facility_entity->link($date);
+          // TODO: Drupal Rector Notice: Please delete the following comment after you've made any necessary changes.
+          // Please confirm that `$facility_entity` is an instance of `\Drupal\Core\Entity\EntityInterface`. Only the method name and not the class name was checked for this replacement, so this may be a false positive.
+          $link = $facility_entity->toLink($date)->toString();
         }
 
         $row = [];
