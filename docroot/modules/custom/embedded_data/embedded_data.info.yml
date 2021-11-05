@@ -2,7 +2,7 @@ name: 'embedded_data'
 type: module
 description: 'facility data migration via embedded data'
 version: 8.x
-core: 8.x
+core_version_requirement: ^8 || ^9
 package: 'Custom'
 
 dependencies:

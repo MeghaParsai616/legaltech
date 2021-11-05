@@ -3,6 +3,6 @@ name: 'ATLAS Blocks'
 type: module
 description: 'ATLAS Blocks'
 version: 8.x
-core: 8.x
+core_version_requirement: ^8 || ^9
 package: 'Custom'
 dependencies:

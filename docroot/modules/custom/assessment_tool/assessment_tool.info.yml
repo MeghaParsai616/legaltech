@@ -2,5 +2,5 @@ name: 'assessment_tool'
 type: module
 description: 'Issue JWT token and provide AJAX endpoint to retrieve it'
 version: 8.x
-core: 8.x
+core_version_requirement: ^8 || ^9
 package: 'Custom'

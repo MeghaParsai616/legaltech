@@ -1,7 +1,7 @@
 name: 'pes_flagging'
 type: module
 description: 'PES flagging and unpublish reviews'
-core: 8.x
+core_version_requirement: ^8 || ^9
 package: 'Custom'
 
 dependencies:

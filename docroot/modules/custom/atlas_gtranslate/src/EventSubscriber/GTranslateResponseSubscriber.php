@@ -2,7 +2,7 @@
 
 namespace Drupal\atlas_gtranslate\EventSubscriber;
 
-use Symfony\Component\HttpKernel\Event\ResponseEvent;
+use Symfony\Component\HttpKernel\Event\FilterResponseEvent;
 use Drupal\Core\Cache\CacheableMetadata;
 use Drupal\Core\Cache\CacheableResponseInterface;
 use Drupal\Core\Session\AccountInterface;
@@ -34,10 +34,10 @@ class GTranslateResponseSubscriber implements EventSubscriberInterface {
   /**
    * Adds a cache tag if the 'user.permissions' cache context is present.
    *
-   * @param \Symfony\Component\HttpKernel\Event\ResponseEvent $event
+   * @param \Symfony\Component\HttpKernel\Event\FilterResponseEvent $event
    *   The event to process.
    */
-  public function onRespond(ResponseEvent $event) {
+  public function onRespond(FilterResponseEvent $event) {
     if (!$event->isMasterRequest()) {
       return;
     }

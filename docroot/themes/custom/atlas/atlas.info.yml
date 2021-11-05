@@ -2,7 +2,7 @@ name: ATLAS Theme
 type: theme
 base theme: stable
 description: Shatterproof ATLAS custom Drupal 8 theme.
-core: 8.x
+core_version_requirement: ^8 || ^9
 libraries:
   - atlas/bootstrap
   - atlas/global-styling
