@@ -21,3 +21,8 @@ services:
     core: lando
     config:
       dir: docroot/modules/contrib/search_api_solr/solr-conf-templates/7.x
+tooling:
+  drush:
+    service: appserver
+    dir: /app/docroot
+    cmd: drush
