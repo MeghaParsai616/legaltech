@@ -76,10 +76,10 @@
     "drupal/upgrade_status": "^3.11"
   },
   "require-dev": {
-    "drupal/devel": "^1.0",
     "drupal/stage_file_proxy": "^1.0",
     "drupal/core-dev": "8.9.19",
-    "palantirnet/drupal-rector": "^0.11.4"
+    "palantirnet/drupal-rector": "^0.11.4",
+    "drupal/devel": "^4.1"
   },
   "conflict": {
     "drupal/core": "7.*"
