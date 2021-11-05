@@ -19,7 +19,6 @@
     "drupal-composer/drupal-scaffold": "^2.0.0",
     "drupal/address": "^1.B8",
     "drupal/config_direct_save": "^2.0",
-    "drupal/config_installer": "^1.0",
     "drupal/console": "^1",
     "drupal/geofield": "^1.8",
     "drupal/geolocation": "^3.0",
