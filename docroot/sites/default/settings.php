@@ -521,11 +521,16 @@ if ($settings['hash_salt']) {
  * about securing private files.
  */
 # $settings['file_private_path'] = '';
-if (isset($_ENV['AH_SITE_ENVIRONMENT'])) {
+if (isset($_ENV['AH_SITE_ENVIRONMENT']) && getenv('LANDO') !== 'ON') {
   $settings['file_private_path'] = '/mnt/files/' . $_ENV['AH_SITE_GROUP'] . '.' . $_ENV['AH_SITE_ENVIRONMENT'] . '/' . $site_path . '/files-private';
 }
 else {
   $settings['file_private_path'] = __DIR__ . '/files-private';
+
+  // Add in trusted host patterns for Lando:
+  $settings['trusted_host_patterns'] = [
+    '^'.getenv('LANDO_APP_NAME').'\.lndo\.site$',      # lando proxy access
+  ];
 }
 
 /**

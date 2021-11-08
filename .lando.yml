@@ -6,7 +6,7 @@ config:
   ah_site_group: atlas
   php: '7.4'
   webroot: docroot
-  composer_version: '1.10.22'
+  composer_version: 2
   xdebug: true
   build:
     run_scripts: false
@@ -20,7 +20,7 @@ services:
     type: 'solr:8'
     core: lando
     config:
-      dir: docroot/modules/contrib/search_api_solr/solr-conf-templates/7.x
+      dir: .docksal/etc/solr
 tooling:
   drush:
     service: appserver

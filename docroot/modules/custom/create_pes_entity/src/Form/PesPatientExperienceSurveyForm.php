@@ -67,7 +67,7 @@ class PesPatientExperienceSurveyForm extends FormBase {
         $facilitySfid = $this->getFacilityId();
         // add some code to bail out of screen, if we don't get a facility id to being with
 
-        // TODO: Refactor. We are not using the facility it anymore.
+        // TODO: Refactor. We are not using the facility id anymore.
         $form['facility_salesforce_id'] = [
             '#type' => 'hidden',
             '#value' => $facilitySfid,
@@ -277,7 +277,7 @@ class PesPatientExperienceSurveyForm extends FormBase {
     $storage = \Drupal::entityTypeManager()->getStorage('pes')->create();
 
     // Standard values for PES.
-    $storage->langcode = 'en';
+    $storage->set('langcode', 'en');
     $storage->status = 0;
     $storage->publish_review = 0;
     $storage->user_id = 0;
