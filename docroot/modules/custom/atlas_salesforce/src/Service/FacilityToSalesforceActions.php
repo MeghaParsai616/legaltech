@@ -252,7 +252,8 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
         // Update the existing facility.
         $updated_entity = $this->update($entity);
         if ($updated_entity instanceof ContentEntityInterface) {
-          $updated_entity->skipPush = TRUE;
+          // TODO: remove when confirmed no longer needed:
+          // $updated_entity->skipPush = TRUE;
           $updated_entity->save();
           // Set the account as processed by setting sync to false.
           $this->sfHelper->setAtlasSync($sfid, FALSE);
