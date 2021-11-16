@@ -9,9 +9,9 @@ use Drupal\salesforce\Rest\RestException;
 use Drupal\salesforce\SObject;
 use Exception;
 
-const CRON_SYNC_PULL_LIMIT = 100;
-
-const CRON_SYNC_PUSH_LIMIT = 100;
+define("CRON_SYNC_PULL_LIMIT", 100);
+define("CRON_SYNC_PUSH_LIMIT", 100);
+define("PROD_BASE_PATH", 'https://www.treatmentatlas.org');
 
 class FacilityToSalesforceActions implements SalesforceActionsInterface {
 
@@ -269,6 +269,7 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
           $new_entity->skipPush = TRUE;
           $new_entity->save();
           // Set the account as processed by setting sync to false.
+          $base_path = PROD_BASE_PATH;
           $values = [
             'Sync_to_ATLAS__c' => FALSE,
             'ATLAS_URL__c' => PROD_BASE_PATH . $new_entity->toUrl()->toString(),
