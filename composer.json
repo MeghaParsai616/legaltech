@@ -71,7 +71,8 @@
     "drupal/gtranslate": "^1.14",
     "drupal/feeds": "^3.0@alpha",
     "drupal/feeds_tamper": "^2.0@beta",
-    "drupal/feeds_ex": "^1.0@alpha"
+    "drupal/feeds_ex": "^1.0@alpha",
+    "drupal/views_data_export": "^1.0"
   },
   "require-dev": {
     "drupal/devel": "^1.0",
