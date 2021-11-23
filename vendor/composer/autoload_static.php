@@ -102,6 +102,8 @@ class ComposerStaticInit5441536a6f9316b110f166c8b8f25b98
         '75c79eb1b25749b05a47976f32b0d8a2' => __DIR__ . '/..' . '/markbaker/matrix/classes/src/operations/divideby.php',
         '6ab8ad87a734f276a6bcd5a0fe1289be' => __DIR__ . '/..' . '/markbaker/matrix/classes/src/operations/divideinto.php',
         '5a12a5271c58108e0aa33355e6ac54ea' => __DIR__ . '/..' . '/drupal/console-core/src/functions.php',
+        'b067bc7112e384b61c701452d53a14a8' => __DIR__ . '/..' . '/mtdowling/jmespath.php/src/JmesPath.php',
+        'e9b046393eb3376a21bcc1a30bd2fe64' => __DIR__ . '/..' . '/querypath/querypath/src/qp_functions.php',
         '2c102faa651ef8ea5874edb585946bce' => __DIR__ . '/..' . '/swiftmailer/swiftmailer/lib/swift_required.php',
     );
 
@@ -203,6 +205,7 @@ class ComposerStaticInit5441536a6f9316b110f166c8b8f25b98
         'J' => 
         array (
             'JsonSchema\\' => 11,
+            'JmesPath\\' => 9,
         ),
         'H' => 
         array (
@@ -227,6 +230,7 @@ class ComposerStaticInit5441536a6f9316b110f166c8b8f25b98
         ),
         'F' => 
         array (
+            'Flow\\JSONPath\\' => 14,
             'Firebase\\JWT\\' => 13,
         ),
         'E' => 
@@ -529,6 +533,10 @@ class ComposerStaticInit5441536a6f9316b110f166c8b8f25b98
         array (
             0 => __DIR__ . '/..' . '/justinrainbow/json-schema/src/JsonSchema',
         ),
+        'JmesPath\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/mtdowling/jmespath.php/src',
+        ),
         'Http\\Promise\\' => 
         array (
             0 => __DIR__ . '/..' . '/php-http/promise/src',
@@ -590,6 +598,10 @@ class ComposerStaticInit5441536a6f9316b110f166c8b8f25b98
         'Geocoder\\' => 
         array (
             0 => __DIR__ . '/..' . '/willdurand/geocoder',
+        ),
+        'Flow\\JSONPath\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/softcreatr/jsonpath/src',
         ),
         'Firebase\\JWT\\' => 
         array (
@@ -710,6 +722,13 @@ class ComposerStaticInit5441536a6f9316b110f166c8b8f25b98
             'Stack' => 
             array (
                 0 => __DIR__ . '/..' . '/stack/builder/src',
+            ),
+        ),
+        'Q' => 
+        array (
+            'QueryPath' => 
+            array (
+                0 => __DIR__ . '/..' . '/querypath/querypath/src',
             ),
         ),
         'O' => 

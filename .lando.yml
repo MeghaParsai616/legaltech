@@ -7,7 +7,14 @@ config:
   php: '7.4'
   webroot: docroot
   composer_version: '1.10.22'
+  build:
+    run_scripts: false
 services:
   inbox:
     labels:
       traefik.enable: 'true'
+  solr:
+    type: 'solr:8'
+    core: lando
+    config:
+      dir: docroot/modules/contrib/search_api_solr/solr-conf-templates/7.x

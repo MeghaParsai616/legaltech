@@ -5,7 +5,10 @@
 function assessment_tool_theme($existing, $type, $theme, $path) {
   return [
     'assessment_template' => [
-      'variables' => ['jwt' => NULL],
+      'variables' => [
+        'jwt' => NULL,
+        'gtranslate_pro' => FALSE,
+      ],
     ],
   ];
 }

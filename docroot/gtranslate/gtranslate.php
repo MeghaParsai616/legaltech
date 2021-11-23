@@ -105,6 +105,9 @@ if(isset($request_headers['Content-Type']) and strpos($request_headers['Content-
         unset($request_headers['content-length']);
 }
 
+// Force these pages not to be cached.
+$request_headers['cache-control'] = 'must-revalidate, no-cache, private';
+
 $headers = array();
 foreach($request_headers as $key => $val) {
     // remove cloudflare CF headers: CF-IPCountry, CF-Ray, etc...
@@ -219,6 +222,7 @@ $html = str_ireplace('href="/' . $glang . '//', 'href="//', $html);
 $html = str_ireplace('action="/', 'action="/' . $glang . '/', $html);
 $html = str_ireplace('action="/' . $glang . '//', 'action="//', $html);
 $html = str_ireplace('action="//' . $_SERVER['HTTP_HOST'], 'action="//' . $_SERVER['HTTP_HOST'] . '/' . $glang, $html);
+$html = str_ireplace('<body class="', '<body class="gt-' . $glang . ' ', $html);
 
 // jReviews specific
 $html = str_ireplace('var s2AjaxUri = "/', 'var s2AjaxUri = "/'.$glang.'/', $html);
