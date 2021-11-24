@@ -1,0 +1,66 @@
+uuid: 6ca15d53-661d-4ced-84aa-9b7491870074
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.taxonomy_term.parent_organization.field_parent_organization_code
+    - field.field.taxonomy_term.parent_organization.field_parent_organization_name
+    - field.field.taxonomy_term.parent_organization.field_salesforce_id
+    - taxonomy.vocabulary.parent_organization
+  module:
+    - path
+    - text
+_core:
+  default_config_hash: '-wHsy1w0wzhsw0-SdkhNKGd18IbBSl2UGRSv9ysrnoI'
+id: taxonomy_term.parent_organization.default
+targetEntityType: taxonomy_term
+bundle: parent_organization
+mode: default
+content:
+  description:
+    type: text_textarea
+    weight: 3
+    region: content
+    settings:
+      placeholder: ''
+      rows: 5
+    third_party_settings: {  }
+  field_parent_organization_code:
+    weight: 2
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+    type: string_textfield
+    region: content
+  field_salesforce_id:
+    weight: 1
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+    type: string_textfield
+    region: content
+  name:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  path:
+    type: path
+    weight: 4
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  status:
+    type: boolean_checkbox
+    settings:
+      display_label: true
+    weight: 5
+    region: content
+    third_party_settings: {  }
+hidden:
+  field_parent_organization_name: true
