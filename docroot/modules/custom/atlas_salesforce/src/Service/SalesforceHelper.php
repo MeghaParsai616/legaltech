@@ -17,6 +17,9 @@ class SalesforceHelper {
   /** @var \Drupal\Core\Entity\EntityStorageInterface  */
   protected $termStorage;
 
+  /** @var \Psr\Log\LoggerInterface */
+  protected $logger;
+
   public function __construct() {
     $this->client = \Drupal::service('salesforce.client');
     $this->termStorage = \Drupal::service('entity_type.manager')->getStorage('taxonomy_term');
@@ -37,7 +40,7 @@ class SalesforceHelper {
       $result = $this->client->query($query);
     }
     catch (\Exception $e) {
-      //
+      $this->logger->warning($e->getMessage());
     }
 
     $sfids = [];
@@ -103,7 +106,7 @@ class SalesforceHelper {
       return TRUE;
     }
     catch (\Exception $e) {
-      return FALSE;
+      $this->logger->warning($e->getMessage());
     }
   }
 
@@ -215,6 +218,34 @@ class SalesforceHelper {
     $terms = $this->termStorage->loadByProperties($properties);
     $term = reset($terms);
     return $term instanceof ContentEntityInterface ? $term->id() : NULL;
+  }
+
+
+
+  /**
+   * Returns the list of Account Ids that need to be synced.
+   */
+  public function getIdByParentOrg($parent_id, $limit = 1) {
+    $query = new SelectQuery('Account');
+    $query->fields = ['Id'];
+    $query->addCondition('Parent_Organization__c', "'" . strval($parent_id) . "'");
+    $query->limit = $limit;
+
+    $result = NULL;
+    try {
+      $result = $this->client->query($query);
+    }
+    catch (\Exception $e) {
+      $this->logger->warning($e->getMessage());
+    }
+
+    $sfids = [];
+    if ($result) {
+      foreach ($result->records() as $sfid => $record) {
+        $sfids[] = $sfid;
+      }
+    }
+    return $sfids;
   }
 
   public function enqueuePush(ContentEntityInterface $entity) {

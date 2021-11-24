@@ -1,5 +1,7 @@
 <?php
 
+use Drupal\atlas_salesforce\Service\SalesforceHelper;
+
 /**
  * Implements hook_drush_comand().
  */
@@ -7,16 +9,10 @@ function atlas_salesforce_drush_command() {
   $commands['parent-organization-refactor'] = [
     'description' => 'Refactor `Parent Organization` Taxonomy ',
     'aliases' => ['por'],
-    'arguments' => [
-      'source' => 'Delete by source',
-      'alias' => 'Delete by alias',
-    ],
-    'options' => [
-      'name' => 'Name of source or alias',
-    ],
+    'arguments' => [],
+    'options' => [],
     'examples' => [
-      'drush dna source /node/1' => 'Delete an alias by source path',
-      'drush dna alias /path-alias-name' => 'Delete an alias by alias path name',
+      'drush por' => 'Run updates to refactor taxonomy.',
     ],
   ];
 
@@ -46,7 +42,7 @@ function drush_atlas_salesforce_parent_organization_refactor() {
     'vid' => 'parent_organization'
   ]);
 
-//  print_r($parentOrgTerms[2621]->label());
+  //print_r($parentOrgTerms[2621]->label());
   $count = 0;
   $ignored = 0;
   foreach ($parentOrgTerms as $term) {
@@ -55,11 +51,15 @@ function drush_atlas_salesforce_parent_organization_refactor() {
       $ignored++;
       continue;
     }
-    $term->field_parent_organization_code = $term->label();
-    $term->name =$term-> field_parent_organization_code;
-    //TODO update salesforce id.
-
-   $term->save();
+    $label = $term->label();
+    $name = $term->field_parent_organization_name->value;
+    $term->set('field_parent_organization_code', $label);
+    $term->setName($name);
+    $term->setWeight(0);
+    $sfHelper = new SalesforceHelper();
+    $sfID = $sfHelper->getIdByParentOrg($label);
+    $term->set('field_salesforce_id', $sfID);
+    $term->save();
     $count++;
   }
   drush_print(dt(
