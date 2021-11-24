@@ -51,13 +51,14 @@ function drush_atlas_salesforce_parent_organization_refactor() {
       $ignored++;
       continue;
     }
-    $label = $term->label();
+
+    $code = $term->label();
     $name = $term->field_parent_organization_name->value;
-    $term->set('field_parent_organization_code', $label);
+    $term->set('field_parent_organization_code', $code);
     $term->setName($name);
     $term->setWeight(0);
     $sfHelper = new SalesforceHelper();
-    $sfID = $sfHelper->getIdByParentOrg($label);
+    $sfID = $sfHelper->getIdByParentOrg($code);
     $term->set('field_salesforce_id', $sfID);
     $term->save();
     $count++;
