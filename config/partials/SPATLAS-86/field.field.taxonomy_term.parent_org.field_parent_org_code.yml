@@ -1,14 +1,13 @@
-uuid: 84424044-7663-4ec3-80bf-29550cbd0096
 langcode: en
 status: true
 dependencies:
   config:
     - field.storage.taxonomy_term.field_parent_organization_code
-    - taxonomy.vocabulary.parent_organization
-id: taxonomy_term.parent_organization.field_parent_organization_code
+    - taxonomy.vocabulary.parent_org
+id: taxonomy_term.parent_org.field_parent_organization_code
 field_name: field_parent_organization_code
 entity_type: taxonomy_term
-bundle: parent_organization
+bundle: parent_org
 label: 'Parent Organization Code'
 description: ''
 required: false

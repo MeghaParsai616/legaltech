@@ -1,14 +1,13 @@
-uuid: 9e6682dd-04f7-4911-bb60-0df5d8c78cb4
 langcode: en
 status: true
 dependencies:
   config:
     - field.storage.taxonomy_term.field_salesforce_id
-    - taxonomy.vocabulary.parent_organization
-id: taxonomy_term.parent_organization.field_salesforce_id
+    - taxonomy.vocabulary.parent_org
+id: taxonomy_term.parent_org.field_salesforce_id
 field_name: field_salesforce_id
 entity_type: taxonomy_term
-bundle: parent_organization
+bundle: parent_org
 label: 'Salesforce ID'
 description: ''
 required: true

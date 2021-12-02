@@ -1,16 +1,13 @@
-uuid: 622ccc57-32b1-4180-abc4-9b8c6ca90b4f
 langcode: en
 status: true
 dependencies:
   config:
     - field.storage.taxonomy_term.field_parent_organization_name
-    - taxonomy.vocabulary.parent_organization
-_core:
-  default_config_hash: TWARbgvYOXun6llzpwAqJFvU8nhGyRxdIgnpvNFywfs
-id: taxonomy_term.parent_organization.field_parent_organization_name
+    - taxonomy.vocabulary.parent_org
+id: taxonomy_term.parent_org.field_parent_organization_name
 field_name: field_parent_organization_name
 entity_type: taxonomy_term
-bundle: parent_organization
+bundle: parent_org
 label: 'Parent Organization Name'
 description: ''
 required: false

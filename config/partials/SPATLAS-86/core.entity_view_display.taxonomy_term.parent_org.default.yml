@@ -1,19 +1,16 @@
-uuid: 2eafee9b-3137-4441-9e25-29b7599a4d5f
 langcode: en
 status: true
 dependencies:
   config:
-    - field.field.taxonomy_term.parent_organization.field_parent_organization_code
-    - field.field.taxonomy_term.parent_organization.field_parent_organization_name
-    - field.field.taxonomy_term.parent_organization.field_salesforce_id
-    - taxonomy.vocabulary.parent_organization
+    - field.field.taxonomy_term.parent_org.field_parent_organization_code
+    - field.field.taxonomy_term.parent_org.field_parent_organization_name
+    - field.field.taxonomy_term.parent_org.field_salesforce_id
+    - taxonomy.vocabulary.parent_org
   module:
     - text
-_core:
-  default_config_hash: 8Lw4qI3ZC4L8DT-mcEZsWCYWcAIERC5kyBbFsqgyYnQ
-id: taxonomy_term.parent_organization.default
+id: taxonomy_term.parent_org.default
 targetEntityType: taxonomy_term
-bundle: parent_organization
+bundle: parent_org
 mode: default
 content:
   description:
