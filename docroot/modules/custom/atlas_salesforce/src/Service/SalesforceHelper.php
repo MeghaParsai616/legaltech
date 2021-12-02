@@ -53,6 +53,35 @@ class SalesforceHelper {
   }
 
   /**
+   * Returns the list of Account Ids that need to be synced.
+   */
+  public function getParentAccounts() {
+    $query = new SelectQuery('Account');
+    $query->fields = [
+      'Id',
+      'X18_Char_Account_ID__c',
+      'Name',
+    ];
+    $query->conditions = [['Type', '=', 'ATLAS Parent Organization']];
+
+    $result = NULL;
+    try {
+      $result = $this->client->query($query);
+    }
+    catch (\Exception $e) {
+      $this->logger->warning($e->getMessage());
+    }
+
+    $data = [];
+    if ($result) {
+      foreach ($result->records() as $sfid => $record) {
+        $data[$sfid] = $record;
+      }
+    }
+    return $data;
+  }
+
+  /**
    * Returns a list of facility Ids that need to be Synced.
    */
   public function getFacilitiesToSync($limit = 10) {

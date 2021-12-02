@@ -1,33 +1,33 @@
 <?php
 
 use Drupal\atlas_salesforce\Service\SalesforceHelper;
+use Drupal\taxonomy\Entity\Term;
 
 /**
  * Implements hook_drush_comand().
  */
 function atlas_salesforce_drush_command() {
-  $commands['parent-organization-refactor'] = [
-    'description' => 'Refactor `Parent Organization` Taxonomy ',
-    'aliases' => ['por'],
+  $commands['parent-organization-import'] = [
+    'description' => 'Import `Parent Org` Taxonomy ',
+    'aliases' => ['poi'],
     'arguments' => [],
     'options' => [],
     'examples' => [
-      'drush por' => 'Run updates to refactor taxonomy.',
+      'drush poi' => 'Import Parent Org taxonomy.',
     ],
   ];
 
   return $commands;
 }
 
-function drush_atlas_salesforce_parent_organization_refactor() {
+function drush_atlas_salesforce_parent_organization_import() {
+  $vid = 'parent_org';
   // Check the necessary fields are present
   $parentOrgBundle = \Drupal::service('entity_field.manager')
-    ->getFieldDefinitions('taxonomy_term', 'parent_organization');
+    ->getFieldDefinitions('taxonomy_term', $vid);
 
   $fieldCheckNames = [
     'field_salesforce_id',
-    'field_parent_organization_code',
-    'field_parent_organization_name',
   ];
   $missingFields = array_diff($fieldCheckNames, array_keys($parentOrgBundle));
   if ($missingFields) {
@@ -38,33 +38,33 @@ function drush_atlas_salesforce_parent_organization_refactor() {
     return;
   }
 
-  $parentOrgTerms= \Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadByProperties([
-    'vid' => 'parent_organization'
-  ]);
+  $parentOrgData = \Drupal::service('atlas2sf_helper')->getParentAccounts();
 
-  //print_r($parentOrgTerms[2621]->label());
-  $count = 0;
-  $ignored = 0;
-  foreach ($parentOrgTerms as $term) {
-    // If the label is not a numerical id, this has likely already been done.
+  $updated = 0;
+  $created = 0;
+  foreach ($parentOrgData as $term) {
+    $parentOrgTerm = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadByProperties([
+      'vid' => $vid,
+      'field_salesforce_id' => $term['Id'],
+    ]);
+
     if (!is_numeric($term->label())) {
-      $ignored++;
-      continue;
+      $parentOrgTerm->setName($term['Name']);
+      $term->save();
+      $updated++;
     }
-
-    $code = $term->label();
-    $name = $term->field_parent_organization_name->value;
-    $term->set('field_parent_organization_code', $code);
-    $term->setName($name);
-    $term->setWeight(0);
-    $sfHelper = new SalesforceHelper();
-    $sfID = $sfHelper->getIdByParentOrg($code);
-    $term->set('field_salesforce_id', $sfID);
-    $term->save();
-    $count++;
+    else {
+      $term = Term::create([
+        'vid' => $vid,
+        'name' => $term['Name'],
+        'field_salesforce_id' => [$term['Id']],
+      ]);
+      $term->save();
+      $created++;
+    }
   }
   drush_print(dt(
-    "Parent Organization terms have been updated:\n\tChanged: @changed\n\tIgnored: @ignored",
-    ['@changed' => $count, '@ignored' => $ignored]
+    "Parent Organization terms have been updated:\n\tUpdated: @updated\n\tCreated: @created",
+    ['@updated' => $updated, '@created' => $created]
   ));
 }
