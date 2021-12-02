@@ -2,8 +2,6 @@ langcode: en
 status: true
 dependencies:
   config:
-    - field.field.taxonomy_term.parent_org.field_parent_organization_code
-    - field.field.taxonomy_term.parent_org.field_parent_organization_name
     - field.field.taxonomy_term.parent_org.field_salesforce_id
     - taxonomy.vocabulary.parent_org
   module:
@@ -22,14 +20,6 @@ content:
       placeholder: ''
       rows: 5
     third_party_settings: {  }
-  field_parent_organization_code:
-    weight: 2
-    settings:
-      size: 60
-      placeholder: ''
-    third_party_settings: {  }
-    type: string_textfield
-    region: content
   field_salesforce_id:
     weight: 1
     settings:
@@ -59,5 +49,4 @@ content:
     weight: 5
     region: content
     third_party_settings: {  }
-hidden:
-  field_parent_organization_name: true
+hidden: {  }

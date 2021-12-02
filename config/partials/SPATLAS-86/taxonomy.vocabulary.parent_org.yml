@@ -4,7 +4,7 @@ dependencies:
   enforced:
     module:
       - create_taxonomies
-name: 'Parent Org'
+name: 'Parent Org (new)'
 vid: parent_org
 description: 'Parent Org vocabulary'
 weight: 0
