@@ -7,9 +7,17 @@ config:
   php: '7.4'
   webroot: docroot
   composer_version: '1.10.22'
+  xdebug: true
   build:
     run_scripts: false
 services:
+  appserver:
+    xdebug: "debug,develop"
+#    overrides:
+#      environment:
+#        # Support debugging Drush with XDEBUG.
+#        PHP_IDE_CONFIG: "serverName=appserver"
+#        XDEBUG_SESSION_START: lando
   inbox:
     labels:
       traefik.enable: 'true'
