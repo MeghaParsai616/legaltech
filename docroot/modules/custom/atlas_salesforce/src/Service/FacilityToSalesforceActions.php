@@ -295,10 +295,49 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
     }
   }
 
+  public function syncParents($vid, $sfid = NULL) {
+    $parentOrgData = $this->sfHelper->getParentAccounts($sfid);
+
+    $counts = [
+      'updated' => 0,
+      'created' => 0,
+      'skipped' => 0
+    ];
+    foreach ($parentOrgData as $data) {
+      $term = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadByProperties([
+        'vid' => $vid,
+        'field_salesforce_id' => $data->field('Id'),
+      ]);
+
+      if (!empty($term)) {
+        if ($term->lable() != $data->field('Name')) {
+          $term->setName($data->field('Name'));
+          $term->save();
+          $counts['updated']++;
+        }
+        else {
+          $counts['skipped']++;
+        }
+      }
+      else {
+        $term = Term::create([
+          'vid' => $vid,
+          'name' => $data->field('Name'),
+          'field_salesforce_id' => [$data->field('Id')],
+        ]);
+        $term->save();
+        $counts['created']++;
+      }
+    }
+
+    return $counts;
+  }
+
   public function supportsAction(ContentEntityInterface $entity = NULL, $action) {
     $sync_actions = [
       'syncPull',
       'syncPush',
+      'syncParents',
     ];
     if (in_array($action, $sync_actions)) {
       return TRUE;

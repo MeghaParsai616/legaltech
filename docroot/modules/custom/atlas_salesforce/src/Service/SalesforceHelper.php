@@ -40,7 +40,7 @@ class SalesforceHelper {
       $result = $this->client->query($query);
     }
     catch (\Exception $e) {
-      $this->logger->warning($e->getMessage());
+      \Drupal::logger('atlas_salesforce')->warning($e->getMessage());
     }
 
     $sfids = [];
@@ -55,27 +55,30 @@ class SalesforceHelper {
   /**
    * Returns the list of Account Ids that need to be synced.
    */
-  public function getParentAccounts() {
+  public function getParentAccounts($sfid = NULL) {
     $query = new SelectQuery('Account');
     $query->fields = [
       'Id',
       'X18_Char_Account_ID__c',
       'Name',
     ];
-    $query->conditions = [['Type', '=', 'ATLAS Parent Organization']];
+    $query->conditions = [['Type', '=', "'ATLAS Parent Organization'"]];
+    if (!is_null($sfid)) {
+      $query->conditions[] = ['Id', '=', "'$sfid'"];
+    }
 
     $result = NULL;
     try {
       $result = $this->client->query($query);
     }
     catch (\Exception $e) {
-      $this->logger->warning($e->getMessage());
+      \Drupal::logger('atlas_salesforce')->warning($e->getMessage());
     }
 
     $data = [];
     if ($result) {
-      foreach ($result->records() as $sfid => $record) {
-        $data[$sfid] = $record;
+      foreach ($result->records() as $id => $record) {
+        $data[$id] = $record;
       }
     }
     return $data;

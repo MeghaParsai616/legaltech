@@ -555,6 +555,32 @@ class FacilityEntity extends EditorialContentEntityBase implements FacilityEntit
     ->setRequired(FALSE)
     ->setCardinality(1);
 
+    // code for new facility_parent_org field
+
+    $fields['facility_parent_org'] = BaseFieldDefinition::create('entity_reference')
+      ->setLabel(t('Parent Org (new)'))
+      ->setSetting('target_type', 'taxonomy_term')
+      ->setSetting('handler', 'default:taxonomy_term')
+      ->setSetting('handler_settings',
+        array(
+          'target_bundles' => array(
+            'parent_org' => 'parent_org'
+          )))
+      ->setDisplayOptions('view', array(
+        'label' => 'hidden',
+        'type' => 'entity_reference_label',
+        'weight' => 2,
+      ))
+      ->setDisplayOptions('form', array(
+        'label' => 'above',
+        'type' => 'entity_reference_autocomplete',
+        'weight' => 2,
+      ))
+      ->setDisplayConfigurable('form', TRUE)
+      ->setDisplayConfigurable('view', TRUE)
+      ->setRequired(FALSE)
+      ->setCardinality(1);
+
     // code for accreditation_fac field
 
     $fields['accreditation_fac'] = BaseFieldDefinition::create('entity_reference')

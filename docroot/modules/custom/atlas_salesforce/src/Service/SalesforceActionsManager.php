@@ -78,4 +78,16 @@ class SalesforceActionsManager {
     }
     return $response;
   }
+
+  public function syncParents($options = []) {
+    $response = NULL;
+    foreach ($this->actions as $action) {
+      if ($action->supportsAction(NULL, 'syncParents')) {
+        if ($action instanceof SalesforceActionsInterface) {
+          $response = $action->syncParents($options);
+        }
+      }
+    }
+    return $response;
+  }
 }
