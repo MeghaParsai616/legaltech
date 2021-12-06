@@ -4935,22 +4935,22 @@
     },
     {
         "name": "drupal/salesforce",
-        "version": "4.2.0",
-        "version_normalized": "4.2.0.0",
+        "version": "4.3.0",
+        "version_normalized": "4.3.0.0",
         "source": {
             "type": "git",
             "url": "https://git.drupalcode.org/project/salesforce.git",
-            "reference": "8.x-4.2"
+            "reference": "8.x-4.3"
         },
         "dist": {
             "type": "zip",
-            "url": "https://ftp.drupal.org/files/projects/salesforce-8.x-4.2.zip",
-            "reference": "8.x-4.2",
-            "shasum": "93e8094e9d4c57a0ea9afd9e6bfb2ef18c47d09b"
+            "url": "https://ftp.drupal.org/files/projects/salesforce-8.x-4.3.zip",
+            "reference": "8.x-4.3",
+            "shasum": "0321e169ef222a2bc61b40789d327b928417ae20"
         },
         "require": {
             "consolidation/output-formatters": "^3.2.0 || ^4.1",
-            "drupal/core": "^8.7.7 || ^9",
+            "drupal/core": "^8.7.7 || 9.0.*",
             "ext-json": "*",
             "lusitanian/oauth": "^0.8.11"
         },
@@ -4980,8 +4980,8 @@
         "type": "drupal-module",
         "extra": {
             "drupal": {
-                "version": "8.x-4.2",
-                "datestamp": "1616088748",
+                "version": "8.x-4.3",
+                "datestamp": "1632765348",
                 "security-coverage": {
                     "status": "covered",
                     "message": "Covered by Drupal's security advisory policy"
@@ -9602,7 +9602,8 @@
                 "url": "https://tidelift.com/funding/github/packagist/swiftmailer/swiftmailer",
                 "type": "tidelift"
             }
-        ]
+        ],
+        "abandoned": "symfony/mailer"
     },
     {
         "name": "symfony-cmf/routing",
@@ -12157,7 +12158,8 @@
                 "email": "bschussek@gmail.com"
             }
         ],
-        "description": "A robust cross-platform utility for normalizing, comparing and modifying file paths."
+        "description": "A robust cross-platform utility for normalizing, comparing and modifying file paths.",
+        "abandoned": "symfony/filesystem"
     },
     {
         "name": "willdurand/geocoder",
