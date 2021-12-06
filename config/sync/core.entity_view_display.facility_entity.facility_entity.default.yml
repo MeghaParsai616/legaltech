@@ -226,7 +226,7 @@ content:
     region: content
     settings: {  }
     third_party_settings: {  }
-  facility_parent_organization:
+  facility_parent_org:
     label: hidden
     type: entity_reference_entity_view
     weight: 77

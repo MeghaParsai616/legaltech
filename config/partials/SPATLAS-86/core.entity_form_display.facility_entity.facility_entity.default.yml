@@ -1,0 +1,997 @@
+uuid: 33de5592-4ab4-4d45-a522-ea3d65c3f107
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.facility_entity.facility_entity.field_exported
+    - field.field.facility_entity.facility_entity.field_facility_geofield
+  module:
+    - address
+    - create_facility_entity
+    - datetime
+    - geofield
+    - path
+    - telephone
+id: facility_entity.facility_entity.default
+targetEntityType: facility_entity
+bundle: facility_entity
+mode: default
+content:
+  acamprosate:
+    label: above
+    type: options_select
+    weight: 84
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  accreditation_fac:
+    label: above
+    type: entity_reference_autocomplete
+    weight: 77
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  accreditation_ip:
+    label: above
+    type: entity_reference_autocomplete
+    weight: 76
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  accreditation_op:
+    label: above
+    type: entity_reference_autocomplete
+    weight: 74
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  accreditation_res:
+    label: above
+    type: entity_reference_autocomplete
+    weight: 75
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  age_specific_programming:
+    label: above
+    type: entity_reference_autocomplete
+    weight: 60
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  attested:
+    type: boolean_checkbox
+    weight: 13
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  behavioral_therapies_fac:
+    label: above
+    type: entity_reference_autocomplete
+    weight: 89
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  behavioral_therapies_ip:
+    label: above
+    type: entity_reference_autocomplete
+    weight: 58
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  behavioral_therapies_op:
+    label: above
+    type: entity_reference_autocomplete
+    weight: 87
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  behavioral_therapies_res:
+    label: above
+    type: entity_reference_autocomplete
+    weight: 33
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  behavioral_therapy_at_loc:
+    type: boolean_checkbox
+    weight: 4
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  buprenorphine_any_form:
+    label: above
+    type: options_select
+    weight: 101
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  buprenorphine_implant:
+    label: above
+    type: options_select
+    weight: 102
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  buprenorphine_injection:
+    label: above
+    type: options_select
+    weight: 103
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  buprenorphine_w_naloxone:
+    label: above
+    type: options_select
+    weight: 105
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  buprenorphine_w_out_naloxone:
+    label: above
+    type: options_select
+    weight: 104
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  case_id:
+    type: number
+    weight: 2
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
+  case_id_pes:
+    type: number
+    weight: 7
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
+  coordinated_care_for_mental_and:
+    label: above
+    type: entity_reference_autocomplete
+    weight: 36
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  disulfiram:
+    label: above
+    type: options_select
+    weight: 91
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  examines_six_factors_intake:
+    label: above
+    type: options_select
+    weight: 81
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  facility_address:
+    type: address_default
+    weight: 14
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  facility_email:
+    type: email_default
+    weight: 6
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  facility_features:
+    label: above
+    type: entity_reference_autocomplete
+    weight: 37
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  facility_hours_ip:
+    type: string_textarea
+    weight: 10
+    region: content
+    settings:
+      placeholder: ''
+      rows: 5
+    third_party_settings: {  }
+  facility_hours_op:
+    type: string_textarea
+    weight: 11
+    region: content
+    settings:
+      placeholder: ''
+      rows: 5
+    third_party_settings: {  }
+  facility_mission:
+    type: string_textarea
+    weight: 9
+    region: content
+    settings:
+      placeholder: ''
+      rows: 5
+    third_party_settings: {  }
+  facility_parent_org:
+    label: above
+    type: entity_reference_autocomplete
+    weight: 78
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  facility_parent_organization:
+    label: above
+    type: entity_reference_autocomplete
+    weight: 78
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  facility_phone:
+    type: telephone_default
+    weight: 12
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
+  facility_state:
+    label: above
+    type: entity_reference_autocomplete
+    weight: 80
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  facility_webpage:
+    type: uri
+    weight: 79
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_exported:
+    weight: 110
+    settings:
+      display_label: true
+    third_party_settings: {  }
+    type: boolean_checkbox
+    region: content
+  field_facility_geofield:
+    type: geofield_latlon
+    weight: 109
+    region: content
+    settings:
+      html5_geolocation: false
+    third_party_settings: {  }
+  helps_if_no_beds:
+    label: above
+    type: options_select
+    weight: 62
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  individual_counseling_fac:
+    label: above
+    type: options_select
+    weight: 22
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  individual_counseling_ip:
+    label: above
+    type: options_select
+    weight: 28
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  individual_counseling_op:
+    label: above
+    type: options_select
+    weight: 26
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  individual_counseling_res:
+    label: above
+    type: options_select
+    weight: 27
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  injectable_naltrexone_aud:
+    label: above
+    type: options_select
+    weight: 92
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  injectable_naltrexone_oud:
+    label: above
+    type: options_select
+    weight: 99
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  intake_asam_measures:
+    label: above
+    type: entity_reference_autocomplete
+    weight: 71
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  lab_tests_track_progress_fac:
+    label: above
+    type: options_select
+    weight: 24
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  lab_tests_track_progress_ip:
+    label: above
+    type: options_select
+    weight: 15
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  lab_tests_track_progress_op:
+    label: above
+    type: options_select
+    weight: 18
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  lab_tests_track_progress_res:
+    label: above
+    type: options_select
+    weight: 20
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  lgbtq_welcoming:
+    label: above
+    type: entity_reference_autocomplete
+    weight: 68
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  medications_for_alcohol_use_diso:
+    label: above
+    type: entity_reference_autocomplete
+    weight: 88
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  medications_for_opioid_use_disor:
+    label: above
+    type: entity_reference_autocomplete
+    weight: 106
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  meds_for_aud:
+    label: above
+    type: options_select
+    weight: 94
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  meds_for_oud:
+    label: above
+    type: options_select
+    weight: 82
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  meds_offered_for_mh_fac:
+    label: above
+    type: options_select
+    weight: 32
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  meds_offered_for_mh_ip:
+    label: above
+    type: options_select
+    weight: 34
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  meds_offered_for_mh_op:
+    label: above
+    type: options_select
+    weight: 54
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  meds_offered_for_mh_res:
+    label: above
+    type: options_select
+    weight: 56
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  mental_health_questions_at_loc:
+    type: boolean_checkbox
+    weight: 5
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  methadone:
+    label: above
+    type: options_select
+    weight: 95
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  mh_staffing_fac:
+    label: above
+    type: entity_reference_autocomplete
+    weight: 53
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  mh_staffing_ip:
+    label: above
+    type: entity_reference_autocomplete
+    weight: 57
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  mh_staffing_op:
+    label: above
+    type: entity_reference_autocomplete
+    weight: 30
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  mh_staffing_res:
+    label: above
+    type: entity_reference_autocomplete
+    weight: 31
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  naloxone_available_onsite:
+    label: above
+    type: options_select
+    weight: 97
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  naloxone_training_offered:
+    label: above
+    type: entity_reference_autocomplete
+    weight: 96
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  naltrexone_any_form:
+    label: above
+    type: options_select
+    weight: 98
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  name:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  no_beds_interim_services:
+    label: above
+    type: entity_reference_autocomplete
+    weight: 61
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  offers_behavioral_therapy:
+    label: above
+    type: options_select
+    weight: 90
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  offers_mh_care_fac:
+    label: above
+    type: options_select
+    weight: 16
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  offers_mh_care_ip:
+    label: above
+    type: options_select
+    weight: 29
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  offers_mh_care_op:
+    label: above
+    type: options_select
+    weight: 55
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  offers_mh_care_res:
+    label: above
+    type: options_select
+    weight: 46
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  offers_ph_care_fac:
+    label: above
+    type: options_select
+    weight: 52
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  offers_ph_care_ip:
+    label: above
+    type: options_select
+    weight: 51
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  offers_ph_care_op:
+    label: above
+    type: options_select
+    weight: 49
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  offers_ph_care_res:
+    label: above
+    type: options_select
+    weight: 50
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  offers_same_day_appointments:
+    label: above
+    type: options_select
+    weight: 63
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  offers_sliding_fee_scale:
+    label: above
+    type: options_select
+    weight: 64
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  offers_testing_fac:
+    label: above
+    type: entity_reference_autocomplete
+    weight: 45
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  offers_testing_ip:
+    label: above
+    type: entity_reference_autocomplete
+    weight: 44
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  offers_testing_op:
+    label: above
+    type: entity_reference_autocomplete
+    weight: 40
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  offers_testing_res:
+    label: above
+    type: entity_reference_autocomplete
+    weight: 42
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  oral_naltrexone_aud:
+    label: above
+    type: options_select
+    weight: 93
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  oral_naltrexone_oud:
+    label: above
+    type: options_select
+    weight: 100
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  other_languages_spoken:
+    label: above
+    type: entity_reference_autocomplete
+    weight: 67
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  path:
+    type: path
+    weight: 108
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  payment_options:
+    label: above
+    type: entity_reference_autocomplete
+    weight: 38
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  payment_options_full:
+    label: above
+    type: entity_reference_autocomplete
+    weight: 66
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  ph_questions_at_loc:
+    type: boolean_checkbox
+    weight: 1
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  ph_staffing_fac:
+    label: above
+    type: entity_reference_autocomplete
+    weight: 47
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  ph_staffing_ip:
+    label: above
+    type: entity_reference_autocomplete
+    weight: 35
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  ph_staffing_op:
+    label: above
+    type: entity_reference_autocomplete
+    weight: 41
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  ph_staffing_res:
+    label: above
+    type: entity_reference_autocomplete
+    weight: 43
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  private_insurance_accepted:
+    label: above
+    type: entity_reference_autocomplete
+    weight: 65
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  recovery_support_services:
+    label: above
+    type: options_select
+    weight: 48
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  salesforce_id:
+    type: string_textfield
+    weight: 1
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  special_groups_served:
+    label: above
+    type: entity_reference_autocomplete
+    weight: 69
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  substance_focus:
+    label: above
+    type: entity_reference_autocomplete
+    weight: 73
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  support_services:
+    label: above
+    type: entity_reference_autocomplete
+    weight: 39
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  survey_date:
+    type: datetime_datelist
+    weight: 8
+    region: content
+    settings:
+      increment: 15
+      date_order: YMD
+      time_type: '24'
+    third_party_settings: {  }
+  tobacco_policy:
+    label: above
+    type: options_select
+    weight: 72
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  track_asam_measures_fac:
+    label: above
+    type: entity_reference_autocomplete
+    weight: 86
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  track_asam_measures_ip:
+    label: above
+    type: entity_reference_autocomplete
+    weight: 85
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  track_asam_measures_op:
+    label: above
+    type: entity_reference_autocomplete
+    weight: 59
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  track_asam_measures_res:
+    label: above
+    type: entity_reference_autocomplete
+    weight: 83
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  tracking_questions_at_loc:
+    type: boolean_checkbox
+    weight: 3
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  tracks_six_factors_fac:
+    label: above
+    type: options_select
+    weight: 25
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  tracks_six_factors_ip:
+    label: above
+    type: options_select
+    weight: 23
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  tracks_six_factors_op:
+    label: above
+    type: options_select
+    weight: 19
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  tracks_six_factors_res:
+    label: above
+    type: options_select
+    weight: 21
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  treatment_type:
+    label: above
+    type: entity_reference_autocomplete
+    weight: 70
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  user_id:
+    type: entity_reference_autocomplete
+    weight: 107
+    settings:
+      match_operator: CONTAINS
+      size: 60
+      placeholder: ''
+      match_limit: 10
+    region: content
+    third_party_settings: {  }
+  uses_ehr:
+    label: above
+    type: options_select
+    weight: 17
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+hidden: {  }
