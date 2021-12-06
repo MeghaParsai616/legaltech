@@ -13,11 +13,11 @@ config:
 services:
   appserver:
     xdebug: "debug,develop"
-#    overrides:
-#      environment:
-#        # Support debugging Drush with XDEBUG.
-#        PHP_IDE_CONFIG: "serverName=appserver"
-#        XDEBUG_SESSION_START: lando
+    overrides:
+      environment:
+        # Support debugging Drush with XDEBUG.
+        PHP_IDE_CONFIG: "serverName=appserver"
+        XDEBUG_SESSION_START: lando
   inbox:
     labels:
       traefik.enable: 'true'
