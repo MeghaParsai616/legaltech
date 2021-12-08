@@ -62,6 +62,10 @@ class GTranslateLanguageBlock extends BlockBase {
 
   /**
    * Returns block content.
+   *
+   * @param $gtranslate_method
+   *
+   * @return string $block_content
    */
   protected function getBlockContent($gtranslate_method) {
     $gtranslate_main_lang = $this->settings->get('gtranslate_main_lang');
@@ -80,6 +84,10 @@ class GTranslateLanguageBlock extends BlockBase {
 
   /**
    * Onfly Translation block.
+   *
+   * @param $gtranslate_method
+   *
+   * @return string $block_content
    */
   protected function getBlockContentOnFly($gtranslate_method) {
     $gtranslate_main_lang = $this->settings->get('gtranslate_main_lang');
@@ -103,6 +111,8 @@ class GTranslateLanguageBlock extends BlockBase {
 
   /**
    * Redirect translation block.
+   *
+   * @return string $block_content
    */
   protected function getBlockContentRedirect($gtranslate_method) {
     $gtranslate_new_window = $this->settings->get('gtranslate_new_window');
@@ -134,6 +144,8 @@ class GTranslateLanguageBlock extends BlockBase {
 
   /**
    * Returns New Window Content.
+   *
+   * @return string $block_content
    */
   protected function getNewWindowContent() {
     $block_content = '<script>';
@@ -177,6 +189,8 @@ class GTranslateLanguageBlock extends BlockBase {
 
   /**
    * Returns block content.
+   *
+   * @return string $block_content
    */
   protected function getSameWindowContent() {
     $block_content = '<script>';
@@ -219,7 +233,9 @@ class GTranslateLanguageBlock extends BlockBase {
   /**
    * GTranslate scripts.
    *
-   * @return void
+   * @param $gtranslate_method
+   *
+   * @return string $block_content
    */
   protected function getGtranslateWidget($gtranslate_method) {
     $gtranslate_main_lang = $this->settings->get('gtranslate_main_lang');

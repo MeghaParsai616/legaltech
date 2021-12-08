@@ -1,0 +1,18 @@
+uuid: 398246bc-3b2a-4898-a572-656880cb3fa6
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: node.field_use_hero_image
+field_name: field_use_hero_image
+entity_type: node
+type: boolean
+settings: {  }
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

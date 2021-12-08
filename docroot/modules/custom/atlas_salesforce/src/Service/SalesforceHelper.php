@@ -17,6 +17,9 @@ class SalesforceHelper {
   /** @var \Drupal\Core\Entity\EntityStorageInterface  */
   protected $termStorage;
 
+  /** @var \Psr\Log\LoggerInterface */
+  protected $logger;
+
   public function __construct() {
     $this->client = \Drupal::service('salesforce.client');
     $this->termStorage = \Drupal::service('entity_type.manager')->getStorage('taxonomy_term');
@@ -37,7 +40,7 @@ class SalesforceHelper {
       $result = $this->client->query($query);
     }
     catch (\Exception $e) {
-      //
+      \Drupal::logger('atlas_salesforce')->warning($e->getMessage());
     }
 
     $sfids = [];
@@ -117,6 +120,7 @@ class SalesforceHelper {
       try {
         $field_definition = $describe->getField($field);
       } catch (\Exception $e) {
+        $this->logger->warning($e->getMessage());
         continue;
       }
 
@@ -204,10 +208,10 @@ class SalesforceHelper {
     return $tids;
   }
 
-  public function getTermId($name, $vid) {
+  public function getTermId($value, $vid, $field='name') {
     $properties = [];
-    if (!empty($name)) {
-      $properties['name'] = $name;
+    if (!empty($value)) {
+      $properties[$field] = $value;
     }
     if (!empty($vid)) {
       $properties['vid'] = $vid;

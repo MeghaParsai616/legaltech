@@ -1,0 +1,13 @@
+rest_api_version:
+  label: ''
+  url: ''
+  version: '39.0'
+use_latest: true
+global_push_limit: null
+pull_max_queue_size: null
+show_all_objects: null
+standalone: null
+limit_mapped_object_revisions: null
+salesforce_auth_provider: atlas_salesforce
+_core:
+  default_config_hash: EjFTlHhnxj9PlzBk2nJ7rVdK1MdUy67s4U9n84FuMho

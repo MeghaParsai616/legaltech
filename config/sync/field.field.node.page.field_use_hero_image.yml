@@ -1,0 +1,23 @@
+uuid: af24745f-9fef-4ba9-93f5-dedf5b303549
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_use_hero_image
+    - node.type.page
+id: node.page.field_use_hero_image
+field_name: field_use_hero_image
+entity_type: node
+bundle: page
+label: 'Use Hero Image'
+description: 'Should this page display a hero image before the content? Check if yes.'
+required: false
+translatable: false
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

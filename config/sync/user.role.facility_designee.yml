@@ -1,0 +1,9 @@
+uuid: 60abadae-d79c-49a0-8604-46eb9cf8fd20
+langcode: en
+status: true
+dependencies: {  }
+id: facility_designee
+label: 'Facility Designee'
+weight: 5
+is_admin: null
+permissions: {  }

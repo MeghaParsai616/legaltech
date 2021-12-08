@@ -1,0 +1,13 @@
+uuid: b276d1b3-7d23-40db-a3fd-45401dfb26de
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+_core:
+  default_config_hash: NG6qwf1zld9BI3RKvMqaJAP9kAvmjkH44qPJrhUrMBU
+name: 'LGBTQ Welcoming'
+vid: lgbtq_welcoming
+description: 'LGBTQ Welcoming vocabulary'
+weight: 0

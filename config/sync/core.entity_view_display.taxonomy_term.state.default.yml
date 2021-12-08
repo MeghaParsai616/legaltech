@@ -1,0 +1,44 @@
+uuid: 486b953f-c91a-4567-b9ed-d9e9c0a2f9da
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.taxonomy_term.state.field_full_state_name
+    - field.field.taxonomy_term.state.field_state_code
+    - taxonomy.vocabulary.state
+  module:
+    - text
+_core:
+  default_config_hash: JXy9lYildetcK0yLVHDyDV5zSjvR356ssA62L62wIAQ
+id: taxonomy_term.state.default
+targetEntityType: taxonomy_term
+bundle: state
+mode: default
+content:
+  description:
+    label: hidden
+    type: text_default
+    weight: 0
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_full_state_name:
+    weight: 1
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    type: string
+    region: content
+  field_state_code:
+    weight: 2
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    type: string
+    region: content
+hidden:
+  field_st: true
+  langcode: true
+  search_api_excerpt: true

@@ -1,0 +1,13 @@
+uuid: 2d274dcd-9cec-42f9-8a4d-66116d84421b
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+_core:
+  default_config_hash: '-ICBRH9ugc3wuXAe0yTbrlV_7iUFS_VIzwdHdX5Xc9w'
+name: 'Behavioral therapies_fac'
+vid: behavioral_therapies_fac
+description: 'Behavioral therapies_fac vocabulary'
+weight: 0

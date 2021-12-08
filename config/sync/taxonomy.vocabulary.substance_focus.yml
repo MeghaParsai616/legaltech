@@ -1,0 +1,13 @@
+uuid: 69af821b-5876-45fe-bcbc-098564ce2205
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+_core:
+  default_config_hash: mKYxQJPApnmWRmkxsXfXKle-aYeja5Lwtw_JjoOFt2A
+name: 'Substance Focus'
+vid: substance_focus
+description: 'Substance Focus vocabulary'
+weight: 0

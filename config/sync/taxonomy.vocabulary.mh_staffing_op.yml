@@ -1,0 +1,13 @@
+uuid: 9ee43102-2914-4353-9a7b-76ba574eb465
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+_core:
+  default_config_hash: huhCEcDXN6x7PIWqSWH2IFjfy0pCQBjbKlw3zIHyHlA
+name: 'MH staffing_OP'
+vid: mh_staffing_op
+description: 'MH staffing_OP vocabulary'
+weight: 0

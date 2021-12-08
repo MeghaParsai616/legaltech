@@ -1,0 +1,22 @@
+uuid: 51c3722b-f063-4821-84a4-bc7ca11a98ee
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - atlas
+_core:
+  default_config_hash: 9EoWV2Lot6FVSr50t4hoKgiz1LIXYWNG-IIPYsWxBqo
+id: atlas_content
+theme: atlas
+region: content
+weight: -17
+provider: null
+plugin: system_main_block
+settings:
+  id: system_main_block
+  label: 'Main page content'
+  provider: system
+  label_display: '0'
+visibility: {  }

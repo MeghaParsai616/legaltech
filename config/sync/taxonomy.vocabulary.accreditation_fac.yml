@@ -1,0 +1,13 @@
+uuid: 7c12548d-35cc-4692-8b17-e739b849c901
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+_core:
+  default_config_hash: 6d1K3M0KQye_LcsYsPHa__1J_9TIR8ekWVS6-8WPcfs
+name: Accreditation_fac
+vid: accreditation_fac
+description: 'Accreditation_fac vocabulary'
+weight: 0

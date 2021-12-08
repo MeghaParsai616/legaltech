@@ -1,0 +1,34 @@
+uuid: 4afc5309-47a3-4ac1-87e9-5f6e4429f882
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.collapsible.field_collapse_body
+    - field.field.paragraph.collapsible.field_collapse_heading
+    - paragraphs.paragraphs_type.collapsible
+  module:
+    - text
+id: paragraph.collapsible.default
+targetEntityType: paragraph
+bundle: collapsible
+mode: default
+content:
+  field_collapse_body:
+    weight: 1
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+    type: text_textarea
+    region: content
+  field_collapse_heading:
+    weight: 0
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+    type: text_textfield
+    region: content
+hidden:
+  created: true
+  status: true

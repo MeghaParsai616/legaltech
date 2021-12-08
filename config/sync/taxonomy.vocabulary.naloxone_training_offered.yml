@@ -1,0 +1,13 @@
+uuid: aac4b870-1b83-4619-8640-8360b8508fbd
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+_core:
+  default_config_hash: 1dgAmrO2OqikLI3shgZILjG0OHZ2hD2VjaIalRHiGVk
+name: 'Naloxone training offered'
+vid: naloxone_training_offered
+description: 'Naloxone training offered vocabulary'
+weight: 0

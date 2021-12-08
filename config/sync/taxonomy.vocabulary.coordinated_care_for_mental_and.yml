@@ -1,0 +1,13 @@
+uuid: c0c6f4c7-94c8-42d4-8cd5-49c300cfc4af
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+_core:
+  default_config_hash: D0WBVCkK5HVCrxJGFDE6giWiUIJrtofMKoyPwniXHEk
+name: 'Coordinated Care for Mental and Physical Health'
+vid: coordinated_care_for_mental_and
+description: 'Coordinated Care for Mental and Physical Health vocabulary'
+weight: 0

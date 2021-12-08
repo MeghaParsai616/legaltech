@@ -1,0 +1,13 @@
+uuid: 2f68f28c-99d2-42a5-bbb1-30140705a809
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+_core:
+  default_config_hash: _OOpiVq_6rhAiICjeautcN1zAM1zVeQvsgdseK38bu8
+name: 'Track ASAM measures_IP'
+vid: track_asam_measures_ip
+description: 'Track ASAM measures_IP vocabulary'
+weight: 0

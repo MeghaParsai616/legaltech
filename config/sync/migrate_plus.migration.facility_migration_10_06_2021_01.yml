@@ -1,0 +1,36 @@
+uuid: 15990180-0f27-408b-ad0a-0b5ca6c5bff2
+langcode: en
+status: true
+dependencies: {  }
+id: facility_migration_10_06_2021_01
+class: null
+field_plugin_method: null
+cck_plugin_method: null
+migration_tags: null
+migration_group: null
+label: 'Facility Excel data migration with all columns and rows'
+source:
+  plugin: spreadsheet
+  file: modules/custom/excel_data/sources/facility_tax4.xlsx
+  worksheet: data_sheet
+  origin: A2
+  header_row: 1
+  columns:
+    - id
+    - v2_1
+    - v2_2
+  constants:
+    AUTHORED_BY: 1
+    SURVEY_DATE: '2020-01-31'
+    COUNTRY: US
+  row_index_column: 'Document Row Index'
+  keys:
+    id:
+      type: integer
+process:
+  user_id: constants/AUTHORED_BY
+  name: v2_1
+  facility_address/address_line1: v2_2
+destination:
+  plugin: 'entity:facility_entity'
+migration_dependencies: null

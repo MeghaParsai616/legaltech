@@ -1,0 +1,13 @@
+uuid: 2417bdff-061d-4c19-9c90-6b2b724b1f40
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+_core:
+  default_config_hash: QezChVFfe1GENbdpvwKInU2wtNhMiRdVmLF-7xSRRqg
+name: 'Medications for Opioid Use Disorder_search'
+vid: medications_for_opioid_use_disor
+description: 'Medications for Opioid Use Disorder_search vocabulary'
+weight: 0

@@ -1,0 +1,170 @@
+uuid: 36841875-008f-4471-bec1-8d401ab26041
+langcode: en
+status: true
+dependencies:
+  module:
+    - create_pes_entity
+    - datetime
+    - options
+    - taxonomy
+    - user
+id: pes.pes.default
+targetEntityType: pes
+bundle: pes
+mode: default
+content:
+  ability_to_deal:
+    label: hidden
+    type: list_default
+    weight: 2
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  case_id:
+    label: hidden
+    type: number_integer
+    weight: 1
+    region: content
+    settings:
+      thousand_separator: ''
+      prefix_suffix: true
+    third_party_settings: {  }
+  date_submitted:
+    label: hidden
+    type: datetime_default
+    settings:
+      timezone_override: ''
+      format_type: review_date
+    weight: 1
+    region: content
+    third_party_settings: {  }
+  extent_helped:
+    label: hidden
+    type: list_default
+    weight: 2
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  facility_id:
+    label: hidden
+    type: number_integer
+    weight: 1
+    region: content
+    settings:
+      thousand_separator: ''
+      prefix_suffix: true
+    third_party_settings: {  }
+  facility_rating:
+    label: hidden
+    type: number_integer
+    weight: 1
+    region: content
+    settings:
+      thousand_separator: ''
+      prefix_suffix: true
+    third_party_settings: {  }
+  info_on_services:
+    label: hidden
+    type: list_default
+    weight: 2
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  length_of_treatment:
+    label: hidden
+    type: list_default
+    weight: 2
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  name:
+    label: above
+    type: string
+    weight: -4
+    region: content
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+  nlp_or_human_review:
+    label: hidden
+    type: list_default
+    weight: 2
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  pes_state:
+    label: hidden
+    type: entity_reference_rss_category
+    weight: 2
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  publish_review:
+    label: hidden
+    type: boolean
+    weight: 1
+    region: content
+    settings:
+      format: default
+      format_custom_false: ''
+      format_custom_true: ''
+    third_party_settings: {  }
+  respondent_type:
+    label: hidden
+    type: list_default
+    weight: 2
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  session_id:
+    label: hidden
+    type: string
+    weight: 1
+    region: content
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+  staff_showed_respect:
+    label: hidden
+    type: list_default
+    weight: 2
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  talked_including_family:
+    label: hidden
+    type: list_default
+    weight: 2
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  text_review_edited:
+    label: hidden
+    type: basic_string
+    weight: 1
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  text_review_raw:
+    label: hidden
+    type: basic_string
+    weight: 1
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  treatment_right_away:
+    label: hidden
+    type: list_default
+    weight: 2
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  user_id:
+    label: hidden
+    type: author
+    weight: 0
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+hidden:
+  search_api_excerpt: true
