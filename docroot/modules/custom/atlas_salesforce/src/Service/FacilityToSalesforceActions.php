@@ -5,6 +5,7 @@ namespace Drupal\atlas_salesforce\Service;
 use Drupal\Core\Entity\ContentEntityInterface;
 use Drupal\salesforce\Rest\RestException;
 use Drupal\salesforce\SObject;
+use Drupal\taxonomy\Entity\Term;
 use Exception;
 
 const CRON_SYNC_PULL_LIMIT = 100;
@@ -154,7 +155,7 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
       $state_code = array_search($state_name, $states);
 
       // First address line will be the BillingStreet until the first comma.
-      list($address_line1, $address_line2) = explode(',', $account->field('BillingStreet'), 2);
+      [$address_line1, $address_line2] = explode(',', $account->field('BillingStreet'), 2);
       $address->set('address_line1', trim($address_line1));
       $address->set('address_line2', trim($address_line2));
 
@@ -168,6 +169,9 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
 
       $parent_organization_tids = $this->sfHelper->getTermIds($account->field('Parent_Organization__c'), 'parent_organization');
       $updated_entity->set('facility_parent_organization', $parent_organization_tids);
+
+      $parent_org_tids = $this->sfHelper->getTermIds($account->field('ParentId'), 'parent_org');
+      $updated_entity->set('facility_parent_org', $parent_org_tids);
 
       $updated_entity->set('offers_sliding_fee_scale', $account->field('Offers_Sliding_Fee_Scale__c'));
       $updated_entity->set('facility_email', $account->field('Email__c'));
@@ -194,7 +198,7 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
       $state_name = $account->field('BillingState');
       $state_code = array_search($state_name, $states);
       // First address line will be the BillingStreet value until the first comma.
-      list($address_line1, $address_line2) = explode(',', $account->field('BillingStreet'), 2);
+      [$address_line1, $address_line2] = explode(',', $account->field('BillingStreet'), 2);
       // Treatment type.
       $treatment_type_tids = $this->sfHelper->getTermIds(
         $account->field('Treatment_Type__c'),
@@ -295,22 +299,19 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
     }
   }
 
-  public function syncParents($vid, $sfid = NULL) {
+  public function syncParentAccounts($vid, $sfid = NULL) {
     $parentOrgData = $this->sfHelper->getParentAccounts($sfid);
 
     $counts = [
       'updated' => 0,
       'created' => 0,
-      'skipped' => 0
+      'skipped' => 0,
     ];
     foreach ($parentOrgData as $data) {
-      $term = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadByProperties([
-        'vid' => $vid,
-        'field_salesforce_id' => $data->field('Id'),
-      ]);
+      $term = $this->sfHelper->getTerm(array('field_salesforce_id' => $data->field('Id')), $vid);
 
       if (!empty($term)) {
-        if ($term->lable() != $data->field('Name')) {
+        if ($term->getName() != $data->fields('Name')) {
           $term->setName($data->field('Name'));
           $term->save();
           $counts['updated']++;
@@ -333,11 +334,16 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
     return $counts;
   }
 
+  public function linkParentAccounts() {
+
+  }
+
   public function supportsAction(ContentEntityInterface $entity = NULL, $action) {
     $sync_actions = [
       'syncPull',
       'syncPush',
-      'syncParents',
+      'syncParentAccounts',
+      'getParentID',
     ];
     if (in_array($action, $sync_actions)) {
       return TRUE;

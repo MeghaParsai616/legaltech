@@ -1,7 +1,5 @@
 <?php
 
-use Drupal\taxonomy\Entity\Term;
-
 /**
  * Implements hook_drush_comand().
  */
@@ -15,10 +13,22 @@ function atlas_salesforce_drush_command() {
       'drush poi' => 'Import Parent Org taxonomy.',
     ],
   ];
+  $commands['parent-organization-link'] = [
+    'description' => 'Link `Parent Org` Taxonomy ',
+    'aliases' => ['poi'],
+    'arguments' => [],
+    'options' => [],
+    'examples' => [
+      'drush pol' => 'Link Parent Org terms to facilities.',
+    ],
+  ];
 
   return $commands;
 }
 
+/**
+ * Import all parent account taxonomy terms.
+ */
 function drush_atlas_salesforce_parent_organization_import() {
   $vid = 'parent_org';
 
@@ -37,10 +47,22 @@ function drush_atlas_salesforce_parent_organization_import() {
     return;
   }
 
-  $counts = \Drupal::service('atlas2sf')->syncParents($vid);
+  $counts = \Drupal::service('atlas2sf')->syncParentAccounts($vid);
 
   drush_print(dt(
-    "Parent Organization terms have been updated:\n\tUpdated: @updated\n\tCreated: @created",
-    ['@updated' => $counts['updated'], '@created' => $counts['created']]
+    "Parent Org terms have been updated:\n\tUpdated: @updated\n\tCreated: @created\n\tSkipped: @skipped",
+    ['@updated' => $counts['updated'], '@created' => $counts['created'], '@skipped' => $counts['skipped']]
+  ));
+}
+
+/**
+ * Link parent account terms to Facilities.
+ */
+function drush_atlas_salesforce_parent_organization_link() {
+  $counts = \Drupal::service('atlas2sf')->linkParentAccounts();
+
+  drush_print(dt(
+    "Facility Parent Org terms have been linked:\n\tUpdated: @updated\n\tCreated: @created\n\tSkipped: @skipped",
+    ['@updated' => $counts['updated'], '@created' => $counts['created'], '@skipped' => $counts['skipped']]
   ));
 }

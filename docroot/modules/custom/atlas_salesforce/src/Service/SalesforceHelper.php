@@ -8,6 +8,8 @@ use Drupal\Core\Entity\ContentEntityInterface;
 use Drupal\Core\Field\FieldItemListInterface;
 use Drupal\salesforce\SelectQuery;
 use Drupal\salesforce\SFID;
+use Drupal\taxonomy\Entity\Term;
+use Drupal\taxonomy\TermInterface;
 
 class SalesforceHelper {
 
@@ -79,6 +81,33 @@ class SalesforceHelper {
     if ($result) {
       foreach ($result->records() as $id => $record) {
         $data[$id] = $record;
+      }
+    }
+    return $data;
+  }
+
+  /**
+   * Returns the list of Account Ids that need to be synced.
+   */
+  public function getParentID($sfid) {
+    $query = new SelectQuery('Account');
+    $query->fields = [
+      'ParentId',
+    ];
+    $query->conditions[] = ['Id', '=', "'$sfid'"];
+
+    $result = NULL;
+    try {
+      $result = $this->client->query($query);
+    }
+    catch (\Exception $e) {
+      \Drupal::logger('atlas_salesforce')->warning($e->getMessage());
+    }
+
+    $data = [];
+    if ($result) {
+      foreach ($result->records() as $id => $record) {
+        $data[] = $id;
       }
     }
     return $data;
@@ -252,7 +281,18 @@ class SalesforceHelper {
     return $term instanceof ContentEntityInterface ? $term->id() : NULL;
   }
 
-
+  public function getTerm(array $info, string $vid) {
+    $properties = [];
+    foreach ($info as $key => $value) {
+      $properties[$key] = $value;
+    }
+    if (!empty($vid)) {
+      $properties['vid'] = $vid;
+    }
+    $terms = $this->termStorage->loadByProperties($properties);
+    $term = reset($terms);
+    return $term instanceof Term ? $term : NULL;
+  }
 
   /**
    * Returns the list of Account Ids that need to be synced.
