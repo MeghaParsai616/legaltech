@@ -13,6 +13,20 @@ dev:
   paths:
     drush-script: drush9
 
+# Application 'atlas', environment 'test'.
+test:
+  root: /var/www/html/atlas.test/docroot
+  ac-site: atlas
+  ac-env: test
+  ac-realm: prod
+  uri: atlasstg.prod.acquia-sites.com
+  test.livedev:
+    parent: '@atlas.test'
+    root: /mnt/gfs/atlas.test/livedev/docroot
+  host: atlasstg.ssh.prod.acquia-sites.com
+  user: atlas.test
+  paths:
+    drush-script: drush9
 
 # Application 'atlas', environment 'prod'.
 prod:
@@ -29,7 +43,6 @@ prod:
   paths:
     drush-script: drush9
 
-
 # Application 'atlas', environment 'ra'.
 ra:
   root: /var/www/html/atlas.ra/docroot
@@ -44,22 +57,4 @@ ra:
   user: atlas.ra
   paths:
     drush-script: drush9
-
-  # Application 'atlas', environment 'test'.
-  test:
-    root: /var/www/html/atlas.test/docroot
-    ac-site: atlas
-    ac-env: test
-    ac-realm: prod
-    uri: atlasstg.prod.acquia-sites.com
-    test.livedev:
-      parent: '@atlas.test'
-      root: /mnt/gfs/atlas.test/livedev/docroot
-    host: atlasstg.ssh.prod.acquia-sites.com
-    user: atlas.test
-    paths:
-      drush-script: drush9
-
-
-
 
