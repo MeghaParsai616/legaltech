@@ -181,6 +181,7 @@ class SalesforceHelper {
       try {
         $field_definition = $describe->getField($field);
       } catch (\Exception $e) {
+        $this->logger->warning($e->getMessage());
         continue;
       }
 
@@ -268,10 +269,10 @@ class SalesforceHelper {
     return $tids;
   }
 
-  public function getTermId($name, $vid) {
+  public function getTermId($value, $vid, $field='name') {
     $properties = [];
-    if (!empty($name)) {
-      $properties['name'] = $name;
+    if (!empty($value)) {
+      $properties[$field] = $value;
     }
     if (!empty($vid)) {
       $properties['vid'] = $vid;

@@ -2,17 +2,17 @@
 
 namespace Drupal\atlas_salesforce\Service;
 
+use Drupal\Core\Cache\Cache;
 use Drupal\Core\Entity\ContentEntityInterface;
+use Drupal\Core\Entity\EntityMalformedException;
 use Drupal\salesforce\Rest\RestException;
 use Drupal\salesforce\SObject;
 use Drupal\taxonomy\Entity\Term;
 use Exception;
 
-const CRON_SYNC_PULL_LIMIT = 100;
-
-const CRON_SYNC_PUSH_LIMIT = 100;
-
-const PROD_BASE_PATH = 'https://www.treatmentatlas.org';
+define("CRON_SYNC_PULL_LIMIT", 100);
+define("CRON_SYNC_PUSH_LIMIT", 100);
+define("PROD_BASE_PATH", 'https://www.treatmentatlas.org');
 
 class FacilityToSalesforceActions implements SalesforceActionsInterface {
 
@@ -54,6 +54,7 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
     $sf_sync_field = 'Id';
     $sf_id = $entity->salesforce_id->value ?? '';
 
+    $atlas_url = $entity->toUrl()->setAbsolute(TRUE)->toString();
     $private_insurance_accepted = $this->sfHelper->getTermNames($entity->private_insurance_accepted);
     $treatment_type = $this->sfHelper->getTermNames($entity->treatment_type);
     $address = $entity->facility_address->first()->getValue();
@@ -70,7 +71,7 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
         'Phone' => $entity->facility_phone->value ?? '',
         'Mission_Statement__c' => $entity->facility_mission->value ?? '',
         'Website' => $entity->facility_webpage->value ?? '',
-        'ATLAS_URL__c' => PROD_BASE_PATH . $entity->toUrl()->toString() ?? '',
+        'ATLAS_URL__c' => $atlas_url ?? '',
         'Treatment_Type__c' => $treatment_type,
         'BillingStreet' => implode(', ', array_filter([trim($address['address_line1']), trim($address['address_line2'])])),
         'BillingCity' => $city,
@@ -164,6 +165,9 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
       $address->set('postal_code', $account->field('BillingPostalCode'));
       $updated_entity->facility_address->set(0, $address);
 
+      $state_tid = $this->sfHelper->getTermId($state_code, 'state', 'field_state_code');
+      $updated_entity->set('facility_state', $state_tid);
+
       $private_insurance_tids = $this->sfHelper->getTermIds($account->field('Private_Insurance_Accepted__c'), 'private_insurance_accepted');
       $updated_entity->set('private_insurance_accepted', $private_insurance_tids);
 
@@ -197,6 +201,7 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
       $states = $this->subdivisionRepo->getList(['US']);
       $state_name = $account->field('BillingState');
       $state_code = array_search($state_name, $states);
+      $state_tid = $this->sfHelper->getTermId($state_code, 'state', 'field_state_code');
       // First address line will be the BillingStreet value until the first comma.
       [$address_line1, $address_line2] = explode(',', $account->field('BillingStreet'), 2);
       // Treatment type.
@@ -204,6 +209,7 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
         $account->field('Treatment_Type__c'),
         'treatment_type'
       );
+
       // Create the new facility.
       $new_entity = $this->facilityStorage->create([
         'name' => $account->field('External_Facility_Name__c'),
@@ -228,6 +234,7 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
           'administrative_area' => $state_code,
           'postal_code' => $account->field('BillingPostalCode'),
         ],
+        'facility_state' => $state_tid,
         'status' => $account->field('Active_ATLAS_Facility__c'),
       ]);
     }
@@ -249,7 +256,8 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
         // Update the existing facility.
         $updated_entity = $this->update($entity);
         if ($updated_entity instanceof ContentEntityInterface) {
-          $updated_entity->skipPush = TRUE;
+          // TODO: remove when confirmed no longer needed:
+          // $updated_entity->skipPush = TRUE;
           $updated_entity->save();
           // Set the account as processed by setting sync to false.
           $this->sfHelper->setAtlasSync($sfid, FALSE);
@@ -265,6 +273,7 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
           $new_entity->skipPush = TRUE;
           $new_entity->save();
           // Set the account as processed by setting sync to false.
+          $base_path = PROD_BASE_PATH;
           $values = [
             'Sync_to_ATLAS__c' => FALSE,
             'ATLAS_URL__c' => PROD_BASE_PATH . $new_entity->toUrl()->toString(),

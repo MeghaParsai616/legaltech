@@ -1,0 +1,19 @@
+uuid: a587aa2d-dc78-4814-8911-4ecf0ecd055a
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_st
+    - taxonomy.vocabulary.state
+id: taxonomy_term.state.field_st
+field_name: field_st
+entity_type: taxonomy_term
+bundle: state
+label: 'State Code'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

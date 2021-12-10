@@ -23,6 +23,6 @@ services:
       traefik.enable: 'true'
   solr:
     type: 'solr:8'
-    core: lando
+    core: atlas
     config:
-      dir: docroot/modules/contrib/search_api_solr/solr-conf-templates/7.x
+      dir: solr

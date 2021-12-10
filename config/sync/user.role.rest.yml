@@ -1,0 +1,10 @@
+uuid: dc068711-204d-4a79-98b3-845dc58d96e6
+langcode: en
+status: true
+dependencies: {  }
+id: rest
+label: REST
+weight: 10
+is_admin: null
+permissions:
+  - 'restful post pes_resource'
