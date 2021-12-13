@@ -92,6 +92,7 @@ class SalesforceHelper {
   public function getParentID($sfid) {
     $query = new SelectQuery('Account');
     $query->fields = [
+      'Id',
       'ParentId',
     ];
     $query->conditions[] = ['Id', '=', "'$sfid'"];
@@ -107,10 +108,44 @@ class SalesforceHelper {
     $data = [];
     if ($result) {
       foreach ($result->records() as $id => $record) {
-        $data[] = $id;
+        $data[$id] = $record;
       }
     }
-    return $data;
+    if (!empty($data)) {
+      return $data[$sfid];
+    }
+    return FALSE;
+  }
+
+  /**
+   * Returns a parent_org taxonomy term
+   *
+   * @param $sfid
+   *
+   * @return \Drupal\taxonomy\Entity\Term|false
+   */
+  public function getParentOrg($sfid) {
+    if (empty($sfid)) {
+      return FALSE;
+    }
+    $parent_org = $this->getTerm(['field_salesforce_id' => $sfid], 'parent_org');
+    if (empty($parent_org)) {
+      $parentOrgData = $this->getParentAccounts($sfid);
+      if (!empty($parentOrgData[$sfid])) {
+        $parent_org = Term::create([
+          'vid' => 'parent_org',
+          'name' => $parentOrgData[$sfid]->field('Name'),
+          'field_salesforce_id' => [$parentOrgData[$sfid]->field('Id')],
+        ]);
+        $parent_org->save();
+      }
+      else {
+        \Drupal::logger('atlas_salesforce')->warning("Failed to load data for $sfid.");
+        return FALSE;
+      }
+    }
+
+    return $parent_org;
   }
 
   /**

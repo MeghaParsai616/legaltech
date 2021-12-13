@@ -174,8 +174,8 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
       $parent_organization_tids = $this->sfHelper->getTermIds($account->field('Parent_Organization__c'), 'parent_organization');
       $updated_entity->set('facility_parent_organization', $parent_organization_tids);
 
-      $parent_org_tids = $this->sfHelper->getTermIds($account->field('ParentId'), 'parent_org');
-      $updated_entity->set('facility_parent_org', $parent_org_tids);
+      $parent_org = $this->sfHelper->getParentOrg($account->field('ParentId'));
+      $updated_entity->set('facility_parent_org', ['target_id' => $parent_org->id()]);
 
       $updated_entity->set('offers_sliding_fee_scale', $account->field('Offers_Sliding_Fee_Scale__c'));
       $updated_entity->set('facility_email', $account->field('Email__c'));
@@ -198,6 +198,8 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
     if (($account instanceof SObject) && $account->field('Sync_to_ATLAS__c') == TRUE) {
       $tids_private_insurance = $this->sfHelper->getTermIds($account->field('Private_Insurance_Accepted__c'), 'private_insurance_accepted');
       $tids_parent_organization = $this->sfHelper->getTermIds($account->field('Parent_Organization__c'), 'parent_organization');
+      $parent_org = $this->sfHelper->getParentOrg($account->field('ParentId'));
+
       $states = $this->subdivisionRepo->getList(['US']);
       $state_name = $account->field('BillingState');
       $state_code = array_search($state_name, $states);
@@ -223,6 +225,7 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
         'facility_webpage' => $account->field('Website'),
         'private_insurance_accepted' => $tids_private_insurance,
         'facility_parent_organization' => $tids_parent_organization,
+        'facility_parent_org' => $parent_org,
         'offers_sliding_fee_scale' => $account->field('Offers_Sliding_Fee_Scale__c'),
         'facility_email' => $account->field('Email__c'),
         'treatment_type' => $treatment_type_tids,
@@ -320,7 +323,7 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
       $term = $this->sfHelper->getTerm(array('field_salesforce_id' => $data->field('Id')), $vid);
 
       if (!empty($term)) {
-        if ($term->getName() != $data->fields('Name')) {
+        if ($term->getName() != $data->field('Name')) {
           $term->setName($data->field('Name'));
           $term->save();
           $counts['updated']++;

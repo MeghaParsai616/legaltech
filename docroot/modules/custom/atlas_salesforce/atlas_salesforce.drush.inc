@@ -15,7 +15,7 @@ function atlas_salesforce_drush_command() {
   ];
   $commands['parent-organization-link'] = [
     'description' => 'Link `Parent Org` Taxonomy ',
-    'aliases' => ['poi'],
+    'aliases' => ['pol'],
     'arguments' => [],
     'options' => [],
     'examples' => [
@@ -50,8 +50,8 @@ function drush_atlas_salesforce_parent_organization_import() {
   $counts = \Drupal::service('atlas2sf')->syncParentAccounts($vid);
 
   drush_print(dt(
-    "Parent Org terms have been updated:\n\tUpdated: @updated\n\tCreated: @created\n\tSkipped: @skipped",
-    ['@updated' => $counts['updated'], '@created' => $counts['created'], '@skipped' => $counts['skipped']]
+    "Parent Org terms have been updated:\n\tCreated: @created\n\tUpdated: @updated\n\tSkipped: @skipped",
+    ['@created' => $counts['created'], '@updated' => $counts['updated'], '@skipped' => $counts['skipped']]
   ));
 }
 
