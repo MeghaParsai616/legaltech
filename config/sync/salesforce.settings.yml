@@ -8,6 +8,6 @@ pull_max_queue_size: 100000
 show_all_objects: false
 standalone: false
 limit_mapped_object_revisions: 10
-salesforce_auth_provider: atlas_salesforce
+salesforce_auth_provider: atlas_salesforce_sandbox
 _core:
   default_config_hash: EjFTlHhnxj9PlzBk2nJ7rVdK1MdUy67s4U9n84FuMho

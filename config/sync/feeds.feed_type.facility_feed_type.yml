@@ -1,0 +1,1482 @@
+uuid: 3727351d-55e8-42cd-b488-168b8bfa6dff
+langcode: en
+status: true
+dependencies:
+  module:
+    - create_facility_entity
+    - feeds_tamper
+third_party_settings:
+  feeds_tamper:
+    tampers:
+      3a712014-ea3f-4179-a9c8-f358f0e96c96:
+        separator: '|'
+        limit: null
+        plugin: explode
+        source: accreditation_fac
+        weight: 0
+        label: Explode
+        uuid: 3a712014-ea3f-4179-a9c8-f358f0e96c96
+      53ae74ad-7c37-4ca6-9a6b-c5a3f89a4921:
+        separator: '|'
+        limit: null
+        plugin: explode
+        source: accreditation_ip
+        weight: 0
+        label: Explode
+        uuid: 53ae74ad-7c37-4ca6-9a6b-c5a3f89a4921
+      aeb3c7c4-f3fe-47aa-bf2f-35153644c09b:
+        separator: '|'
+        limit: null
+        plugin: explode
+        source: accreditation_op
+        weight: 0
+        label: Explode
+        uuid: aeb3c7c4-f3fe-47aa-bf2f-35153644c09b
+      4d040aec-772a-4eea-a10f-bb67642928b2:
+        separator: '|'
+        limit: null
+        plugin: explode
+        source: accreditation_res
+        weight: 0
+        label: Explode
+        uuid: 4d040aec-772a-4eea-a10f-bb67642928b2
+      b15c2517-e3ef-436f-89f9-0f231288539c:
+        separator: '|'
+        limit: null
+        plugin: explode
+        source: age_specific_programming
+        weight: 0
+        label: Explode
+        uuid: b15c2517-e3ef-436f-89f9-0f231288539c
+      fe5e8219-d5cb-41ed-9fca-ea7076068f02:
+        separator: '|'
+        limit: null
+        plugin: explode
+        source: behavioral_therapies_fac
+        weight: 0
+        label: Explode
+        uuid: fe5e8219-d5cb-41ed-9fca-ea7076068f02
+      2c5c51c8-229d-45e6-ab38-9114166f9778:
+        separator: '|'
+        limit: null
+        plugin: explode
+        source: behavioral_therapies_ip
+        weight: 0
+        label: Explode
+        uuid: 2c5c51c8-229d-45e6-ab38-9114166f9778
+      9fe6234f-d3c3-4f28-a73e-ff74faf618de:
+        separator: '|'
+        limit: null
+        plugin: explode
+        source: behavioral_therapies_op
+        weight: 0
+        label: Explode
+        uuid: 9fe6234f-d3c3-4f28-a73e-ff74faf618de
+      636ceb27-e55d-4f53-84c8-ac048638288b:
+        separator: '|'
+        limit: null
+        plugin: explode
+        source: behavioral_therapies_res
+        weight: 0
+        label: Explode
+        uuid: 636ceb27-e55d-4f53-84c8-ac048638288b
+      f141717f-b9cc-42e6-aae2-30399aa9370c:
+        separator: '|'
+        limit: null
+        plugin: explode
+        source: coordinated_care_for_mental_and_physical_health
+        weight: 0
+        label: Explode
+        uuid: f141717f-b9cc-42e6-aae2-30399aa9370c
+      a26b59c2-ebfc-43e6-9612-eb1be8ec8f81:
+        separator: '|'
+        limit: null
+        plugin: explode
+        source: facility_features
+        weight: 0
+        label: Explode
+        uuid: a26b59c2-ebfc-43e6-9612-eb1be8ec8f81
+      4ca1c7c5-afbe-4faf-8487-8fd7982c1f49:
+        separator: '|'
+        limit: null
+        plugin: explode
+        source: intake_asam_measures
+        weight: 0
+        label: Explode
+        uuid: 4ca1c7c5-afbe-4faf-8487-8fd7982c1f49
+      93a9254b-0359-4dc3-8070-d74ff14962d3:
+        separator: '|'
+        limit: null
+        plugin: explode
+        source: lgbtq_welcoming
+        weight: 0
+        label: Explode
+        uuid: 93a9254b-0359-4dc3-8070-d74ff14962d3
+      7958ad40-c093-4477-a84a-5d32923b353c:
+        separator: '|'
+        limit: null
+        plugin: explode
+        source: medications_for_alcohol_use_disorder_search
+        weight: 0
+        label: Explode
+        uuid: 7958ad40-c093-4477-a84a-5d32923b353c
+      0b3f3adb-0df6-4b1a-bc43-b73cc240f9ad:
+        separator: '|'
+        limit: null
+        plugin: explode
+        source: medications_for_opioid_use_disorder_search
+        weight: 0
+        label: Explode
+        uuid: 0b3f3adb-0df6-4b1a-bc43-b73cc240f9ad
+      621e2709-ec93-414b-a716-081e805ac4ee:
+        separator: '|'
+        limit: null
+        plugin: explode
+        source: mh_staffing_fac
+        weight: 0
+        label: Explode
+        uuid: 621e2709-ec93-414b-a716-081e805ac4ee
+      1e1a880b-d966-4c07-a932-671b5bc70247:
+        separator: '|'
+        limit: null
+        plugin: explode
+        source: mh_staffing_ip
+        weight: 0
+        label: Explode
+        uuid: 1e1a880b-d966-4c07-a932-671b5bc70247
+      d53ade7a-8a01-4555-afdc-aad0c85e51ea:
+        separator: '|'
+        limit: null
+        plugin: explode
+        source: mh_staffing_op
+        weight: 0
+        label: Explode
+        uuid: d53ade7a-8a01-4555-afdc-aad0c85e51ea
+      a6e8d776-c45f-45c3-8a20-76a6593040f8:
+        separator: '|'
+        limit: null
+        plugin: explode
+        source: mh_staffing_res
+        weight: 0
+        label: Explode
+        uuid: a6e8d776-c45f-45c3-8a20-76a6593040f8
+      9530291e-62c2-453f-93d2-1a4441e90c3f:
+        separator: '|'
+        limit: null
+        plugin: explode
+        source: naloxone_training_offered
+        weight: 0
+        label: Explode
+        uuid: 9530291e-62c2-453f-93d2-1a4441e90c3f
+      bd753133-27f6-4b28-9d60-6c6971c57944:
+        separator: '|'
+        limit: null
+        plugin: explode
+        source: no_beds_interim_services
+        weight: 0
+        label: Explode
+        uuid: bd753133-27f6-4b28-9d60-6c6971c57944
+      32b7f175-0428-43e7-a6bb-81178405e9b0:
+        separator: '|'
+        limit: null
+        plugin: explode
+        source: offers_testing_fac
+        weight: 0
+        label: Explode
+        uuid: 32b7f175-0428-43e7-a6bb-81178405e9b0
+      5475a1f1-64be-474e-9d09-fb74726c07f5:
+        separator: '|'
+        limit: null
+        plugin: explode
+        source: offers_testing_ip
+        weight: 0
+        label: Explode
+        uuid: 5475a1f1-64be-474e-9d09-fb74726c07f5
+      88f0c13c-2e6e-4398-99ea-e67f668629ef:
+        separator: '|'
+        limit: null
+        plugin: explode
+        source: offers_testing_op
+        weight: 0
+        label: Explode
+        uuid: 88f0c13c-2e6e-4398-99ea-e67f668629ef
+      92d961f4-bb3a-47cf-86db-daf65baaf6bd:
+        separator: '|'
+        limit: null
+        plugin: explode
+        source: offers_testing_res
+        weight: 0
+        label: Explode
+        uuid: 92d961f4-bb3a-47cf-86db-daf65baaf6bd
+      b3a50441-cf0a-42c7-85cd-055de6b67850:
+        separator: '|'
+        limit: null
+        plugin: explode
+        source: other_languages_spoken
+        weight: 0
+        label: Explode
+        uuid: b3a50441-cf0a-42c7-85cd-055de6b67850
+      2cf57812-f7a4-4228-81f2-889a27ed5b23:
+        separator: '|'
+        limit: null
+        plugin: explode
+        source: payment_options
+        weight: 0
+        label: Explode
+        uuid: 2cf57812-f7a4-4228-81f2-889a27ed5b23
+      e044af97-7259-40e1-8cc3-d3086bea5dd6:
+        separator: '|'
+        limit: null
+        plugin: explode
+        source: payment_options_full
+        weight: 0
+        label: Explode
+        uuid: e044af97-7259-40e1-8cc3-d3086bea5dd6
+      f405411a-f0fa-491e-ae06-df0f6bf3fec6:
+        separator: '|'
+        limit: null
+        plugin: explode
+        source: ph_staffing_fac
+        weight: 0
+        label: Explode
+        uuid: f405411a-f0fa-491e-ae06-df0f6bf3fec6
+      17e68a79-dd20-468c-bafc-69e1a8ca9890:
+        separator: '|'
+        limit: null
+        plugin: explode
+        source: ph_staffing_ip
+        weight: 0
+        label: Explode
+        uuid: 17e68a79-dd20-468c-bafc-69e1a8ca9890
+      cb7d5aa3-2205-486b-8567-129e2fbad4b7:
+        separator: '|'
+        limit: null
+        plugin: explode
+        source: ph_staffing_op
+        weight: 0
+        label: Explode
+        uuid: cb7d5aa3-2205-486b-8567-129e2fbad4b7
+      09fa7831-3374-4103-93d3-5755667d83bb:
+        separator: '|'
+        limit: null
+        plugin: explode
+        source: ph_staffing_res
+        weight: 0
+        label: Explode
+        uuid: 09fa7831-3374-4103-93d3-5755667d83bb
+      ebc4fde6-f210-4952-bdfd-a85e21a4a600:
+        separator: '|'
+        limit: null
+        plugin: explode
+        source: private_insurance_accepted
+        weight: 0
+        label: Explode
+        uuid: ebc4fde6-f210-4952-bdfd-a85e21a4a600
+      208d7646-b08f-436c-8d0f-d88f335f2db7:
+        separator: '|'
+        limit: null
+        plugin: explode
+        source: special_groups_served
+        weight: 0
+        label: Explode
+        uuid: 208d7646-b08f-436c-8d0f-d88f335f2db7
+      da7b2e8d-007f-426d-9b60-fab7d9a53c7c:
+        separator: '|'
+        limit: null
+        plugin: explode
+        source: substance_focus
+        weight: 0
+        label: Explode
+        uuid: da7b2e8d-007f-426d-9b60-fab7d9a53c7c
+      5e3631e3-7067-4f5f-ad05-d7325317bf1f:
+        separator: '|'
+        limit: null
+        plugin: explode
+        source: support_services
+        weight: 0
+        label: Explode
+        uuid: 5e3631e3-7067-4f5f-ad05-d7325317bf1f
+      d27cd16f-ba35-4c46-afcc-402d9180eb99:
+        separator: '|'
+        limit: null
+        plugin: explode
+        source: track_asam_measures_fac
+        weight: 0
+        label: Explode
+        uuid: d27cd16f-ba35-4c46-afcc-402d9180eb99
+      53cbea22-5953-4194-9a1e-eec836a73a2e:
+        separator: '|'
+        limit: null
+        plugin: explode
+        source: track_asam_measures_ip
+        weight: 0
+        label: Explode
+        uuid: 53cbea22-5953-4194-9a1e-eec836a73a2e
+      c7641f1e-9b56-4dc9-a5fc-2ad3a68e30e9:
+        separator: '|'
+        limit: null
+        plugin: explode
+        source: track_asam_measures_op
+        weight: 0
+        label: Explode
+        uuid: c7641f1e-9b56-4dc9-a5fc-2ad3a68e30e9
+      b35e31a7-3086-4047-b6cb-ef5c9d1727fb:
+        separator: '|'
+        limit: null
+        plugin: explode
+        source: track_asam_measures_res
+        weight: 0
+        label: Explode
+        uuid: b35e31a7-3086-4047-b6cb-ef5c9d1727fb
+      469b31fa-60d3-4d92-9b12-2fadfcb8abc3:
+        separator: '|'
+        limit: null
+        plugin: explode
+        source: treatment_type
+        weight: 0
+        label: Explode
+        uuid: 469b31fa-60d3-4d92-9b12-2fadfcb8abc3
+      0b1f9f4f-577a-4bc7-92d1-ccbd96e0de47:
+        find: '-'
+        replace: ''
+        case_sensitive: false
+        whole: false
+        plugin: find_replace
+        source: v2_10
+        weight: 0
+        label: 'Find replace'
+        word_boundaries: false
+        uuid: 0b1f9f4f-577a-4bc7-92d1-ccbd96e0de47
+id: facility_feed_type
+label: 'Facility Feed Type'
+description: 'Basic Facility Feed Field Mapping'
+help: ''
+import_period: -1
+fetcher: upload
+fetcher_configuration:
+  allowed_extensions: 'txt csv tsv xml opml'
+  directory: 'private://feeds'
+parser: csv
+parser_configuration:
+  delimiter: ','
+  no_headers: false
+  line_limit: 100
+processor: 'entity:facility_entity'
+processor_configuration:
+  langcode: en
+  update_existing: 2
+  update_non_existent: _keep
+  expire: -1
+  owner_feed_author: false
+  owner_id: 0
+  authorize: true
+  skip_hash_check: false
+  values: {  }
+custom_sources:
+  sf_id:
+    label: 'SF ID'
+    value: 'SF ID'
+    machine_name: sf_id
+  accreditation_fac:
+    label: accreditation_fac
+    value: accreditation_fac
+    machine_name: accreditation_fac
+  accreditation_ip:
+    label: accreditation_ip
+    value: accreditation_ip
+    machine_name: accreditation_ip
+  accreditation_op:
+    label: accreditation_op
+    value: accreditation_op
+    machine_name: accreditation_op
+  accreditation_res:
+    label: accreditation_res
+    value: accreditation_res
+    machine_name: accreditation_res
+  age_specific_programming:
+    label: age_specific_programming
+    value: age_specific_programming
+    machine_name: age_specific_programming
+  behavioral_therapies_fac:
+    label: behavioral_therapies_fac
+    value: behavioral_therapies_fac
+    machine_name: behavioral_therapies_fac
+  behavioral_therapies_ip:
+    label: behavioral_therapies_ip
+    value: behavioral_therapies_ip
+    machine_name: behavioral_therapies_ip
+  behavioral_therapies_op:
+    label: behavioral_therapies_op
+    value: behavioral_therapies_op
+    machine_name: behavioral_therapies_op
+  behavioral_therapies_res:
+    label: behavioral_therapies_res
+    value: behavioral_therapies_res
+    machine_name: behavioral_therapies_res
+  caseid:
+    label: CaseID
+    value: CaseID
+    machine_name: caseid
+  caseid_pes:
+    label: CaseID_PES
+    value: CaseID_PES
+    machine_name: caseid_pes
+  coordinated_care_for_mental_and_physical_health:
+    label: coordinated_care_for_mental_and_physical_health
+    value: coordinated_care_for_mental_and_physical_health
+    machine_name: coordinated_care_for_mental_and_physical_health
+  facility_features:
+    label: facility_features
+    value: facility_features
+    machine_name: facility_features
+  intake_asam_measures:
+    label: intake_asam_measures
+    value: intake_asam_measures
+    machine_name: intake_asam_measures
+  lgbtq_welcoming:
+    label: lgbtq_welcoming
+    value: lgbtq_welcoming
+    machine_name: lgbtq_welcoming
+  medications_for_alcohol_use_disorder_search:
+    label: medications_for_alcohol_use_disorder_search
+    value: medications_for_alcohol_use_disorder_search
+    machine_name: medications_for_alcohol_use_disorder_search
+  medications_for_opioid_use_disorder_search:
+    label: medications_for_opioid_use_disorder_search
+    value: medications_for_opioid_use_disorder_search
+    machine_name: medications_for_opioid_use_disorder_search
+  mh_staffing_fac:
+    label: mh_staffing_fac
+    value: mh_staffing_fac
+    machine_name: mh_staffing_fac
+  mh_staffing_ip:
+    label: mh_staffing_ip
+    value: mh_staffing_ip
+    machine_name: mh_staffing_ip
+  mh_staffing_op:
+    label: mh_staffing_op
+    value: mh_staffing_op
+    machine_name: mh_staffing_op
+  mh_staffing_res:
+    label: mh_staffing_res
+    value: mh_staffing_res
+    machine_name: mh_staffing_res
+  naloxone_training_offered:
+    label: naloxone_training_offered
+    value: naloxone_training_offered
+    machine_name: naloxone_training_offered
+  no_beds_interim_services:
+    label: no_beds_interim_services
+    value: no_beds_interim_services
+    machine_name: no_beds_interim_services
+  offers_testing_fac:
+    label: offers_testing_fac
+    value: offers_testing_fac
+    machine_name: offers_testing_fac
+  offers_testing_ip:
+    label: offers_testing_ip
+    value: offers_testing_ip
+    machine_name: offers_testing_ip
+  offers_testing_op:
+    label: offers_testing_op
+    value: offers_testing_op
+    machine_name: offers_testing_op
+  offers_testing_res:
+    label: offers_testing_res
+    value: offers_testing_res
+    machine_name: offers_testing_res
+  other_languages_spoken:
+    label: other_languages_spoken
+    value: other_languages_spoken
+    machine_name: other_languages_spoken
+  payment_options:
+    label: payment_options
+    value: payment_options
+    machine_name: payment_options
+  payment_options_full:
+    label: payment_options_full
+    value: payment_options_full
+    machine_name: payment_options_full
+  ph_staffing_fac:
+    label: ph_staffing_fac
+    value: ph_staffing_fac
+    machine_name: ph_staffing_fac
+  ph_staffing_ip:
+    label: ph_staffing_ip
+    value: ph_staffing_ip
+    machine_name: ph_staffing_ip
+  ph_staffing_op:
+    label: ph_staffing_op
+    value: ph_staffing_op
+    machine_name: ph_staffing_op
+  ph_staffing_res:
+    label: ph_staffing_res
+    value: ph_staffing_res
+    machine_name: ph_staffing_res
+  private_insurance_accepted:
+    label: private_insurance_accepted
+    value: private_insurance_accepted
+    machine_name: private_insurance_accepted
+  special_groups_served:
+    label: special_groups_served
+    value: special_groups_served
+    machine_name: special_groups_served
+  substance_focus:
+    label: substance_focus
+    value: substance_focus
+    machine_name: substance_focus
+  support_services:
+    label: support_services
+    value: support_services
+    machine_name: support_services
+  track_asam_measures_fac:
+    label: track_asam_measures_fac
+    value: track_asam_measures_fac
+    machine_name: track_asam_measures_fac
+  track_asam_measures_ip:
+    label: track_asam_measures_ip
+    value: track_asam_measures_ip
+    machine_name: track_asam_measures_ip
+  track_asam_measures_op:
+    label: track_asam_measures_op
+    value: track_asam_measures_op
+    machine_name: track_asam_measures_op
+  track_asam_measures_res:
+    label: track_asam_measures_res
+    value: track_asam_measures_res
+    machine_name: track_asam_measures_res
+  treatment_type:
+    label: treatment_type
+    value: treatment_type
+    machine_name: treatment_type
+  v0_1:
+    label: v0_1
+    value: v0_1
+    machine_name: v0_1
+  v11_1:
+    label: v11_1
+    value: v11_1
+    machine_name: v11_1
+  v11_2:
+    label: v11_2
+    value: v11_2
+    machine_name: v11_2
+  v11_3:
+    label: v11_3
+    value: v11_3
+    machine_name: v11_3
+  v11_5:
+    label: v11_5
+    value: v11_5
+    machine_name: v11_5
+  v2_1:
+    label: v2_1
+    value: v2_1
+    machine_name: v2_1
+  v2_10:
+    label: v2_10
+    value: v2_10
+    machine_name: v2_10
+  v2_12:
+    label: v2_12
+    value: v2_12
+    machine_name: v2_12
+  v2_13:
+    label: v2_13
+    value: v2_13
+    machine_name: v2_13
+  v2_14:
+    label: v2_14
+    value: v2_14
+    machine_name: v2_14
+  v2_165:
+    label: v2_165
+    value: v2_165
+    machine_name: v2_165
+  v2_5:
+    label: v2_5
+    value: v2_5
+    machine_name: v2_5
+  v2_7:
+    label: v2_7
+    value: v2_7
+    machine_name: v2_7
+  v2_8:
+    label: v2_8
+    value: v2_8
+    machine_name: v2_8
+  v2_9:
+    label: v2_9
+    value: v2_9
+    machine_name: v2_9
+  v2_94:
+    label: v2_94
+    value: v2_94
+    machine_name: v2_94
+  v3_1:
+    label: v3_1
+    value: v3_1
+    machine_name: v3_1
+  v3_7:
+    label: v3_7
+    value: v3_7
+    machine_name: v3_7
+  v4_8:
+    label: v4_8
+    value: v4_8
+    machine_name: v4_8
+  v5_15b:
+    label: v5_15b
+    value: v5_15b
+    machine_name: v5_15b
+  v5_23:
+    label: v5_23
+    value: v5_23
+    machine_name: v5_23
+  v5_30b:
+    label: v5_30b
+    value: v5_30b
+    machine_name: v5_30b
+  v5_38:
+    label: v5_38
+    value: v5_38
+    machine_name: v5_38
+  v5_45b:
+    label: v5_45b
+    value: v5_45b
+    machine_name: v5_45b
+  v5_53:
+    label: v5_53
+    value: v5_53
+    machine_name: v5_53
+  v5_60b:
+    label: v5_60b
+    value: v5_60b
+    machine_name: v5_60b
+  v5_61:
+    label: v5_61
+    value: v5_61
+    machine_name: v5_61
+  v5_8:
+    label: v5_8
+    value: v5_8
+    machine_name: v5_8
+  v6_105b:
+    label: v6_105b
+    value: v6_105b
+    machine_name: v6_105b
+  v6_126:
+    label: v6_126
+    value: v6_126
+    machine_name: v6_126
+  v6_127b:
+    label: v6_127b
+    value: v6_127b
+    machine_name: v6_127b
+  v6_147b:
+    label: v6_147b
+    value: v6_147b
+    machine_name: v6_147b
+  v6_168:
+    label: v6_168
+    value: v6_168
+    machine_name: v6_168
+  v6_1b:
+    label: v6_1b
+    value: v6_1b
+    machine_name: v6_1b
+  v6_21b:
+    label: v6_21b
+    value: v6_21b
+    machine_name: v6_21b
+  v6_42:
+    label: v6_42
+    value: v6_42
+    machine_name: v6_42
+  v6_43b:
+    label: v6_43b
+    value: v6_43b
+    machine_name: v6_43b
+  v6_63b:
+    label: v6_63b
+    value: v6_63b
+    machine_name: v6_63b
+  v6_84:
+    label: v6_84
+    value: v6_84
+    machine_name: v6_84
+  v6_85b:
+    label: v6_85b
+    value: v6_85b
+    machine_name: v6_85b
+  v7_129:
+    label: v7_129
+    value: v7_129
+    machine_name: v7_129
+  v7_165:
+    label: v7_165
+    value: v7_165
+    machine_name: v7_165
+  v7_49:
+    label: v7_49
+    value: v7_49
+    machine_name: v7_49
+  v7_89:
+    label: v7_89
+    value: v7_89
+    machine_name: v7_89
+  v7_9:
+    label: v7_9
+    value: v7_9
+    machine_name: v7_9
+  v8_16:
+    label: v8_16
+    value: v8_16
+    machine_name: v8_16
+  v8_17:
+    label: v8_17
+    value: v8_17
+    machine_name: v8_17
+  v8_23:
+    label: v8_23
+    value: v8_23
+    machine_name: v8_23
+  v8_24:
+    label: v8_24
+    value: v8_24
+    machine_name: v8_24
+  v8_25:
+    label: v8_25
+    value: v8_25
+    machine_name: v8_25
+  v8_29:
+    label: v8_29
+    value: v8_29
+    machine_name: v8_29
+  v8_30:
+    label: v8_30
+    value: v8_30
+    machine_name: v8_30
+  v8_31:
+    label: v8_31
+    value: v8_31
+    machine_name: v8_31
+  v8_32:
+    label: v8_32
+    value: v8_32
+    machine_name: v8_32
+  v8_33:
+    label: v8_33
+    value: v8_33
+    machine_name: v8_33
+  v8_42:
+    label: v8_42
+    value: v8_42
+    machine_name: v8_42
+  v8_43:
+    label: v8_43
+    value: v8_43
+    machine_name: v8_43
+  v8_44:
+    label: v8_44
+    value: v8_44
+    machine_name: v8_44
+  v8_45:
+    label: v8_45
+    value: v8_45
+    machine_name: v8_45
+  v8_5:
+    label: v8_5
+    value: v8_5
+    machine_name: v8_5
+  v8_6:
+    label: v8_6
+    value: v8_6
+    machine_name: v8_6
+  v9_14:
+    label: v9_14
+    value: v9_14
+    machine_name: v9_14
+  survey_date:
+    label: survey_date
+    value: survey_date
+    machine_name: survey_date
+mappings:
+  -
+    target: salesforce_id
+    map:
+      value: sf_id
+    unique:
+      value: '1'
+    settings: {  }
+  -
+    target: accreditation_fac
+    map:
+      target_id: accreditation_fac
+    settings:
+      reference_by: name
+      autocreate: '1'
+  -
+    target: accreditation_ip
+    map:
+      target_id: accreditation_ip
+    settings:
+      reference_by: name
+      autocreate: '1'
+  -
+    target: accreditation_op
+    map:
+      target_id: accreditation_op
+    settings:
+      reference_by: name
+      autocreate: '1'
+  -
+    target: accreditation_res
+    map:
+      target_id: accreditation_res
+    settings:
+      reference_by: name
+      autocreate: '1'
+  -
+    target: age_specific_programming
+    map:
+      target_id: age_specific_programming
+    settings:
+      reference_by: name
+      autocreate: '1'
+  -
+    target: behavioral_therapies_fac
+    map:
+      target_id: behavioral_therapies_fac
+    settings:
+      reference_by: name
+      autocreate: '1'
+  -
+    target: behavioral_therapies_ip
+    map:
+      target_id: behavioral_therapies_ip
+    settings:
+      reference_by: name
+      autocreate: '1'
+  -
+    target: behavioral_therapies_op
+    map:
+      target_id: behavioral_therapies_op
+    settings:
+      reference_by: name
+      autocreate: '1'
+  -
+    target: behavioral_therapies_res
+    map:
+      target_id: behavioral_therapies_res
+    settings:
+      reference_by: name
+      autocreate: '1'
+  -
+    target: case_id
+    map:
+      value: caseid
+    unique: {  }
+    settings: {  }
+  -
+    target: case_id_pes
+    map:
+      value: caseid_pes
+    unique: {  }
+    settings: {  }
+  -
+    target: coordinated_care_for_mental_and
+    map:
+      target_id: coordinated_care_for_mental_and_physical_health
+    settings:
+      reference_by: name
+      autocreate: '1'
+  -
+    target: facility_features
+    map:
+      target_id: facility_features
+    settings:
+      reference_by: name
+      autocreate: '1'
+  -
+    target: intake_asam_measures
+    map:
+      target_id: intake_asam_measures
+    settings:
+      reference_by: name
+      autocreate: '1'
+  -
+    target: lgbtq_welcoming
+    map:
+      target_id: lgbtq_welcoming
+    settings:
+      reference_by: name
+      autocreate: '1'
+  -
+    target: medications_for_alcohol_use_diso
+    map:
+      target_id: medications_for_alcohol_use_disorder_search
+    settings:
+      reference_by: name
+      autocreate: '1'
+  -
+    target: medications_for_opioid_use_disor
+    map:
+      target_id: medications_for_opioid_use_disorder_search
+    settings:
+      reference_by: name
+      autocreate: '1'
+  -
+    target: mh_staffing_fac
+    map:
+      target_id: mh_staffing_fac
+    settings:
+      reference_by: name
+      autocreate: '1'
+  -
+    target: mh_staffing_ip
+    map:
+      target_id: mh_staffing_ip
+    settings:
+      reference_by: name
+      autocreate: '1'
+  -
+    target: mh_staffing_op
+    map:
+      target_id: mh_staffing_op
+    settings:
+      reference_by: name
+      autocreate: '1'
+  -
+    target: mh_staffing_res
+    map:
+      target_id: mh_staffing_res
+    settings:
+      reference_by: name
+      autocreate: '1'
+  -
+    target: naloxone_training_offered
+    map:
+      target_id: naloxone_training_offered
+    settings:
+      reference_by: name
+      autocreate: '1'
+  -
+    target: no_beds_interim_services
+    map:
+      target_id: no_beds_interim_services
+    settings:
+      reference_by: name
+      autocreate: '1'
+  -
+    target: offers_testing_fac
+    map:
+      target_id: offers_testing_fac
+    settings:
+      reference_by: name
+      autocreate: '1'
+  -
+    target: offers_testing_ip
+    map:
+      target_id: offers_testing_ip
+    settings:
+      reference_by: name
+      autocreate: '1'
+  -
+    target: offers_testing_op
+    map:
+      target_id: offers_testing_op
+    settings:
+      reference_by: name
+      autocreate: '1'
+  -
+    target: offers_testing_res
+    map:
+      target_id: offers_testing_res
+    settings:
+      reference_by: name
+      autocreate: '1'
+  -
+    target: other_languages_spoken
+    map:
+      target_id: other_languages_spoken
+    settings:
+      reference_by: name
+      autocreate: '1'
+  -
+    target: payment_options
+    map:
+      target_id: payment_options
+    settings:
+      reference_by: name
+      autocreate: '1'
+  -
+    target: payment_options_full
+    map:
+      target_id: payment_options_full
+    settings:
+      reference_by: name
+      autocreate: '1'
+  -
+    target: ph_staffing_fac
+    map:
+      target_id: ph_staffing_fac
+    settings:
+      reference_by: name
+      autocreate: '1'
+  -
+    target: ph_staffing_ip
+    map:
+      target_id: ph_staffing_ip
+    settings:
+      reference_by: name
+      autocreate: '1'
+  -
+    target: ph_staffing_op
+    map:
+      target_id: ph_staffing_op
+    settings:
+      reference_by: name
+      autocreate: '1'
+  -
+    target: ph_staffing_res
+    map:
+      target_id: ph_staffing_res
+    settings:
+      reference_by: name
+      autocreate: '1'
+  -
+    target: private_insurance_accepted
+    map:
+      target_id: private_insurance_accepted
+    settings:
+      reference_by: name
+      autocreate: '1'
+  -
+    target: special_groups_served
+    map:
+      target_id: special_groups_served
+    settings:
+      reference_by: name
+      autocreate: '1'
+  -
+    target: substance_focus
+    map:
+      target_id: substance_focus
+    settings:
+      reference_by: name
+      autocreate: '1'
+  -
+    target: support_services
+    map:
+      target_id: support_services
+    settings:
+      reference_by: name
+      autocreate: '1'
+  -
+    target: track_asam_measures_fac
+    map:
+      target_id: track_asam_measures_fac
+    settings:
+      reference_by: name
+      autocreate: '1'
+  -
+    target: track_asam_measures_ip
+    map:
+      target_id: track_asam_measures_ip
+    settings:
+      reference_by: name
+      autocreate: '1'
+  -
+    target: track_asam_measures_op
+    map:
+      target_id: track_asam_measures_op
+    settings:
+      reference_by: name
+      autocreate: '1'
+  -
+    target: track_asam_measures_res
+    map:
+      target_id: track_asam_measures_res
+    settings:
+      reference_by: name
+      autocreate: '1'
+  -
+    target: treatment_type
+    map:
+      target_id: treatment_type
+    settings:
+      reference_by: name
+      autocreate: '1'
+  -
+    target: attested
+    map:
+      value: v0_1
+    settings: {  }
+  -
+    target: tracking_questions_at_loc
+    map:
+      value: v11_1
+    settings: {  }
+  -
+    target: ph_questions_at_loc
+    map:
+      value: v11_2
+    settings: {  }
+  -
+    target: mental_health_questions_at_loc
+    map:
+      value: v11_3
+    settings: {  }
+  -
+    target: behavioral_therapy_at_loc
+    map:
+      value: v11_5
+    settings: {  }
+  -
+    target: name
+    map:
+      value: v2_1
+    unique: {  }
+    settings: {  }
+  -
+    target: facility_parent_organization
+    map:
+      target_id: v2_10
+    settings:
+      reference_by: name
+      autocreate: false
+  -
+    target: facility_hours_op
+    map:
+      value: v2_12
+    settings: {  }
+  -
+    target: facility_hours_ip
+    map:
+      value: v2_13
+    settings: {  }
+  -
+    target: facility_mission
+    map:
+      value: v2_14
+    settings: {  }
+  -
+    target: tobacco_policy
+    map:
+      value: v2_165
+    unique: {  }
+    settings: {  }
+  -
+    target: facility_state
+    map:
+      target_id: v2_5
+    settings:
+      reference_by: name
+      autocreate: '1'
+  -
+    target: facility_phone
+    map:
+      value: v2_7
+    settings: {  }
+  -
+    target: facility_email
+    map:
+      value: v2_8
+    unique: {  }
+    settings:
+      defuse: false
+  -
+    target: facility_webpage
+    map:
+      value: v2_9
+    unique: {  }
+    settings: {  }
+  -
+    target: offers_sliding_fee_scale
+    map:
+      value: v2_94
+    unique: {  }
+    settings: {  }
+  -
+    target: offers_same_day_appointments
+    map:
+      value: v3_1
+    unique: {  }
+    settings: {  }
+  -
+    target: helps_if_no_beds
+    map:
+      value: v3_7
+    unique: {  }
+    settings: {  }
+  -
+    target: examines_six_factors_intake
+    map:
+      value: v4_8
+    unique: {  }
+    settings: {  }
+  -
+    target: tracks_six_factors_fac
+    map:
+      value: v5_15b
+    unique: {  }
+    settings: {  }
+  -
+    target: lab_tests_track_progress_ip
+    map:
+      value: v5_23
+    unique: {  }
+    settings: {  }
+  -
+    target: tracks_six_factors_ip
+    map:
+      value: v5_30b
+    unique: {  }
+    settings: {  }
+  -
+    target: lab_tests_track_progress_res
+    map:
+      value: v5_38
+    unique: {  }
+    settings: {  }
+  -
+    target: tracks_six_factors_res
+    map:
+      value: v5_45b
+    unique: {  }
+    settings: {  }
+  -
+    target: lab_tests_track_progress_op
+    map:
+      value: v5_53
+    unique: {  }
+    settings: {  }
+  -
+    target: tracks_six_factors_op
+    map:
+      value: v5_60b
+    unique: {  }
+    settings: {  }
+  -
+    target: uses_ehr
+    map:
+      value: v5_61
+    unique: {  }
+    settings: {  }
+  -
+    target: lab_tests_track_progress_fac
+    map:
+      value: v5_8
+    unique: {  }
+    settings: {  }
+  -
+    target: offers_mh_care_res
+    map:
+      value: v6_105b
+    unique: {  }
+    settings: {  }
+  -
+    target: meds_offered_for_mh_res
+    map:
+      value: v6_126
+    unique: {  }
+    settings: {  }
+  -
+    target: offers_ph_care_op
+    map:
+      value: v6_127b
+    unique: {  }
+    settings: {  }
+  -
+    target: offers_mh_care_op
+    map:
+      value: v6_147b
+    unique: {  }
+    settings: {  }
+  -
+    target: meds_offered_for_mh_op
+    map:
+      value: v6_168
+    unique: {  }
+    settings: {  }
+  -
+    target: offers_ph_care_fac
+    map:
+      value: v6_1b
+    unique: {  }
+    settings: {  }
+  -
+    target: offers_mh_care_fac
+    map:
+      value: v6_21b
+    unique: {  }
+    settings: {  }
+  -
+    target: meds_offered_for_mh_fac
+    map:
+      value: v6_42
+    unique: {  }
+    settings: {  }
+  -
+    target: offers_ph_care_ip
+    map:
+      value: v6_43b
+    unique: {  }
+    settings: {  }
+  -
+    target: offers_mh_care_ip
+    map:
+      value: v6_63b
+    unique: {  }
+    settings: {  }
+  -
+    target: meds_offered_for_mh_ip
+    map:
+      value: v6_84
+    unique: {  }
+    settings: {  }
+  -
+    target: offers_ph_care_res
+    map:
+      value: v6_85b
+    unique: {  }
+    settings: {  }
+  -
+    target: individual_counseling_op
+    map:
+      value: v7_129
+    unique: {  }
+    settings: {  }
+  -
+    target: offers_behavioral_therapy
+    map:
+      value: v7_165
+    unique: {  }
+    settings: {  }
+  -
+    target: individual_counseling_ip
+    map:
+      value: v7_49
+    unique: {  }
+    settings: {  }
+  -
+    target: individual_counseling_res
+    map:
+      value: v7_89
+    unique: {  }
+    settings: {  }
+  -
+    target: individual_counseling_fac
+    map:
+      value: v7_9
+    unique: {  }
+    settings: {  }
+  -
+    target: meds_for_oud
+    map:
+      value: v8_16
+    unique: {  }
+    settings: {  }
+  -
+    target: meds_for_aud
+    map:
+      value: v8_17
+    unique: {  }
+    settings: {  }
+  -
+    target: methadone
+    map:
+      value: v8_23
+    unique: {  }
+    settings: {  }
+  -
+    target: buprenorphine_any_form
+    map:
+      value: v8_24
+    unique: {  }
+    settings: {  }
+  -
+    target: naltrexone_any_form
+    map:
+      value: v8_25
+    unique: {  }
+    settings: {  }
+  -
+    target: naloxone_available_onsite
+    map:
+      value: v8_29
+    unique: {  }
+    settings: {  }
+  -
+    target: buprenorphine_w_naloxone
+    map:
+      value: v8_30
+    unique: {  }
+    settings: {  }
+  -
+    target: buprenorphine_w_out_naloxone
+    map:
+      value: v8_31
+    unique: {  }
+    settings: {  }
+  -
+    target: buprenorphine_injection
+    map:
+      value: v8_32
+    unique: {  }
+    settings: {  }
+  -
+    target: buprenorphine_implant
+    map:
+      value: v8_33
+    unique: {  }
+    settings: {  }
+  -
+    target: acamprosate
+    map:
+      value: v8_42
+    unique: {  }
+    settings: {  }
+  -
+    target: oral_naltrexone_aud
+    map:
+      value: v8_43
+    unique: {  }
+    settings: {  }
+  -
+    target: injectable_naltrexone_aud
+    map:
+      value: v8_44
+    unique: {  }
+    settings: {  }
+  -
+    target: disulfiram
+    map:
+      value: v8_45
+    unique: {  }
+    settings: {  }
+  -
+    target: oral_naltrexone_oud
+    map:
+      value: v8_5
+    unique: {  }
+    settings: {  }
+  -
+    target: injectable_naltrexone_oud
+    map:
+      value: v8_6
+    unique: {  }
+    settings: {  }
+  -
+    target: recovery_support_services
+    map:
+      value: v9_14
+    unique: {  }
+    settings: {  }
+  -
+    target: survey_date
+    map:
+      value: survey_date
+    settings:
+      timezone: UTC

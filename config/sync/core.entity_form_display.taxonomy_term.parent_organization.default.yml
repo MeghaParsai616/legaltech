@@ -3,9 +3,7 @@ langcode: en
 status: true
 dependencies:
   config:
-    - field.field.taxonomy_term.parent_organization.field_parent_organization_code
     - field.field.taxonomy_term.parent_organization.field_parent_organization_name
-    - field.field.taxonomy_term.parent_organization.field_salesforce_id
     - taxonomy.vocabulary.parent_organization
   module:
     - path
@@ -19,21 +17,13 @@ mode: default
 content:
   description:
     type: text_textarea
-    weight: 3
+    weight: 2
     region: content
     settings:
       placeholder: ''
       rows: 5
     third_party_settings: {  }
-  field_parent_organization_code:
-    weight: 2
-    settings:
-      size: 60
-      placeholder: ''
-    third_party_settings: {  }
-    type: string_textfield
-    region: content
-  field_salesforce_id:
+  field_parent_organization_name:
     weight: 1
     settings:
       size: 60
@@ -62,5 +52,4 @@ content:
     weight: 5
     region: content
     third_party_settings: {  }
-hidden:
-  field_parent_organization_name: true
+hidden: {  }

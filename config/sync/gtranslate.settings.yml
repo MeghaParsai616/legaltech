@@ -4,7 +4,7 @@ gtranslate_enterprise: 0
 gtranslate_analytics: 0
 gtranslate_look: flags
 gtranslate_flag_size: '24'
-gtranslate_new_window: 1
+gtranslate_new_window: 0
 gtranslate_main_lang: en
 gtranslate_af: '0'
 gtranslate_sq: '0'
