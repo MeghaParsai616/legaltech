@@ -175,7 +175,9 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
       $updated_entity->set('facility_parent_organization', $parent_organization_tids);
 
       $parent_org = $this->sfHelper->getParentOrg($account->field('ParentId'));
-      $updated_entity->set('facility_parent_org', ['target_id' => $parent_org->id()]);
+      if ($parent_org) {
+        $updated_entity->set('facility_parent_org', ['target_id' => $parent_org->id()]);
+      }
 
       $updated_entity->set('offers_sliding_fee_scale', $account->field('Offers_Sliding_Fee_Scale__c'));
       $updated_entity->set('facility_email', $account->field('Email__c'));
@@ -198,7 +200,11 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
     if (($account instanceof SObject) && $account->field('Sync_to_ATLAS__c') == TRUE) {
       $tids_private_insurance = $this->sfHelper->getTermIds($account->field('Private_Insurance_Accepted__c'), 'private_insurance_accepted');
       $tids_parent_organization = $this->sfHelper->getTermIds($account->field('Parent_Organization__c'), 'parent_organization');
+      $parent_org_id = NULL;
       $parent_org = $this->sfHelper->getParentOrg($account->field('ParentId'));
+      if ($parent_org) {
+        $parent_org_id = ['target_id' => $parent_org->id()];
+      }
 
       $states = $this->subdivisionRepo->getList(['US']);
       $state_name = $account->field('BillingState');
@@ -225,7 +231,7 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
         'facility_webpage' => $account->field('Website'),
         'private_insurance_accepted' => $tids_private_insurance,
         'facility_parent_organization' => $tids_parent_organization,
-        'facility_parent_org' => $parent_org,
+        'facility_parent_org' => $parent_org_id,
         'offers_sliding_fee_scale' => $account->field('Offers_Sliding_Fee_Scale__c'),
         'facility_email' => $account->field('Email__c'),
         'treatment_type' => $treatment_type_tids,

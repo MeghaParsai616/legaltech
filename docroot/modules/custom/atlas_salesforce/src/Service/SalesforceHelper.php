@@ -64,9 +64,11 @@ class SalesforceHelper {
       'X18_Char_Account_ID__c',
       'Name',
     ];
-    $query->conditions = [['Type', '=', "'ATLAS Parent Organization'"]];
     if (!is_null($sfid)) {
-      $query->conditions[] = ['Id', '=', "'$sfid'"];
+      $query->conditions = [['Id', '=', "'$sfid'"]];
+    }
+    else {
+      $query->conditions = [['Type', '=', "'ATLAS Parent Organization'"]];
     }
 
     $result = NULL;
