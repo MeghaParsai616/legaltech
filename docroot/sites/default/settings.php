@@ -769,6 +769,16 @@ $settings['entity_update_backup'] = TRUE;
 // (Drupal 5 or 6) or $databases (Drupal 7 or 8) as described in comments above.
 if (file_exists('/var/www/site-php')) {
   require('/var/www/site-php/atlas/atlas-settings.inc');
+
+  /**
+   * Increase MYSQL wait timeout for Drush.
+   */
+  if (PHP_SAPI === 'cli') {
+    $databases['default']['default']['init_commands'] = [
+      'wait_timeout' => 'SET wait_timeout = 1200';
+    ];
+    acquia_hosting_db_choose_active();
+  }
 }
 
 ini_set('newrelic.loglevel', 'error');
@@ -779,13 +789,6 @@ ini_set('newrelic.loglevel', 'error');
 $local_settings = __DIR__ . "/settings.local.php";
 if (file_exists($local_settings)) {
   include $local_settings;
-}
-
-/**
- * Increase MYSQL wait timeout for Drush.
- */
-if (PHP_SAPI === 'cli') {
-  $databases['default']['default']['init_commands'][] = 'SET wait_timeout = 1200';
 }
 
 // <DDSETTINGS>
