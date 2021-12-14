@@ -775,11 +775,11 @@ if (file_exists('/var/www/site-php')) {
   /**
    * Increase MYSQL wait timeout for Drush.
    */
-  if (PHP_SAPI === 'cli') {
+  //if (PHP_SAPI === 'cli') {
     $databases['default']['default']['init_commands'] = [
       'wait_timeout' => 'SET wait_timeout = 1200',
     ];
-  }
+  //}
   acquia_hosting_db_choose_active();
 }
 
