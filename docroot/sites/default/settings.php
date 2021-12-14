@@ -768,6 +768,8 @@ $settings['entity_update_backup'] = TRUE;
 // settings.php for development on your local workstation, set $db_url
 // (Drupal 5 or 6) or $databases (Drupal 7 or 8) as described in comments above.
 if (file_exists('/var/www/site-php')) {
+  global $conf, $databases;
+  $conf['acquia_hosting_settings_autoconnect'] = FALSE;
   require('/var/www/site-php/atlas/atlas-settings.inc');
 
   /**
@@ -778,6 +780,7 @@ if (file_exists('/var/www/site-php')) {
       'wait_timeout' => 'SET wait_timeout = 1200',
     ];
   }
+  acquia_hosting_db_choose_active();
 }
 
 ini_set('newrelic.loglevel', 'error');
