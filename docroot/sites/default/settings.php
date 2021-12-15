@@ -780,7 +780,9 @@ if (file_exists('/var/www/site-php')) {
       'wait_timeout' => 'SET wait_timeout = 1200',
     ];
   //}
-  acquia_hosting_db_choose_active();
+  if (function_exists('acquia_hosting_db_choose_active')) {
+    acquia_hosting_db_choose_active();
+  }
 }
 
 ini_set('newrelic.loglevel', 'error');
