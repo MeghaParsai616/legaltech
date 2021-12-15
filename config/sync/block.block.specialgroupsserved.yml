@@ -1,0 +1,23 @@
+uuid: ac100ee2-4a76-4bb1-9d7c-f6b194f2e4db
+langcode: en
+status: true
+dependencies:
+  config:
+    - facets.facet.special_groups_served
+  module:
+    - facets
+  theme:
+    - atlas
+id: specialgroupsserved
+theme: atlas
+region: search_sidebar
+weight: -7
+provider: null
+plugin: 'facet_block:special_groups_served'
+settings:
+  id: 'facet_block:special_groups_served'
+  label: 'Special Groups Served'
+  provider: facets
+  label_display: visible
+  block_id: specialgroupsserved
+visibility: {  }

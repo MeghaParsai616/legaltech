@@ -237,10 +237,8 @@ $databases = [];
  * directory in the public files path. The setting below allows you to set
  * its location.
  */
-# $settings['config_sync_directory'] = '/directory/outside/webroot';
-$config_directories = array(
-  CONFIG_SYNC_DIRECTORY => 'sites/default/files/config_38c05924861eeb7e05c704b7e3ce839d3cc13046',
-  );
+ $settings['config_sync_directory'] = '../config/sync';
+
 /**
  * Settings:
  *

@@ -1,0 +1,50 @@
+uuid: ae256616-d13a-476a-9af0-6d6f805c7c54
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.user.compact
+    - field.field.user.user.field_date_accepted_license
+    - field.field.user.user.field_facility_designee
+    - field.field.user.user.field_facility_manager
+    - field.field.user.user.field_first_name
+    - field.field.user.user.field_last_name
+    - field.field.user.user.field_partner_designee
+    - field.field.user.user.field_partner_manager
+    - field.field.user.user.field_payer_designee
+    - field.field.user.user.field_payer_manager
+    - field.field.user.user.field_state
+    - field.field.user.user.user_picture
+    - image.style.thumbnail
+  module:
+    - image
+    - user
+_core:
+  default_config_hash: '-cLsS3M3JycipXQt9rEb81_HxKneReoGuRh8ijcOPXs'
+id: user.user.compact
+targetEntityType: user
+bundle: user
+mode: compact
+content:
+  user_picture:
+    type: image
+    weight: 0
+    region: content
+    settings:
+      image_style: thumbnail
+      image_link: content
+    third_party_settings: {  }
+    label: hidden
+hidden:
+  field_date_accepted_license: true
+  field_facility_designee: true
+  field_facility_manager: true
+  field_first_name: true
+  field_last_name: true
+  field_partner_designee: true
+  field_partner_manager: true
+  field_payer_designee: true
+  field_payer_manager: true
+  field_state: true
+  member_for: true
+  search_api_excerpt: true

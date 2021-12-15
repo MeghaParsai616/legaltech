@@ -127,19 +127,19 @@
 							  {% if f1.id is not empty %}
 									{% set f1_alias = path('entity.facility_entity.canonical', {'facility_entity': f1.id }) %}
 								{% endif %}
-								<h4 class="facilitycomparetitle align-self-end pb-2"><a href="{{ f1_alias }}" target="_blank">{{ f1.name }}</a></h4>
+								<h4 class="facilitycomparetitle align-self-end pb-2 notranslate"><a href="{{ f1_alias }}" target="_blank">{{ f1.name }}</a></h4>
 							</div>
 							<div class="col comparecol d-flex align-items-end">
 							  {% if f2.id is not empty %}
 									{% set f2_alias = path('entity.facility_entity.canonical', {'facility_entity': f2.id }) %}
 								{% endif %}
-								<h4 class="facilitycomparetitle align-self-end pb-2"><a href="{{ f2_alias }}" target="_blank">{{ f2.name }}</a></h4>
+								<h4 class="facilitycomparetitle align-self-end pb-2 notranslate"><a href="{{ f2_alias }}" target="_blank">{{ f2.name }}</a></h4>
 							</div>
 							<div class="col comparecol d-none d-md-flex align-items-end {{ removable }}">
 							  {% if f3.id is not empty %}
 									{% set f3_alias = path('entity.facility_entity.canonical', {'facility_entity': f3.id }) %}
 								{% endif %}
-								<h4 class="facilitycomparetitle align-self-end pb-2"><a href="{{ f3_alias }}" target="_blank">{{ f3.name }}</a></h4>
+								<h4 class="facilitycomparetitle align-self-end pb-2 notranslate"><a href="{{ f3_alias }}" target="_blank">{{ f3.name }}</a></h4>
 							</div>
 						</div>
 					</div>
@@ -151,7 +151,7 @@
 					<div class="row">
 						<div class="col comparecol">
 							{% if f1.address.address_line1 is not empty %}
-								<p class="facilityaddress">{{ f1.address.address_line1 }}
+								<p class="facilityaddress notranslate">{{ f1.address.address_line1 }}
 									{% if f1.address.address_line2 is not empty %}
 										<br>{{ f1.address.address_line2 }}
 									{% endif %},
@@ -161,7 +161,7 @@
 						</div>
 						<div class="col comparecol">
 							{% if f2.address.address_line1 is not empty %}
-								<p class="facilityaddress">{{ f2.address.address_line1 }}
+								<p class="facilityaddress notranslate">{{ f2.address.address_line1 }}
 									{% if f2.address.address_line2 is not empty %}
 										<br>{{ f2.address.address_line2 }}
 									{% endif %},
@@ -171,7 +171,7 @@
 						</div>
 						<div class="col comparecol {{ removable }} d-none d-md-block">
 							{% if f3.address.address_line1 is not empty %}
-								<p class="facilityaddress">{{ f3.address.address_line1 }}
+								<p class="facilityaddress notranslate">{{ f3.address.address_line1 }}
 									{% if f3.address.address_line2 is not empty %}
 										<br>{{ f3.address.address_line2 }}
 									{% endif %},
@@ -472,30 +472,36 @@
 						<div class="row">
 							<div class="col comparecol">
 								{% if f1.insurance is not empty %}
+                  <span class="notrasnlate">
 									{% for term in f1.insurance %}
 									  {{ term -}}
 									  {% if not loop.last %}, {% endif %}
 									{% endfor %}
+                  </span>
 								{% else %}
 									<span class="nodata">Data Not Available</span>
 								{% endif %}
 							</div>
 							<div class="col comparecol">
 								{% if f2.insurance is not empty %}
+                  <span class="notrasnlate">
 									{% for term in f2.insurance %}
 									  {{ term -}}
 									  {% if not loop.last %}, {% endif %}
 									{% endfor %}
+                  </span>
 								{% else %}
 									<span class="nodata">Data Not Available</span>
 								{% endif %}
 							</div>
 							<div class="col comparecol {{ removable }} d-none d-md-block">
 								{% if f3.insurance is not empty %}
+                  <span class="notrasnlate">
 									{% for term in f3.insurance %}
 									  {{ term -}}
 									  {% if not loop.last %}, {% endif %}
 									{% endfor %}
+                  </span>
 								{% else %}
 									<span class="nodata">Data Not Available</span>
 								{% endif %}

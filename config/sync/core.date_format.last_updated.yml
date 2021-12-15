@@ -1,0 +1,8 @@
+uuid: ac3f0186-1627-407f-87d8-066931d730bd
+langcode: en
+status: true
+dependencies: {  }
+id: last_updated
+label: 'Last Updated'
+locked: false
+pattern: m/d/Y

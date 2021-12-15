@@ -1,0 +1,23 @@
+uuid: 07959fa3-ee87-49da-9805-e39b5d95ef4f
+langcode: en
+status: true
+dependencies:
+  config:
+    - facets.facet.substance_focus
+  module:
+    - facets
+  theme:
+    - atlas
+id: substancefocus
+theme: atlas
+region: search_sidebar
+weight: -17
+provider: null
+plugin: 'facet_block:substance_focus'
+settings:
+  id: 'facet_block:substance_focus'
+  label: 'Substance Focus'
+  provider: facets
+  label_display: visible
+  block_id: substancefocus
+visibility: {  }

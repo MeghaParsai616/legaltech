@@ -1,0 +1,23 @@
+uuid: 90191c09-0464-4a84-a7de-f602c9b2a79b
+langcode: en
+status: true
+dependencies:
+  config:
+    - facets.facet.medications_for_alcohol_use_disorder
+  module:
+    - facets
+  theme:
+    - atlas
+id: medicationsforalcoholusedisorderaud
+theme: atlas
+region: search_sidebar
+weight: -10
+provider: null
+plugin: 'facet_block:medications_for_alcohol_use_disorder'
+settings:
+  id: 'facet_block:medications_for_alcohol_use_disorder'
+  label: 'Medications for Alcohol Use Disorder (AUD)'
+  provider: facets
+  label_display: visible
+  block_id: medicationsforalcoholusedisorderaud
+visibility: {  }

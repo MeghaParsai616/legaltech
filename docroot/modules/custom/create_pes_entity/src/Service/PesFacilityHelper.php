@@ -134,10 +134,10 @@ class PesFacilityHelper extends PesHelper {
     }
 
     // Get the percentages/average.
-    $high = round(($temp['high'] / $totalCount) * 100);
-    $med = round(($temp['med'] / $totalCount) * 100);
-    $low = round(($temp['low'] / $totalCount) * 100);
-    $avg = round($temp['avg'] / $totalCount);
+    $high = $totalCount > 0 ? round(($temp['high'] / $totalCount) * 100) : 0;
+    $med = $totalCount > 0 ? round(($temp['med'] / $totalCount) * 100) : 0;
+    $low = $totalCount > 0 ? round(($temp['low'] / $totalCount) * 100) : 0;
+    $avg = $totalCount > 0 ? round($temp['avg'] / $totalCount) : 0;
 
     $temp['high'] = $high;
     $temp['med'] = $med;

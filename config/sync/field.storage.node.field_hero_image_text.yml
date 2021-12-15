@@ -1,0 +1,20 @@
+uuid: 2b2f209b-fa08-497e-82b7-40419df22a9d
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - text
+id: node.field_hero_image_text
+field_name: field_hero_image_text
+entity_type: node
+type: text
+settings:
+  max_length: 500
+module: text
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

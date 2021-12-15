@@ -1,0 +1,29 @@
+uuid: b290cad3-c76d-4b98-90ac-63ea8339c9df
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_partner_state
+    - taxonomy.vocabulary.partners
+    - taxonomy.vocabulary.state
+id: taxonomy_term.partners.field_partner_state
+field_name: field_partner_state
+entity_type: taxonomy_term
+bundle: partners
+label: 'Partner State'
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      state: state
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

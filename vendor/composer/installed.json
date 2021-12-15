@@ -2642,6 +2642,58 @@
         "description": "Locked core dependencies; require this project INSTEAD OF drupal/core."
     },
     {
+        "name": "drupal/csv_serialization",
+        "version": "2.0.0",
+        "version_normalized": "2.0.0.0",
+        "source": {
+            "type": "git",
+            "url": "https://git.drupalcode.org/project/csv_serialization.git",
+            "reference": "8.x-2.0"
+        },
+        "dist": {
+            "type": "zip",
+            "url": "https://ftp.drupal.org/files/projects/csv_serialization-8.x-2.0.zip",
+            "reference": "8.x-2.0",
+            "shasum": "3531383a6926a4ed761be56553997c2a937449ac"
+        },
+        "require": {
+            "drupal/core": "^8 || ^9",
+            "league/csv": "^9.1"
+        },
+        "require-dev": {
+            "dealerdirect/phpcodesniffer-composer-installer": "^0.5.0",
+            "drupal/coder": "^8.3"
+        },
+        "type": "drupal-module",
+        "extra": {
+            "drupal": {
+                "version": "8.x-2.0",
+                "datestamp": "1612801962",
+                "security-coverage": {
+                    "status": "covered",
+                    "message": "Covered by Drupal's security advisory policy"
+                }
+            }
+        },
+        "installation-source": "dist",
+        "notification-url": "https://packages.drupal.org/8/downloads",
+        "license": [
+            "GPL-2.0-or-later"
+        ],
+        "authors": [
+            {
+                "name": "Matthew Grasmick",
+                "homepage": "https://www.drupal.org/user/455714"
+            }
+        ],
+        "description": "Provides CSV as a serialization format.",
+        "homepage": "https://www.drupal.org/project/csv_serialization",
+        "support": {
+            "source": "http://cgit.drupalcode.org/csv_serialization",
+            "issues": "https://www.drupal.org/project/issues/csv_serialization"
+        }
+    },
+    {
         "name": "drupal/ctools",
         "version": "3.6.0",
         "version_normalized": "3.6.0.0",
@@ -3218,6 +3270,251 @@
             "source": "https://git.drupalcode.org/project/facets_block",
             "issues": "https://www.drupal.org/project/issues/facets_block",
             "email": "goran@gorannikolovski.com"
+        }
+    },
+    {
+        "name": "drupal/feeds",
+        "version": "3.0.0-alpha10",
+        "version_normalized": "3.0.0.0-alpha10",
+        "source": {
+            "type": "git",
+            "url": "https://git.drupalcode.org/project/feeds.git",
+            "reference": "8.x-3.0-alpha10"
+        },
+        "dist": {
+            "type": "zip",
+            "url": "https://ftp.drupal.org/files/projects/feeds-8.x-3.0-alpha10.zip",
+            "reference": "8.x-3.0-alpha10",
+            "shasum": "84691c6258503c8d4afea5009dcd21bbd8292d49"
+        },
+        "require": {
+            "drupal/core": "^8.8 || ^9"
+        },
+        "require-dev": {
+            "drupal/pathauto": "^1.8",
+            "drush/drush": "^9 || ^10"
+        },
+        "type": "drupal-module",
+        "extra": {
+            "drupal": {
+                "version": "8.x-3.0-alpha10",
+                "datestamp": "1612455136",
+                "security-coverage": {
+                    "status": "not-covered",
+                    "message": "Project has not opted into security advisory coverage!"
+                }
+            }
+        },
+        "installation-source": "dist",
+        "notification-url": "https://packages.drupal.org/8/downloads",
+        "license": [
+            "GPL-2.0-or-later"
+        ],
+        "authors": [
+            {
+                "name": "Dave Reid",
+                "homepage": "https://www.drupal.org/user/53892"
+            },
+            {
+                "name": "Ian Ward",
+                "homepage": "https://www.drupal.org/user/4736"
+            },
+            {
+                "name": "MegaChriz",
+                "homepage": "https://www.drupal.org/user/654114"
+            },
+            {
+                "name": "Will White",
+                "homepage": "https://www.drupal.org/user/32237"
+            },
+            {
+                "name": "alex_b",
+                "homepage": "https://www.drupal.org/user/53995"
+            },
+            {
+                "name": "e2thex",
+                "homepage": "https://www.drupal.org/user/189123"
+            },
+            {
+                "name": "febbraro",
+                "homepage": "https://www.drupal.org/user/43670"
+            },
+            {
+                "name": "franz",
+                "homepage": "https://www.drupal.org/user/581844"
+            },
+            {
+                "name": "jmiccolis",
+                "homepage": "https://www.drupal.org/user/31731"
+            },
+            {
+                "name": "joelpittet",
+                "homepage": "https://www.drupal.org/user/160302"
+            },
+            {
+                "name": "kking",
+                "homepage": "https://www.drupal.org/user/24399"
+            },
+            {
+                "name": "tobby",
+                "homepage": "https://www.drupal.org/user/154797"
+            },
+            {
+                "name": "tristanoneil",
+                "homepage": "https://www.drupal.org/user/340659"
+            },
+            {
+                "name": "twistor",
+                "homepage": "https://www.drupal.org/user/473738"
+            },
+            {
+                "name": "yhahn",
+                "homepage": "https://www.drupal.org/user/264833"
+            }
+        ],
+        "description": "Aggregates RSS/Atom/RDF feeds, imports CSV files and more.",
+        "homepage": "https://www.drupal.org/project/feeds",
+        "keywords": [
+            "Drupal"
+        ],
+        "support": {
+            "source": "https://git.drupalcode.org/project/feeds",
+            "issues": "https://www.drupal.org/project/issues/feeds"
+        }
+    },
+    {
+        "name": "drupal/feeds_ex",
+        "version": "1.0.0-alpha5",
+        "version_normalized": "1.0.0.0-alpha5",
+        "source": {
+            "type": "git",
+            "url": "https://git.drupalcode.org/project/feeds_ex.git",
+            "reference": "8.x-1.0-alpha5"
+        },
+        "dist": {
+            "type": "zip",
+            "url": "https://ftp.drupal.org/files/projects/feeds_ex-8.x-1.0-alpha5.zip",
+            "reference": "8.x-1.0-alpha5",
+            "shasum": "95f155c9d794b97518bbc9171c434319d2e007d8"
+        },
+        "require": {
+            "drupal/core": "^8 || ^9",
+            "drupal/feeds": "*",
+            "mtdowling/jmespath.php": "^2.0",
+            "querypath/querypath": "^3.0",
+            "softcreatr/jsonpath": "^0.5 || ^0.7"
+        },
+        "require-dev": {
+            "drupal/feeds": "3.x-dev"
+        },
+        "type": "drupal-module",
+        "extra": {
+            "drupal": {
+                "version": "8.x-1.0-alpha5",
+                "datestamp": "1630593698",
+                "security-coverage": {
+                    "status": "not-covered",
+                    "message": "Project has not opted into security advisory coverage!"
+                }
+            }
+        },
+        "installation-source": "dist",
+        "notification-url": "https://packages.drupal.org/8/downloads",
+        "license": [
+            "GPL-2.0+"
+        ],
+        "authors": [
+            {
+                "name": "MegaChriz",
+                "homepage": "https://www.drupal.org/user/654114"
+            },
+            {
+                "name": "twistor",
+                "homepage": "https://www.drupal.org/user/473738"
+            }
+        ],
+        "description": "A generic Feeds parser used to create extensible parsers.",
+        "homepage": "http://drupal.org/project/feeds_ex",
+        "keywords": [
+            "feeds",
+            "parser"
+        ],
+        "support": {
+            "source": "http://cgit.drupalcode.org/feeds_ex",
+            "issues": "http://drupal.org/project/issues/feeds_ex"
+        }
+    },
+    {
+        "name": "drupal/feeds_tamper",
+        "version": "2.0.0-beta2",
+        "version_normalized": "2.0.0.0-beta2",
+        "source": {
+            "type": "git",
+            "url": "https://git.drupalcode.org/project/feeds_tamper.git",
+            "reference": "8.x-2.0-beta2"
+        },
+        "dist": {
+            "type": "zip",
+            "url": "https://ftp.drupal.org/files/projects/feeds_tamper-8.x-2.0-beta2.zip",
+            "reference": "8.x-2.0-beta2",
+            "shasum": "969075b8a3fd702dfbfd219fd507d3aa166f919d"
+        },
+        "require": {
+            "drupal/core": "^8 || ^9",
+            "drupal/feeds": "~3.0",
+            "drupal/tamper": "~1.0"
+        },
+        "require-dev": {
+            "drupal/feeds": "3.x-dev"
+        },
+        "type": "drupal-module",
+        "extra": {
+            "drupal": {
+                "version": "8.x-2.0-beta2",
+                "datestamp": "1591295714",
+                "security-coverage": {
+                    "status": "not-covered",
+                    "message": "Beta releases are not covered by Drupal security advisories."
+                }
+            }
+        },
+        "installation-source": "dist",
+        "notification-url": "https://packages.drupal.org/8/downloads",
+        "license": [
+            "GPL-2.0-or-later"
+        ],
+        "authors": [
+            {
+                "name": "Bobík",
+                "homepage": "https://www.drupal.org/user/123612"
+            },
+            {
+                "name": "MegaChriz",
+                "homepage": "https://www.drupal.org/user/654114"
+            },
+            {
+                "name": "franz",
+                "homepage": "https://www.drupal.org/user/581844"
+            },
+            {
+                "name": "mausolos",
+                "homepage": "https://www.drupal.org/user/642118"
+            },
+            {
+                "name": "twistor",
+                "homepage": "https://www.drupal.org/user/473738"
+            }
+        ],
+        "description": "Modify feeds data before it gets saved.",
+        "homepage": "http://drupal.org/project/feeds_tamper",
+        "keywords": [
+            "Drupal",
+            "feeds",
+            "tamper"
+        ],
+        "support": {
+            "source": "http://cgit.drupalcode.org/feeds_tamper",
+            "issues": "http://drupal.org/project/issues/feeds_tamper"
         }
     },
     {
@@ -4689,23 +4986,81 @@
         }
     },
     {
-        "name": "drupal/salesforce",
-        "version": "4.2.0",
-        "version_normalized": "4.2.0.0",
+        "name": "drupal/restui",
+        "version": "1.20.0",
+        "version_normalized": "1.20.0.0",
         "source": {
             "type": "git",
-            "url": "https://git.drupalcode.org/project/salesforce.git",
-            "reference": "8.x-4.2"
+            "url": "https://git.drupalcode.org/project/restui.git",
+            "reference": "8.x-1.20"
         },
         "dist": {
             "type": "zip",
-            "url": "https://ftp.drupal.org/files/projects/salesforce-8.x-4.2.zip",
-            "reference": "8.x-4.2",
-            "shasum": "93e8094e9d4c57a0ea9afd9e6bfb2ef18c47d09b"
+            "url": "https://ftp.drupal.org/files/projects/restui-8.x-1.20.zip",
+            "reference": "8.x-1.20",
+            "shasum": "df1d3c486ee0e7b4e9a24e6523a69c9efe73caff"
+        },
+        "require": {
+            "drupal/core": "^8.7.7 || ^9"
+        },
+        "type": "drupal-module",
+        "extra": {
+            "drupal": {
+                "version": "8.x-1.20",
+                "datestamp": "1616839543",
+                "security-coverage": {
+                    "status": "covered",
+                    "message": "Covered by Drupal's security advisory policy"
+                }
+            }
+        },
+        "installation-source": "dist",
+        "notification-url": "https://packages.drupal.org/8/downloads",
+        "license": [
+            "GPL-2.0-or-later"
+        ],
+        "authors": [
+            {
+                "name": "-enzo-",
+                "homepage": "https://www.drupal.org/user/294937"
+            },
+            {
+                "name": "clemens.tolboom",
+                "homepage": "https://www.drupal.org/user/125814"
+            },
+            {
+                "name": "juampynr",
+                "homepage": "https://www.drupal.org/user/682736"
+            },
+            {
+                "name": "klausi",
+                "homepage": "https://www.drupal.org/user/262198"
+            }
+        ],
+        "description": "Provides a user interface to manage REST resources.",
+        "homepage": "https://www.drupal.org/project/restui",
+        "support": {
+            "source": "https://git.drupalcode.org/project/restui"
+        }
+    },
+    {
+        "name": "drupal/salesforce",
+        "version": "4.3.0",
+        "version_normalized": "4.3.0.0",
+        "source": {
+            "type": "git",
+            "url": "https://git.drupalcode.org/project/salesforce.git",
+            "reference": "8.x-4.3"
+        },
+        "dist": {
+            "type": "zip",
+            "url": "https://ftp.drupal.org/files/projects/salesforce-8.x-4.3.zip",
+            "reference": "8.x-4.3",
+            "shasum": "0321e169ef222a2bc61b40789d327b928417ae20"
         },
         "require": {
             "consolidation/output-formatters": "^3.2.0 || ^4.1",
-            "drupal/core": "^8.7.7 || ^9",
+            "drupal/core": "^8.7.7 || 9.0.*",
             "ext-json": "*",
             "lusitanian/oauth": "^0.8.11"
         },
@@ -4735,8 +5090,8 @@
         "type": "drupal-module",
         "extra": {
             "drupal": {
-                "version": "8.x-4.2",
-                "datestamp": "1616088748",
+                "version": "8.x-4.3",
+                "datestamp": "1632765348",
                 "security-coverage": {
                     "status": "covered",
                     "message": "Covered by Drupal's security advisory policy"
@@ -5244,6 +5599,69 @@
         }
     },
     {
+        "name": "drupal/tamper",
+        "version": "1.0.0-alpha2",
+        "version_normalized": "1.0.0.0-alpha2",
+        "source": {
+            "type": "git",
+            "url": "https://git.drupalcode.org/project/tamper.git",
+            "reference": "8.x-1.0-alpha2"
+        },
+        "dist": {
+            "type": "zip",
+            "url": "https://ftp.drupal.org/files/projects/tamper-8.x-1.0-alpha2.zip",
+            "reference": "8.x-1.0-alpha2",
+            "shasum": "69a7f488e42fa96b098f40c88567176d3a7ae9ef"
+        },
+        "require": {
+            "drupal/core": "^8.8 || ^9"
+        },
+        "type": "drupal-module",
+        "extra": {
+            "drupal": {
+                "version": "8.x-1.0-alpha2",
+                "datestamp": "1591295430",
+                "security-coverage": {
+                    "status": "not-covered",
+                    "message": "Project has not opted into security advisory coverage!"
+                }
+            }
+        },
+        "installation-source": "dist",
+        "notification-url": "https://packages.drupal.org/8/downloads",
+        "license": [
+            "GPL-2.0+"
+        ],
+        "authors": [
+            {
+                "name": "MegaChriz",
+                "homepage": "https://www.drupal.org/user/654114"
+            },
+            {
+                "name": "ericgsmith",
+                "homepage": "https://www.drupal.org/user/1649952"
+            },
+            {
+                "name": "jamesdixon",
+                "homepage": "https://www.drupal.org/user/762570"
+            },
+            {
+                "name": "twistor",
+                "homepage": "https://www.drupal.org/user/473738"
+            }
+        ],
+        "description": "Generic plugin to modify data.",
+        "homepage": "https://www.drupal.org/project/tamper",
+        "keywords": [
+            "Drupal",
+            "tamper"
+        ],
+        "support": {
+            "source": "http://cgit.drupalcode.org/tamper",
+            "issues": "http://drupal.org/project/issues/tamper"
+        }
+    },
+    {
         "name": "drupal/token",
         "version": "1.9.0",
         "version_normalized": "1.9.0.0",
@@ -5363,6 +5781,77 @@
         "support": {
             "source": "https://git.drupalcode.org/project/typed_data",
             "issues": "https://www.drupal.org/project/issues/typed_data"
+        }
+    },
+    {
+        "name": "drupal/views_data_export",
+        "version": "1.0.0",
+        "version_normalized": "1.0.0.0",
+        "source": {
+            "type": "git",
+            "url": "https://git.drupalcode.org/project/views_data_export.git",
+            "reference": "8.x-1.0"
+        },
+        "dist": {
+            "type": "zip",
+            "url": "https://ftp.drupal.org/files/projects/views_data_export-8.x-1.0.zip",
+            "reference": "8.x-1.0",
+            "shasum": "f1d16fd06ee7574f680e30f6bf5d6a152e3e9f42"
+        },
+        "require": {
+            "drupal/core": "^8.8 || ^9",
+            "drupal/csv_serialization": "~1.4 || ~2.0"
+        },
+        "require-dev": {
+            "drupal/search_api": "~1.12",
+            "drupal/xls_serialization": "~1.0"
+        },
+        "type": "drupal-module",
+        "extra": {
+            "drupal": {
+                "version": "8.x-1.0",
+                "datestamp": "1592589996",
+                "security-coverage": {
+                    "status": "covered",
+                    "message": "Covered by Drupal's security advisory policy"
+                }
+            }
+        },
+        "installation-source": "dist",
+        "notification-url": "https://packages.drupal.org/8/downloads",
+        "license": [
+            "GPL-2.0+"
+        ],
+        "authors": [
+            {
+                "name": "Steven Jones",
+                "homepage": "https://www.drupal.org/user/99644"
+            },
+            {
+                "name": "amoebanath",
+                "homepage": "https://www.drupal.org/user/2810799"
+            },
+            {
+                "name": "james.williams",
+                "homepage": "https://www.drupal.org/user/592268"
+            },
+            {
+                "name": "jamsilver",
+                "homepage": "https://www.drupal.org/user/476732"
+            },
+            {
+                "name": "jhedstrom",
+                "homepage": "https://www.drupal.org/user/208732"
+            },
+            {
+                "name": "nerdstein",
+                "homepage": "https://www.drupal.org/user/1557710"
+            }
+        ],
+        "description": "Plugin to export views data into various file formats.",
+        "homepage": "https://www.drupal.org/project/views_data_export",
+        "support": {
+            "source": "https://git.drupalcode.org/project/views_data_export"
         }
     },
     {
@@ -7437,6 +7926,65 @@
         ]
     },
     {
+        "name": "mtdowling/jmespath.php",
+        "version": "2.6.1",
+        "version_normalized": "2.6.1.0",
+        "source": {
+            "type": "git",
+            "url": "https://github.com/jmespath/jmespath.php.git",
+            "reference": "9b87907a81b87bc76d19a7fb2d61e61486ee9edb"
+        },
+        "dist": {
+            "type": "zip",
+            "url": "https://api.github.com/repos/jmespath/jmespath.php/zipball/9b87907a81b87bc76d19a7fb2d61e61486ee9edb",
+            "reference": "9b87907a81b87bc76d19a7fb2d61e61486ee9edb",
+            "shasum": ""
+        },
+        "require": {
+            "php": "^5.4 || ^7.0 || ^8.0",
+            "symfony/polyfill-mbstring": "^1.17"
+        },
+        "require-dev": {
+            "composer/xdebug-handler": "^1.4 || ^2.0",
+            "phpunit/phpunit": "^4.8.36 || ^7.5.15"
+        },
+        "time": "2021-06-14T00:11:39+00:00",
+        "bin": [
+            "bin/jp.php"
+        ],
+        "type": "library",
+        "extra": {
+            "branch-alias": {
+                "dev-master": "2.6-dev"
+            }
+        },
+        "installation-source": "dist",
+        "autoload": {
+            "psr-4": {
+                "JmesPath\\": "src/"
+            },
+            "files": [
+                "src/JmesPath.php"
+            ]
+        },
+        "notification-url": "https://packagist.org/downloads/",
+        "license": [
+            "MIT"
+        ],
+        "authors": [
+            {
+                "name": "Michael Dowling",
+                "email": "mtdowling@gmail.com",
+                "homepage": "https://github.com/mtdowling"
+            }
+        ],
+        "description": "Declaratively specify how to extract elements from a JSON document",
+        "keywords": [
+            "json",
+            "jsonpath"
+        ]
+    },
+    {
         "name": "myclabs/php-enum",
         "version": "1.8.0",
         "version_normalized": "1.8.0.0",
@@ -8816,6 +9364,50 @@
         ]
     },
     {
+        "name": "querypath/querypath",
+        "version": "3.0.5",
+        "version_normalized": "3.0.5.0",
+        "source": {
+            "type": "git",
+            "url": "https://github.com/technosophos/querypath.git",
+            "reference": "6b8e2395fac61fac25bbe962f94def556cb85f7d"
+        },
+        "dist": {
+            "type": "zip",
+            "url": "https://api.github.com/repos/technosophos/querypath/zipball/6b8e2395fac61fac25bbe962f94def556cb85f7d",
+            "reference": "6b8e2395fac61fac25bbe962f94def556cb85f7d",
+            "shasum": ""
+        },
+        "require": {
+            "masterminds/html5": "2.*",
+            "php": ">=5.3.0"
+        },
+        "time": "2016-08-01T22:40:30+00:00",
+        "type": "library",
+        "installation-source": "dist",
+        "autoload": {
+            "psr-0": {
+                "QueryPath": "src/"
+            },
+            "files": [
+                "src/qp_functions.php"
+            ]
+        },
+        "notification-url": "https://packagist.org/downloads/",
+        "license": [
+            "MIT"
+        ],
+        "description": "HTML/XML querying (CSS 4 or XPath) and processing (like jQuery)",
+        "homepage": "https://github.com/technosophos/querypath",
+        "keywords": [
+            "css",
+            "html",
+            "jquery",
+            "xml",
+            "xslt"
+        ]
+    },
+    {
         "name": "ralouphie/getallheaders",
         "version": "3.0.3",
         "version_normalized": "3.0.3.0",
@@ -8856,6 +9448,67 @@
             }
         ],
         "description": "A polyfill for getallheaders."
+    },
+    {
+        "name": "softcreatr/jsonpath",
+        "version": "0.7.5",
+        "version_normalized": "0.7.5.0",
+        "source": {
+            "type": "git",
+            "url": "https://github.com/SoftCreatR/JSONPath.git",
+            "reference": "008569bf80aa3584834f7890781576bc7b65afa7"
+        },
+        "dist": {
+            "type": "zip",
+            "url": "https://api.github.com/repos/SoftCreatR/JSONPath/zipball/008569bf80aa3584834f7890781576bc7b65afa7",
+            "reference": "008569bf80aa3584834f7890781576bc7b65afa7",
+            "shasum": ""
+        },
+        "require": {
+            "ext-json": "*",
+            "php": ">=7.1"
+        },
+        "replace": {
+            "flow/jsonpath": "*"
+        },
+        "require-dev": {
+            "phpunit/phpunit": ">=7.0",
+            "roave/security-advisories": "dev-master",
+            "squizlabs/php_codesniffer": "^3.5"
+        },
+        "time": "2021-06-02T22:15:26+00:00",
+        "type": "library",
+        "installation-source": "dist",
+        "autoload": {
+            "psr-4": {
+                "Flow\\JSONPath\\": "src/"
+            }
+        },
+        "notification-url": "https://packagist.org/downloads/",
+        "license": [
+            "MIT"
+        ],
+        "authors": [
+            {
+                "name": "Stephen Frank",
+                "email": "stephen@flowsa.com",
+                "homepage": "https://prismaticbytes.com",
+                "role": "Developer"
+            },
+            {
+                "name": "Sascha Greuel",
+                "email": "hello@1-2.dev",
+                "homepage": "http://1-2.dev",
+                "role": "Developer"
+            }
+        ],
+        "description": "JSONPath implementation for parsing, searching and flattening arrays",
+        "funding": [
+            {
+                "url": "https://github.com/softcreatr",
+                "type": "github"
+            }
+        ]
     },
     {
         "name": "solarium/solarium",
@@ -11685,7 +12338,8 @@
                 "email": "bschussek@gmail.com"
             }
         ],
-        "description": "A robust cross-platform utility for normalizing, comparing and modifying file paths."
+        "description": "A robust cross-platform utility for normalizing, comparing and modifying file paths.",
+        "abandoned": "symfony/filesystem"
     },
     {
         "name": "willdurand/geocoder",

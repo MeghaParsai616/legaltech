@@ -1,0 +1,26 @@
+{#
+/**
+ * @file
+ * Default theme implementation of a facet result item.
+ *
+ * Available variables:
+ * - value: The item value.
+ * - raw_value: The raw item value.
+ * - show_count: If this facet provides count.
+ * - count: The amount of results.
+ * - is_active: The item is active.
+ * - facet: The facet for this result item.
+ *   - id: the machine name for the facet.
+ *   - label: The facet label.
+ *
+ * @ingroup themeable
+ */
+#}
+{% set class = (value == '_none' or value == '' or value == 'Private Insurance Not Accepted' ? '' : 'notranslate') %}
+<span class="facet-item__value {{ class }}">{{ value }}</span>
+{% if is_active %}
+  <i class="facet-item__status js-facet-deactivate fas fa-times"></i>
+{% endif %}
+{% if show_count %}
+  <span class="facet-item__count {{ class }}">({{ count }})</span>
+{% endif %}

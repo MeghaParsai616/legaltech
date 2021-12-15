@@ -5,11 +5,11 @@ services:
     class: Drupal\professional_views\Facility
   professional_views.get_state_pes:
     class: Drupal\professional_views\StatePes
-  professional_views.get_user_information:
-    class: Drupal\professional_views\UserInformation
   icons.helper:
     class: Drupal\professional_views\Service\IconsHelper
-  accreditation.helper:
-    class: Drupal\professional_views\Service\AccreditationHelper
-  tabs.helper:
-    class: Drupal\professional_views\Service\TabsHelper
+  professional_views.get_user_information:
+    class: Drupal\professional_views\UserInformation
+    arguments:
+      - '@current_user'
+      - '@entity_type.manager'
+      - '@current_route_match'

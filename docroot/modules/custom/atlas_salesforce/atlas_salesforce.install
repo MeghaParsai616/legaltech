@@ -1,0 +1,30 @@
+<?php
+
+/**
+ * @file
+ * Update functions for the atlas_salesforce module.
+ */
+
+/**
+ * Change the atlas_salesforce module's weight.
+ */
+function atlas_salesforce_update_8001() {
+  module_set_weight('atlas_salesforce', 10);
+}
+
+/**
+ * Populate State Codes.
+ */
+function atlas_salesforce_update_8002() {
+  $terms = \Drupal::service('entity_type.manager')->getStorage('taxonomy_term')->loadByProperties(['vid' => 'state']);
+  foreach ($terms as $term) {
+    $term->field_state_code = $term->name; $term->save();
+  }
+}
+
+/**
+ * Change the atlas_salesforce module's weight.
+ */
+function atlas_salesforce_update_8004() {
+  module_set_weight('atlas_salesforce', 10);
+}

@@ -1,0 +1,21 @@
+uuid: 56ec6584-aef0-46f5-b5d6-eff226222afb
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_collapse_heading
+    - paragraphs.paragraphs_type.collapsible
+  module:
+    - text
+id: paragraph.collapsible.field_collapse_heading
+field_name: field_collapse_heading
+entity_type: paragraph
+bundle: collapsible
+label: 'Collapse Heading'
+description: 'The heading for this Collapsible. It will be visible an clickable to display the Collapsible body.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text

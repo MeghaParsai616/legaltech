@@ -1,0 +1,14 @@
+uuid: ae999b4f-af5b-4960-a408-9b0e14c97080
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.content
+  module:
+    - user
+id: user_add_role_action.content
+label: 'Add the Content editor role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: content

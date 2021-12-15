@@ -1,0 +1,31 @@
+uuid: 0bd4575a-a219-40d1-bb80-82dfa79dcfc4
+langcode: en
+status: true
+dependencies:
+  module:
+    - atlas_blocks
+    - system
+  theme:
+    - atlas
+id: wvusurveyblock_2
+theme: atlas
+region: content
+weight: -15
+provider: null
+plugin: wvu_survey_block
+settings:
+  id: wvu_survey_block
+  label: 'WVU Survey Block - CTA'
+  provider: atlas_blocks
+  label_display: visible
+  blurb:
+    value: "<h2>Help Make a Difference</h2>\r\n\r\n<p>ATLAS is a new resource, and we would love to learn about your experience with it. If you'd be willing to answer a survey or participate in a confidential interview, please enter you name and email below. All participants will receive a gift card for their time.</p>\r\n"
+    format: full_html
+  time_on_page: '30'
+  display: cta
+visibility:
+  request_path:
+    id: request_path
+    pages: "/contact-us\r\n/why-atlas"
+    negate: false
+    context_mapping: {  }

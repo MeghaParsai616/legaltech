@@ -1,0 +1,6 @@
+services:
+  atlas_gtranslate_response_subscriber:
+    class: Drupal\atlas_gtranslate\EventSubscriber\GTranslateResponseSubscriber
+    tags:
+      - { name: event_subscriber }
+    arguments: ['@current_user']

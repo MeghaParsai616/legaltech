@@ -1,0 +1,22 @@
+uuid: 1d9dc89a-9819-4de2-b5a4-511bd78361dd
+langcode: en
+status: true
+dependencies:
+  module:
+    - help
+  theme:
+    - atlas
+_core:
+  default_config_hash: 8I8iACSa0sKO3k3jlvUG1ge52rfcKX7USJAQYnzuBgg
+id: atlas_help
+theme: atlas
+region: content
+weight: -21
+provider: null
+plugin: help_block
+settings:
+  id: help_block
+  label: Help
+  provider: help
+  label_display: '0'
+visibility: {  }

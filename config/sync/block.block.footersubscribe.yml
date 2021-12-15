@@ -1,0 +1,25 @@
+uuid: b643fbbf-15a2-426d-be76-9cbacf944b92
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:1f16b16c-3845-444f-8988-a1505e5363c5'
+  module:
+    - block_content
+  theme:
+    - atlas
+id: footersubscribe
+theme: atlas
+region: footer_second
+weight: -17
+provider: null
+plugin: 'block_content:1f16b16c-3845-444f-8988-a1505e5363c5'
+settings:
+  id: 'block_content:1f16b16c-3845-444f-8988-a1505e5363c5'
+  label: 'Footer Subscribe'
+  provider: block_content
+  label_display: '0'
+  status: true
+  info: ''
+  view_mode: full
+visibility: {  }

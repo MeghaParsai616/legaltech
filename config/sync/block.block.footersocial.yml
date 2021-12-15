@@ -1,0 +1,25 @@
+uuid: 90c3c61c-f08c-4294-8d6f-1c8a24884a4a
+langcode: en
+status: false
+dependencies:
+  content:
+    - 'block_content:basic:17344c05-1486-42f2-8a5e-c8a0bbb298e0'
+  module:
+    - block_content
+  theme:
+    - atlas
+id: footersocial
+theme: atlas
+region: footer_third
+weight: -7
+provider: null
+plugin: 'block_content:17344c05-1486-42f2-8a5e-c8a0bbb298e0'
+settings:
+  id: 'block_content:17344c05-1486-42f2-8a5e-c8a0bbb298e0'
+  label: 'Footer Social'
+  provider: block_content
+  label_display: '0'
+  status: true
+  info: ''
+  view_mode: full
+visibility: {  }

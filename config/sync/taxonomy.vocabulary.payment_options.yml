@@ -1,0 +1,13 @@
+uuid: d88cd8c8-796b-40e5-b375-2b93d014f8ba
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+_core:
+  default_config_hash: XeFFMlipylAasPspF0NynOtasC6NDPatju0dzhIzN-s
+name: 'Payment Options'
+vid: payment_options
+description: 'Payment Options vocabulary'
+weight: 0

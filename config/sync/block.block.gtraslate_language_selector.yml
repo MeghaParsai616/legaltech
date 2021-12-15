@@ -1,0 +1,18 @@
+uuid: 1874240c-73c3-4c65-9848-c7f92084803d
+langcode: en
+status: true
+dependencies:
+  theme:
+    - atlas
+id: gtraslate_language_selector
+theme: atlas
+region: secondary_menu
+weight: 0
+provider: null
+plugin: gtranslate_language_block
+settings:
+  id: null
+  label: 'Gtraslate Language Selector'
+  provider: null
+  label_display: '0'
+visibility: {  }
