@@ -174,9 +174,19 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
       $parent_organization_tids = $this->sfHelper->getTermIds($account->field('Parent_Organization__c'), 'parent_organization');
       $updated_entity->set('facility_parent_organization', $parent_organization_tids);
 
-      $parent_org = $this->sfHelper->getParentOrg($account->field('ParentId'));
-      if ($parent_org) {
-        $updated_entity->set('facility_parent_org', ['target_id' => $parent_org->id()]);
+      if (!empty($account->field('ParentId'))) {
+        $parent_org = $this->sfHelper->getParentOrg($account->field('ParentId'));
+        if ($parent_org) {
+          $updated_entity->set('facility_parent_org', ['target_id' => $parent_org->id()]);
+        }
+      }
+      else {
+        $items = $updated_entity->get('facility_parent_org');
+        for ($i = 0; $i < $items->count(); $i++) {
+          $items->removeItem($i);
+          // Caution: decrement the counter as removeItem() also does a rekey().
+          $i--;
+        }
       }
 
       $updated_entity->set('offers_sliding_fee_scale', $account->field('Offers_Sliding_Fee_Scale__c'));
