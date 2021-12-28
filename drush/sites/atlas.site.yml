@@ -8,6 +8,19 @@ dev:
   host: atlasdev.ssh.prod.acquia-sites.com
   user: atlas.dev
 
+# Application 'atlas', environment 'test'.
+test:
+  root: /var/www/html/atlas.test/docroot
+  ac-site: atlas
+  ac-env: test
+  ac-realm: prod
+  uri: atlasstg.prod.acquia-sites.com
+  test.livedev:
+    parent: '@atlas.test'
+    root: /mnt/gfs/atlas.test/livedev/docroot
+  host: atlasstg.ssh.prod.acquia-sites.com
+  user: atlas.test
+
 # Application 'atlas', environment 'prod'.
 prod:
   root: /var/www/html/atlas.prod/docroot
@@ -28,16 +41,12 @@ ra:
   host: atlasra.ssh.prod.acquia-sites.com
   user: atlas.ra
 
-# Application 'atlas', environment 'test'.
-test:
-  root: /var/www/html/atlas.test/docroot
+# Application 'atlas', environment 'atlastemp'.
+atlastemp:
+  root: /var/www/html/atlas.atlastemp/docroot
   ac-site: atlas
-  ac-env: test
+  ac-env: atlastemp
   ac-realm: prod
-  uri: atlasstg.prod.acquia-sites.com
-  host: atlasstg.ssh.prod.acquia-sites.com
-  user: atlas.test
-
-
-
-
+  uri: atlasatlastemp.prod.acquia-sites.com
+  host: atlasatlastemp.ssh.prod.acquia-sites.com
+  user: atlas.atlastemp

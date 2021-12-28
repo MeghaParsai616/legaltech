@@ -5,7 +5,7 @@
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
-        'reference' => 'd08b732baaef358e72ef4c8220d0b672e48f9325',
+        'reference' => '87d6f66944e9d92e15dcaa6d886c636536862c1b',
         'name' => 'centretek/atlas',
         'dev' => true,
     ),
@@ -34,7 +34,7 @@
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
-            'reference' => 'd08b732baaef358e72ef4c8220d0b672e48f9325',
+            'reference' => '87d6f66944e9d92e15dcaa6d886c636536862c1b',
             'dev_requirement' => false,
         ),
         'chi-teck/drupal-code-generator' => array(
@@ -738,6 +738,15 @@
             'replaced' => array(
                 0 => '9.2.8',
             ),
+        ),
+        'drupal/csv_serialization' => array(
+            'pretty_version' => '2.0.0',
+            'version' => '2.0.0.0',
+            'type' => 'drupal-module',
+            'install_path' => __DIR__ . '/../../docroot/modules/contrib/csv_serialization',
+            'aliases' => array(),
+            'reference' => '8.x-2.0',
+            'dev_requirement' => false,
         ),
         'drupal/ctools' => array(
             'pretty_version' => '3.7.0',
@@ -1543,6 +1552,15 @@
                 0 => '9.2.8',
             ),
         ),
+        'drupal/views_data_export' => array(
+            'pretty_version' => '1.0.0',
+            'version' => '1.0.0.0',
+            'type' => 'drupal-module',
+            'install_path' => __DIR__ . '/../../docroot/modules/contrib/views_data_export',
+            'aliases' => array(),
+            'reference' => '8.x-1.0',
+            'dev_requirement' => false,
+        ),
         'drupal/views_ui' => array(
             'dev_requirement' => false,
             'replaced' => array(
@@ -2182,8 +2200,8 @@
         'psr/container-implementation' => array(
             'dev_requirement' => false,
             'provided' => array(
-                0 => '^1.0',
-                1 => '1.0',
+                0 => '1.0',
+                1 => '^1.0',
             ),
         ),
         'psr/event-dispatcher' => array(

@@ -76,7 +76,8 @@
     "drupal/core-composer-scaffold": "^9",
     "drupal/core-project-message": "^9",
     "drupal/recommended-project": "^9.2",
-    "drupal/devel_entity_updates": "^3.0"
+    "drupal/devel_entity_updates": "^3.0",
+    "drupal/views_data_export": "^1.0"
   },
   "require-dev": {
     "drupal/stage_file_proxy": "^1.0",
@@ -122,5 +123,15 @@
     "drupal-scaffold": [
       "DrupalComposer\\DrupalScaffold\\Plugin::scaffold"
     ]
+  },
+  "config": {
+    "allow-plugins": {
+      "cweagans/composer-patches": true,
+      "composer/installers": true,
+      "drupal/core-project-message": true,
+      "drupal/core-composer-scaffold": true,
+      "drupal/console-extend-plugin": true,
+      "oomphinc/composer-installers-extender": true
+    }
   }
 }
