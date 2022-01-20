@@ -60,7 +60,7 @@ class AlchemerToPesMassager implements PesMassagerInterface {
     $value = Html::escape($value);
     $value = preg_replace('/\h/u', ' ', $value);
     $map = [
-      ['text' => 'Worst treatment possible', 'key' => 0],
+      ['text' => '0 Worst treatment possible', 'key' => 0],
       ['text' => '1', 'key' => 1],
       ['text' => '2', 'key' => 2],
       ['text' => '3', 'key' => 3],
