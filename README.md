@@ -40,7 +40,7 @@ Our convention is to **never** move data upstream in order to protect the integr
 
 ## Syncing Lando with an Upstream Environment
 
-To support the development workflow, developers can refresh their local (Lando) environment with upstream data at any time. This process will sync the database, the `files/` directory and any other key data points. To sync run the following commands, where `atlas.[env]` was obtained via `lando drush sa`:
+To support the development workflow, developers can refresh their local (Lando) environment with upstream data at any time. This process will sync the database, the `files/` directory and any other key data points. Prior to running this, developer should [set up an Acquia API key](https://docs.acquia.com/cloud-platform/develop/api/auth/). To sync run the following commands, where `atlas.[env]` was obtained via `lando drush sa`:
 
 *   Database: `lando drush sql-sync -y @atlas.[env] @self`
 
