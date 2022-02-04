@@ -75,7 +75,7 @@ class PatientExperienceSurveyBlock extends BlockBase implements ContainerFactory
       'test' => 'https://survey.alchemer.com/s3/6725469/Leave-a-Review-QA',
       'prod' => 'https://survey.alchemer.com/s3/6193746/Shatterproof-ATLAS-PES-Questionnaire'
     ];
-    $iframe['url'] =  = (isset($_ENV['AH_SITE_ENVIRONMENT'])) ? $urls[$_ENV['AH_SITE_ENVIRONMENT']] : $urls['dev'];
+    $iframe['url'] = (isset($_ENV['AH_SITE_ENVIRONMENT'])) ? $urls[$_ENV['AH_SITE_ENVIRONMENT']] : $urls['dev'];
     $iframe['sfid'] = $salesforce_id;
     $data['iframe'] = $iframe;
 
