@@ -11,7 +11,7 @@ dependencies:
 id: coordinatedcareformentalandphysicalhealth
 theme: atlas
 region: search_sidebar
-weight: -12
+weight: -14
 provider: null
 plugin: 'facet_block:coordinated_care_for_mental_and_physical_health'
 settings:

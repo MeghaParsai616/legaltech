@@ -1,0 +1,19 @@
+uuid: 44a94f17-daee-48fe-995e-19996e8ddb15
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_salesforce_id
+    - taxonomy.vocabulary.parent_org
+id: taxonomy_term.parent_org.field_salesforce_id
+field_name: field_salesforce_id
+entity_type: taxonomy_term
+bundle: parent_org
+label: 'Salesforce ID'
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

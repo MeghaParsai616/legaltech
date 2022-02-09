@@ -1,0 +1,942 @@
+uuid: 90fb8c1e-cdc3-41a2-8033-5a3ed1597d19
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.facility_entity.facility_entity.field_exported
+    - field.field.facility_entity.facility_entity.field_facility_geofield
+  module:
+    - create_facility_entity
+    - datetime
+    - geofield_map
+    - options
+    - user
+id: facility_entity.facility_entity.default
+targetEntityType: facility_entity
+bundle: facility_entity
+mode: default
+content:
+  acamprosate:
+    label: hidden
+    type: list_default
+    weight: 92
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  accreditation_fac:
+    label: hidden
+    type: entity_reference_label
+    weight: 76
+    region: content
+    settings:
+      link: false
+    third_party_settings: {  }
+  accreditation_ip:
+    label: hidden
+    type: entity_reference_label
+    weight: 75
+    region: content
+    settings:
+      link: false
+    third_party_settings: {  }
+  accreditation_op:
+    label: hidden
+    type: entity_reference_label
+    weight: 73
+    region: content
+    settings:
+      link: false
+    third_party_settings: {  }
+  accreditation_res:
+    label: hidden
+    type: entity_reference_label
+    weight: 74
+    region: content
+    settings:
+      link: false
+    third_party_settings: {  }
+  age_specific_programming:
+    label: hidden
+    type: entity_reference_label
+    weight: 68
+    region: content
+    settings:
+      link: false
+    third_party_settings: {  }
+  attested:
+    label: hidden
+    type: boolean
+    weight: 12
+    region: content
+    settings:
+      format: default
+      format_custom_false: ''
+      format_custom_true: ''
+    third_party_settings: {  }
+  behavioral_therapies_fac:
+    label: hidden
+    type: entity_reference_label
+    weight: 88
+    region: content
+    settings:
+      link: false
+    third_party_settings: {  }
+  behavioral_therapies_ip:
+    label: hidden
+    type: entity_reference_label
+    weight: 87
+    region: content
+    settings:
+      link: false
+    third_party_settings: {  }
+  behavioral_therapies_op:
+    label: hidden
+    type: entity_reference_label
+    weight: 56
+    region: content
+    settings:
+      link: false
+    third_party_settings: {  }
+  behavioral_therapies_res:
+    label: hidden
+    type: entity_reference_label
+    weight: 86
+    region: content
+    settings:
+      link: false
+    third_party_settings: {  }
+  behavioral_therapy_at_loc:
+    label: hidden
+    type: boolean
+    weight: 3
+    region: content
+    settings:
+      format: default
+      format_custom_false: ''
+      format_custom_true: ''
+    third_party_settings: {  }
+  buprenorphine_any_form:
+    label: hidden
+    type: list_default
+    weight: 100
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  buprenorphine_implant:
+    label: hidden
+    type: list_default
+    weight: 101
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  buprenorphine_injection:
+    label: hidden
+    type: list_default
+    weight: 102
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  buprenorphine_w_naloxone:
+    label: hidden
+    type: list_default
+    weight: 93
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  buprenorphine_w_out_naloxone:
+    label: hidden
+    type: list_default
+    weight: 103
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  case_id:
+    label: hidden
+    type: number_integer
+    weight: 8
+    region: content
+    settings:
+      thousand_separator: ''
+      prefix_suffix: true
+    third_party_settings: {  }
+  case_id_pes:
+    label: hidden
+    type: number_integer
+    weight: 2
+    region: content
+    settings:
+      thousand_separator: ''
+      prefix_suffix: true
+    third_party_settings: {  }
+  coordinated_care_for_mental_and:
+    label: hidden
+    type: entity_reference_label
+    weight: 35
+    region: content
+    settings:
+      link: true
+    third_party_settings: {  }
+  disulfiram:
+    label: hidden
+    type: list_default
+    weight: 90
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  examines_six_factors_intake:
+    label: hidden
+    type: list_default
+    weight: 59
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  facility_address:
+    label: hidden
+    type: address_us_default
+    weight: 10
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  facility_features:
+    label: hidden
+    type: entity_reference_label
+    weight: 36
+    region: content
+    settings:
+      link: true
+    third_party_settings: {  }
+  facility_hours_ip:
+    label: hidden
+    type: basic_string
+    weight: 9
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  facility_hours_op:
+    label: hidden
+    type: basic_string
+    weight: 11
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  facility_mission:
+    label: hidden
+    type: basic_string
+    weight: 13
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  facility_parent_org:
+    label: hidden
+    type: entity_reference_entity_view
+    weight: 77
+    region: content
+    settings:
+      link: true
+      view_mode: default
+    third_party_settings: {  }
+  facility_parent_organization:
+    label: hidden
+    type: entity_reference_label
+    weight: 2
+    region: content
+    settings:
+      link: true
+    third_party_settings: {  }
+  facility_state:
+    label: hidden
+    type: entity_reference_label
+    weight: 78
+    region: content
+    settings:
+      link: false
+    third_party_settings: {  }
+  field_exported:
+    weight: 106
+    label: above
+    settings:
+      format: default
+      format_custom_false: ''
+      format_custom_true: ''
+    third_party_settings: {  }
+    type: boolean
+    region: content
+  field_facility_geofield:
+    type: geofield_google_map
+    weight: 105
+    region: content
+    label: hidden
+    settings:
+      map_dimensions:
+        width: 100%
+        height: 300px
+      map_empty:
+        empty_behaviour: '0'
+        empty_message: 'No Geofield Value entered for this field'
+      map_center:
+        lat: '42'
+        lon: '12.5'
+        center_force: 0
+        geocode: 'Find my location'
+      map_zoom_and_pan:
+        zoom:
+          initial: '15'
+          force: '1'
+          min: '9'
+          max: '20'
+          finer: '0'
+        gestureHandling: auto
+        scrollwheel: '1'
+        draggable: '1'
+        map_reset_position: TOP_RIGHT
+        map_reset: 0
+      map_controls:
+        zoom_control: '1'
+        map_type_id: roadmap
+        map_type_control: '1'
+        map_type_control_options_type_ids:
+          roadmap: roadmap
+          satellite: 0
+          hybrid: 0
+          terrain: 0
+        scale_control: '1'
+        fullscreen_control: '1'
+        disable_default_ui: 0
+        street_view_control: 0
+      map_marker_and_infowindow:
+        icon_image_mode: icon_file
+        icon_file_wrapper:
+          icon_file:
+            fids: '151'
+            upload_button: Upload
+            remove_button: Remove
+            upload: ''
+            is_svg: false
+          image_style: geofield_map_default_icon_style
+        icon_image_path: ''
+        infowindow_field: title
+        tooltip_field: title
+        multivalue_split: 0
+        view_mode: full
+        force_open: 0
+      map_additional_options: ''
+      map_geometries_options: '{"strokeColor":"black","strokeOpacity":"0.8","strokeWeight":2,"fillColor":"blue","fillOpacity":"0.1","clickable":false}'
+      map_oms:
+        map_oms_control: '1'
+        map_oms_options: '{"markersWontMove":"true","markersWontHide":"true","basicFormatEvents":"true","nearbyDistance":3}'
+      custom_style_map:
+        custom_style_name: ''
+        custom_style_options: ''
+        custom_style_control: 0
+        custom_style_default: 0
+      map_markercluster:
+        markercluster_additional_options: '{"maxZoom":12,"gridSize":50}'
+        markercluster_control: 0
+      map_geocoder:
+        settings:
+          position: TOP_LEFT
+          input_size: '25'
+          providers:
+            googlemaps:
+              weight: '0'
+              checked: 0
+          min_terms: '4'
+          delay: '800'
+          zoom: '16'
+          options: ''
+          infowindow: 0
+        control: 0
+      map_additional_libraries:
+        places: 0
+        drawing: 0
+        geometry: 0
+        visualization: 0
+      map_lazy_load:
+        lazy_load: 0
+      gmap_api_key: ''
+    third_party_settings: {  }
+  helps_if_no_beds:
+    label: hidden
+    type: list_default
+    weight: 61
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  individual_counseling_fac:
+    label: hidden
+    type: list_default
+    weight: 28
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  individual_counseling_ip:
+    label: hidden
+    type: list_default
+    weight: 27
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  individual_counseling_op:
+    label: hidden
+    type: list_default
+    weight: 25
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  individual_counseling_res:
+    label: hidden
+    type: list_default
+    weight: 26
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  injectable_naltrexone_aud:
+    label: hidden
+    type: list_default
+    weight: 91
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  injectable_naltrexone_oud:
+    label: hidden
+    type: list_default
+    weight: 98
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  intake_asam_measures:
+    label: hidden
+    type: entity_reference_label
+    weight: 79
+    region: content
+    settings:
+      link: false
+    third_party_settings: {  }
+  lab_tests_track_progress_fac:
+    label: hidden
+    type: list_default
+    weight: 21
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  lab_tests_track_progress_ip:
+    label: hidden
+    type: list_default
+    weight: 22
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  lab_tests_track_progress_op:
+    label: hidden
+    type: list_default
+    weight: 18
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  lab_tests_track_progress_res:
+    label: hidden
+    type: list_default
+    weight: 20
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  lgbtq_welcoming:
+    label: hidden
+    type: entity_reference_label
+    weight: 67
+    region: content
+    settings:
+      link: false
+    third_party_settings: {  }
+  medications_for_alcohol_use_diso:
+    label: hidden
+    type: entity_reference_label
+    weight: 104
+    region: content
+    settings:
+      link: true
+    third_party_settings: {  }
+  medications_for_opioid_use_disor:
+    label: hidden
+    type: entity_reference_label
+    weight: 29
+    region: content
+    settings:
+      link: true
+    third_party_settings: {  }
+  meds_for_aud:
+    label: hidden
+    type: list_default
+    weight: 94
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  meds_for_oud:
+    label: hidden
+    type: list_default
+    weight: 69
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  meds_offered_for_mh_fac:
+    label: hidden
+    type: list_default
+    weight: 15
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  meds_offered_for_mh_ip:
+    label: hidden
+    type: list_default
+    weight: 33
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  meds_offered_for_mh_op:
+    label: hidden
+    type: list_default
+    weight: 53
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  meds_offered_for_mh_res:
+    label: hidden
+    type: list_default
+    weight: 45
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  mental_health_questions_at_loc:
+    label: hidden
+    type: boolean
+    weight: 5
+    region: content
+    settings:
+      format: default
+      format_custom_false: ''
+      format_custom_true: ''
+    third_party_settings: {  }
+  methadone:
+    label: hidden
+    type: list_default
+    weight: 80
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  mh_staffing_fac:
+    label: hidden
+    type: entity_reference_label
+    weight: 57
+    region: content
+    settings:
+      link: false
+    third_party_settings: {  }
+  mh_staffing_ip:
+    label: hidden
+    type: entity_reference_label
+    weight: 52
+    region: content
+    settings:
+      link: false
+    third_party_settings: {  }
+  mh_staffing_op:
+    label: hidden
+    type: entity_reference_label
+    weight: 30
+    region: content
+    settings:
+      link: false
+    third_party_settings: {  }
+  mh_staffing_res:
+    label: hidden
+    type: entity_reference_label
+    weight: 55
+    region: content
+    settings:
+      link: false
+    third_party_settings: {  }
+  naloxone_available_onsite:
+    label: hidden
+    type: list_default
+    weight: 96
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  naloxone_training_offered:
+    label: hidden
+    type: entity_reference_label
+    weight: 95
+    region: content
+    settings:
+      link: false
+    third_party_settings: {  }
+  naltrexone_any_form:
+    label: hidden
+    type: list_default
+    weight: 97
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  name:
+    label: hidden
+    type: string
+    weight: 0
+    region: content
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+  no_beds_interim_services:
+    label: hidden
+    type: entity_reference_label
+    weight: 60
+    region: content
+    settings:
+      link: false
+    third_party_settings: {  }
+  offers_behavioral_therapy:
+    label: hidden
+    type: list_default
+    weight: 89
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  offers_mh_care_fac:
+    label: hidden
+    type: list_default
+    weight: 16
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  offers_mh_care_ip:
+    label: hidden
+    type: list_default
+    weight: 31
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  offers_mh_care_op:
+    label: hidden
+    type: list_default
+    weight: 54
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  offers_mh_care_res:
+    label: hidden
+    type: list_default
+    weight: 32
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  offers_ph_care_fac:
+    label: hidden
+    type: list_default
+    weight: 51
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  offers_ph_care_ip:
+    label: hidden
+    type: list_default
+    weight: 50
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  offers_ph_care_op:
+    label: hidden
+    type: list_default
+    weight: 48
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  offers_ph_care_res:
+    label: hidden
+    type: list_default
+    weight: 49
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  offers_same_day_appointments:
+    label: hidden
+    type: list_default
+    weight: 62
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  offers_sliding_fee_scale:
+    label: hidden
+    type: list_default
+    weight: 63
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  offers_testing_fac:
+    label: hidden
+    type: entity_reference_label
+    weight: 44
+    region: content
+    settings:
+      link: false
+    third_party_settings: {  }
+  offers_testing_ip:
+    label: hidden
+    type: entity_reference_label
+    weight: 43
+    region: content
+    settings:
+      link: false
+    third_party_settings: {  }
+  offers_testing_op:
+    label: hidden
+    type: entity_reference_label
+    weight: 39
+    region: content
+    settings:
+      link: false
+    third_party_settings: {  }
+  offers_testing_res:
+    label: hidden
+    type: entity_reference_label
+    weight: 41
+    region: content
+    settings:
+      link: false
+    third_party_settings: {  }
+  oral_naltrexone_aud:
+    label: hidden
+    type: list_default
+    weight: 82
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  oral_naltrexone_oud:
+    label: hidden
+    type: list_default
+    weight: 99
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  other_languages_spoken:
+    label: hidden
+    type: entity_reference_label
+    weight: 66
+    region: content
+    settings:
+      link: false
+    third_party_settings: {  }
+  payment_options:
+    label: hidden
+    type: entity_reference_label
+    weight: 37
+    region: content
+    settings:
+      link: false
+    third_party_settings: {  }
+  payment_options_full:
+    label: hidden
+    type: entity_reference_label
+    weight: 65
+    region: content
+    settings:
+      link: false
+    third_party_settings: {  }
+  ph_questions_at_loc:
+    label: hidden
+    type: boolean
+    weight: 7
+    region: content
+    settings:
+      format: default
+      format_custom_false: ''
+      format_custom_true: ''
+    third_party_settings: {  }
+  ph_staffing_fac:
+    label: hidden
+    type: entity_reference_label
+    weight: 46
+    region: content
+    settings:
+      link: false
+    third_party_settings: {  }
+  ph_staffing_ip:
+    label: hidden
+    type: entity_reference_label
+    weight: 34
+    region: content
+    settings:
+      link: false
+    third_party_settings: {  }
+  ph_staffing_op:
+    label: hidden
+    type: entity_reference_label
+    weight: 40
+    region: content
+    settings:
+      link: false
+    third_party_settings: {  }
+  ph_staffing_res:
+    label: hidden
+    type: entity_reference_label
+    weight: 42
+    region: content
+    settings:
+      link: false
+    third_party_settings: {  }
+  private_insurance_accepted:
+    label: hidden
+    type: entity_reference_label
+    weight: 64
+    region: content
+    settings:
+      link: false
+    third_party_settings: {  }
+  recovery_support_services:
+    label: hidden
+    type: list_default
+    weight: 47
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  salesforce_id:
+    label: hidden
+    type: string
+    weight: 1
+    region: content
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+  special_groups_served:
+    label: hidden
+    type: entity_reference_label
+    weight: 58
+    region: content
+    settings:
+      link: false
+    third_party_settings: {  }
+  substance_focus:
+    label: hidden
+    type: entity_reference_label
+    weight: 72
+    region: content
+    settings:
+      link: false
+    third_party_settings: {  }
+  support_services:
+    label: hidden
+    type: entity_reference_label
+    weight: 38
+    region: content
+    settings:
+      link: false
+    third_party_settings: {  }
+  survey_date:
+    label: hidden
+    type: datetime_default
+    settings:
+      timezone_override: ''
+      format_type: last_updated
+    weight: 6
+    region: content
+    third_party_settings: {  }
+  tobacco_policy:
+    label: hidden
+    type: list_default
+    weight: 71
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  track_asam_measures_fac:
+    label: hidden
+    type: entity_reference_label
+    weight: 85
+    region: content
+    settings:
+      link: false
+    third_party_settings: {  }
+  track_asam_measures_ip:
+    label: hidden
+    type: entity_reference_label
+    weight: 84
+    region: content
+    settings:
+      link: false
+    third_party_settings: {  }
+  track_asam_measures_op:
+    label: hidden
+    type: entity_reference_label
+    weight: 81
+    region: content
+    settings:
+      link: false
+    third_party_settings: {  }
+  track_asam_measures_res:
+    label: hidden
+    type: entity_reference_label
+    weight: 83
+    region: content
+    settings:
+      link: false
+    third_party_settings: {  }
+  tracking_questions_at_loc:
+    label: hidden
+    type: boolean
+    weight: 4
+    region: content
+    settings:
+      format: default
+      format_custom_false: ''
+      format_custom_true: ''
+    third_party_settings: {  }
+  tracks_six_factors_fac:
+    label: hidden
+    type: list_default
+    weight: 24
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  tracks_six_factors_ip:
+    label: hidden
+    type: list_default
+    weight: 23
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  tracks_six_factors_op:
+    label: hidden
+    type: list_default
+    weight: 19
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  tracks_six_factors_res:
+    label: hidden
+    type: list_default
+    weight: 14
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  treatment_type:
+    label: hidden
+    type: entity_reference_label
+    weight: 70
+    region: content
+    settings:
+      link: true
+    third_party_settings: {  }
+  user_id:
+    label: hidden
+    type: author
+    weight: 1
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  uses_ehr:
+    label: hidden
+    type: list_default
+    weight: 17
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+hidden:
+  feeds_item: true
+  search_api_excerpt: true

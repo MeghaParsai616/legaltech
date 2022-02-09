@@ -514,10 +514,10 @@ display:
       empty: {  }
       relationships: {  }
       arguments:
-        facility_parent_organization:
-          id: facility_parent_organization
+        facility_parent_org:
+          id: facility_parent_org
           table: facility_entity
-          field: facility_parent_organization
+          field: facility_parent_org
           relationship: none
           group_type: group
           admin_label: ''
@@ -551,7 +551,7 @@ display:
           break_phrase: false
           not: false
           entity_type: facility_entity
-          entity_field: facility_parent_organization
+          entity_field: facility_parent_org
           plugin_id: numeric
       display_extenders: {  }
     cache_metadata:

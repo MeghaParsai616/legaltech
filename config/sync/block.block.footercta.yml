@@ -11,7 +11,7 @@ dependencies:
 id: footercta
 theme: atlas
 region: footer_third
-weight: -9
+weight: -21
 provider: null
 plugin: 'block_content:c54f4f0f-2daf-4dcd-8fcd-649fc46d2d2b'
 settings:

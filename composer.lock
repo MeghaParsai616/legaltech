@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "ade23901c218a01cf6d6dc11589d8ec9",
+    "content-hash": "a1ffb5be979471062830971eaa497954",
     "packages": [
         {
             "name": "alchemy/zippy",
@@ -9352,6 +9352,7 @@
                     "type": "tidelift"
                 }
             ],
+            "abandoned": "symfony/mailer",
             "time": "2021-03-09T12:30:35+00:00"
         },
         {

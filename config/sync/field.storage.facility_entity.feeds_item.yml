@@ -1,0 +1,20 @@
+uuid: 31c8b5fa-c485-44c0-afa0-5e5b09f26ad6
+langcode: en
+status: true
+dependencies:
+  module:
+    - create_facility_entity
+    - feeds
+id: facility_entity.feeds_item
+field_name: feeds_item
+entity_type: facility_entity
+type: feeds_item
+settings:
+  target_type: feeds_feed
+module: feeds
+locked: false
+cardinality: 1
+translatable: false
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

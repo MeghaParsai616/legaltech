@@ -11,7 +11,7 @@ _core:
 id: atlas_help
 theme: atlas
 region: content
-weight: -21
+weight: -17
 provider: null
 plugin: help_block
 settings:

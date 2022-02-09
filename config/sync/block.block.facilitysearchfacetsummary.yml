@@ -12,7 +12,7 @@ dependencies:
 id: facilitysearchfacetsummary
 theme: atlas
 region: content
-weight: -19
+weight: -15
 provider: null
 plugin: 'facets_summary_block:facility_search_facet_summary'
 settings:

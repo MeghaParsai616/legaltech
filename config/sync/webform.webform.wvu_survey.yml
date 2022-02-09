@@ -16,11 +16,11 @@ elements: "name:\n  '#type': textfield\n  '#title': Name\n  '#placeholder': 'Ful
 css: ''
 javascript: ''
 settings:
-  ajax: false
+  ajax: true
   ajax_scroll_top: ''
-  ajax_progress_type: ''
-  ajax_effect: ''
-  ajax_speed: null
+  ajax_progress_type: throbber
+  ajax_effect: fade
+  ajax_speed: 500
   page: true
   page_submit_path: ''
   page_confirm_path: ''

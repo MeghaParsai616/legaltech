@@ -11,7 +11,7 @@ dependencies:
 id: lgbtqwelcoming
 theme: atlas
 region: search_sidebar
-weight: -6
+weight: -8
 provider: null
 plugin: 'facet_block:lgbtq_welcoming'
 settings:

@@ -7,6 +7,7 @@ use Drupal\Core\Entity\ContentEntityInterface;
 use Drupal\Core\Entity\EntityMalformedException;
 use Drupal\salesforce\Rest\RestException;
 use Drupal\salesforce\SObject;
+use Drupal\taxonomy\Entity\Term;
 use Exception;
 
 define("CRON_SYNC_PULL_LIMIT", 100);
@@ -173,6 +174,21 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
       $parent_organization_tids = $this->sfHelper->getTermIds($account->field('Parent_Organization__c'), 'parent_organization');
       $updated_entity->set('facility_parent_organization', $parent_organization_tids);
 
+      if (!empty($account->field('ParentId'))) {
+        $parent_org = $this->sfHelper->getParentOrg($account->field('ParentId'));
+        if ($parent_org) {
+          $updated_entity->set('facility_parent_org', ['target_id' => $parent_org->id()]);
+        }
+      }
+      else {
+        $items = $updated_entity->get('facility_parent_org');
+        for ($i = 0; $i < $items->count(); $i++) {
+          $items->removeItem($i);
+          // Caution: decrement the counter as removeItem() also does a rekey().
+          $i--;
+        }
+      }
+
       $updated_entity->set('offers_sliding_fee_scale', $account->field('Offers_Sliding_Fee_Scale__c'));
       $updated_entity->set('facility_email', $account->field('Email__c'));
       $updated_entity->set('status', $account->field('Active_ATLAS_Facility__c'));
@@ -194,6 +210,12 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
     if (($account instanceof SObject) && $account->field('Sync_to_ATLAS__c') == TRUE) {
       $tids_private_insurance = $this->sfHelper->getTermIds($account->field('Private_Insurance_Accepted__c'), 'private_insurance_accepted');
       $tids_parent_organization = $this->sfHelper->getTermIds($account->field('Parent_Organization__c'), 'parent_organization');
+      $parent_org_id = NULL;
+      $parent_org = $this->sfHelper->getParentOrg($account->field('ParentId'));
+      if ($parent_org) {
+        $parent_org_id = ['target_id' => $parent_org->id()];
+      }
+
       $states = $this->subdivisionRepo->getList(['US']);
       $state_name = $account->field('BillingState');
       $state_code = array_search($state_name, $states);
@@ -219,6 +241,7 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
         'facility_webpage' => $account->field('Website'),
         'private_insurance_accepted' => $tids_private_insurance,
         'facility_parent_organization' => $tids_parent_organization,
+        'facility_parent_org' => $parent_org_id,
         'offers_sliding_fee_scale' => $account->field('Offers_Sliding_Fee_Scale__c'),
         'facility_email' => $account->field('Email__c'),
         'treatment_type' => $treatment_type_tids,
@@ -304,10 +327,51 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
     }
   }
 
+  public function syncParentAccounts($vid, $sfid = NULL) {
+    $parentOrgData = $this->sfHelper->getParentAccounts($sfid);
+
+    $counts = [
+      'updated' => 0,
+      'created' => 0,
+      'skipped' => 0,
+    ];
+    foreach ($parentOrgData as $data) {
+      $term = $this->sfHelper->getTerm(array('field_salesforce_id' => $data->field('Id')), $vid);
+
+      if (!empty($term)) {
+        if ($term->getName() != $data->field('Name')) {
+          $term->setName($data->field('Name'));
+          $term->save();
+          $counts['updated']++;
+        }
+        else {
+          $counts['skipped']++;
+        }
+      }
+      else {
+        $term = Term::create([
+          'vid' => $vid,
+          'name' => $data->field('Name'),
+          'field_salesforce_id' => [$data->field('Id')],
+        ]);
+        $term->save();
+        $counts['created']++;
+      }
+    }
+
+    return $counts;
+  }
+
+  public function linkParentAccounts() {
+
+  }
+
   public function supportsAction(ContentEntityInterface $entity = NULL, $action) {
     $sync_actions = [
       'syncPull',
       'syncPush',
+      'syncParentAccounts',
+      'getParentID',
     ];
     if (in_array($action, $sync_actions)) {
       return TRUE;

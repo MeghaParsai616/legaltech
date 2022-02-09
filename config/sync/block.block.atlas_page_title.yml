@@ -9,7 +9,7 @@ _core:
 id: atlas_page_title
 theme: atlas
 region: highlighted
-weight: -19
+weight: -6
 provider: null
 plugin: page_title_block
 settings:

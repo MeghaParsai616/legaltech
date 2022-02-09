@@ -6,7 +6,7 @@ $aliases['dev'] = array (
   'ac-site' => 'atlas',
   'ac-env' => 'dev',
   'ac-realm' => 'prod',
-  'uri' => 'atlasdev.prod.acquia-sites.com',
+  'uri' => 'https://atlasdev.prod.acquia-sites.com',
   'path-aliases' => 
   array (
     '%drush-script' => 'drush8',
@@ -26,7 +26,7 @@ $aliases['prod'] = array (
   'ac-site' => 'atlas',
   'ac-env' => 'prod',
   'ac-realm' => 'prod',
-  'uri' => 'atlas.prod.acquia-sites.com',
+  'uri' => 'https://www.treatmentatlas.org',
   'path-aliases' => 
   array (
     '%drush-script' => 'drush8',
@@ -66,7 +66,7 @@ $aliases['test'] = array (
   'ac-site' => 'atlas',
   'ac-env' => 'test',
   'ac-realm' => 'prod',
-  'uri' => 'atlasstg.prod.acquia-sites.com',
+  'uri' => 'https://atlasstg.prod.acquia-sites.com',
   'path-aliases' => 
   array (
     '%drush-script' => 'drush8',

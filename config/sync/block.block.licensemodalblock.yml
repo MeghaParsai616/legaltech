@@ -9,7 +9,7 @@ dependencies:
 id: licensemodalblock
 theme: atlas
 region: footer_third
-weight: 0
+weight: -19
 provider: null
 plugin: license_modal_block
 settings:

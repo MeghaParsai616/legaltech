@@ -9783,7 +9783,8 @@
                 "url": "https://tidelift.com/funding/github/packagist/swiftmailer/swiftmailer",
                 "type": "tidelift"
             }
-        ]
+        ],
+        "abandoned": "symfony/mailer"
     },
     {
         "name": "symfony-cmf/routing",

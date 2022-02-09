@@ -11,7 +11,7 @@ dependencies:
 id: medicationsforalcoholusedisorderaud
 theme: atlas
 region: search_sidebar
-weight: -10
+weight: -12
 provider: null
 plugin: 'facet_block:medications_for_alcohol_use_disorder'
 settings:

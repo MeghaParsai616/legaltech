@@ -1,0 +1,23 @@
+uuid: 1e817814-b4a9-444f-b0d9-df3b866aea00
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.facility_entity.feeds_item
+  module:
+    - create_facility_entity
+    - feeds
+id: facility_entity.facility_entity.feeds_item
+field_name: feeds_item
+entity_type: facility_entity
+bundle: facility_entity
+label: 'Feeds item'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:feeds_feed'
+  handler_settings: {  }
+field_type: feeds_item

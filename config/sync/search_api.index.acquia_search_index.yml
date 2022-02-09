@@ -3,14 +3,17 @@ langcode: en
 status: true
 dependencies:
   module:
+    - acquia_search
     - search_api_solr
     - create_facility_entity
     - search_api_location
     - search_api
   config:
     - field.storage.facility_entity.field_facility_geofield
-    - search_api.server.acquia_search_server
+    - search_api.server.local
 third_party_settings:
+  acquia_search:
+    use_edismax: 1
   search_api_solr:
     finalize: false
     commit_before_finalize: false
@@ -208,4 +211,4 @@ tracker_settings:
 options:
   index_directly: false
   cron_limit: 50
-server: acquia_search_server
+server: local

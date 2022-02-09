@@ -1,4 +1,4 @@
-uuid: b5762a18-35f1-475f-af4c-a631148272ae
+uuid: 1763afbf-84b1-41a9-b716-ca6291b8cc1b
 langcode: en
 status: true
 dependencies:
@@ -10,7 +10,7 @@ dependencies:
 id: facilitylocationsearchblockhome
 theme: atlas
 region: content_top
-weight: -20
+weight: -19
 provider: null
 plugin: facility_location_search_block_home
 settings:
