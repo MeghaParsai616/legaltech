@@ -102,7 +102,8 @@ class PatientReviewsBlock extends BlockBase implements BlockPluginInterface, Con
       $pesStateHelper = \Drupal::service('pes.state.helper')->use($stateId);
       $stateCount = $pesStateHelper->count();
       // TODO: get the real state abbrev
-      $stateAbbrev = $this->termStorage->load($stateId)->getName() ?: '';
+      $stateTerm = $this->termStorage->load($stateId);
+      $stateAbbrev = $stateTerm ? $stateTerm->getName() : '';
       // Gather variables for facility patient experience.
       $patientExperienceData['showed_respect'] = $pesFacilityHelper->getAverages('staff_showed_respect');
       $patientExperienceData['immediate_treatment'] = $pesFacilityHelper->getAverages('treatment_right_away');
