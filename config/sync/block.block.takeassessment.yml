@@ -1,9 +1,9 @@
-uuid: ab685762-9751-454f-944b-29bc30605cb2
+uuid: 59bad21a-6a9b-4638-bdcb-5026c6e798a6
 langcode: en
 status: true
 dependencies:
   content:
-    - 'block_content:basic:4f807494-d49d-4c18-b723-8841972208b7'
+    - 'block_content:basic:b8976474-afa2-49ed-b150-71eb6ca8a369'
   module:
     - block_content
     - system
@@ -12,11 +12,11 @@ dependencies:
 id: takeassessment
 theme: atlas
 region: content_top
-weight: -21
+weight: -20
 provider: null
-plugin: 'block_content:4f807494-d49d-4c18-b723-8841972208b7'
+plugin: 'block_content:b8976474-afa2-49ed-b150-71eb6ca8a369'
 settings:
-  id: 'block_content:4f807494-d49d-4c18-b723-8841972208b7'
+  id: 'block_content:b8976474-afa2-49ed-b150-71eb6ca8a369'
   label: 'Take Assessment'
   provider: block_content
   label_display: '0'

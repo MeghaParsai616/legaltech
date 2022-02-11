@@ -1,7 +1,7 @@
 name: 'ATLAS Endpoints'
 type: module
 description: 'ATLAS Endpoints'
-core_version_requirement: ^8 || ^9
+core: 8.x
 package: 'Custom'
 
 dependencies:

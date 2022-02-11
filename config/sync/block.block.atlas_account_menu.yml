@@ -1,6 +1,6 @@
 uuid: 3c36d77c-85dd-4824-9d50-eb443a6cc5fe
 langcode: en
-status: true
+status: false
 dependencies:
   config:
     - system.menu.account
@@ -13,7 +13,7 @@ _core:
 id: atlas_account_menu
 theme: atlas
 region: secondary_menu
-weight: -18
+weight: -19
 provider: null
 plugin: 'system_menu_block:account'
 settings:

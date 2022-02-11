@@ -6,23 +6,23 @@ config:
   ah_site_group: atlas
   php: '7.4'
   webroot: docroot
-  composer_version: 2
+  composer_version: '1.10.22'
   xdebug: true
   build:
     run_scripts: false
 services:
   appserver:
     xdebug: "debug,develop"
+    overrides:
+      environment:
+        # Support debugging Drush with XDEBUG.
+        PHP_IDE_CONFIG: "serverName=appserver"
+        XDEBUG_SESSION_START: lando
   inbox:
     labels:
       traefik.enable: 'true'
   solr:
     type: 'solr:8'
-    core: lando
+    core: atlas
     config:
-      dir: .docksal/etc/solr
-tooling:
-  drush:
-    service: appserver
-    dir: /app/docroot
-    cmd: drush
+      dir: solr

@@ -10,7 +10,7 @@ dependencies:
 id: wvusurveyblock_2
 theme: atlas
 region: content
-weight: -15
+weight: -13
 provider: null
 plugin: wvu_survey_block
 settings:

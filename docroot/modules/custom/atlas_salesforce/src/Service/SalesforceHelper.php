@@ -8,6 +8,8 @@ use Drupal\Core\Entity\ContentEntityInterface;
 use Drupal\Core\Field\FieldItemListInterface;
 use Drupal\salesforce\SelectQuery;
 use Drupal\salesforce\SFID;
+use Drupal\taxonomy\Entity\Term;
+use Drupal\taxonomy\TermInterface;
 
 class SalesforceHelper {
 
@@ -50,6 +52,102 @@ class SalesforceHelper {
       }
     }
     return $sfids;
+  }
+
+  /**
+   * Returns the list of Account Ids that need to be synced.
+   */
+  public function getParentAccounts($sfid = NULL) {
+    $query = new SelectQuery('Account');
+    $query->fields = [
+      'Id',
+      'X18_Char_Account_ID__c',
+      'Name',
+    ];
+    if (!is_null($sfid)) {
+      $query->conditions = [['Id', '=', "'$sfid'"]];
+    }
+    else {
+      $query->conditions = [['Type', '=', "'ATLAS Parent Organization'"]];
+    }
+
+    $result = NULL;
+    try {
+      $result = $this->client->query($query);
+    }
+    catch (\Exception $e) {
+      \Drupal::logger('atlas_salesforce')->warning($e->getMessage());
+    }
+
+    $data = [];
+    if ($result) {
+      foreach ($result->records() as $id => $record) {
+        $data[$id] = $record;
+      }
+    }
+    return $data;
+  }
+
+  /**
+   * Returns the list of Account Ids that need to be synced.
+   */
+  public function getParentID($sfid) {
+    $query = new SelectQuery('Account');
+    $query->fields = [
+      'Id',
+      'ParentId',
+    ];
+    $query->conditions[] = ['Id', '=', "'$sfid'"];
+
+    $result = NULL;
+    try {
+      $result = $this->client->query($query);
+    }
+    catch (\Exception $e) {
+      \Drupal::logger('atlas_salesforce')->warning($e->getMessage());
+    }
+
+    $data = [];
+    if ($result) {
+      foreach ($result->records() as $id => $record) {
+        $data[$id] = $record;
+      }
+    }
+    if (!empty($data)) {
+      return $data[$sfid];
+    }
+    return FALSE;
+  }
+
+  /**
+   * Returns a parent_org taxonomy term
+   *
+   * @param $sfid
+   *
+   * @return \Drupal\taxonomy\Entity\Term|false
+   */
+  public function getParentOrg($sfid) {
+    if (empty($sfid)) {
+      return FALSE;
+    }
+    $parent_org = $this->getTerm(['field_salesforce_id' => $sfid], 'parent_org');
+    if (empty($parent_org)) {
+      $parentOrgData = $this->getParentAccounts($sfid);
+      if (!empty($parentOrgData[$sfid])) {
+        $parent_org = Term::create([
+          'vid' => 'parent_org',
+          'name' => $parentOrgData[$sfid]->field('Name'),
+          'field_salesforce_id' => [$parentOrgData[$sfid]->field('Id')],
+        ]);
+        $parent_org->save();
+      }
+      else {
+        \Drupal::logger('atlas_salesforce')->warning("Failed to load data for $sfid.");
+        return FALSE;
+      }
+    }
+
+    return $parent_org;
   }
 
   /**
@@ -106,7 +204,7 @@ class SalesforceHelper {
       return TRUE;
     }
     catch (\Exception $e) {
-      return FALSE;
+      $this->logger->warning($e->getMessage());
     }
   }
 
@@ -219,6 +317,45 @@ class SalesforceHelper {
     $terms = $this->termStorage->loadByProperties($properties);
     $term = reset($terms);
     return $term instanceof ContentEntityInterface ? $term->id() : NULL;
+  }
+
+  public function getTerm(array $info, string $vid) {
+    $properties = [];
+    foreach ($info as $key => $value) {
+      $properties[$key] = $value;
+    }
+    if (!empty($vid)) {
+      $properties['vid'] = $vid;
+    }
+    $terms = $this->termStorage->loadByProperties($properties);
+    $term = reset($terms);
+    return $term instanceof Term ? $term : NULL;
+  }
+
+  /**
+   * Returns the list of Account Ids that need to be synced.
+   */
+  public function getIdByParentOrg($parent_id, $limit = 1) {
+    $query = new SelectQuery('Account');
+    $query->fields = ['Id'];
+    $query->addCondition('Parent_Organization__c', "'" . strval($parent_id) . "'");
+    $query->limit = $limit;
+
+    $result = NULL;
+    try {
+      $result = $this->client->query($query);
+    }
+    catch (\Exception $e) {
+      $this->logger->warning($e->getMessage());
+    }
+
+    $sfids = [];
+    if ($result) {
+      foreach ($result->records() as $sfid => $record) {
+        $sfids[] = $sfid;
+      }
+    }
+    return $sfids;
   }
 
   public function enqueuePush(ContentEntityInterface $entity) {

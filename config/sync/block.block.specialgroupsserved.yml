@@ -11,7 +11,7 @@ dependencies:
 id: specialgroupsserved
 theme: atlas
 region: search_sidebar
-weight: -7
+weight: -9
 provider: null
 plugin: 'facet_block:special_groups_served'
 settings:

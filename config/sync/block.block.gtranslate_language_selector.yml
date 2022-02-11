@@ -1,0 +1,20 @@
+uuid: 01719a86-159b-4da6-81fd-da7f78a0fc78
+langcode: en
+status: true
+dependencies:
+  module:
+    - atlas_blocks
+  theme:
+    - atlas
+id: gtranslate_language_selector
+theme: atlas
+region: secondary_menu
+weight: -20
+provider: null
+plugin: gtranslate_language_block
+settings:
+  id: null
+  label: 'Gtranslate Language Selector'
+  provider: atlas_blocks
+  label_display: '0'
+visibility: {  }

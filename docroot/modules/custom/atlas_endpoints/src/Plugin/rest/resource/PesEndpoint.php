@@ -156,6 +156,7 @@ class PesEndpoint extends ResourceBase {
     }
 
     $newPes = $this->pesStorage->create([
+      'status' => 0,
       'date_submitted' => $date,
       'name' => 'PES response-' . $lastPesId,
       'facility_salesforce_id' => $data['salesforce_id'],

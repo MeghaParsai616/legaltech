@@ -1,15 +1,16 @@
-uuid: c2a3ed75-5540-49cf-87f4-8fa461fb6d9e
+uuid: 45af77d4-dcc5-4f50-a1d2-ed917ce46da9
 langcode: en
 status: false
 dependencies:
   module:
     - gtranslate
+    - system
   theme:
     - atlas
 id: gtranslate
 theme: atlas
-region: secondary_menu
-weight: -19
+region: footer_third
+weight: -16
 provider: null
 plugin: gtranslate_block
 settings:
@@ -17,4 +18,9 @@ settings:
   label: GTranslate
   provider: gtranslate
   label_display: '0'
-visibility: {  }
+visibility:
+  request_path:
+    id: request_path
+    pages: /assessment
+    negate: false
+    context_mapping: {  }

@@ -4,7 +4,6 @@ status: true
 dependencies:
   config:
     - field.field.taxonomy_term.state.field_full_state_name
-    - field.field.taxonomy_term.state.field_state_code
     - taxonomy.vocabulary.state
   module:
     - text
@@ -30,15 +29,5 @@ content:
     third_party_settings: {  }
     type: string
     region: content
-  field_state_code:
-    weight: 2
-    label: above
-    settings:
-      link_to_entity: false
-    third_party_settings: {  }
-    type: string
-    region: content
 hidden:
-  field_st: true
-  langcode: true
   search_api_excerpt: true

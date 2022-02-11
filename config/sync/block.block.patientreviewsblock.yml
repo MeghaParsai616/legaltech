@@ -10,7 +10,7 @@ dependencies:
 id: patientreviewsblock
 theme: atlas
 region: content
-weight: -16
+weight: 0
 provider: null
 plugin: patient_reviews_block
 settings:

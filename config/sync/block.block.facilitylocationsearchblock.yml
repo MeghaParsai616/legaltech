@@ -10,7 +10,7 @@ dependencies:
 id: facilitylocationsearchblock
 theme: atlas
 region: search_sidebar
-weight: -19
+weight: -21
 provider: null
 plugin: facility_location_search_block
 settings:

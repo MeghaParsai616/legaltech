@@ -11,7 +11,7 @@ dependencies:
 id: otherlanguagesspoken
 theme: atlas
 region: search_sidebar
-weight: -9
+weight: -11
 provider: null
 plugin: 'facet_block:other_languages_spoken'
 settings:

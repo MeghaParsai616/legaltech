@@ -9,7 +9,7 @@ _core:
 id: atlas_local_actions
 theme: atlas
 region: content
-weight: -20
+weight: -16
 provider: null
 plugin: local_actions_block
 settings:

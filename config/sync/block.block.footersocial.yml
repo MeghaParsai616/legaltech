@@ -11,7 +11,7 @@ dependencies:
 id: footersocial
 theme: atlas
 region: footer_third
-weight: -7
+weight: -17
 provider: null
 plugin: 'block_content:17344c05-1486-42f2-8a5e-c8a0bbb298e0'
 settings:

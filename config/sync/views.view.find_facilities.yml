@@ -722,57 +722,6 @@ display:
           entity_type: facility_entity
           entity_field: case_id
           plugin_id: numeric
-        salesforce_id:
-          id: salesforce_id
-          table: facility_entity
-          field: salesforce_id
-          relationship: none
-          group_type: group
-          admin_label: ''
-          operator: '='
-          value: ''
-          group: 1
-          exposed: true
-          expose:
-            operator_id: salesforce_id_op
-            label: 'Salesforce ID'
-            description: ''
-            use_operator: false
-            operator: salesforce_id_op
-            operator_limit_selection: false
-            operator_list: {  }
-            identifier: salesforce_id
-            required: false
-            remember: false
-            multiple: false
-            remember_roles:
-              authenticated: authenticated
-              anonymous: '0'
-              administrator: '0'
-              content: '0'
-              facility_manager: '0'
-              facility_designee: '0'
-              payer_manager: '0'
-              payer_designee: '0'
-              partner_manager: '0'
-              partner_designee: '0'
-              rest: '0'
-            placeholder: ''
-          is_grouped: false
-          group_info:
-            label: ''
-            description: ''
-            identifier: ''
-            optional: true
-            widget: select
-            multiple: false
-            remember: false
-            default_group: All
-            default_group_multiple: {  }
-            group_items: {  }
-          entity_type: facility_entity
-          entity_field: salesforce_id
-          plugin_id: string
         facility_address__administrative_area:
           id: facility_address__administrative_area
           table: facility_entity
@@ -970,10 +919,6 @@ display:
           plugin_id: standard
       arguments: {  }
       display_extenders: {  }
-      filter_groups:
-        operator: AND
-        groups:
-          1: AND
     cache_metadata:
       max-age: -1
       contexts:

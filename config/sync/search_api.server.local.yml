@@ -1,6 +1,6 @@
 uuid: 042019a4-3970-4cb7-b0ce-4e495763e14f
 langcode: en
-status: false
+status: true
 dependencies:
   config:
     - search_api_solr.solr_cache.cache_document_default_7_0_0

@@ -7,16 +7,13 @@ module:
   admin_toolbar_links_access_filter: 0
   admin_toolbar_search: 0
   admin_toolbar_tools: 0
-  advanced_cors: 0
   assessment_tool: 0
   atlas_blocks: 0
-  atlas_endpoints: 0
+  atlas_gtranslate: 0
   atlas_licensing: 0
   atlas_migrations: 0
   atlas_search: 0
   automated_cron: 0
-  basic_auth: 0
-  big_pipe: 0
   block: 0
   block_content: 0
   breakpoint: 0
@@ -37,7 +34,6 @@ module:
   datetime: 0
   datetime_range: 0
   dblog: 0
-  devel: 0
   dynamic_entity_reference: 0
   dynamic_page_cache: 0
   editor: 0
@@ -49,6 +45,9 @@ module:
   facets_block: 0
   facets_summary: 0
   facility_edits: 0
+  feeds: 0
+  feeds_ex: 0
+  feeds_tamper: 0
   field: 0
   field_ui: 0
   file: 0
@@ -63,12 +62,10 @@ module:
   geolocation: 0
   google_tag: 0
   gtranslate: 0
-  hal: 0
   help: 0
   history: 0
   honeypot: 0
   image: 0
-  language: 0
   leaflet: 0
   leaflet_markercluster: 0
   leaflet_views: 0
@@ -94,22 +91,18 @@ module:
   queue_mail: 0
   quickedit: 0
   rdf: 0
-  rest: 0
-  restui: 0
   salesforce: 0
   salesforce_logger: 0
-  salesforce_mapping: 0
-  salesforce_mapping_ui: 0
   salesforce_oauth: 0
   search_api: 0
   search_api_location: 0
   search_api_location_geocoder: 0
   search_api_location_views: 0
   search_api_solr: 0
-  serialization: 0
   shortcut: 0
   swiftmailer: 0
   system: 0
+  tamper: 0
   taxonomy: 0
   telephone: 0
   text: 0
