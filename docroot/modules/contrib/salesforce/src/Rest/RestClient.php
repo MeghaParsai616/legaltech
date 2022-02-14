@@ -385,7 +385,7 @@ class RestClient implements RestClientInterface {
     foreach ($response->data as $version) {
       $versions[$version['version']] = $version;
     }
-    $this->cache->set('salesforce:versions', $versions, $this->getRequestTime() + self::LONGTERM_CACHE_LIFETIME, ['salesforce']);
+    $this->cache->set('salesforce:versions', $versions, $this->getRequestTime() + $this->getLongTermCacheLifetime(), ['salesforce']);
     return $versions;
   }
 

@@ -32,7 +32,7 @@ prod:
   ac-site: atlas
   ac-env: prod
   ac-realm: prod
-  uri: https://www.treatmentatlas.org
+  uri: https://atlas.prod.acquia-sites.com
   prod.livedev:
     parent: '@atlas.prod'
     root: /mnt/gfs/atlas.prod/livedev/docroot
