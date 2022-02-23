@@ -24,6 +24,8 @@ function professional_views_theme($existing, $type, $theme, $path) {
  */
 function professional_views_file_download($uri) {
   $scheme = StreamWrapperManager::getScheme($uri);
+  $target = StreamWrapperManager::getTarget($uri);
+  $filename = basename($target);
 
   if (in_array($scheme, ['private', 'temporary', 'session'])) {
     $current_user = User::load(\Drupal::currentUser()->id());
@@ -31,12 +33,14 @@ function professional_views_file_download($uri) {
     /*if (strpos($uri, 'ny')) {
       return [
         'Content-Type: text/plain',
+        'Content-disposition' => 'attachment; filename="' . $filename . '"',
       ];
     }*/
     if(in_array('administrator', $roles) || in_array('content', $roles)) {
       //managers and content editors can see everything
       return [
         'Content-Type: text/plain',
+        'Content-disposition' => 'attachment; filename="' . $filename . '"',
       ];
     }else{
       $userStates = array();
@@ -117,6 +121,7 @@ function professional_views_file_download($uri) {
           //ok to see stuff in docs
           return [
             'Content-Type: text/plain',
+            'Content-disposition' => 'attachment; filename="' . $filename . '"',
           ];
         }
       }
@@ -124,6 +129,7 @@ function professional_views_file_download($uri) {
         if(in_array('NY',$userStates)){
           return [
             'Content-Type: text/plain',
+            'Content-disposition' => 'attachment; filename="' . $filename . '"',
           ];
         }
       }
@@ -131,6 +137,7 @@ function professional_views_file_download($uri) {
         if(in_array('DE',$userStates)){
           return [
             'Content-Type: text/plain',
+            'Content-disposition' => 'attachment; filename="' . $filename . '"',
           ];
         }
       }
@@ -138,6 +145,7 @@ function professional_views_file_download($uri) {
         if(in_array('NC',$userStates)){
           return [
             'Content-Type: text/plain',
+            'Content-disposition' => 'attachment; filename="' . $filename . '"',
           ];
         }
       }
@@ -145,6 +153,7 @@ function professional_views_file_download($uri) {
         if(in_array('WV',$userStates)){
           return [
             'Content-Type: text/plain',
+            'Content-disposition' => 'attachment; filename="' . $filename . '"',
           ];
         }
       }
@@ -152,6 +161,7 @@ function professional_views_file_download($uri) {
         if(in_array('MA',$userStates)){
           return [
             'Content-Type: text/plain',
+            'Content-disposition' => 'attachment; filename="' . $filename . '"',
           ];
         }
       }
@@ -159,6 +169,7 @@ function professional_views_file_download($uri) {
         if(in_array('LA',$userStates)){
           return [
             'Content-Type: text/plain',
+            'Content-disposition' => 'attachment; filename="' . $filename . '"',
           ];
         }
       }
