@@ -106,17 +106,17 @@ class PesEndpoint extends ResourceBase {
     );
   }
 
-  public function post($body) {
+  public function post($data) {
     $this->log('Headers: ', $this->requestStack->headers->all());
-    $this->log('Resource: PES<br>Method: POST', $body);
+    $this->log('Resource: PES<br>Method: POST', $data);
 
     // Initial validation.
-    $isValid = $this->validate($body);
+    $isValid = $this->validate($data);
     if (!$isValid) {
       return new RestResourceResponse(['error' => $this->getLastError()]);
     }
     // Prepare data for being saved.
-    $massaged = $this->massager->massage($body);
+    $massaged = $this->massager->massage($data);
     $pes = $this->createPes($massaged);
     $pes->save();
 
