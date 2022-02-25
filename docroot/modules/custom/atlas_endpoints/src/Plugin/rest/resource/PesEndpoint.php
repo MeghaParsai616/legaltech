@@ -25,7 +25,7 @@ use Symfony\Component\HttpFoundation\RequestStack;
  *   label = @Translation("PES Resource"),
  *   uri_paths = {
  *     "canonical" = "/api/v1/pes",
- *     "https://www.drupal.org/link-relations/create" = "/api/v1/pes"
+ *     "create" = "/api/v1/pes"
  *   }
  * )
  */
