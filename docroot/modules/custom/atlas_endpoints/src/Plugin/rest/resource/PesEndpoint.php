@@ -10,6 +10,7 @@ use Drupal\Core\Session\AccountProxyInterface;
 use Drupal\create_facility_entity\Service\FacilityHelper;
 use Drupal\create_pes_entity\Service\NlpClient;
 use Drupal\create_pes_entity\Service\PesHelper;
+use Drupal\rest\Annotation\RestResource;
 use Drupal\rest\Plugin\ResourceBase;
 use Drupal\rest\ResourceResponse as RestResourceResponse;
 use Psr\Log\LoggerInterface;
