@@ -36,8 +36,7 @@ function atlas_preprocess_html(&$variables) {
   $query_string = \Drupal::request()->query->all();
   if (!empty($query_string) && !empty($query_string['latlon'])) {
     $geocoder = \Drupal::service('geocoder');
-    $result = $geocoder->geocode($query_string['latlon']['value'], ['googlemaps']);
-    $state = $result->getAdminLevels()->get(1)->getCode();
+    $state = $geocoder->geocode($query_string['latlon']['value'], ['googlemaps'])->getAdminLevels()->get(1)->getCode();
     \Drupal::logger('atlas_theme')->notice(print_r($state, 1));
   }
 }
