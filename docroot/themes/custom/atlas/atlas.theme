@@ -38,7 +38,10 @@ function atlas_preprocess_html(&$variables) {
     $geocoder = \Drupal::service('geocoder');
     $addressCollection = $geocoder->geocode($query_string['latlon']['value'], ['googlemaps']);
     $state = $addressCollection->first()->getAdminLevels()->get(1)->getCode();
-    \Drupal::logger('atlas_theme')->notice(print_r($state, 1));
+    //\Drupal::logger('atlas_theme')->notice(print_r($state, 1));
+    if (!empty($state) && ($state == 'MA')) {
+      $variables['attributes']['class'][] = 'massachusetts';
+    }
   }
 }
 
