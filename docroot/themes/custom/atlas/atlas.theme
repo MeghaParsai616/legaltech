@@ -33,6 +33,12 @@ function atlas_preprocess_html(&$variables) {
   //$session = \Drupal::request()->getSession();
   //$variables['compare'] = (array)$session->get('facilities');
 
+  $query_string = \Drupal::request()->query->all();
+  if (!empty($query_string) && !empty($query_string['latlon'])) {
+    $geocoder = \Drupal::service('geocoder');
+    $result = $geocoder->geocode($query_string['latlon']['value'], ['googlemaps']);
+    echo $result;
+  }
 }
 
 function atlas_page_attachments_alter(&$page) {
