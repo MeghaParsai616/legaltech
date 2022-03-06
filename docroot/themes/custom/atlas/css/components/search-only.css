@@ -968,8 +968,8 @@ a.linkclass:not([href]):not([tabindex]):hover, a.linkclass:not([href]):not([tabi
 	.path-facility-search .hide-show-toggle {
 		display: block !important;
 	}
-	.massachusetts.path-facility-search .col-md-12::after {
-		content: "<img src='/themes/custom/atlas/MAS003_MA_Helpline_ATLAS_link_graphic_03.png' alt='MA Helpline Logo'>";
+	.massachusetts.path-facility-search .col-md-12 h2::after {
+		content: url('/themes/custom/atlas/MAS003_MA_Helpline_ATLAS_link_graphic_03.png');
 		display: block;
 		position: absolute;
 		top: 0;
