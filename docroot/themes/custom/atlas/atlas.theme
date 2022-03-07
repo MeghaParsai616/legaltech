@@ -37,10 +37,12 @@ function atlas_preprocess_html(&$variables) {
   if (!empty($query_string) && !empty($query_string['latlon'])) {
     $geocoder = \Drupal::service('geocoder');
     $addressCollection = $geocoder->geocode($query_string['latlon']['value'], ['googlemaps']);
-    $state = $addressCollection->first()->getAdminLevels()->get(1)->getCode();
-    //\Drupal::logger('atlas_theme')->notice(print_r($state, 1));
-    if (!empty($state) && ($state == 'MA')) {
-      $variables['attributes']['class'][] = 'massachusetts';
+    if (!is_null($addressCollection)) {
+      $state = $addressCollection->first()->getAdminLevels()->get(1)->getCode();
+      //\Drupal::logger('atlas_theme')->notice(print_r($state, 1));
+      if (!empty($state) && ($state == 'MA')) {
+        $variables['attributes']['class'][] = 'massachusetts';
+      }
     }
   }
   if (!empty($query_string) && !empty($query_string['name'])) {
