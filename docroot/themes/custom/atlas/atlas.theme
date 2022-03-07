@@ -43,6 +43,21 @@ function atlas_preprocess_html(&$variables) {
       $variables['attributes']['class'][] = 'massachusetts';
     }
   }
+  if (!empty($query_string) && !empty($query_string['name'])) {
+    $storage = \Drupal::entityTypeManager()
+      ->getStorage('facility_entity');
+    $entities = $storage->loadByProperties(['name' => $query_string['name']]);
+    if (count($entities) === 1) {
+      $entity = array_values($entities)[0];
+      $address = $entity->get('facility_address')->getValue();
+      if (!empty($address)) {
+        $state = $address[0]['administrative_area'];
+        if (!empty($state) && ($state == 'MA')) {
+          $variables['attributes']['class'][] = 'massachusetts';
+        }
+      }
+    }
+  }
 }
 
 function atlas_page_attachments_alter(&$page) {
