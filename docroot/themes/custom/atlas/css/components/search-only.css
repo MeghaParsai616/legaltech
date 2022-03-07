@@ -964,18 +964,23 @@ a.linkclass:not([href]):not([tabindex]):hover, a.linkclass:not([href]):not([tabi
 	font-family: "museo-sans" !important;
 }
 
+.path-facility-search a.helplinema {
+	display: none;
+}
+
 @media screen and (min-width: 992px) {
 	.path-facility-search .hide-show-toggle {
 		display: block !important;
 	}
-	.massachusetts.path-facility-search .col-md-12 h2::after {
-		content: url('/themes/custom/atlas/MAS003_MA_Helpline_ATLAS_link_graphic_03.png');
+	.massachusetts.path-facility-search a.helplinema {
+		background: url('/themes/custom/atlas/MAS003_MA_Helpline_ATLAS_link_graphic_03.png');
 		display: block;
 		position: absolute;
 		top: 0;
 		right: 0;
 		width: 650px;
 		height: 48px;
+		text-indent: -9999px;
 	}
 }
 
