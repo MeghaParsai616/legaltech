@@ -973,7 +973,7 @@ a.linkclass:not([href]):not([tabindex]):hover, a.linkclass:not([href]):not([tabi
 		display: block !important;
 	}
 	.massachusetts.path-facility-search a.helplinema {
-		background: url('/themes/custom/atlas/MAS003_MA_Helpline_ATLAS_link_graphic_03.png');
+		background: url('/themes/custom/atlas/mahelpline.png');
 		display: block;
 		position: absolute;
 		top: 0;
@@ -997,6 +997,13 @@ a.linkclass:not([href]):not([tabindex]):hover, a.linkclass:not([href]):not([tabi
 
 	.path-facility-search #searchAccordion {
 		padding-top: 0 !important;
+	}
+	.massachusetts.path-facility-search a.helplinema {
+		background: url('/themes/custom/atlas/mahelpline-mobile.png');
+		display: block;
+		width: 315px;
+		height: 137px;
+		text-indent: -9999px;
 	}
 }
 
