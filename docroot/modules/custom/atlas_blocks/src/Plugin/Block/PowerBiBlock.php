@@ -74,7 +74,22 @@ class PowerBiBlock extends BlockBase implements ContainerFactoryPluginInterface 
 
     $uuid = $this->currentUser->uuid();
     $iframe = [];
-    $iframe['url'] = 'https://atlas-powerbi-shatterproof.azurewebsites.net';
+    if (isset($_ENV['AH_SITE_ENVIRONMENT'])){
+      switch ($_ENV['AH_SITE_ENVIRONMENT']) {
+        case 'prod':
+        case 'test':
+          $powerBIURL = 'https://atlas-powerbi-shatterproof.azurewebsites.net';
+          break;
+        default:
+          $powerBIURL = 'https://atlas-powerbi-shatterproof-dev.azurewebsites.net';
+          break;
+      }
+    }
+    else {
+      $powerBIURL = 'https://atlas-powerbi-shatterproof-dev.azurewebsites.net';
+    }
+
+    $iframe['url'] = $powerBIURL;
     $iframe['user'] = [
       'id' => $uuid,
       'role' => $role,
