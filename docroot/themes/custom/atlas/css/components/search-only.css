@@ -978,7 +978,7 @@ a.linkclass:not([href]):not([tabindex]):hover, a.linkclass:not([href]):not([tabi
 		position: absolute;
 		top: 0;
 		right: 0;
-		width: 650px;
+		width: 510px;
 		height: 48px;
 		text-indent: -9999px;
 	}
@@ -1016,7 +1016,7 @@ a.linkclass:not([href]):not([tabindex]):hover, a.linkclass:not([href]):not([tabi
 @media screen and (min-width: 768px){
 	#searchAccordion.collapse:not(.show) {
 		height: 23.5rem;
-	}	
+	}
 	#searchAccordion.collapsing {
 		height: 23.5em;
 	}
