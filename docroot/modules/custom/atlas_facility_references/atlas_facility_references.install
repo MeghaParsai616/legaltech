@@ -1,0 +1,14 @@
+<?php
+use Drupal\Core\Batch\BatchBuilder;
+
+/**
+ * Implements hook_install().
+ */
+ function atlas_facility_references_install() {
+  $batch_builder = (new BatchBuilder())
+                  ->setTitle(t('Correction of orphaned Terms on Facility Entities'))
+                  ->addOperation('_facilities_correction_of_references', [])
+                  ->setFinishCallback('_facility_references_finished_callback');
+
+  batch_set($batch_builder->toArray());
+}

@@ -1,0 +1,123 @@
+<?php
+
+/**
+ * Implements _facilities_correction_of_references().
+ *
+ * Executes a batch operation for atlas_facility_references_install().
+ *
+ * @param array|\ArrayAccess $context
+ *   An array of contextual key/values.
+ */
+function _facilities_correction_of_references(&$context) {
+  $entities_id = ['70', '84', '97', '99', '117', '126', '127', '157', '178', '185', '196', '219', '220','239','240','245',
+                '256', '267', '270', '271', '280', '315', '415', '462', '467', '604','622','660','817', '862', '866', '869', 
+                '907', '919', '930', '1122', '1185', '1225', '1247', '1331', '1425', '1445', '1449', '1490', '1552', '1675', 
+                '1894', '1936', '1937', '1958', '1962', '2076', '2155', '5446', '10671', '14726', '14731', '14736', '17226',
+                '215', '2747', '2872', '3272', '4836', '4971', '5446', '5611', '5626', '5681', '5766', '5806', '5836', '6031', 
+                '6376', '6431', '6471', '6531', '6561', '6591', '6606', '6671', '6676', '6686', '6696', '6761', '6801', '6806',
+                '6811', '6866', '6876', '6881', '6886', '6891', '6901', '6956', '7096', '7156', '7171', '7176', '7246', '7306', 
+                '7311', '7316', '7586', '7621', '7626', '7806', '7911', '8146', '8151', '8156', '8181', '8216', '8331', '8371', 
+                '8441', '8451', '8471', '8491', '8521', '8616', '8691', '8726', '8836', '8841', '8846', '8856', '8861', '8871', 
+                '8876', '8881', '8886', '8891', '8896', '8906', '8946', '8956', '8961', '8966', '8976', '8981', '8986', '8991', 
+                '8996', '9001', '9011', '9016', '9021', '9031', '9041', '9046', '9156', '9201', '9271', '9376', '9381', '9426', 
+                '9441', '9476', '9566', '9631', '9636', '9656', '9661', '9666', '9671', '9676', '9681', '9691', '9696', '9701', 
+                '9706', '9711', '9716', '9721', '9736', '9741', '9781', '9946', '10021', '10146', '10376', '10516', '10601', 
+                '10626', '10631', '10671', '10911', '10981', '10991', '11031', '11036', '11101', '11111', '11131', '11541', 
+                '11596', '11656', '11696', '11711', '11816', '11906', '11916', '11936', '11951', '12086', '12126', '12191', 
+                '12221', '12261', '12391', '12671', '12676', '12681', '12686', '12691', '12696', '12701', '12706', '12711', 
+                '12716', '12721', '12726', '12761', '12766', '12786', '12791', '12801', '12806', '12816', '12821', '12826', 
+                '12831', '12836', '12851', '12856', '12866', '12871', '12876', '12881', '12886', '12891', '12896', '12901', 
+                '12961', '13001', '13026', '13041', '13051', '13056', '13161', '13166', '13171', '13181', '13186', '13416', 
+                '13526', '13541', '13591', '13631', '13711', '13821', '13831', '13836', '13841', '13861', '13971', '13991', 
+                '14051', '14086', '14131', '14141', '14226', '14251', '14256', '14276', '14286', '14291', '14316', '14336', 
+                '14361', '14506', '14621', '14726', '14731', '14736', '15101', '15126', '15196', '15276', '15291', '15296', 
+                '15336', '15501', '15771', '15776', '15781', '15796', '15806', '16506', '16906', '16981', '17086', '17106', 
+                '17131', '17136', '17221', '17226', '17241', '17286', '17291', '17301', '17306', '17331', '17336', '17341', 
+                '17456', '17461', '17466', '17471', '17476', '17481', '17486', '17491', '17496', '17501', '17506', '17511', 
+                '17516', '17521', '17526', '17531', '17536', '17541', '17546', '17566', '17596', '17636', '17641', '17646', 
+                '17651', '17656', '17676', '17691', '17726', '17731', '17761', '17801', '17816', '17921', '17941', '18011', 
+                '18041', '18141', '18146', '18176', '18186', '18221', '18361', '18366', '18371', '18556', '18666', '18686', 
+                '18791', '18831', '18836', '18841', '18846', '18851', '18891', '2198', '2362', '2377', '2437', '2444'];
+  $terms_references_to_delete = ['15526' ,'15696' ,'15711' ,'15721' ,'15716'];
+
+  if (empty($context['sandbox'])) {
+    $context['sandbox']['progress'] = 0;
+    $context['sandbox']['current_id'] = 0;
+
+    $entity_storage = \Drupal::entityTypeManager()->getStorage('facility_entity');
+    $query = \Drupal::entityQuery('facility_entity')
+             ->condition('id', $entities_id, 'IN');
+
+    $results = $query->execute();
+    $facility_entities = $entity_storage->loadMultiple($results);
+
+    $context['sandbox']['max'] = count($facility_entities);
+    $context['results'] = 0;
+  }
+  $limit = 5;
+  $entity_storage = \Drupal::entityTypeManager()->getStorage('facility_entity');
+  $result = \Drupal::entityQuery('facility_entity')
+          ->condition('id', $context['sandbox']['current_id'], '>')
+          ->condition('id', $entities_id, 'IN')
+          ->range(0, $limit)
+          ->sort('id', 'ASC')
+          ->execute();
+  if (!empty($result)) {
+    if(!empty($facility_entities = $entity_storage->loadMultiple($result))) {
+      foreach ($facility_entities as $facility_entity) {
+        $context['sandbox']['progress']++;
+        $context['results']++;
+        $context['sandbox']['current_id'] = $facility_entity->id();
+      
+        // Field: special_groups_served.        
+        $tids = $facility_entity->get('special_groups_served')->getValue();
+        $updatedTerms = [];
+        foreach($tids as $term) {
+          if(!in_array($term['target_id'], $terms_references_to_delete)){ 
+            $updatedTerms[] = ['target_id' => $term['target_id']];
+          }
+        }        
+        $facility_entity->special_groups_served = $updatedTerms;
+        // Field: private_insurance_accepted.        
+        $tids = $facility_entity->get('private_insurance_accepted')->getValue();
+        $updatedTerms = [];
+        foreach($tids as $term) {
+          if(!in_array($term['target_id'], $terms_references_to_delete)){ 
+            $updatedTerms[] = ['target_id' => $term['target_id']];
+          }
+        }        
+        $facility_entity->private_insurance_accepted = $updatedTerms;
+
+        $facility_entity->save();
+      }
+    }
+  }
+  if ($context['sandbox']['progress'] != $context['sandbox']['max']) {
+    $context['finished'] = $context['sandbox']['progress'] / $context['sandbox']['max'];
+  }
+}
+
+/**
+ * Implements _facility_references_finished_callback().
+ *
+ * Reports the 'finished' status of batch operation for atlas_facility_references_install().
+ *
+ * @param bool $success
+ *   A boolean indicating whether the batch mass update operation successfully
+ *   concluded.
+ * @param string[] $results
+ *   An array of rendered links to nodes updated via the batch mode process.
+ * @param array $operations
+ *   An array of function calls (not used in this function).
+ *
+ * @see _facilities_correction_of_references()
+ */
+function _facility_references_finished_callback($success, $results, $operations, $elapsed) {
+  if ($success) {
+    $message = \Drupal::translation()->formatPlural($results, '@count Facility Entitie updated.', '@count Facility Entities updated.');
+  }
+  else {
+    $message = t('Finished with an error.');
+  }
+  \Drupal::messenger()->addMessage($message);
+}
