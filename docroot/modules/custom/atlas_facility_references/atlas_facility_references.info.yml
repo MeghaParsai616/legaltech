@@ -1,6 +1,6 @@
 name: 'Atlas Facility entities correction orphanated Terms'
 type: module
-description: 'On insall it corrects orphanated taxonomies references on specific Facility entities.'
+description: 'On install it corrects orphanated taxonomies references on specific Facility entities.'
 package: Custom
 core: 8.x
 core_version_requirement: ^8 || ^9

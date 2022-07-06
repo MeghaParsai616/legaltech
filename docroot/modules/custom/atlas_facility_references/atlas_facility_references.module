@@ -41,6 +41,7 @@ function _facilities_correction_of_references(&$context) {
   $terms_references_to_delete = ['15526' ,'15696' ,'15711' ,'15721' ,'15716'];
 
   if (empty($context['sandbox'])) {
+    _remove_incorrect_taxonomies();
     $context['sandbox']['progress'] = 0;
     $context['sandbox']['current_id'] = 0;
 
@@ -69,14 +70,14 @@ function _facilities_correction_of_references(&$context) {
         $context['results']++;
         $context['sandbox']['current_id'] = $facility_entity->id();
       
-        // Field: special_groups_served.        
+        // Field: special_groups_served.
         $tids = $facility_entity->get('special_groups_served')->getValue();
         $updatedTerms = [];
         foreach($tids as $term) {
           if(!in_array($term['target_id'], $terms_references_to_delete)){ 
             $updatedTerms[] = ['target_id' => $term['target_id']];
           }
-        }        
+        }
         $facility_entity->special_groups_served = $updatedTerms;
         // Field: private_insurance_accepted.        
         $tids = $facility_entity->get('private_insurance_accepted')->getValue();
@@ -85,7 +86,7 @@ function _facilities_correction_of_references(&$context) {
           if(!in_array($term['target_id'], $terms_references_to_delete)){ 
             $updatedTerms[] = ['target_id' => $term['target_id']];
           }
-        }        
+        }
         $facility_entity->private_insurance_accepted = $updatedTerms;
 
         $facility_entity->save();
@@ -120,4 +121,26 @@ function _facility_references_finished_callback($success, $results, $operations,
     $message = t('Finished with an error.');
   }
   \Drupal::messenger()->addMessage($message);
+}
+
+/**
+ * Implements _remove_incorrect_taxonomies().
+ *
+ * Deletes a list of incorrect taxonomies.
+ *
+ */
+function _remove_incorrect_taxonomies() {
+  $states_to_delete = ['Delaware', 'Florida', 'Louisiana', 'Massachusetts', 
+                       'New Jersey', 'New York', 'North Carolina', 'Oklahoma', 
+                       'Pennsylvania', 'West Virginia'];
+  $tids = \Drupal::entityQuery('taxonomy_term')
+          ->condition('vid', 'state')
+          ->execute();
+  $controller = \Drupal::entityTypeManager()->getStorage('taxonomy_term');
+  $entities = $controller->loadMultiple($tids);
+  foreach ($entities as $term) {
+    if(in_array($term->get('name')->value, $states_to_delete)){ 
+      $term->delete();
+    }
+  }
 }
