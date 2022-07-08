@@ -44,6 +44,10 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
   }
 
   public function push(ContentEntityInterface $entity, $options = []) {
+    if ($this->sfHelper->getAvoidPushToSF()) {
+      return;
+    }
+
     if ($entity->skipPush) {
       unset($entity->skipPush);
       return;
@@ -310,6 +314,9 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
    * Push Facilities data to Salesforce in batches.
    */
   public function syncPush() {
+    if ($this->sfHelper->getAvoidPushToSF()) {
+      return;
+    }
     $facility_ids = $this->sfHelper->getFacilitiesToSync(CRON_SYNC_PUSH_LIMIT);
     foreach ($facility_ids as $facility_id) {
       $entity = $this->facilityStorage->load($facility_id);

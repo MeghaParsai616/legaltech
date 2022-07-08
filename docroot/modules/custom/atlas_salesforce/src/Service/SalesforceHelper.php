@@ -22,10 +22,28 @@ class SalesforceHelper {
   /** @var \Psr\Log\LoggerInterface */
   protected $logger;
 
+  /**
+   * Determines if environment is prod and if is able or not to push content to SF.
+   *
+   * @see src/Service/FacilityToSalesforceActions.php
+   *
+   * @var boolean
+   */
+  protected $avoid_push_to_sf = TRUE;
+
   public function __construct() {
     $this->client = \Drupal::service('salesforce.client');
     $this->termStorage = \Drupal::service('entity_type.manager')->getStorage('taxonomy_term');
     $this->facilityStorage = \Drupal::service('entity_type.manager')->getStorage('facility_entity');
+    $host = \Drupal::request()->getSchemeAndHttpHost();
+    $sf_login_url = \Drupal::configFactory()
+              ->getEditable('salesforce.salesforce_auth.atlas_salesforce')
+              ->get('provider_settings')['login_url'];
+    if (str_contains($host, 'treatmentatlas.org') && 
+        str_contains($sf_login_url, 'https://login.salesforce.com')) {
+      $this->avoid_push_to_sf = FALSE;
+    }
+
   }
 
   /**
@@ -360,6 +378,13 @@ class SalesforceHelper {
 
   public function enqueuePush(ContentEntityInterface $entity) {
     // TODO:
+  }
+
+  /**
+   * Returns if environment is prod and if set to avoid to push content to SF.
+   */
+  public function getAvoidPushToSF(){
+    return $this->avoid_push_to_sf;
   }
 
 }
