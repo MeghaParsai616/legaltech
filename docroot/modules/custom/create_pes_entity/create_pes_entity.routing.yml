@@ -13,3 +13,5 @@ pes.survey:
     _title: 'Patient Experience Survey'
   requirements:
     _permission: 'access content'
+  options:
+    no_cache: 'TRUE'
