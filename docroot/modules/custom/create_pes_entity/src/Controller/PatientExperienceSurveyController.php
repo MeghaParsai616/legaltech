@@ -41,9 +41,10 @@ Class PatientExperienceSurveyController extends ControllerBase {
    * @return array
    */
   public function index() {
+    \Drupal::service('page_cache_kill_switch')->trigger();
     $build['pes_block'] = $this->blockManager->createInstance('patient_experience_survey_block')->build();
+    $build['#cache'] = ['max-age' => 0];
     return $build;
   }
 
 }
-

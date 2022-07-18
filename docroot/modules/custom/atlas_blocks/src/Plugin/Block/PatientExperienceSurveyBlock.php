@@ -25,6 +25,13 @@ class PatientExperienceSurveyBlock extends BlockBase implements ContainerFactory
   protected $account;
 
   /**
+   * @return int
+   */
+  public function getCacheMaxAge() {
+    return 0;
+  }
+
+  /**
    * @param array $configuration
    * @param string $plugin_id
    * @param mixed $plugin_definition
@@ -82,9 +89,7 @@ class PatientExperienceSurveyBlock extends BlockBase implements ContainerFactory
     return [
       '#theme' => 'pes_iframe',
       '#data' => $data,
-      '#cache' => [
-        'context' => 'url'
-      ],
+      '#cache' => ['max-age' => 0],
     ];
   }
 

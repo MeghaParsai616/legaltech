@@ -1,7 +1,7 @@
 name: atlas
 recipe: acquia
 config:
-  acli_version: latest
+  acli_version: '1.30.1'
   ah_application_uuid: 0fb560a4-4851-46e9-835c-d56f1167cef8
   ah_site_group: atlas
   php: '7.4'
