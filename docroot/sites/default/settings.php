@@ -807,3 +807,14 @@ if (isset($_SERVER['DEVDESKTOP_DRUPAL_SETTINGS_DIR']) && file_exists($_SERVER['D
   require $_SERVER['DEVDESKTOP_DRUPAL_SETTINGS_DIR'] . '/cld_prod_atlas_dev_default.inc';
 }
 // </DDSETTINGS>
+
+$environment = getenv('AH_SITE_ENVIRONMENT');
+
+switch ($environment) {
+  case 'prod':
+    $config['salesforce.settings']['salesforce_auth_provider'] = 'atlas_salesforce';
+    break;
+  default:
+    $config['salesforce.settings']['salesforce_auth_provider'] = 'atlas_salesforce_sandbox';
+    break;
+}
