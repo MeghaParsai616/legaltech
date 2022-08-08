@@ -32,7 +32,7 @@ prod:
   ac-site: atlas
   ac-env: prod
   ac-realm: prod
-  uri: https://atlas.prod.acquia-sites.com
+  uri: https://www.treatmentatlas.org
   prod.livedev:
     parent: '@atlas.prod'
     root: /mnt/gfs/atlas.prod/livedev/docroot
@@ -52,4 +52,3 @@ ra:
   user: atlas.ra
   paths:
     drush-script: drush9
-
