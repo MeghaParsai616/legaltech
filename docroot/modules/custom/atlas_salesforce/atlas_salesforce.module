@@ -14,7 +14,6 @@ function atlas_salesforce_entity_update(EntityInterface $entity) {
 
 /**
 * Implements hook_cron().
-*/
 function atlas_salesforce_cron() {
   $config = \Drupal::config('atlas_salesforce.settings');
   $enabled =  $config->get('cron')['enabled'];
@@ -37,3 +36,4 @@ function atlas_salesforce_cron() {
       break;
   }
 }
+*/
