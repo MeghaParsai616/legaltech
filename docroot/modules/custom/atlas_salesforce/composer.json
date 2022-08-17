@@ -1,0 +1,15 @@
+{
+    "name": "atlas/atlas_salesforce",
+    "description": "Salesforce integration",
+    "type": "drupal-module",
+    "license": "Proprietary",
+    "minimum-stability": "dev",
+    "require": {},
+    "extra": {
+        "drush": {
+            "services": {
+                "drush.services.yml": "^9 || ^10"
+            }
+        }
+    }
+}

@@ -1,5 +1,7 @@
 <?php
 
+use Drush\Drush;
+
 /**
  * Implements hook_drush_comand().
  */
@@ -22,6 +24,15 @@ function atlas_salesforce_drush_command() {
       'drush pol' => 'Link Parent Org terms to facilities.',
     ],
   ];
+  $commands['salesforce-sync'] = [
+    'description' => 'Sync Salesforce data ',
+    'aliases' => ['sfs'],
+    'arguments' => [],
+    'options' => [],
+    'examples' => [
+      'drush sfs' => 'Sync Salesforce data.',
+    ],
+  ];
 
   return $commands;
 }
@@ -40,7 +51,7 @@ function drush_atlas_salesforce_parent_organization_import() {
   ];
   $missingFields = array_diff($fieldCheckNames, array_keys($parentOrgBundle));
   if ($missingFields) {
-    drush_print(dt(
+    Drush::output()->writeln(dt(
       'The `Parent Organization` vocabulary is missing the necessary fields. The following fields must be present for this command to run:  @arg',
       ['@arg' => implode(', ', $missingFields)]
     ));
@@ -49,7 +60,7 @@ function drush_atlas_salesforce_parent_organization_import() {
 
   $counts = \Drupal::service('atlas2sf')->syncParentAccounts($vid);
 
-  drush_print(dt(
+  Drush::output()->writeln(dt(
     "Parent Org terms have been updated:\n\tCreated: @created\n\tUpdated: @updated\n\tSkipped: @skipped",
     ['@created' => $counts['created'], '@updated' => $counts['updated'], '@skipped' => $counts['skipped']]
   ));
@@ -61,8 +72,17 @@ function drush_atlas_salesforce_parent_organization_import() {
 function drush_atlas_salesforce_parent_organization_link() {
   $counts = \Drupal::service('atlas2sf')->linkParentAccounts();
 
-  drush_print(dt(
+  Drush::output()->writeln(dt(
     "Facility Parent Org terms have been linked:\n\tUpdated: @updated\n\tCreated: @created\n\tSkipped: @skipped",
     ['@updated' => $counts['updated'], '@created' => $counts['created'], '@skipped' => $counts['skipped']]
   ));
+}
+
+/**
+ * Link parent account terms to Facilities.
+ */
+function drush_atlas_salesforce_salesforce_sync() {
+  atlas_salesforce_cron();
+
+  Drush::output()->writeln("Salesforce data has been synced.");
 }

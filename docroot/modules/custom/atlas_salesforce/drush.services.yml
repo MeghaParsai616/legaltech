@@ -1,0 +1,13 @@
+services:
+  atlas-salesforce.commands.parent-organization-import:
+    class: \Drupal\atlas_salesforce\Commands\ParentOrganizationImportCommand
+    tags:
+      - { name: drush.command }
+  atlas-salesforce.commands.parent-organization-link:
+    class: \Drupal\atlas_salesforce\Commands\ParentOrganizationLinkCommand
+    tags:
+      - { name: drush.command }
+  atlas-salesforce.commands.salesforce-sync:
+    class: \Drupal\atlas_salesforce\Commands\SalesforceSyncCommand
+    tags:
+      - { name: drush.command }

@@ -8,6 +8,7 @@ use Drupal\Core\Entity\EntityMalformedException;
 use Drupal\salesforce\Rest\RestException;
 use Drupal\salesforce\SObject;
 use Drupal\taxonomy\Entity\Term;
+use Drush\Drush;
 use Exception;
 
 define("CRON_SYNC_PULL_LIMIT", 100);
@@ -287,6 +288,9 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
           // Log the result.
           $message = "Facility entity: " . $entity->name->value . " was successfully updated.";
           $this->logger->notice($message);
+          if (PHP_SAPI === 'cli') {
+            Drush::output()->writeln($message);
+          }
         }
       }
       else {
@@ -305,6 +309,9 @@ class FacilityToSalesforceActions implements SalesforceActionsInterface {
           // Log the result.
           $message = "Facility entity: " . $entity->name->value . " was successfully created.";
           $this->logger->notice($message);
+          if (PHP_SAPI === 'cli') {
+            Drush::output()->writeln($message);
+          }
         }
       }
     }
