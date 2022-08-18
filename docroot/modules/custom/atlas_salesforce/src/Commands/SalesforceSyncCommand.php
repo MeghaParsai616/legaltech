@@ -23,6 +23,7 @@ class SalesforceSyncCommand extends DrushCommands {
     \Drupal::service('atlas2sf')->syncPull();
     \Drupal::service('atlas2sf')->syncPush();
 
+    \Drupal::logger('atlas_salesforce')->notice('Salesforce data has been synced.');
     Drush::output()->writeln("Salesforce data has been synced.");
   }
 }
