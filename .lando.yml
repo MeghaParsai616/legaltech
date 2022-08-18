@@ -26,3 +26,27 @@ services:
     core: atlas
     config:
       dir: solr
+tooling:
+  # PHP Codesniffer
+  phpcs:
+    service: appserver
+    cmd: "/app/vendor/bin/phpcs --standard=Drupal,DrupalPractice"
+  # PHP Code Beautifier
+  phpcbf:
+    service: appserver
+    cmd: "/app/vendor/bin/phpcbf --standard=Drupal,DrupalPractice"
+  # PHP Compatability Report
+  phpcr:
+    service: appserver
+    cmd: "/app/vendor/bin/phpcs \
+      -pn \
+      /app/. \
+      --standard=PHPCompatibility \
+      --runtime-set testVersion 8.1- \
+      --report-full=/app/php-8-compatability-report.txt \
+      --extensions=php,module,install,inc,theme \
+      --ignore=/app/vendor/phpcompatibility,/app/vendor/slevomat,/app/vendor/sirbrillig,/app/vendor/squizlabs,/app/vendor/drupal/coder,/app/vendor/friendsoftwig,/app/docroot/core"
+  # Twig Codesniffer
+  twigcs:
+    service: appserver
+    cmd: "/app/vendor/friendsoftwig/twigcs"
