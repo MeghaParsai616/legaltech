@@ -20,8 +20,26 @@ class SalesforceSyncCommand extends DrushCommands {
    * @aliases sfsync
    */
   public function sync() {
-    \Drupal::service('atlas2sf')->syncPull();
-    \Drupal::service('atlas2sf')->syncPush();
+    $config = \Drupal::config('atlas_salesforce.settings');
+    $enabled =  $config->get('cron')['enabled'];
+    if (!$enabled) {
+      return;
+    }
+
+    $sync_config =  $config->get('sync');
+    switch ($sync_config['type']) {
+      case 'pull':
+        if ($sync_config['pull']['enabled']) {
+          \Drupal::service('atlas2sf')->syncPull();
+        }
+        break;
+
+      case 'push':
+        if ($sync_config['push']['enabled']) {
+          \Drupal::service('atlas2sf')->syncPush();
+        }
+        break;
+    }
 
     \Drupal::logger('atlas_salesforce')->notice('Salesforce data has been synced.');
     Drush::output()->writeln("Salesforce data has been synced.");
