@@ -3,7 +3,7 @@
         'name' => 'centretek/atlas',
         'pretty_version' => 'dev-master',
         'version' => 'dev-master',
-        'reference' => 'f0ffadcc62baf3946dd7b4e29f7fae5b4a0d5cde',
+        'reference' => 'd28405ec4c75c265e6f09ed674eb0bd3a16e01b0',
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -31,7 +31,7 @@
         'centretek/atlas' => array(
             'pretty_version' => 'dev-master',
             'version' => 'dev-master',
-            'reference' => 'f0ffadcc62baf3946dd7b4e29f7fae5b4a0d5cde',
+            'reference' => 'd28405ec4c75c265e6f09ed674eb0bd3a16e01b0',
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
@@ -308,9 +308,9 @@
             'dev_requirement' => false,
         ),
         'drupal/acquia_connector' => array(
-            'pretty_version' => '3.0.4',
-            'version' => '3.0.4.0',
-            'reference' => '3.0.4',
+            'pretty_version' => '4.0.0-beta4',
+            'version' => '4.0.0.0-beta4',
+            'reference' => '4.0.0-beta4',
             'type' => 'drupal-module',
             'install_path' => __DIR__ . '/../../docroot/modules/contrib/acquia_connector',
             'aliases' => array(),
@@ -1654,8 +1654,8 @@
         'psr/container-implementation' => array(
             'dev_requirement' => false,
             'provided' => array(
-                0 => '1.0',
-                1 => '^1.0',
+                0 => '^1.0',
+                1 => '1.0',
             ),
         ),
         'psr/event-dispatcher' => array(

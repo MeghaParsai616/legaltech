@@ -1,15 +1,15 @@
 <?php
 
-namespace Drupal\acquia_connector;
+namespace Drupal\acquia_connector\Client;
 
-use Drupal\acquia_connector\Helper\Storage;
+use Drupal\acquia_connector\ConnectorException;
+use Drupal\acquia_connector\CryptConnector;
 use Drupal\Component\Serialization\Json;
 use Drupal\Component\Utility\Crypt;
-use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\Logger\LoggerChannelTrait;
 use Drupal\Core\Messenger\MessengerTrait;
-use Drupal\Core\State\StateInterface;
 use Drupal\Core\StringTranslation\StringTranslationTrait;
+use GuzzleHttp\Client;
 use GuzzleHttp\Exception\RequestException;
 
 /**
@@ -17,7 +17,7 @@ use GuzzleHttp\Exception\RequestException;
  *
  * @package Drupal\acquia_connector
  */
-class Client {
+class AcquiaConnectorClient {
 
   use LoggerChannelTrait;
   use StringTranslationTrait;
@@ -45,51 +45,31 @@ class Client {
   protected $server;
 
   /**
-   * Config Factory Interface.
+   * Current request timestamp.
    *
-   * @var \Drupal\Core\Config\ConfigFactoryInterface
+   * @var int
    */
-  protected $config;
+  protected $time;
 
   /**
-   * The config factory.
+   * Connector Client Constructor.
    *
-   * @var \Drupal\Core\Config\ConfigFactoryInterface
+   * @param \GuzzleHttp\Client $client
+   *   HTTP Client.
+   * @param string $uri
+   *   URI being passed into the client.
+   * @param int $request_timestamp
+   *   Request timestamp.
    */
-  protected $configFactory;
-
-  /**
-   * The state service.
-   *
-   * @var \Drupal\Core\State\StateInterface
-   */
-  protected $state;
-
-  /**
-   * Client constructor.
-   *
-   * @param \Drupal\Core\Config\ConfigFactoryInterface $configFactory
-   *   Config Factory Interface.
-   * @param \Drupal\Core\State\StateInterface $state
-   *   The state service.
-   */
-  public function __construct(ConfigFactoryInterface $configFactory, StateInterface $state) {
-    $this->configFactory = $configFactory;
-    $this->config = $configFactory->get('acquia_connector.settings');
-    $this->server = $this->config->get('spi.server');
-    $this->state = $state;
+  public function __construct(Client $client, string $uri, int $request_timestamp) {
+    $this->server = $uri;
+    $this->client = $client;
+    $this->time = $request_timestamp;
 
     $this->headers = [
       'Content-Type' => 'application/json',
       'Accept' => 'application/json',
     ];
-
-    $this->client = \Drupal::service('http_client_factory')->fromOptions(
-      [
-        'verify' => (boolean) $this->config->get('spi.ssl_verify'),
-        'http_errors' => FALSE,
-      ]
-    );
   }
 
   /**
@@ -107,7 +87,7 @@ class Client {
    */
   public function getSubscriptionCredentials($email, $password) {
     $body = ['email' => $email];
-    $authenticator = $this->buildAuthenticator($email, \Drupal::time()->getRequestTime(), ['rpc_version' => ACQUIA_CONNECTOR_ACQUIA_SPI_DATA_VERSION]);
+    $authenticator = $this->buildAuthenticator($email, $this->time, ['rpc_version' => ACQUIA_CONNECTOR_ACQUIA_SPI_DATA_VERSION]);
     $data = [
       'body' => $body,
       'authenticator' => $authenticator,
@@ -116,7 +96,7 @@ class Client {
     // Don't use nspiCall() - key is not defined yet.
     $communication_setting = $this->request('POST', '/agent-api/subscription/communication', $data);
     if ($communication_setting) {
-      $crypt_pass = new CryptConnector($communication_setting['algorithm'], $password, $communication_setting['hash_setting'], $communication_setting['extra_md5']);
+      $crypt_pass = new CryptConnector($communication_setting['algorithm'], $password, $communication_setting['hash_setting']);
       $pass = $crypt_pass->cryptPass();
 
       $body = [
@@ -124,7 +104,7 @@ class Client {
         'pass' => $pass,
         'rpc_version' => ACQUIA_CONNECTOR_ACQUIA_SPI_DATA_VERSION,
       ];
-      $authenticator = $this->buildAuthenticator($pass, \Drupal::time()->getRequestTime(), ['rpc_version' => ACQUIA_CONNECTOR_ACQUIA_SPI_DATA_VERSION]);
+      $authenticator = $this->buildAuthenticator($pass, $this->time, ['rpc_version' => ACQUIA_CONNECTOR_ACQUIA_SPI_DATA_VERSION]);
       $data = [
         'body' => $body,
         'authenticator' => $authenticator,
@@ -158,29 +138,16 @@ class Client {
     $body['identifier'] = $id;
     // There is an identifier and key, so attempt communication.
     $subscription = [];
-    $this->state->set('acquia_subscription_data.timestamp', \Drupal::time()->getRequestTime());
-
-    // Include version number information.
-    acquia_connector_load_versions();
-    if (IS_ACQUIA_DRUPAL) {
-      $body['version']  = ACQUIA_DRUPAL_VERSION;
-      $body['series']   = ACQUIA_DRUPAL_SERIES;
-      $body['branch']   = ACQUIA_DRUPAL_BRANCH;
-      $body['revision'] = ACQUIA_DRUPAL_REVISION;
-    }
 
     if ($search_info = $this->getSearchModulesData()) {
       $body['search_version'] = $search_info;
     }
 
     try {
-      $response = $this->nspiCall('/agent-api/subscription', $body);
+      $response = $this->nspiCall('/agent-api/subscription', $body, $key);
       if (!empty($response['result']['authenticator']) && $this->validateResponse($key, $response['result'], $response['authenticator'])) {
         $subscription += $response['result']['body'];
-        // Subscription activated.
-        if (is_numeric($this->state->get('acquia_subscription_data')) && is_array($response['result']['body'])) {
-          $this->state->set('acquia_subscription_data', $subscription);
-        }
+        $subscription['timestamp'] = $this->time;
         return $subscription;
       }
     }
@@ -310,7 +277,7 @@ class Client {
    * @return array|false
    *   Response array or FALSE.
    *
-   * @throws ConnectorException
+   * @throws \Drupal\acquia_connector\ConnectorException
    */
   protected function request($method, $path, array $data) {
     $uri = $this->server . $path;
@@ -426,20 +393,16 @@ class Client {
    * @return array
    *   NSPI response.
    *
-   * @throws ConnectorException
+   * @throws \Drupal\acquia_connector\ConnectorException
    */
-  public function nspiCall($method, array $params, $key = NULL) {
-    if (empty($key)) {
-      $storage = new Storage();
-      $key = $storage->getKey();
-    }
+  public function nspiCall(string $method, array $params, string $key = NULL) {
     // Used in HMAC validation.
     $params['rpc_version'] = ACQUIA_CONNECTOR_ACQUIA_SPI_DATA_VERSION;
     $ip = \Drupal::request()->server->get('SERVER_ADDR', '');
     $host = \Drupal::request()->server->get('HTTP_HOST', '');
     $ssl = \Drupal::request()->isSecure();
     $data = [
-      'authenticator' => $this->buildAuthenticator($key, \Drupal::time()->getRequestTime(), $params),
+      'authenticator' => $this->buildAuthenticator($key, $this->time, $params),
       'ip' => $ip,
       'host' => $host,
       'ssl' => $ssl,

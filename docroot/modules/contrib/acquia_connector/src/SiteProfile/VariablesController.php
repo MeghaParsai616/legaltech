@@ -1,6 +1,6 @@
 <?php
 
-namespace Drupal\acquia_connector\Controller;
+namespace Drupal\acquia_connector\SiteProfile;
 
 use Drupal\Component\Serialization\Json;
 use Drupal\Component\Utility\NestedArray;
@@ -129,7 +129,6 @@ class VariablesController extends ControllerBase {
       'acquia_spi_send_node_user',
       'acquia_spi_admin_priv',
       'acquia_spi_send_watchdog',
-      'acquia_spi_use_cron',
       'cache_backends',
       'cache_default_class',
       'cache_inc',

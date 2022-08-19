@@ -1,11 +1,13 @@
 <?php
 
-namespace Drupal\acquia_connector\Controller;
+namespace Drupal\acquia_connector\SiteProfile;
 
 use Drupal\Core\Controller\ControllerBase;
 use Drupal\Core\DrupalKernel;
+use Drupal\Core\Logger\RfcLogLevel;
 use Drupal\Core\Session\AccountInterface;
 use Drupal\Core\Site\Settings;
+use Drupal\dblog\Plugin\views\wizard\Watchdog;
 use Drupal\field\Entity\FieldConfig;
 use Drupal\user\UserInterface;
 use Drupal\views\Views;
@@ -115,7 +117,7 @@ class SecurityReviewController extends ControllerBase {
       if (isset($check['module'])) {
         $module = $check['module'];
       }
-      module_load_include('inc', $module, $check['file']);
+      \Drupal::moduleHandler()->loadInclude($module, 'inc', $check['file']);
     }
     $function = $check['callback'];
     if (method_exists($this, $function)) {
@@ -133,10 +135,10 @@ class SecurityReviewController extends ControllerBase {
     if ($log && !is_null($return['result'])) {
       $variables = ['@name' => $check_result['title']];
       if ($check_result['result']) {
-        $this->getSecurityReviewLog($module, $check_name, '@name check passed', $variables, WATCHDOG_INFO);
+        $this->getSecurityReviewLog($module, $check_name, '@name check passed', $variables, RfcLogLevel::INFO);
       }
       else {
-        $this->getSecurityReviewLog($module, $check_name, '@name check failed', $variables, WATCHDOG_ERROR);
+        $this->getSecurityReviewLog($module, $check_name, '@name check failed', $variables, RfcLogLevel::ERROR);
       }
     }
     return $check_result;
@@ -252,7 +254,7 @@ class SecurityReviewController extends ControllerBase {
     $result = TRUE;
     $check_result_value = [];
     $files = [];
-    $site_path = \Drupal::service('site.path');
+    $site_path = \Drupal::getContainer()->getParameter('site.path');
 
     $dir = scandir(DRUPAL_ROOT . '/' . $site_path . '/');
     foreach ($dir as $file) {
