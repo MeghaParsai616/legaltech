@@ -1,10 +1,10 @@
 name: atlas
 recipe: acquia
 config:
-  acli_version: '1.30.1'
+  acli_version: latest
   ah_application_uuid: 0fb560a4-4851-46e9-835c-d56f1167cef8
   ah_site_group: atlas
-  php: '7.4'
+  php: '8.1'
   webroot: docroot
   composer_version: '2'
   xdebug: true
@@ -45,7 +45,7 @@ tooling:
       --runtime-set testVersion 8.1- \
       --report-full=/app/php-8-compatability-report.txt \
       --extensions=php,module,install,inc,theme \
-      --ignore=/app/vendor/phpcompatibility,/app/vendor/slevomat,/app/vendor/sirbrillig,/app/vendor/squizlabs,/app/vendor/drupal/coder,/app/vendor/friendsoftwig,/app/docroot/core"
+      --ignore=/app/vendor,/app/docroot/core"
   # Twig Codesniffer
   twigcs:
     service: appserver
