@@ -78,6 +78,7 @@ class PatientExperienceSurveyBlock extends BlockBase implements ContainerFactory
     $salesforce_id = $this->request->getCurrentRequest()->query->get('sfid') ?? '';
     $iframe = [];
     $urls = [
+      'LANDO' => 'https://survey.alchemer.com/s3/6725470/Leave-a-Review-Dev',
       'dev' => 'https://survey.alchemer.com/s3/6725470/Leave-a-Review-Dev',
       'test' => 'https://survey.alchemer.com/s3/6725469/Leave-a-Review-QA',
       'prod' => 'https://survey.alchemer.com/s3/6193746/Shatterproof-ATLAS-PES-Questionnaire'
