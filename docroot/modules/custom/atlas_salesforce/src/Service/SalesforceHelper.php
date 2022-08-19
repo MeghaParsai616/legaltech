@@ -26,6 +26,18 @@ class SalesforceHelper {
     $this->client = \Drupal::service('salesforce.client');
     $this->termStorage = \Drupal::service('entity_type.manager')->getStorage('taxonomy_term');
     $this->facilityStorage = \Drupal::service('entity_type.manager')->getStorage('facility_entity');
+    $host = \Drupal::request()->getSchemeAndHttpHost();
+    $sf_provider = \Drupal::configFactory()
+      ->getEditable('salesforce.settings')
+      ->get('salesforce_auth_provider');
+    $sf_login_url = \Drupal::configFactory()
+      ->getEditable('salesforce.salesforce_auth.' . $sf_provider)
+      ->get('provider_settings')['login_url'];
+    if ((str_contains($host, 'treatmentatlas.org') &&
+        str_contains($sf_login_url, 'https://login.salesforce.com')) or
+        str_contains($sf_login_url, 'https://test.salesforce.com')) {
+      $this->avoid_push_to_sf = FALSE;
+    }
   }
 
   /**
