@@ -12,6 +12,7 @@ function atlas_salesforce_entity_update(EntityInterface $entity) {
   }
 }
 
+// Below removed in SPATLAS-142, replaced with `drush sfsync` command.
 /**
 * Implements hook_cron().
 function atlas_salesforce_cron() {
