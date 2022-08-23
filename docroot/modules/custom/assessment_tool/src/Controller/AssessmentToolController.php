@@ -8,7 +8,6 @@ use DOMText;
 use DOMXPath;
 use Drupal\Core\Controller\ControllerBase;
 use Drupal\Core\Render\HtmlResponse;
-use Drupal\Core\Site\Settings;
 use Firebase\JWT\JWT;
 
 /**
@@ -28,38 +27,33 @@ class AssessmentToolController extends ControllerBase {
     $t_exp = $t_now + 60 * 60;
     $jti = base64_encode(random_bytes(32));
 
-    // Do NOT cache a page with this block on it.
-    \Drupal::service('page_cache_kill_switch')->trigger();
-
-    $renderer = \Drupal::service('renderer');
-    $config = \Drupal::config('system.site');
-    $build = [];
-    $client = $this->keyRepository->getKey('appriss_client_id')->getKeyValue();
-    $secret = $this->keyRepository->getKey('appriss_client_secret')->getKeyValue();
-
     $payload = [
-      'iss' => $client,
-      'iat' => \time() - 60,
-      'exp' => $expiration,
-      'jti' => $jti,
+      "iss" => "atlas",
+      "iat" => $t_now,
+      "exp" => $t_exp,
+      "jti" => "id123456",
     ];
 
-    $encoded = JWT::encode($payload, $secret, 'HS256');
+    // $jwt = JWT::encode($payload, base64_decode(strtr($key, '-_', '+/')), 'HS256');
+    $jwt = JWT::encode($payload, $key);
+    $gtranslate_pro_envs = ['prod', 'test'];
+    $gtranslate_pro = isset($_ENV['AH_SITE_ENVIRONMENT']) &&
+      in_array($_ENV['AH_SITE_ENVIRONMENT'], $gtranslate_pro_envs);
 
-    // Load the Appriss proprietary script.
-    $assesment_library = Settings::get('appriss_assessment_library') ?: 'shpf_appriss/appriss.assessment.dev';
-    $build['appriss_preview_block']['#attached'] = ['library' => [
-      $assesment_library,
-      'shpf_appriss/appriss.behavior'
-    ]];
 
-    // Set the template file.
-    $build['appriss_preview_block']['#theme'] = 'shpf_appriss_preview_block';
-
-    // Get the token into the template.
-    $build['appriss_preview_block']['#block_api_token'] = $encoded;
-
-    $build['appriss_preview_block']['#content'] = '';
+    return [
+      '#theme' => 'assessment_template',
+      '#attached' => [
+        'library' => [
+          'assessment_tool/assessment-tool',
+          'assessment_tool/openbeds-assessment-tool',
+        ],
+        'drupalSettings' => [
+          'jwt' => $this->t($jwt),
+          'gtranslate_pro' => $gtranslate_pro,
+        ],
+      ],
+    ];
   }
 
   /**
