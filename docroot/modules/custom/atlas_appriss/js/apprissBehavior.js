@@ -16,17 +16,17 @@
           mutations.forEach(function(mutation) {
             var $form = $(mutation.target);
             var step = $('.triage-u6s51o-form-chunk.current').attr('data-chunk');
-            if (step != undefined) {
-              if (step == 0) {
+            if (step !== undefined) {
+              if (step === 0) {
                 formReset();
               }
               $('.triage-u6s51o-form-chunk').each(function() {
                 stepObserver.observe($(this)[0], { attributes: true });
-              })
+              });
             } else {
               formCompleted();
             }
-          })
+          });
         });
 
         //Mutation observer for class changes that determine which step of the survey we are on
@@ -56,10 +56,10 @@
       }
 
       //Non-survey blocks displayed before and after survey is complete
-      var $preassessmentTitle = $('.title-banner', context).first();
-      var $postassessmentTitle = $('.title-banner', context).last();
-      var $postassessmentList = $('.atna-ordered-list-ctas', context);
-      var $postassessmentWYSIWYG = $('.atna-body-wysiwyg', context);
+      var $preassessmentTitle = $('.title-banner').first();
+      var $postassessmentTitle = $('.title-banner').last();
+      var $postassessmentList = $('.atna-ordered-list-ctas');
+      var $postassessmentWYSIWYG = $('.atna-body-wysiwyg');
 
       function generatePDF() {
         var pageBreak = '<div style="page-break-after: always;"></div>';
@@ -67,45 +67,79 @@
         var quizResults = $(".triage-u6s51o-result-panel-body").first().html();
         var quizAnswers = $(".triage-u6s51o-result-response").first().html();
         var findProvider = $("#appriss_find_provider_instructions").html();
-        var askProviders = $("#apriss_questions_to_providers").html();
+        var askProviders = $("#appriss_questions_to_providers").html();
         var levelsOfCare = $("#appriss_treatment_needs_assessment").html();
 
-        var htmlPDF = document.createElement("div");
-        htmlPDF.setAttribute('id', 'pdfResutls');
-        htmlPDF.style.fontSize = '12px';
+        var htmlPDF = document.implementation.createHTMLDocument();
+        var style = document.createElement("style");
+        /*jshint multistr: true */
+        style.textContent = "\
+h3 {\
+  font-family: museo-sans,MuseoSans500,Helvetica,Arial,sans-serif;\
+  font-style: normal;\
+  font-weight: 700;\
+  color: #5C5D5F;\
+  font-size: 1.75rem;\
+  line-height: 2rem;\
+}\
+p,\
+h4 {\
+  color: #5C5D5F;\
+  font-size: 1.125rem;\
+  font-weight: 300;\
+  line-height: 1.5rem;\
+}\
+h4 {\
+  margin: 1.33em 0;\
+  font-weight: bold;\
+}\
+a {\
+  color: #269184;\
+}\
+        ";
+        htmlPDF.head.appendChild(style);
+
+
+        var content = document.createElement("div");
+        content.setAttribute('id', 'pdfResults');
+        content.classList.add('atna');
+        content.classList.add('survey');
+        content.style.fontSize = '12px';
 
         // page 1.
         var today = moment(new Date);
         quizResults = pageHeader + '<div style="display: flex; justify-content: space-between;"><h4>Results</h4><span>' + today.format('hh:mm:ss A MM/DD/YYYY') + '</span></div>' + quizResults;
-        $(quizResults).appendTo(htmlPDF);
-        $(findProvider).appendTo(htmlPDF);
-        $(pageBreak).appendTo(htmlPDF);
+        $(quizResults).appendTo(content);
+        $(findProvider).appendTo(content);
+        $(pageBreak).appendTo(content);
 
         // page 2.
         askProviders = pageHeader + askProviders;
-        $(askProviders).appendTo(htmlPDF);
-        $(pageBreak).appendTo(htmlPDF);
+        $(askProviders).appendTo(content);
+        $(pageBreak).appendTo(content);
 
         // page 3.
         quizAnswers = pageHeader + quizAnswers;
-        $(quizAnswers).appendTo(htmlPDF);
-        $(pageBreak).appendTo(htmlPDF);
+        $(quizAnswers).appendTo(content);
+        $(pageBreak).appendTo(content);
 
         // page 4.
         levelsOfCare = pageHeader + levelsOfCare;
-        $(levelsOfCare).appendTo(htmlPDF);
+        $(levelsOfCare).appendTo(content);
+
+        htmlPDF.body.appendChild(content);
 
 
         if (document.querySelector('.triage-u6s51o-main-container').classList.contains('third-person')) {
           console.log('third person');
           htmlPDF.querySelectorAll('.first-person').forEach(function(item) {
             item.style.display = 'none';
-          })
+          });
         } else {
           console.log('first person');
           htmlPDF.querySelectorAll('.third-person').forEach(function(item) {
             item.style.display = 'none';
-          })
+          });
         }
 
         var opt = {
@@ -131,60 +165,60 @@
             formReset();
             break;
           case '1':
-            ga('send', {
-              hitType: 'event',
-              eventCategory: 'ATNA Form Progress',
-              eventAction: 'Question 2-3'
-            });
+            // ga('send', {
+            //   hitType: 'event',
+            //   eventCategory: 'ATNA Form Progress',
+            //   eventAction: 'Question 2-3'
+            // });
             break;
           case '2':
-            ga('send', {
-              hitType: 'event',
-              eventCategory: 'ATNA Form Progress',
-              eventAction: 'Question 4'
-            });
+            // ga('send', {
+            //   hitType: 'event',
+            //   eventCategory: 'ATNA Form Progress',
+            //   eventAction: 'Question 4'
+            // });
             break;
           case '3':
-            ga('send', {
-              hitType: 'event',
-              eventCategory: 'ATNA Form Progress',
-              eventAction: 'Question 5'
-            });
+            // ga('send', {
+            //   hitType: 'event',
+            //   eventCategory: 'ATNA Form Progress',
+            //   eventAction: 'Question 5'
+            // });
             break;
           case '4':
-            ga('send', {
-              hitType: 'event',
-              eventCategory: 'ATNA Form Progress',
-              eventAction: 'Question 6'
-            });
+            // ga('send', {
+            //   hitType: 'event',
+            //   eventCategory: 'ATNA Form Progress',
+            //   eventAction: 'Question 6'
+            // });
             break;
           case '5':
-            ga('send', {
-              hitType: 'event',
-              eventCategory: 'ATNA Form Progress',
-              eventAction: 'Question 7'
-            });
+            // ga('send', {
+            //   hitType: 'event',
+            //   eventCategory: 'ATNA Form Progress',
+            //   eventAction: 'Question 7'
+            // });
             break;
           case '6':
-            ga('send', {
-              hitType: 'event',
-              eventCategory: 'ATNA Form Progress',
-              eventAction: 'Question 8'
-            });
+            // ga('send', {
+            //   hitType: 'event',
+            //   eventCategory: 'ATNA Form Progress',
+            //   eventAction: 'Question 8'
+            // });
             break;
           case '7':
-            ga('send', {
-              hitType: 'event',
-              eventCategory: 'ATNA Form Progress',
-              eventAction: 'Question 9'
-            });
+            // ga('send', {
+            //   hitType: 'event',
+            //   eventCategory: 'ATNA Form Progress',
+            //   eventAction: 'Question 9'
+            // });
             break;
           case '8':
-            ga('send', {
-              hitType: 'event',
-              eventCategory: 'ATNA Form Progress',
-              eventAction: 'Questions 10-13'
-            });
+            // ga('send', {
+            //   hitType: 'event',
+            //   eventCategory: 'ATNA Form Progress',
+            //   eventAction: 'Questions 10-13'
+            // });
             break;
           default:
             $('.third-person').removeClass('survey-in-progress');
@@ -228,7 +262,7 @@
         //Additional Services
         const additionalServicesMarkup = $('.triage-u6s51o-result-panel-body > table > tbody > tr:nth-child(2) > td:nth-child(2) > .triage-u6s51o-recommend-type');
         additionalServicesMarkup[0].childNodes.forEach(function(node) {
-          if (node.nodeName == "#text") {
+          if (node.nodeName === "#text") {
             const additionalService = node.data.trim();
             switch (additionalService) {
               case 'Mental Health Treatment':
@@ -257,7 +291,7 @@
 
         $('.atna-form').css({
           display: 'flex'
-        })
+        });
       }
 
       //Callback when the survey is completed
@@ -267,7 +301,7 @@
         $('#edit-actions-submit').on('click', function() {
           $('#findTreatmentH2, .atna.survey .atna-survey footer').hide();
           $('body').addClass('atna-form--address-submitted');
-        })
+        });
 
         $('h1').text('Assessment Results');
         $(window).scrollTop(0);
@@ -277,13 +311,13 @@
         if (!$('#atna-print-button').length) atnaHeader.append('<button id="atna-print-button" class="atna-survey--print-button" data-category="ATNA Results" data-action="Print Results">Save Results</button>');
         $('#atna-print-button').on('click', function() {
           generatePDF();
-          ga('send', {
-            hitType: 'event',
-            eventCategory: 'ATNA Form',
-            eventAction: 'Save Results',
-            eventLabel: 'ATNA Results'
-          });
-        })
+          // ga('send', {
+          //   hitType: 'event',
+          //   eventCategory: 'ATNA Form',
+          //   eventAction: 'Save Results',
+          //   eventLabel: 'ATNA Results'
+          // });
+        });
 
         $(".preassessment").hide();
         $(".postassessment").show();
@@ -298,7 +332,7 @@
             var split = text.split(' – ');
             $(this).html(split[1] + ' – <span>' + split[0] + '</span>');
           }
-        })
+        });
 
         formResults();
       }
@@ -309,9 +343,9 @@
 
         $('#triage-u6s51o-back-btn, #triage-u6s51o-next-btn').on('click', function() {
           $([document.documentElement, document.body]).animate({
-            scrollTop: $('#triage-u6s51o-form').offset().top
-          })
-        })
+            //scrollTop: $('#triage-u6s51o-form').offset().top
+          });
+        });
 
         $('#triage-u6s51o-form').addClass('survey-in-progress');
 
@@ -326,7 +360,7 @@
           console.log(selectedEl);
 
           window.ChunkTool.setNumOptionsChecked(selectedEl.length);
-        })
+        });
 
         $(".preassessment").show();
         $(".postassessment").hide();
@@ -346,7 +380,7 @@
             });
           } else {
             console.log('Not loaded');
-            setTimeout(check_ga,500);
+            //setTimeout(check_ga,500);
           }
         }
         check_ga();
