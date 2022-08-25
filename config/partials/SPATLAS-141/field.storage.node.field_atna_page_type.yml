@@ -1,0 +1,31 @@
+uuid: 9b139574-7406-4ba8-ac04-b9e00f9db64a
+langcode: en
+status: true
+dependencies:
+  module:
+    - field_permissions
+    - node
+    - options
+third_party_settings:
+  field_permissions:
+    permission_type: public
+id: node.field_atna_page_type
+field_name: field_atna_page_type
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: atna
+      label: ATNA
+    -
+      value: stigma
+      label: Stigma
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

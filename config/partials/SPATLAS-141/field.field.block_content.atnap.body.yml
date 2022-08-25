@@ -1,0 +1,23 @@
+uuid: b9663127-a66f-4963-bb02-2d0f2e5e3142
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.atnap
+    - field.storage.block_content.body
+  module:
+    - text
+id: block_content.atnap.body
+field_name: body
+entity_type: block_content
+bundle: atnap
+label: Body
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  display_summary: false
+  required_summary: false
+field_type: text_with_summary

@@ -1,0 +1,55 @@
+uuid: b2913aa3-877b-4312-a62d-ad502709e402
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.atna_page.body
+    - field.field.node.atna_page.field_atna_page_type
+    - field.field.node.atna_page.field_custom_blocks
+    - field.field.node.atna_page.field_description
+    - field.field.node.atna_page.field_facebook_description
+    - field.field.node.atna_page.field_keywords
+    - node.type.atna_page
+  module:
+    - text
+    - user
+id: node.atna_page.teaser
+targetEntityType: node
+bundle: atna_page
+mode: teaser
+content:
+  body:
+    type: text_summary_or_trimmed
+    label: hidden
+    settings:
+      trim_length: 600
+    third_party_settings: {  }
+    weight: 101
+    region: content
+  content_moderation_control:
+    settings: {  }
+    third_party_settings: {  }
+    weight: -20
+    region: content
+  flag_bookmark:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 10
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  duplicate_flag_bookmark: true
+  duplicate_flag_bookmark_anonymous: true
+  field_atna_page_type: true
+  field_custom_blocks: true
+  field_description: true
+  field_facebook_description: true
+  field_keywords: true
+  flag_bookmark_anonymous: true
+  search_api_excerpt: true
+  share_buttons: true

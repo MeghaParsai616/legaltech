@@ -1,0 +1,21 @@
+uuid: 2e082733-bcc6-4e7a-aa00-a1d8e93eddb9
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_description
+    - node.type.atna_page
+  module:
+    - metatag
+id: node.atna_page.field_description
+field_name: field_description
+entity_type: node
+bundle: atna_page
+label: 'Meta Description'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: metatag

@@ -1,0 +1,7 @@
+name: Atlas Appriss
+type: module
+description: Code to talk to Appriss Consumer Assessment tool.
+core_version_requirement: ^8.8 || ^9
+package: Custom
+dependencies:
+  - key

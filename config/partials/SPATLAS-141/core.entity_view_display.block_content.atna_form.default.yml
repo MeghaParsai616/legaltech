@@ -1,0 +1,42 @@
+uuid: 565f5d4e-97f9-4170-a1fd-e3dff1516c22
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.atna_form
+    - field.field.block_content.atna_form.field_form
+  module:
+    - ds
+    - webform
+third_party_settings:
+  ds:
+    layout:
+      id: atna_form
+      library: null
+      disable_css: false
+      entity_classes: all_classes
+      settings:
+        classes: {  }
+        wrappers: {  }
+        outer_wrapper: div
+        attributes: ''
+        link_attribute: ''
+        link_custom: ''
+    regions:
+      '':
+        - field_form
+id: block_content.atna_form.default
+targetEntityType: block_content
+bundle: atna_form
+mode: default
+content:
+  field_form:
+    type: webform_entity_reference_entity_view
+    label: hidden
+    settings:
+      source_entity: true
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  search_api_excerpt: true

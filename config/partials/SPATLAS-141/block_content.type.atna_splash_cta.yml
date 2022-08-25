@@ -1,0 +1,8 @@
+uuid: c9f04619-c144-4875-9bbd-c93f883bb485
+langcode: en
+status: true
+dependencies: {  }
+id: atna_splash_cta
+label: 'ATNA Splash CTA'
+revision: 1
+description: ''

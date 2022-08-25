@@ -1,0 +1,21 @@
+uuid: b6d5d4db-bca1-4214-94c9-5a4f7dafbc06
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.atna_splash_cta
+    - field.storage.block_content.field_right_wysiwyg
+  module:
+    - text
+id: block_content.atna_splash_cta.field_right_wysiwyg
+field_name: field_right_wysiwyg
+entity_type: block_content
+bundle: atna_splash_cta
+label: 'Right WYSIWYG'
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

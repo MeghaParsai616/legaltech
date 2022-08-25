@@ -1,0 +1,8 @@
+uuid: d090af47-2d35-4520-b246-91a9f082d1d6
+langcode: en
+status: true
+dependencies: {  }
+id: wysiwyg
+label: WYSIWYG
+revision: 0
+description: 'A content-width block containing a "What You See Is What You Get" editor to populate with headings, paragraphs, images, block quotes, etc.'

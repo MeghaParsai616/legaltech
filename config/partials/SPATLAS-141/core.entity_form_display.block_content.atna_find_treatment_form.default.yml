@@ -1,0 +1,31 @@
+uuid: 8adfd626-45d2-44be-9cd1-5750832a09e1
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.atna_find_treatment_form
+    - field.field.block_content.atna_find_treatment_form.field_form
+  module:
+    - webform
+id: block_content.atna_find_treatment_form.default
+targetEntityType: block_content
+bundle: atna_find_treatment_form
+mode: default
+content:
+  field_form:
+    type: webform_entity_reference_select
+    weight: 26
+    region: content
+    settings:
+      default_data: true
+      webforms: {  }
+    third_party_settings: {  }
+  info:
+    type: string_textfield
+    weight: -5
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden: {  }

@@ -1,0 +1,23 @@
+uuid: b4e1b8e7-31da-4764-925f-01bd327ad1a9
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.wysiwyg
+    - field.storage.block_content.body
+  module:
+    - text
+id: block_content.wysiwyg.body
+field_name: body
+entity_type: block_content
+bundle: wysiwyg
+label: Body
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  display_summary: false
+  required_summary: false
+field_type: text_with_summary

@@ -1,0 +1,23 @@
+uuid: c63e0639-bf2e-495f-bd27-e5f5dfe2f539
+langcode: en
+status: true
+dependencies:
+  module:
+    - block_content
+    - field_permissions
+    - text
+third_party_settings:
+  field_permissions:
+    permission_type: public
+id: block_content.field_right_wysiwyg
+field_name: field_right_wysiwyg
+entity_type: block_content
+type: text_long
+settings: {  }
+module: text
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

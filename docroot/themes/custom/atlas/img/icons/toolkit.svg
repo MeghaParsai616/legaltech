@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg width="25px" height="21px" viewBox="0 0 25 21" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 40 (33762) - http://www.bohemiancoding.com/sketch -->
+    <title>toolkit</title>
+    <desc>Created with Sketch.</desc>
+    <defs></defs>
+    <g id="Landing-Pages" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="Resources-Landing" transform="translate(-550.000000, -2111.000000)" fill="#3E62AC">
+            <g id="featured-resources-copy-4" transform="translate(104.000000, 1919.000000)">
+                <g id="PDF" transform="translate(320.000000, 1.000000)">
+                    <g id="toolkit" transform="translate(126.000000, 191.000000)">
+                        <polygon id="Fill-4" points="19.4005822 18.2329241 5.2975 18.2329241 5.2975 12.3006718 3.02832192 12.3006718 3.02832192 20.4762242 21.6697603 20.4762242 21.6697603 12.3006718 19.4005822 12.3006718"></polygon>
+                        <path d="M7.62592466,5.44506415 L7.62592466,2.59235567 C7.62592466,2.41325731 8.01291096,2.0838382 8.64476027,2.0838382 L16.0536644,2.0838382 C16.6858562,2.0838382 17.0721575,2.41325731 17.0721575,2.59235567 L17.0721575,5.44506415 L7.62592466,5.44506415 Z M18.8375685,5.44506415 L18.8375685,2.59235567 C18.8375685,1.3288489 17.6149658,0.338560228 16.0536644,0.338560228 L8.64476027,0.338560228 C7.0834589,0.338560228 5.86085616,1.3288489 5.86085616,2.59235567 L5.86085616,5.44506415 L-0.000102739726,5.44506415 L-0.000102739726,10.410727 L24.6981849,10.410727 L24.6981849,5.44506415 L18.8375685,5.44506415 Z" id="Fill-1"></path>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

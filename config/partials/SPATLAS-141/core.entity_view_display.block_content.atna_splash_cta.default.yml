@@ -1,0 +1,65 @@
+uuid: dde5d200-c430-4e95-8d54-7a0772365ceb
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.atna_splash_cta
+    - field.field.block_content.atna_splash_cta.field_left_wysiwyg
+    - field.field.block_content.atna_splash_cta.field_link
+    - field.field.block_content.atna_splash_cta.field_right_wysiwyg
+  module:
+    - ds
+    - link
+    - text
+third_party_settings:
+  ds:
+    layout:
+      id: atna_splash_cta
+      library: null
+      disable_css: false
+      entity_classes: all_classes
+      settings:
+        classes: {  }
+        wrappers: {  }
+        outer_wrapper: div
+        attributes: ''
+        link_attribute: ''
+        link_custom: ''
+    regions:
+      '':
+        - field_left_wysiwyg
+        - field_right_wysiwyg
+        - field_link
+id: block_content.atna_splash_cta.default
+targetEntityType: block_content
+bundle: atna_splash_cta
+mode: default
+content:
+  field_left_wysiwyg:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_link:
+    type: link
+    label: hidden
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_right_wysiwyg:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden:
+  search_api_excerpt: true

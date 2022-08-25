@@ -1,0 +1,24 @@
+uuid: ac05de6a-4a7f-490e-9714-13e966b56a0a
+langcode: en
+status: true
+dependencies:
+  module:
+    - block_content
+    - field_permissions
+    - node
+third_party_settings:
+  field_permissions:
+    permission_type: custom
+id: node.field_custom_blocks
+field_name: field_custom_blocks
+entity_type: node
+type: entity_reference
+settings:
+  target_type: block_content
+module: core
+locked: false
+cardinality: -1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -1,0 +1,4 @@
+services:
+  atlas_appriss.zipcode_helper:
+    class: Drupal\atlas_appriss\Service\zipcodeHelper
+    arguments: []

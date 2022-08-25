@@ -1,0 +1,25 @@
+uuid: 11114661-412f-445f-8177-9bbe1b56a52e
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.atna_form
+    - field.storage.block_content.field_form
+  module:
+    - webform
+id: block_content.atna_form.field_form
+field_name: field_form
+entity_type: block_content
+bundle: atna_form
+label: Form
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:webform'
+  handler_settings:
+    target_bundles: null
+    auto_create: false
+field_type: webform

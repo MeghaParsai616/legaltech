@@ -1,0 +1,21 @@
+uuid: 2876a4c9-9367-4f6a-a702-130ed49fa337
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.atna_title
+    - field.storage.block_content.field_description
+  module:
+    - text
+id: block_content.atna_title.field_description
+field_name: field_description
+entity_type: block_content
+bundle: atna_title
+label: Description
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

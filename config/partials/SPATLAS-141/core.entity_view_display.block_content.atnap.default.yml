@@ -1,0 +1,52 @@
+uuid: e6fdd69e-65bd-4ea8-b99b-fef6c733fc59
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.atnap
+    - field.field.block_content.atnap.field_image
+    - field.field.block_content.atnap.field_summary
+  module:
+    - ds
+    - media
+third_party_settings:
+  ds:
+    layout:
+      id: atna_partner_callout
+      library: null
+      disable_css: false
+      entity_classes: all_classes
+      settings:
+        classes: {  }
+        wrappers: {  }
+        outer_wrapper: div
+        attributes: ''
+        link_attribute: ''
+        link_custom: ''
+    regions:
+      '':
+        - field_image
+        - field_summary
+id: block_content.atnap.default
+targetEntityType: block_content
+bundle: atnap
+mode: default
+content:
+  field_image:
+    type: media_thumbnail
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: ''
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_summary:
+    type: basic_string
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden:
+  search_api_excerpt: true
