@@ -70,6 +70,12 @@
  *   in different view modes.
  */
 #}
-<article class="atna-page {{ content.field_atna_page_type.0 }}">
-  {{ content|without('share_buttons')|without('field_atna_page_type') }}
-</article>
+<div class="container-fluid supportpg">
+  <div class="row bg-white">
+    <div class="container">
+      <article class="atna-page {{ content.field_atna_page_type.0 }}">
+        {{ content|without('share_buttons')|without('field_atna_page_type') }}
+      </article>
+    </div>
+  </div>
+</div>

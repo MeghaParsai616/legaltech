@@ -1036,10 +1036,11 @@
   min-height: 0.01%;
   border: none;
   overflow-x: inherit;
+  line-height: 1.5em;
 }
 .atna.survey .page-content .triage-u6s51o-table td:first-child, .atna.survey .atna-page .triage-u6s51o-table td:first-child {
   background: #ebf7f5;
-  box-shadow: inset 0px 0px 0px 1px #e5e6e8;
+  box-shadow: inset 0px 0px 0px 1px #e5e6e8 !important;
   border: none;
   text-align: center;
 }
@@ -1055,7 +1056,7 @@
   }
 }
 .atna.survey .page-content .triage-u6s51o-table td:nth-child(2), .atna.survey .atna-page .triage-u6s51o-table td:nth-child(2) {
-  box-shadow: inset 0px 0px 0px 1px #e5e6e8;
+  box-shadow: inset 0px 0px 0px 1px #e5e6e8 !important;
 }
 .atna.survey .page-content .triage-u6s51o-table td:nth-child(2):hover, .atna.survey .atna-page .triage-u6s51o-table td:nth-child(2):hover {
   background: transparent;
@@ -1474,4 +1475,37 @@
 }
 .atna.survey .atna-form .webform-confirmation {
   display: none;
+}
+
+/*.atna.survey .atna-survey--questions-to-ask,*/
+/*.atna.survey .atna-page .triage-u6s51o-result-response{*/
+/*  display: block !important;*/
+/*}*/
+
+.atna.survey .atna-survey--questions-to-ask h3 {
+  font-family: "museo-sans","MuseoSans500","Helvetica","Arial",sans-serif;
+  font-style: normal;
+  font-weight: 700;
+  color: #5C5D5F;
+  font-size: 1.75rem;
+  line-height: 2rem;
+}
+
+.atna.survey .atna-survey--questions-to-ask p,
+.atna.survey .atna-survey--questions-to-ask h4 {
+  color: #5C5D5F;
+  font-size: 1.125rem;
+  font-weight: 300;
+  line-height: 1.5rem;
+}
+.atna.survey .atna-survey--questions-to-ask h4 {
+  margin: 1.33em 0;
+  font-weight: bold;
+}
+.atna.survey .atna-survey--questions-to-ask a {
+  color: #269184;
+}
+
+.atna.survey .triage-u6s51o-result-response {
+
 }
