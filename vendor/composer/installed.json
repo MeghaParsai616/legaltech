@@ -3427,6 +3427,9 @@
                         "[web-root]/profiles/README.txt": "assets/scaffold/files/profiles.README.txt",
                         "[web-root]/themes/README.txt": "assets/scaffold/files/themes.README.txt"
                     }
+                },
+                "patches_applied": {
+                    "Re-add gtranslate stuff to .htaccess": "patches/gtranslate-htaccess.patch"
                 }
             },
             "installation-source": "dist",

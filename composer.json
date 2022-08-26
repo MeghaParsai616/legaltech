@@ -100,8 +100,8 @@
     },
     "enable-patching": true,
     "patches": {
-      "drupal/[module_name]": {
-        "Note regarding the nature of the patch being applied": "https://www.drupal.org/files/issues/[patch_name].patch"
+      "drupal/core": {
+        "Re-add gtranslate stuff to .htaccess": "patches/gtranslate-htaccess.patch"
       }
     },
     "drupal-scaffold": {
