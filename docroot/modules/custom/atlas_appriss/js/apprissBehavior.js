@@ -16,17 +16,17 @@
           mutations.forEach(function(mutation) {
             var $form = $(mutation.target);
             var step = $('.triage-u6s51o-form-chunk.current').attr('data-chunk');
-            if (step !== undefined) {
-              if (step === 0) {
+            if (step != undefined) {
+              if (step == 0) {
                 formReset();
               }
               $('.triage-u6s51o-form-chunk').each(function() {
                 stepObserver.observe($(this)[0], { attributes: true });
-              });
+              })
             } else {
               formCompleted();
             }
-          });
+          })
         });
 
         //Mutation observer for class changes that determine which step of the survey we are on
@@ -40,7 +40,6 @@
             }
           });
         })
-
 
         // Config for MutationObserver
         var config = {
@@ -56,91 +55,104 @@
       }
 
       //Non-survey blocks displayed before and after survey is complete
-      var $preassessmentTitle = $('.title-banner').first();
-      var $postassessmentTitle = $('.title-banner').last();
-      var $postassessmentList = $('.atna-ordered-list-ctas');
-      var $postassessmentWYSIWYG = $('.atna-body-wysiwyg');
+      var $preassessmentTitle = $('.title-banner', context).first();
+      var $postassessmentTitle = $('.title-banner', context).last();
+      var $postassessmentList = $('.atna-ordered-list-ctas', context);
+      var $postassessmentWYSIWYG = $('.atna-body-wysiwyg', context);
 
       function generatePDF() {
         var pageBreak = '<div style="page-break-after: always;"></div>';
-        var pageHeader = '<div style="height: 100px"><h3 style="float: left; width: 60%;">Addiction Treatment Needs Assessment</h3><img style="width:40%;"src="/modules/custom/shpf_appriss/assets/images/atna-three-partner-logos_sm.jpg" /></div>';
+        var pageHeader = '<div style="height: 100px"><h3 style="float: left; width: 60%;">Addiction Treatment Needs Assessment</h3><img style="width:40%;"src="/modules/custom/atlas_appriss/assets/images/atna-three-partner-logos_sm.jpg" /></div>';
         var quizResults = $(".triage-u6s51o-result-panel-body").first().html();
         var quizAnswers = $(".triage-u6s51o-result-response").first().html();
         var findProvider = $("#appriss_find_provider_instructions").html();
         var askProviders = $("#appriss_questions_to_providers").html();
         var levelsOfCare = $("#appriss_treatment_needs_assessment").html();
 
-        var htmlPDF = document.implementation.createHTMLDocument();
         var style = document.createElement("style");
         /*jshint multistr: true */
         style.textContent = "\
-h3 {\
+#pdfResults h3 {\
   font-family: museo-sans,MuseoSans500,Helvetica,Arial,sans-serif;\
   font-style: normal;\
   font-weight: 700;\
-  color: #5C5D5F;\
-  font-size: 1.75rem;\
+  color: #000;\
+  font-size: 1rem;\
   line-height: 2rem;\
 }\
-p,\
-h4 {\
-  color: #5C5D5F;\
-  font-size: 1.125rem;\
+#pdfResults p,\
+#pdfResults div,\
+#pdfResults h4,\
+#pdfResults li {\
+  color: #000;\
+  font-size: 12px;\
   font-weight: 300;\
-  line-height: 1.5rem;\
+  line-height: 1rem;\
 }\
-h4 {\
+#pdfResults h4 {\
   margin: 1.33em 0;\
   font-weight: bold;\
 }\
-a {\
+#pdfResults p strong {\
+  font-weight: bold;\
+}\
+#pdfResults a {\
   color: #269184;\
 }\
-        ";
-        htmlPDF.head.appendChild(style);
+#pdfResults table {\
+  width: 100%;\
+  border-top: 1px solid #999;\
+}\
+#pdfResults table tr {\
+  border-top: 1px solid #999;\
+}\
+#pdfResults table td {\
+  padding: 1.25em;\
+}\
+";
 
+        var htmlPDF = document.createElement("div");
+        htmlPDF.setAttribute('id', 'pdfResults');
+        htmlPDF.classList.add('atna');
+        htmlPDF.classList.add('survey');
+        htmlPDF.style.fontSize = '12px';
 
-        var content = document.createElement("div");
-        content.setAttribute('id', 'pdfResults');
-        content.classList.add('atna');
-        content.classList.add('survey');
-        content.style.fontSize = '12px';
+        htmlPDF.prepend(style);
 
         // page 1.
         var today = moment(new Date);
         quizResults = pageHeader + '<div style="display: flex; justify-content: space-between;"><h4>Results</h4><span>' + today.format('hh:mm:ss A MM/DD/YYYY') + '</span></div>' + quizResults;
-        $(quizResults).appendTo(content);
-        $(findProvider).appendTo(content);
-        $(pageBreak).appendTo(content);
+        $(quizResults).appendTo(htmlPDF);
+        $(findProvider).appendTo(htmlPDF);
+        $(pageBreak).appendTo(htmlPDF);
 
         // page 2.
         askProviders = pageHeader + askProviders;
-        $(askProviders).appendTo(content);
-        $(pageBreak).appendTo(content);
+        $(askProviders).appendTo(htmlPDF);
+        $(pageBreak).appendTo(htmlPDF);
 
         // page 3.
         quizAnswers = pageHeader + quizAnswers;
-        $(quizAnswers).appendTo(content);
-        $(pageBreak).appendTo(content);
+        $(quizAnswers).appendTo(htmlPDF);
+        $(pageBreak).appendTo(htmlPDF);
 
         // page 4.
         levelsOfCare = pageHeader + levelsOfCare;
-        $(levelsOfCare).appendTo(content);
-
-        htmlPDF.body.appendChild(content);
-
+        $(levelsOfCare).appendTo(htmlPDF);
 
         if (document.querySelector('.triage-u6s51o-main-container').classList.contains('third-person')) {
           console.log('third person');
           htmlPDF.querySelectorAll('.first-person').forEach(function(item) {
             item.style.display = 'none';
-          });
+          })
         } else {
           console.log('first person');
           htmlPDF.querySelectorAll('.third-person').forEach(function(item) {
             item.style.display = 'none';
-          });
+          })
         }
+
+        console.log(htmlPDF);
 
         var opt = {
           margin: 0.3,
@@ -150,11 +162,13 @@ a {\
           jsPDF: { unit: "in", format: "A4", orientation: "portrait" },
         };
 
-        html2pdf()
+        var output = html2pdf()
           .from(htmlPDF)
           .set(opt)
           .toPdf()
           .save();
+
+        console.log(output);
       }
 
       //Handle events for each step of the form (ex. GA event to track form completion)
@@ -262,7 +276,7 @@ a {\
         //Additional Services
         const additionalServicesMarkup = $('.triage-u6s51o-result-panel-body > table > tbody > tr:nth-child(2) > td:nth-child(2) > .triage-u6s51o-recommend-type');
         additionalServicesMarkup[0].childNodes.forEach(function(node) {
-          if (node.nodeName === "#text") {
+          if (node.nodeName == "#text") {
             const additionalService = node.data.trim();
             switch (additionalService) {
               case 'Mental Health Treatment':
@@ -291,7 +305,7 @@ a {\
 
         $('.atna-form').css({
           display: 'flex'
-        });
+        })
       }
 
       //Callback when the survey is completed
@@ -301,7 +315,7 @@ a {\
         $('#edit-actions-submit').on('click', function() {
           $('#findTreatmentH2, .atna.survey .atna-survey footer').hide();
           $('body').addClass('atna-form--address-submitted');
-        });
+        })
 
         $('h1').text('Assessment Results');
         $(window).scrollTop(0);
@@ -317,7 +331,7 @@ a {\
           //   eventAction: 'Save Results',
           //   eventLabel: 'ATNA Results'
           // });
-        });
+        })
 
         $(".preassessment").hide();
         $(".postassessment").show();
@@ -360,7 +374,7 @@ a {\
           console.log(selectedEl);
 
           window.ChunkTool.setNumOptionsChecked(selectedEl.length);
-        });
+        })
 
         $(".preassessment").show();
         $(".postassessment").hide();

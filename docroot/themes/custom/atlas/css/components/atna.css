@@ -63,7 +63,6 @@
   margin-bottom: 20px;
   padding: 10px 27px;
   background: #f8f8f8;
-  border-radius: 20px;
   color: #5c5d5f;
   font-size: 0.625rem;
   font-weight: 900;
@@ -85,9 +84,6 @@
   left: 0;
   bottom: 0;
   background: #60c5b7;
-  border-radius: 20px;
-  border-top-right-radius: 0;
-  border-bottom-right-radius: 0;
   color: #FFFFFF;
   line-height: 18px;
   text-align: center;
@@ -212,12 +208,9 @@
   border-radius: 4px;
 }
 .atna.survey .page-content .triage-u6s51o-button-group.triage-u6s51o-form-group, .atna.survey .atna-page .triage-u6s51o-button-group.triage-u6s51o-form-group {
-  padding-bottom: 45px;
+  padding-bottom: 35px;
   align-items: center;
-  background-color: #ebf7f5;
-  border-radius: 20px;
-  border-top-right-radius: 0;
-  border-top-left-radius: 0;
+  background-color: #f0f6f6;
   display: flex;
   justify-content: space-between;
 }
@@ -296,10 +289,7 @@
   }
 }
 .atna.survey .page-content .triage-u6s51o-form-group, .atna.survey .atna-page .triage-u6s51o-form-group {
-  background-color: #ebf7f5;
-  border-radius: 20px;
-  border-bottom-right-radius: 0;
-  border-bottom-left-radius: 0;
+  background-color: #f0f6f6;
   color: #5c5d5f;
 }
 @media screen and (max-width: 767px) {
@@ -311,9 +301,6 @@
   .atna.survey .page-content .triage-u6s51o-form-group, .atna.survey .atna-page .triage-u6s51o-form-group {
     padding: 25px 30px 1px;
   }
-}
-.atna.survey .page-content .triage-u6s51o-form-group + .triage-u6s51o-form-group, .atna.survey .atna-page .triage-u6s51o-form-group + .triage-u6s51o-form-group {
-  border-radius: 0;
 }
 .atna.survey .page-content .triage-u6s51o-form-group .assessment-popup, .atna.survey .atna-page .triage-u6s51o-form-group .assessment-popup {
   padding: 30px 40px;
@@ -647,24 +634,23 @@
   display: none;
 }
 .atna.survey .page-content .triage-u6s51o-next-btn, .atna.survey .atna-page .triage-u6s51o-next-btn {
-  font-family: "museo-sans", "MuseoSans500", "Helvetica", "Arial", sans-serif;
-  font-style: normal;
-  font-weight: 700;
-  position: relative;
-  padding: 20px 100px 20px 60px;
-  background-color: #3E62AC;
+  color: #fff !important;
   border: none;
-  border-radius: 20px;
-  color: #FFFFFF;
+  background: linear-gradient(to top right, #064f51, #279184);
+  transition: all 250ms ease-in;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  position: relative;
+  padding: 10px 100px 10px 30px;
   display: inline-block;
   font-size: 1.625rem;
   line-height: normal;
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  transition: background-color 195ms;
-  position: relative;
   width: 227px;
   text-indent: -9999em;
+}
+.atna.survey .page-content .triage-u6s51o-next-btn:hover, .atna.survey .atna-page .triage-u6s51o-next-btn:hover {
+  box-shadow: 6px 9px 15px -8px grey;
 }
 @media (max-width: 1199px) {
   .atna.survey .page-content .triage-u6s51o-next-btn, .atna.survey .atna-page .triage-u6s51o-next-btn {
@@ -725,7 +711,7 @@
 }
 .atna.survey .page-content .triage-u6s51o-next-btn::after, .atna.survey .atna-page .triage-u6s51o-next-btn::after {
   position: absolute;
-  top: 21px;
+  top: 10px;
   content: "Next";
   text-indent: 0;
 }
@@ -967,21 +953,18 @@
   display: none;
 }
 .atna.survey .page-content .triage-u6s51o-submit-btn, .atna.survey .atna-page .triage-u6s51o-submit-btn {
+  border: none;
+  color: #FFFFFF;
+  letter-spacing: 0.01rem;
+  transition: all 250ms ease-in;
   font-family: "museo-sans", "MuseoSans500", "Helvetica", "Arial", sans-serif;
   font-style: normal;
   font-weight: 700;
-  position: relative;
-  padding: 20px 100px 20px 60px;
-  background-color: #3E62AC;
-  border: none;
-  border-radius: 20px;
-  color: #FFFFFF;
-  display: inline-block;
+  background: linear-gradient(to top right, #064f51, #279184);
+  padding: 20px;
+  display: block;
   font-size: 1.625rem;
-  line-height: normal;
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  transition: background-color 195ms;
+  text-align: center;
 }
 @media (max-width: 1199px) {
   .atna.survey .page-content .triage-u6s51o-submit-btn, .atna.survey .atna-page .triage-u6s51o-submit-btn {
@@ -1008,9 +991,7 @@
   transform: rotate(180deg);
 }
 .atna.survey .page-content .triage-u6s51o-submit-btn:hover, .atna.survey .atna-page .triage-u6s51o-submit-btn:hover {
-  background-color: #324e8a;
-  color: #EBF7F5;
-  cursor: pointer;
+  box-shadow: 6px 9px 15px -8px grey;
 }
 @media (max-width: 767px) {
   .atna.survey .page-content .triage-u6s51o-submit-btn, .atna.survey .atna-page .triage-u6s51o-submit-btn {
@@ -1116,6 +1097,15 @@
 .atna.survey .select2-container .select2-search--inline .select2-search__field::placeholder {
   line-height: 30px;
 }
+.atna.survey .form-item-search-by-zip-code input {
+  margin: 0 0 7px 0;
+  height: 43px;
+}
+.atna.survey .atna-form #edit-submit {
+  margin-bottom: 0;
+  padding: 10px 30px;
+  text-align: center;
+}
 .atna.survey .select2-container .select2-selection {
   padding: 0 6px;
   min-height: 43px;
@@ -1124,7 +1114,6 @@
   background-position: calc(100% - 20px) 50%;
   background-size: 17px 10px;
   border: 1px solid #c7c8cc;
-  border-radius: 0;
   font-size: 1rem;
   line-height: 1;
 }
@@ -1183,7 +1172,16 @@
   font-size: 2rem;
 }
 .atna.survey .title-banner .atna-survey-intro {
+  margin-top: -40px;
   margin-bottom: 20px;
+  padding: 0 0 0 25px;
+  align-items: center;
+  display: flex;
+  justify-content: flex-end;
+}
+.atna.survey .title-banner .atna-survey-intro img {
+  width: 205px;
+  margin-left: 20px;
 }
 .atna.survey .atna-form {
   margin: 0 auto 55px;
@@ -1252,38 +1250,25 @@
   }
 }
 .atna.survey .atna-form input[type=submit] {
-  background-color: #FF6600;
-  border: none;
-  border-radius: 0;
-  color: #FFFFFF;
   font-family: "museo-sans", "MuseoSans500", "Helvetica", "Arial", sans-serif;
-  font-style: normal;
-  font-weight: 900;
-  font-size: 1rem;
   letter-spacing: 0.01rem;
-  padding: 1.2rem;
-  -webkit-transition: 0.3s background;
-  -moz-transition: 0.3s background;
-  transition: 0.3s background;
-  font-family: "museo-sans", "MuseoSans500", "Helvetica", "Arial", sans-serif;
   font-style: normal;
   font-weight: 700;
-  padding: 0.625rem 1.125rem;
-  background-color: #3E62AC;
-  border-radius: 15px;
-  padding: 21px 66px;
+  color: #fff !important;
+  border: none;
+  background: linear-gradient(to top right, #064f51, #279184);
+  transition: all 250ms ease-in;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  position: relative;
+  padding: 10px 100px 10px 30px;
+  display: inline-block;
   font-size: 1.625rem;
-  border-radius: 20px;
+  line-height: normal;
 }
 .atna.survey .atna-form input[type=submit]:hover {
-  background-color: #BA4A00;
-  -webkit-transition: 0.3s background;
-  -moz-transition: 0.3s background;
-  transition: 0.3s background;
-}
-.atna.survey .atna-form input[type=submit]:hover {
-  background-color: #324e8a;
-  color: #FFFFFF;
+  box-shadow: 6px 9px 15px -8px grey;
 }
 @media (max-width: 767px) {
   .atna.survey .atna-form input[type=submit] {
@@ -1299,39 +1284,21 @@
   }
 }
 .atna.survey .atna-form--button-blue {
-  background-color: #FF6600;
   border: none;
-  border-radius: 0;
   color: #FFFFFF;
-  font-family: "museo-sans", "MuseoSans500", "Helvetica", "Arial", sans-serif;
-  font-style: normal;
-  font-weight: 900;
-  font-size: 1rem;
   letter-spacing: 0.01rem;
-  padding: 1.2rem;
-  -webkit-transition: 0.3s background;
-  -moz-transition: 0.3s background;
-  transition: 0.3s background;
+  transition: all 250ms ease-in;
   font-family: "museo-sans", "MuseoSans500", "Helvetica", "Arial", sans-serif;
   font-style: normal;
   font-weight: 700;
-  padding: 0.625rem 1.125rem;
-  background-color: #3E62AC;
-  border-radius: 15px;
+  background: linear-gradient(to top right, #064f51, #279184);
   padding: 20px;
   display: block;
   font-size: 1.625rem;
   text-align: center;
 }
 .atna.survey .atna-form--button-blue:hover {
-  background-color: #BA4A00;
-  -webkit-transition: 0.3s background;
-  -moz-transition: 0.3s background;
-  transition: 0.3s background;
-}
-.atna.survey .atna-form--button-blue:hover {
-  background-color: #324e8a;
-  color: #FFFFFF;
+  box-shadow: 6px 9px 15px -8px grey;
 }
 @media (max-width: 767px) {
   .atna.survey .atna-form--button-blue {
@@ -1387,7 +1354,6 @@
   margin: 0 10px;
   padding: 50px 25px;
   background: #ebf7f5;
-  border-radius: 20px;
 }
 .atna.survey .atna-form .form-item {
   margin: 0;
@@ -1475,37 +1441,4 @@
 }
 .atna.survey .atna-form .webform-confirmation {
   display: none;
-}
-
-/*.atna.survey .atna-survey--questions-to-ask,*/
-/*.atna.survey .atna-page .triage-u6s51o-result-response{*/
-/*  display: block !important;*/
-/*}*/
-
-.atna.survey .atna-survey--questions-to-ask h3 {
-  font-family: "museo-sans","MuseoSans500","Helvetica","Arial",sans-serif;
-  font-style: normal;
-  font-weight: 700;
-  color: #5C5D5F;
-  font-size: 1.75rem;
-  line-height: 2rem;
-}
-
-.atna.survey .atna-survey--questions-to-ask p,
-.atna.survey .atna-survey--questions-to-ask h4 {
-  color: #5C5D5F;
-  font-size: 1.125rem;
-  font-weight: 300;
-  line-height: 1.5rem;
-}
-.atna.survey .atna-survey--questions-to-ask h4 {
-  margin: 1.33em 0;
-  font-weight: bold;
-}
-.atna.survey .atna-survey--questions-to-ask a {
-  color: #269184;
-}
-
-.atna.survey .triage-u6s51o-result-response {
-
 }
