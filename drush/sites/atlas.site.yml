@@ -23,8 +23,6 @@ test:
     root: /mnt/gfs/atlas.test/livedev/docroot
   host: atlasstg.ssh.prod.acquia-sites.com
   user: atlas.test
-  paths:
-    drush-script: drush9
 
 # Application 'atlas', environment 'prod'.
 prod:
@@ -38,8 +36,6 @@ prod:
     root: /mnt/gfs/atlas.prod/livedev/docroot
   host: atlas.ssh.prod.acquia-sites.com
   user: atlas.prod
-  paths:
-    drush-script: drush9
 
 # Application 'atlas', environment 'ra'.
 ra:
@@ -50,5 +46,3 @@ ra:
   uri: atlasra.prod.acquia-sites.com
   host: atlasra.ssh.prod.acquia-sites.com
   user: atlas.ra
-  paths:
-    drush-script: drush9
