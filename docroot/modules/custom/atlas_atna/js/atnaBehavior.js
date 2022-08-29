@@ -369,7 +369,7 @@
         //get location stuff
         var tloc = $('#treatmentLocation').val().trim();
         var tdist = $('#treatmentDistance').val();
-        var builtURL = 'window.location.protocol + "//" + window.location.host';
+        var builtURL = window.location.protocol + "//" + window.location.host;
         console.log(window.location.pathname);
         if (window.location.pathname.indexOf('es/') !== -1) {
           builtURL += 'es/';
