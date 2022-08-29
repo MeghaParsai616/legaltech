@@ -1,8 +1,0 @@
-uuid: bb3ea5f8-588b-479a-9dd0-d631e7996380
-langcode: en
-status: true
-dependencies: {  }
-id: atna_title
-label: 'ATNA Title'
-revision: 1
-description: 'Title and description used on ATNA pages.'

@@ -1359,6 +1359,7 @@
 .atna-page .atna-form .form-item {
   margin: 0;
 }
+.atna-page .atna-form .form-item-search-by-state,
 .atna-page .atna-form .form-item-search-by-zip-code {
   width: 50%;
 }
@@ -1391,6 +1392,7 @@
   right: 0;
 }
 .atna-page .atna-form .form-item-search-by-zip-code::before {
+  position: absolute;
   right: -15px;
   bottom: 13.5px;
   padding: 5px 0;

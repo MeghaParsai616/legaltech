@@ -1,8 +1,0 @@
-uuid: 91c39c81-c20d-437b-a4d9-a83d4d46f223
-langcode: en
-status: true
-dependencies: {  }
-id: atna_survey
-label: 'ATNA Survey'
-revision: 1
-description: ''
