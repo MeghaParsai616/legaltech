@@ -83,7 +83,7 @@
   top: 0;
   left: 0;
   bottom: 0;
-  background: #60c5b7;
+  background: #269184;
   color: #FFFFFF;
   line-height: 18px;
   text-align: center;
@@ -142,7 +142,7 @@
   position: absolute;
   top: -6px;
   left: 26px;
-  color: #60c5b7;
+  color: #269184;
   content: "Back";
   font-size: 1.375rem;
   font-weight: 700;
@@ -154,7 +154,8 @@
   bottom: 0;
   left: 0;
   height: 1px;
-  background: #60c5b7;
+  background: #269184;
+  color: #269184;
   content: "";
   opacity: 0;
   transition: opacity 195ms;
@@ -528,7 +529,8 @@
   background-color: #000;
   opacity: 0.5;
 }
-.atna-page .triage-u6s51o-modal-body {
+.atna-page .triage-u6s51o-modal-body,
+.atna-page .treatment-modal-body {
   position: relative;
   padding: 48px;
   -ms-flex-preferred-size: 100%;
@@ -536,11 +538,13 @@
   overflow-y: scroll;
 }
 @media (max-width: 767px) {
-  .atna-page .triage-u6s51o-modal-body {
+  .atna-page .triage-u6s51o-modal-body,
+  .atna-page .treatment-modal-body {
     padding: 15px;
   }
 }
-.atna-page .triage-u6s51o-modal-body:before {
+.atna-page .triage-u6s51o-modal-body:before,
+.atna-page .treatment-modal-body:before {
   margin-left: auto;
   margin-right: auto;
   background-image: url("../../img/shatterproof-asam-open-beds-logos.png");
@@ -553,31 +557,53 @@
   max-width: 100%;
   width: 450px;
 }
-.atna-page .triage-u6s51o-modal-body p {
+.atna-page .triage-u6s51o-modal-body p,
+.atna-page .treatment-modal-body p {
   margin-bottom: 24px;
   font-size: 18px;
   line-height: 1.5;
 }
 @media (max-width: 767px) {
-  .atna-page .triage-u6s51o-modal-body p {
+  .atna-page .triage-u6s51o-modal-body p,
+  .atna-page .treatment-modal-body p {
     margin-bottom: 20px;
     font-size: 16px;
   }
 }
-.atna-page .triage-u6s51o-modal-body b {
+.atna-page .triage-u6s51o-modal-body b,
+.atna-page .treatment-modal-body b {
   font-size: 18px;
   line-height: 1.5;
   text-transform: uppercase;
 }
 @media (max-width: 767px) {
-  .atna-page .triage-u6s51o-modal-body b {
+  .atna-page .triage-u6s51o-modal-body b,
+  .atna-page .treatment-modal-body b {
     font-size: 16px;
   }
 }
-.atna-page .triage-u6s51o-modal-body b span {
+.atna-page .triage-u6s51o-modal-body b span,
+.atna-page .treatment-modal-body b span {
   text-transform: none;
 }
-.atna-page .triage-u6s51o-modal-content {
+.atna-page .triage-u6s51o-definitions-modal,
+.atna-page .treatment-modal {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  margin: 30px auto 30px auto;
+  padding-left: 0px;
+  max-height: calc(100vh - 60px);
+  max-width: 900px;
+  outline: 0;
+  width: calc(100vw - 60px);
+  z-index: 1050;
+  -webkit-overflow-scrolling: touch;
+}
+.atna-page .triage-u6s51o-modal-content,
+.atna-page .treatment-modal-content {
   position: relative;
   display: -webkit-box;
   display: -ms-flexbox;
@@ -596,6 +622,29 @@
   height: 100%;
   outline: 0;
   z-index: 1050;
+}
+.atna-page .treatment-modal-content {
+  height: auto;
+}
+.atna-page .treatment-modal-content #distanceastext {
+  font-size: 1.4rem;
+  border-bottom: 3px solid #EBF6F5;
+  font-weight: 700 !important;
+  padding: 0 0;
+}
+.atna-page .treatment-modal-content #distanceastext select {
+  background: #fff;
+  color: #0d867d;
+  border: 1px solid #ddd;
+  width: auto;
+  display: inline-block;
+  border-radius: 0;
+  margin: 0 auto;
+  height: auto;
+  padding: 0.5rem 1rem;
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.5;
 }
 .atna-page .triage-u6s51o-modal-footer {
   margin: 0;
@@ -741,6 +790,11 @@
   text-rendering: auto;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  color: #a4a4a4;
+  transition: 400ms all;
+}
+.atna-page .triage-u6s51o-popover-toggle:hover {
+  color: #3F63AC;
 }
 .atna-page .triage-u6s51o-popover-toggle::before {
   position: absolute;

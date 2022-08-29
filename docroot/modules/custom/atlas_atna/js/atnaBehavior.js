@@ -171,7 +171,7 @@
           .toPdf()
           .save();
 
-        console.log(output);
+        $('#find-treatment').show();
       }
 
       //Handle events for each step of the form (ex. GA event to track form completion)
@@ -323,10 +323,16 @@
         $('h1').text('Assessment Results');
         $(window).scrollTop(0);
 
+        var typeCheck = document.querySelectorAll('.triage-u6s51o-recommend-type')[0].innerText.toLowerCase().trim();
+        if (typeCheck.indexOf('early') === -1 ) {
+          $('.triage-u6s51o-result-panel-body').first().append('<div class="mt-3 text-center"><button id="find-treatment" class="btn btn-success btn-lg">' + ATLAS.t('find_treatment_now') + '</button></div>');
+        }
+
         var atnaHeader = $('#atnaHeader');
         atnaHeader.show();
         if (!$('#atna-print-button').length) atnaHeader.append('<button id="atna-print-button" class="atna-survey--print-button" data-category="ATNA Results" data-action="Print Results">Save Results</button>');
         $('#atna-print-button').on('click', function() {
+          $('#find-treatment').hide();
           generatePDF();
           // ga('send', {
           //   hitType: 'event',
@@ -352,7 +358,81 @@
         });
 
         formResults();
+      }//end formCompleted
+
+      $('#appriss_canvas').on('click', '#find-treatment', function(e){
+        showFind(e);
+      });
+
+      $('#findTreatmentBtn').click(function() {
+        var extraParams = buildParams();
+        //get location stuff
+        var tloc = $('#treatmentLocation').val().trim();
+        var tdist = $('#treatmentDistance').val();
+        var builtURL = 'window.location.protocol + "//" + window.location.host';
+        console.log(window.location.pathname);
+        if (window.location.pathname.indexOf('es/') !== -1) {
+          builtURL += 'es/';
+        } else {
+          console.log('DEBUG: Not Spanish');
+          console.log('Would be: ' + builtURL + 'es/');
+        }
+        builtURL += 'facility-search?';
+        console.log(builtURL);
+        //var builtURL = 'https://atlasdev.prod.acquia-sites.com/facility-search?';
+        if (tloc !== '') {
+          builtURL = builtURL + 'latlon[distance][from]=' + tdist + '&latlon[value]=' + tloc + '&f[0]=at:1' + extraParams;
+        } else {
+          builtURL = builtURL + 'f[0]=at:1' + extraParams;
+        }
+        var encodedURL = encodeURI(builtURL);
+        //console.log('built: '+builtURL+', encoded: '+encodedURL);
+        //window.location.href = encodedURL;
+        window.location.replace(encodedURL);
+      });
+      //end on findTreatment click
+
+      function buildParams() {
+        var allTypes = document.querySelectorAll('.triage-u6s51o-recommend-type')[0].innerText.toLowerCase().trim();
+        var tType = allTypes.split('\n');
+        var other = document.querySelectorAll('.triage-u6s51o-recommend-type')[1].innerText.toLowerCase().trim();
+        var builtParams = '';
+        var params = [];
+        //console.log('tType: '+tType);
+        //console.log('other: '+other);
+        if ($.inArray('residential treatment', tType) !== -1) {
+          params.push('tt:1925');
+        }
+        if (($.inArray('outpatient treatment', tType) !== -1) || ($.inArray('outpatient services', tType) !== -1)) {
+          params.push('tt:1922');
+        }
+        if (($.inArray('intensive outpatient', tType) !== -1) || ($.inArray('intensive outpatient treatment', tType) !== -1)) {
+          params.push('tt:1923');
+        }
+        if ($.inArray('hospital inpatient treatment', tType) !== -1) {
+          params.push('tt:1924');
+        }
+        if (other.indexOf('mental health monitoring') !== -1 || other.indexOf('mental health treatment') !== -1) {
+          params.push('cc:2214');
+        }
+        if (other.indexOf('physical health monitoring') !== -1 || other.indexOf('physical health treatment') !== -1) {
+          params.push('cc:2215');
+        }
+        if (other.indexOf('medications for opioid use disorder') !== -1) {
+          params.push('mo:2216');
+        }
+        if (other.indexOf('medications for alcohol use disorder') !== -1) {
+          params.push('ma:2221');
+        }
+
+        for (var i = 0; i < params.length; i++) {
+          var inc = i + 1;
+          builtParams = builtParams + '&f[' + inc + ']=' + params[i];
+        }
+        //console.log('builtParams = '+builtParams);
+        return builtParams;
       }
+      //end buildParams
 
       //Callback when survey is restarted
       function formReset() {
@@ -432,3 +512,15 @@
     }
   };
 })(jQuery, Drupal);
+
+function showFind(e) {
+  var findModal  = document.getElementsByClassName('treatment-modal');
+  findModal[0].hidden = false;
+  document.body.classList.add("modal-open");
+}
+
+function hideFind(e) {
+  var findModal  = document.getElementsByClassName('treatment-modal');
+  findModal[0].hidden = true;
+  document.body.classList.remove("modal-open");
+}
