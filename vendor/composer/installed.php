@@ -3,7 +3,7 @@
         'name' => 'centretek/atlas',
         'pretty_version' => 'dev-master',
         'version' => 'dev-master',
-        'reference' => '195ff56fff6af7bdfac4ab1a78f680be6a528184',
+        'reference' => '9454ba13d50bfa805ec2b8ca410e84a4109fa059',
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -31,7 +31,7 @@
         'centretek/atlas' => array(
             'pretty_version' => 'dev-master',
             'version' => 'dev-master',
-            'reference' => '195ff56fff6af7bdfac4ab1a78f680be6a528184',
+            'reference' => '9454ba13d50bfa805ec2b8ca410e84a4109fa059',
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
@@ -909,15 +909,6 @@
             'replaced' => array(
                 0 => '9.3.6',
             ),
-        ),
-        'drupal/field_permissions' => array(
-            'pretty_version' => '1.2.0',
-            'version' => '1.2.0.0',
-            'reference' => '8.x-1.2',
-            'type' => 'drupal-module',
-            'install_path' => __DIR__ . '/../../docroot/modules/contrib/field_permissions',
-            'aliases' => array(),
-            'dev_requirement' => false,
         ),
         'drupal/field_ui' => array(
             'dev_requirement' => false,
