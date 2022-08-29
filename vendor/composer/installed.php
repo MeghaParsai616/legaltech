@@ -3,7 +3,7 @@
         'name' => 'centretek/atlas',
         'pretty_version' => 'dev-master',
         'version' => 'dev-master',
-        'reference' => '497667ac6d68798554d8ac99976c19998bff17db',
+        'reference' => '4e00496a4c45f2346c72e621e7dc5dbc1658a21f',
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -31,7 +31,7 @@
         'centretek/atlas' => array(
             'pretty_version' => 'dev-master',
             'version' => 'dev-master',
-            'reference' => '497667ac6d68798554d8ac99976c19998bff17db',
+            'reference' => '4e00496a4c45f2346c72e621e7dc5dbc1658a21f',
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
@@ -807,15 +807,6 @@
             'install_path' => __DIR__ . '/../../docroot/modules/contrib/devel',
             'aliases' => array(),
             'dev_requirement' => true,
-        ),
-        'drupal/ds' => array(
-            'pretty_version' => '3.13.0',
-            'version' => '3.13.0.0',
-            'reference' => '8.x-3.13',
-            'type' => 'drupal-module',
-            'install_path' => __DIR__ . '/../../docroot/modules/contrib/ds',
-            'aliases' => array(),
-            'dev_requirement' => false,
         ),
         'drupal/dynamic_entity_reference' => array(
             'pretty_version' => '2.0.0-alpha19',

@@ -1,0 +1,57 @@
+atlas_atna.settings:
+  type: config_object
+  label: 'ATNA settings'
+  mapping:
+    title:
+      type: text
+      label: 'Title'
+    header:
+      type: mapping
+      label: 'Header content'
+      mapping:
+        value:
+          type: text
+          label: 'Custom Text'
+        format:
+          type: string
+          label: 'Text format'
+    footer:
+      type: mapping
+      label: 'Footer content'
+      mapping:
+        value:
+          type: text
+          label: 'Custom Text'
+        format:
+          type: string
+          label: 'Text format'
+    questions:
+      type: mapping
+      label: '"Questions to Ask" content'
+      mapping:
+        value:
+          type: text
+          label: 'Custom Text'
+        format:
+          type: string
+          label: 'Text format'
+    provider:
+      type: mapping
+      label: '"Find the Right Provider" content'
+      mapping:
+        value:
+          type: text
+          label: 'Custom Text'
+        format:
+          type: string
+          label: 'Text format'
+    levels:
+      type: mapping
+      label: '"Levels of Care" content'
+      mapping:
+        value:
+          type: text
+          label: 'Custom Text'
+        format:
+          type: string
+          label: 'Text format'

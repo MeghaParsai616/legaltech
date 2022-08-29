@@ -1,0 +1,60 @@
+<?php
+
+/**
+ * @file
+ * Contains atlas_atna.module.
+ */
+
+use Drupal\Core\Routing\RouteMatchInterface;
+
+/**
+ * Implements hook_help().
+ */
+function atlas_atna_help($route_name, RouteMatchInterface $route_match) {
+  switch ($route_name) {
+    // Main module help for the atlas_atna module.
+    case 'help.page.atlas_atna':
+      $output = '';
+      $output .= '<h3>' . t('About') . '</h3>';
+      $output .= '<p>' . t('Code to talk to Appriss Consumer Assessment tool.') . '</p>';
+      return $output;
+
+    default:
+  }
+}
+
+/**
+ * Implements hook_theme().
+ */
+function atlas_atna_theme($existing, $type, $theme, $path) {
+  return [
+    // Add twig for preview block.
+    'atlas_atna_preview_block' => [
+      'template' => 'atlas-atna-block',
+      'variables' => [
+        'block_api_token' => '',
+        'content' => ''
+      ],
+    ],
+    'atlas_atna_page' => [
+      'template' => 'atlas-atna-page',
+      'variables' => [
+        'title' => '',
+        'header' => '',
+        'footer' => '',
+        'questions' => '',
+        'provider' => '',
+        'levels' => '',
+        'block_api_token' => '',
+      ],
+    ],
+    'stlas_treatment_providers' => [
+      'template' => 'atlas-treatment-providers',
+      'variables' => [
+        'providers' => [],
+        'title_suffix' => '',
+      ],
+    ],
+  ];
+
+}

@@ -1,0 +1,31 @@
+atlas_atna.assessment:
+  path: '/atna'
+  defaults:
+    _controller: '\Drupal\atlas_atna\Controller\ATNAController::assessmentTool'
+    _title: 'Addiction Treatment Needs Assessment'
+  requirements:
+    _permission: 'access content'
+  options:
+    no_cache: TRUE
+
+atlas_atna.translate_form:
+  path: '/atna/translateForm'
+  defaults:
+    _controller: '\Drupal\atlas_atna\Controller\ATNAController::translateForm'
+  requirements:
+    _permission: 'access content'
+
+atlas_atna.translate_result:
+  path: '/atna/translateResult'
+  defaults:
+    _controller: '\Drupal\atlas_atna\Controller\ATNAController::translateResult'
+  requirements:
+    _permission: 'access content'
+
+atlas_atna.settings:
+  path: '/admin/config/user-interface/atlas-atna'
+  defaults:
+    _form: '\Drupal\atlas_atna\Form\ATNAConfigurationForm'
+    _title: 'ATNA Configuration'
+  requirements:
+    _permission: 'administer site configuration'

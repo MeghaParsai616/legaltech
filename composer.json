@@ -30,7 +30,6 @@
     "drupal/core-recommended": "^9.3.6",
     "drupal/ctools": "^3.7",
     "drupal/date_popup": "^1.1",
-    "drupal/ds": "^3.13",
     "drupal/dynamic_entity_reference": "^2.0",
     "drupal/editor_advanced_link": "^1.8",
     "drupal/email_registration": "^1.1",
@@ -80,7 +79,8 @@
     "geocoder-php/google-maps-provider": "^4.5",
     "geocoder-php/mapbox-provider": "^1.1",
     "geocoder-php/nominatim-provider": "^5.2",
-    "oomphinc/composer-installers-extender": "^2.0"
+    "oomphinc/composer-installers-extender": "^2.0",
+      "ext-dom": "*"
   },
   "require-dev": {
     "drupal/stage_file_proxy": "^1.0",

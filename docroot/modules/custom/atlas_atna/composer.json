@@ -1,0 +1,11 @@
+{
+  "name": "drupal/atlas_atna",
+  "type": "drupal-module",
+  "description": "Code to talk to Appriss Consumer Assessment tool.",
+  "keywords": ["Drupal"],
+  "minimum-stability": "dev",
+  "prefer-stable": true,
+  "require": {
+    "firebase/php-jwt": "^5.1"
+  }
+}

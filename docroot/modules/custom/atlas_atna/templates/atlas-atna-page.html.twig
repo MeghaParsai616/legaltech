@@ -1,0 +1,64 @@
+<article class="atna-page container container-fluid supportpg">
+  <div class="title-banner" role="banner">
+    <h1>{{ title }}</h1>
+    <div class="atna-survey-intro">
+      {{ header }}
+    </div>
+  </div>
+
+  <div class="title-banner" role="banner">
+    <h1>{{ title }}</h1>
+    <div class="atna-survey-intro">
+      {{ header }}
+    </div>
+  </div>
+
+  <div class="atna-survey">
+    <header id="atnaHeader">
+      <div id="progress-wrapper">
+        <div class="progress-background">
+          <div class="progress-done progress-complete" style="width: 100%;">
+            <span>You're done!</span>
+          </div>
+        </div>
+      </div>
+    </header>
+    <div id="appriss_canvas"></div>
+    <footer>
+      {{ footer }}
+    </footer>
+  </div>
+
+  <div class="atna-survey--questions-to-ask" style='display:none'>
+    <div id='appriss_questions_to_providers'>
+      {{ questions }}
+    </div>
+    <div id='appriss_find_provider_instructions'>
+      {{ provider }}
+    </div>
+    <div id='appriss_treatment_needs_assessment'>
+      {{ levels }}
+    </div>
+  </div>
+
+  <div class="atna-form">
+    <div class="atna-form--wrap">
+      {{ { '#type': 'webform', '#webform': 'find_treatment' } }}
+    </div>
+  </div>
+</article>
+
+<script type="text/javascript">
+  (function ($) {
+    $(function () {
+      if ($("#appriss_canvas").length) {
+        var jwttoken = "{{ block_api_token }}";
+        var appriss_canvas = document.getElementById('appriss_canvas');
+        AssessmentTool.setCanvas(appriss_canvas);
+        AssessmentTool.setApiToken(jwttoken);
+        AssessmentTool.render('s');
+      }
+    });
+  })(jQuery);
+</script>
+<div class="disable-newsletter-overlay" style="display: none;"></div>
