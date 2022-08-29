@@ -6,10 +6,12 @@ global-styling:
       fonts/fontawesome.min.css: {}
       //use.typekit.net/unm2lor.css: {}
       css/components/tabs.css: {}
+      css/components/atna.css: {}
   js:
     js/global.js: {}
     https://www.tfaforms.com/wForms/3.11/js/wforms.js?v=9cab24f50ea39e2cd0e4eb3def0940a2b3cb2ad2: { type: external }
     https://www.tfaforms.com/wForms/3.11/js/localization-en_US.js?v=9cab24f50ea39e2cd0e4eb3def0940a2b3cb2ad2: { type: external }
+    //cdnjs.cloudflare.com/ajax/libs/moment.js/2.5.1/moment.min.js: { type: external, minified: true }
   dependencies:
     - core/jquery
     - core/jquery.cookie
@@ -32,7 +34,7 @@ home-only:
   js:
     js/components/bootstrap-combobox.js: {}
     js/components/home-only.js: {}
-    
+
 facility-only:
   css:
     theme:
@@ -97,6 +99,11 @@ proffacil-only:
     js/components/proffacil-only.js: {}
   dependencies:
     - atlas/pagination
+
+atna:
+  css:
+    theme:
+      css/components/atna.css: {}
 
 webform:
   css:

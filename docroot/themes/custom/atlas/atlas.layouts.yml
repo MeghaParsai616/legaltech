@@ -1,0 +1,55 @@
+atna_title:
+  label: ATNA Title
+  category: ATNA
+  class: '\Drupal\ds\Plugin\DsLayout'
+  type: partial
+  template: templates/ds-layouts/atna-title
+
+atna_find_treatment_form:
+  label: ATNA Find Treatment Form
+  category: ATNA
+  class: '\Drupal\ds\Plugin\DsLayout'
+  type: partial
+  template: templates/ds-layouts/atna-find-treatment-form
+
+atna_form:
+  label: ATNA Form
+  category: ATNA
+  class: '\Drupal\ds\Plugin\DsLayout'
+  type: partial
+  template: templates/ds-layouts/atna-form
+
+atna_partners:
+  label: ATNA Partners
+  category: ATNA
+  class: '\Drupal\ds\Plugin\DsLayout'
+  type: partial
+  template: templates/ds-layouts/atna-partners
+
+atna_body_wysiwyg:
+  label: ATNA Body WYSIWYG
+  category: ATNA
+  class: '\Drupal\ds\Plugin\DsLayout'
+  type: partial
+  template: templates/ds-layouts/atna-body-wysiwyg
+
+atna_survey:
+  label: ATNA Survey
+  category: ATNA
+  class: '\Drupal\ds\Plugin\DsLayout'
+  type: partial
+  template: templates/ds-layouts/atna-survey
+
+atna_partner_callout:
+  label: ATNA Partner Callout
+  category: ATNA
+  class: '\Drupal\ds\Plugin\DsLayout'
+  type: partial
+  template: templates/ds-layouts/atna-partner-callout
+
+wysiwyg:
+  label: WYSIWYG
+  category: Component Library
+  class: '\Drupal\ds\Plugin\DsLayout'
+  type: partial
+  template: templates/ds-layouts/wysiwyg

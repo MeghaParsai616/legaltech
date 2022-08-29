@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "98f5be3d196481e37e1d893cc32bcc6b",
+    "content-hash": "fb151042d5aebf01a27c0d24b86245d5",
     "packages": [
         {
             "name": "alchemy/zippy",
@@ -15150,7 +15150,9 @@
     },
     "prefer-stable": true,
     "prefer-lowest": false,
-    "platform": [],
+    "platform": {
+        "ext-dom": "*"
+    },
     "platform-dev": [],
     "plugin-api-version": "2.3.0"
 }

@@ -1,0 +1,114 @@
+title:
+  value: 'Addiction Treatment Needs Assessment'
+header:
+  value: |-
+    <p>Developed by:</p>
+    <img alt="American Society of Addiction Medicine, Shatterproof, and OpenBeds" src="/modules/custom/atlas_atna/assets/images/atna-three-partner-logos_sm.jpg" />
+  format: full_html
+footer:
+  value: |-
+    <h2>Further clinical description (only where needed.)</h2>
+    <p>The tool, based on the ASAM Criteria, does not take the place of a full assessment. Information provided by means of this tool is not intended to be relied upon as an endorsement about a specific course of treatment, which treatment facilities to use, or the quality of the medical treatment that a patient will receive from a treatment facility or other health care provider. This tool is intended to help you identify the best place to obtain a full evaluation before starting your treatment."</p>
+  format: full_html
+questions:
+  value: |-
+    <h3>Use these questions when you speak to providers</h3>
+    <ol>
+      <li>
+        <h4>General Information</h4>
+        <ul>
+          <li>When can I get an appointment?</li>
+          <li>What is the cost of the program? Is insurance accepted?</li>
+          <li>What type of financial aid, payment plans or sliding fee scales are offered?</li>
+          <li>How are you addressing COVID 19? Do you offer virtual services?</li>
+        </ul>
+      </li>
+      <li>
+        <h4>Services</h4>
+        <ul>
+          <li>Do you offer customized treatment for _____________(fill in the age/gender/other characteristics)?</li>
+          <li>Do you provide services for withdrawal management (“Detox”), Medications for Opioid Use Disorder, medical and psychiatric staff for physical and mental health issues?</li>
+          <li>Do you offer family counseling? If not, can you make a referral?</li>
+          <li>Do you design a continuing care plan to help in the ongoing recovery process?</li>
+        </ul>
+      </li>
+      <li>
+        <h4>Motivational Techniques</h4>
+
+        <ul>
+          <li>What do you do to motivate patients to stay engaged in their treatment plan?</li>
+        </ul>
+      </li>
+      <li>
+        <h4>Effectiveness</h4>
+
+        <ul>
+          <li>Have you had your program evaluated? What are the outcomes of the evaluation?</li>
+          <li>What credentials and licenses do the program program’s clinical staff hold?</li>
+          <li>What type of accreditation and/or state licensing do you have?</li>
+        </ul>
+      </li>
+    </ol>
+  format: full_html
+provider:
+  value: |-
+    <h3>Instruction for finding the right provider:</h3>
+    <p>Use <a href='https://treatmentatlas.org/facility-search'>TreatmentATLAS.org</a> if you're looking for treatment in:</p>
+
+    <ul>
+      <li>Delaware</li>
+      <li>Louisiana</li>
+      <li>Massachusetts</li>
+      <li>New York</li>
+      <li>North Carolina</li>
+      <li>West Virginia</li>
+    </ul>
+
+    <p>Use <a href='https://www.treatmentconnection.com/search-treatment-facilities'>TreatmentConnection.com</a> if you're looking for treatment in:</p>
+
+    <ul>
+      <li>Alaska</li>
+      <li>Delaware</li>
+      <li>Indiana</li>
+      <li>New Mexico</li>
+    </ul>
+
+    <p>Use <a href='https://findtreatment.gov/results'>FindTreatment.gov</a> if you're looking for treatment in any other state.</p>
+  format: full_html
+levels:
+  value: |-
+    <h3>Levels of Care</h3>
+    <p>Starting at the right level of care can greatly increase the chances of success when it comes to treatment for problems with drugs, alcohol, or nicotine. The American Society of Addiction Medicine (ASAM) created the Patient Placement Criteria to match patients to appropriate treatment. Whether you complete this tool yourself or with an addiction professional, it&rsquo;s important to understand the recommendations provided. The tool will recommend where you should seek further evaluation. It may also suggest services within that level.</p>
+    <p>
+      <strong>Early Intervention &ndash; Level 0.5</strong><br/>
+      Screening and education for people who might be at risk of harm or illness from drugs or alcohol. (e.g., screening by a primary care provider or a school-based program)</p>
+    <p>
+      <strong>Outpatient Treatment &ndash; Level 1</strong><br/>
+      Counseling, and possible medication treatment for substance use problems provided at an office or clinic. Time spent varies by the patient&rsquo;s needs and may range from 1 to 8 hours per week.</p>
+    <p>
+      <strong>Intensive Outpatient (IOS/IOP) &ndash; Level 2</strong><br/>
+      A program that provides counseling, medical, and/or psychiatric treatments at a clinic, center, or hospital facility. Adults attend for at least 9 hours per week; adolescents for 6. Services often occur in daytime or evening blocks of time.</p>
+    <p>
+      <strong>Residential Treatment &ndash; Level 3</strong><br/>
+      These programs are often called &ldquo;rehab&rdquo; and can vary in stay from several days to 6-12 months. Patients live and receive services onsite, including counseling, recovery coaching, medical/mental health treatment, and medication management (as needed). Residential care can be necessary due to the severity of the addiction or other health conditions, a history of relapses, unstable living arrangements or a poor support network.</p>
+    <p>
+      <strong>Hospital Inpatient &ndash; Level 4</strong><br/>
+      24-hour inpatient hospital care where medical care is the focus. Counseling and recovery support services are also available.</p>
+    <p>Additional services, such as those below, may be recommended by the placement tool.</p>
+    <p>
+      <strong>Medications for Opioid Use Disorder</strong><br/>
+      Patients with an opioid use disorder may manage their condition with FDA-approved medication. These include methadone which is dispensed at licensed opioid treatment programs (OTPs) or buprenorphine and naltrexone which are available at some clinics or prescriber&rsquo;s offices.</p>
+    <p>
+      <strong>Withdrawal Management (Detox or Detoxification)</strong><br/>
+      Detoxification is a set of interventions aimed at safely managing withdrawal and preventing life-threatening complications that may occur after long-term use of a substance is abruptly reduced or stopped. Treating withdrawal is not the same as treating addiction and should always include a follow-up treatment plan and referral to treatment.</p>
+    <p>
+      <strong>Mental Health Monitoring</strong><br/>
+      Programs watch for and are prepared to treat both substance use and mental health issues. Psychiatrists and counselors work together on-site or through referral to address mental health conditions.</p>
+    <p>
+      <strong>Mental Health Treatment</strong><br/>
+      Mental Health Integrated programs treat both substance use and mental health issues together. Onsite program staff are trained to help with mental health problems that are active and serious.</p>
+    <p>
+      <strong>Physical Health Needs Integrated</strong><br/>
+      Substance use disorder treatment programs that can also manage patients&rsquo; serious physical health conditions.<br/>
+    </p>
+  format: full_html

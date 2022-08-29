@@ -1,0 +1,5 @@
+atlas_atna.settings:
+  title: 'ATNA Settings'
+  descrption: 'Configure Atlas ATNA settings.'
+  route_name: atlas_atna.settings
+  parent: system.admin_config_ui

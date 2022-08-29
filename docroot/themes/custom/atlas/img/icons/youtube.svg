@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg width="26px" height="20px" viewBox="0 0 26 20" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 39.1 (31720) - http://www.bohemiancoding.com/sketch -->
+    <title>youtube</title>
+    <desc>Created with Sketch.</desc>
+    <defs></defs>
+    <g id="Symbols" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="desktop-footer-with-newsletter" transform="translate(-484.000000, -63.000000)" fill="#60C4B7">
+            <g id="footer" transform="translate(104.000000, 52.000000)">
+                <g id="socal-media" transform="translate(340.000000, 6.000000)">
+                    <path d="M60.8408829,5.47094083 C57.0260537,5.2061181 48.5294848,5.20719462 44.7199481,5.47094083 C40.5949787,5.75729386 40.1091278,8.29141053 40.0784314,14.9614984 C40.1091278,21.6197446 40.5907447,24.1646264 44.7199481,24.452056 C48.5305433,24.7158022 57.0260537,24.7168787 60.8408829,24.452056 C64.9658522,24.165703 65.4517031,21.6315863 65.4823996,14.9614984 C65.4517031,8.30325219 64.9700862,5.75837038 60.8408829,5.47094083 L60.8408829,5.47094083 Z M49.6049194,19.267559 L49.6049194,10.6554378 L58.0729088,14.9539628 L49.6049194,19.267559 L49.6049194,19.267559 Z" id="youtube"></path>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

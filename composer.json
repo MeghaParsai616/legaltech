@@ -75,7 +75,8 @@
     "geocoder-php/google-maps-provider": "^4.5",
     "geocoder-php/mapbox-provider": "^1.1",
     "geocoder-php/nominatim-provider": "^5.2",
-    "oomphinc/composer-installers-extender": "^2.0"
+    "oomphinc/composer-installers-extender": "^2.0",
+      "ext-dom": "*"
   },
   "require-dev": {
     "drupal/coder": "^8.3",

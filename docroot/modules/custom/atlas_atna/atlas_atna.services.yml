@@ -1,0 +1,4 @@
+services:
+  atlas_atna.zipcode_helper:
+    class: Drupal\atlas_atna\Service\zipcodeHelper
+    arguments: []

@@ -1,0 +1,21 @@
+<h2>{{ 'To find treatment in your search area, use'|t }} {{ title_suffix }}.</h2>
+{% for provider in providers %}
+    {% if provider.id == 'find_treatment' %}
+    <div class="atna-form--row atna-form--row__center">
+      <div class="atna-form--column">
+        <a href={{ provider.link.url }} target="_blank" class="button-blue atna-form--button-blue">{{ provider.link.title }}</a>
+      </div>
+    </div>
+    {% else %}
+      <div class="atna-form--row">
+        <div class="atna-form--column">
+          <h3>{{ provider.title }}</h3>
+          <p>{{ provider.description }}</p>
+        </div>
+        <div class="atna-form--column">
+          <a href={{ provider.link.url }} target='_blank' class="button-blue atna-form--button-blue">{{ provider.link.title }}</a>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+{% endfor %}

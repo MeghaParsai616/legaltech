@@ -3,7 +3,7 @@
         'name' => 'centretek/atlas',
         'pretty_version' => 'dev-master',
         'version' => 'dev-master',
-        'reference' => 'd28405ec4c75c265e6f09ed674eb0bd3a16e01b0',
+        'reference' => '4086163d9447d9703b4e235792a961c7c3c40bf9',
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -31,7 +31,7 @@
         'centretek/atlas' => array(
             'pretty_version' => 'dev-master',
             'version' => 'dev-master',
-            'reference' => 'd28405ec4c75c265e6f09ed674eb0bd3a16e01b0',
+            'reference' => '4086163d9447d9703b4e235792a961c7c3c40bf9',
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

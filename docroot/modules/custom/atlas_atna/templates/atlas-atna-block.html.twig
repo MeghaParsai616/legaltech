@@ -1,0 +1,24 @@
+{#
+/**
+ * @file
+ * Theme override for the Appriss assessment block.
+ * Available variables:
+  * - block_api_token: The API token used to decode the proprietary javascript.
+ */
+#}
+
+<script type="text/javascript">
+  (function ($) {
+        $(function () {
+          if ($("#appriss_canvas").length) {
+            var jwttoken = "{{ block_api_token }}";
+            var appriss_canvas = document.getElementById('appriss_canvas');
+            AssessmentTool.setCanvas(appriss_canvas);
+            AssessmentTool.setApiToken(jwttoken);
+            AssessmentTool.render('s');
+          }
+        });
+  })(jQuery);
+</script>
+<div class="disable-newsletter-overlay" style="display: none;"></div>
+{{ content }}
