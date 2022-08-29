@@ -387,8 +387,8 @@
         }
         var encodedURL = encodeURI(builtURL);
         //console.log('built: '+builtURL+', encoded: '+encodedURL);
-        //window.location.href = encodedURL;
-        window.location.replace(encodedURL);
+        window.location.href = encodedURL;
+        //window.location.replace(encodedURL);
       });
       //end on findTreatment click
 
