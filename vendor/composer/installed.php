@@ -3,7 +3,7 @@
         'name' => 'centretek/atlas',
         'pretty_version' => 'dev-master',
         'version' => 'dev-master',
-        'reference' => '2944cb67849ac4a0a2d4ae6a0dbf14974018524b',
+        'reference' => '51ffa1ab55840279a43d4659c85e177d6b1ab760',
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -31,7 +31,7 @@
         'centretek/atlas' => array(
             'pretty_version' => 'dev-master',
             'version' => 'dev-master',
-            'reference' => '2944cb67849ac4a0a2d4ae6a0dbf14974018524b',
+            'reference' => '51ffa1ab55840279a43d4659c85e177d6b1ab760',
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
@@ -402,15 +402,6 @@
             'replaced' => array(
                 0 => '9.3.6',
             ),
-        ),
-        'drupal/block_field' => array(
-            'pretty_version' => '1.0.0-rc3',
-            'version' => '1.0.0.0-RC3',
-            'reference' => '8.x-1.0-rc3',
-            'type' => 'drupal-module',
-            'install_path' => __DIR__ . '/../../docroot/modules/contrib/block_field',
-            'aliases' => array(),
-            'dev_requirement' => false,
         ),
         'drupal/book' => array(
             'dev_requirement' => false,
@@ -1053,15 +1044,6 @@
             'replaced' => array(
                 0 => '9.3.6',
             ),
-        ),
-        'drupal/inline_entity_form' => array(
-            'pretty_version' => '1.0.0-rc12',
-            'version' => '1.0.0.0-RC12',
-            'reference' => '8.x-1.0-rc12',
-            'type' => 'drupal-module',
-            'install_path' => __DIR__ . '/../../docroot/modules/contrib/inline_entity_form',
-            'aliases' => array(),
-            'dev_requirement' => false,
         ),
         'drupal/inline_form_errors' => array(
             'dev_requirement' => false,
