@@ -8,7 +8,6 @@
 
       var appriss = context.querySelector('#appriss_canvas');
       if (appriss) {
-        console.log(appriss);
         // This MutationObserver will monitor the div we're using to
         // contain the form and the result. We can't hijack their validation
         // and we can't just make the switch on form submit, so we have to
@@ -17,7 +16,6 @@
           mutations.forEach(function(mutation) {
             var $form = $(mutation.target);
             var step = $('.triage-u6s51o-form-chunk.current').attr('data-chunk');
-            console.log($form);
             console.log(step);
             if (step != undefined) {
               if (step == 0) {
@@ -154,8 +152,6 @@
             item.style.display = 'none';
           })
         }
-
-        console.log(htmlPDF);
 
         var opt = {
           margin: 0.3,
@@ -437,6 +433,7 @@
       //Callback when survey is restarted
       function formReset() {
         console.log("formreset");
+        renderTheTool(document.getElementById('appriss_canvas'));
 
         $('#triage-u6s51o-back-btn, #triage-u6s51o-next-btn').on('click', function() {
           $([document.documentElement, document.body]).animate({
@@ -466,21 +463,21 @@
         $postassessmentList.hide();
         $postassessmentWYSIWYG.hide();
 
-        function check_ga() {
-          if (typeof ga === 'function') {
-            console.log('Loaded :'+ ga);
-            ga('create', 'UA-37548047-3', 'auto');
-            ga('send', {
-              hitType: 'event',
-              eventCategory: 'ATNA Form Progress',
-              eventAction: 'Question 1'
-            });
-          } else {
-            console.log('Not loaded');
-            //setTimeout(check_ga,500);
-          }
-        }
-        check_ga();
+        // function check_ga() {
+        //   if (typeof ga === 'function') {
+        //     console.log('Loaded :'+ ga);
+        //     ga('create', 'UA-37548047-3', 'auto');
+        //     ga('send', {
+        //       hitType: 'event',
+        //       eventCategory: 'ATNA Form Progress',
+        //       eventAction: 'Question 1'
+        //     });
+        //   } else {
+        //     console.log('Not loaded');
+        //     //setTimeout(check_ga,500);
+        //   }
+        // }
+        // check_ga();
 
         var formContainer = document.getElementById('triage-u6s51o-form');
         var nextBtn = document.getElementById('triage-u6s51o-next-btn');
@@ -506,6 +503,46 @@
 
         $("#edit-search-by-state").select2({
           placeholder: "None"
+        });
+      }
+
+      function renderTheTool(siteOnPageForTheTool) {
+        var sJWT = drupalSettings.jwt;
+        AssessmentTool.setCanvas(siteOnPageForTheTool);
+        AssessmentTool.setApiToken(sJWT);
+        AssessmentTool.render('s');
+        // Once we get the assessment form, we send it to
+        // the assessment/translate for translation.
+        AssessmentTool.setRenderCallback((response) => {
+          var translateUrl = '/atna/translateResult';
+          if (ATLAS.currentLanguage === 'es' && drupalSettings.gtranslate_pro === true) {
+            console.log('gtranslate pro');
+            translateUrl = '/' + ATLAS.currentLanguage + translateUrl;
+          }
+          $.ajax({
+            url: translateUrl,
+            method: "POST",
+            data: { html: response.data }
+          }).done(function (data) {
+            console.log(data);
+            $(siteOnPageForTheTool).html(data);
+            ChunkTool.init();
+          });
+        });
+        AssessmentTool.setSubmitCallback((response) => {
+          var translateUrl = '/atna/translateResult';
+          if (ATLAS.currentLanguage === 'es' && drupalSettings.gtranslate_pro === true) {
+            console.log('gtranslate pro');
+            translateUrl = '/' + ATLAS.currentLanguage + translateUrl;
+          }
+          $.ajax({
+            url: translateUrl,
+            method: "POST",
+            data: { html: response.data }
+          }).done(function (data) {
+            $(siteOnPageForTheTool).html(data);
+            ChunkTool.init();
+          });
         });
       }
 
