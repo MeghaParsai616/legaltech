@@ -317,7 +317,6 @@
         });
 
         formResults();
-        renderTheTool(document.getElementById('appriss_canvas'));
       }//end formCompleted
 
       $('#appriss_canvas').on('click', '#find-treatment', function(e){
@@ -414,7 +413,7 @@
             if (option.selected === true) return option;
           });
 
-          console.log(selectedEl);
+          //console.log(selectedEl);
 
           window.ChunkTool.setNumOptionsChecked(selectedEl.length);
         })
