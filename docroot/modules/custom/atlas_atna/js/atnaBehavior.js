@@ -8,6 +8,8 @@
 
       var appriss = context.querySelector('#appriss_canvas');
       if (appriss) {
+        renderTheTool(document.getElementById('appriss_canvas'));
+
         // This MutationObserver will monitor the div we're using to
         // contain the form and the result. We can't hijack their validation
         // and we can't just make the switch on form submit, so we have to
@@ -176,62 +178,23 @@
         switch (step) {
           case '0':
             formReset();
+            renderTheTool(document.getElementById('appriss_canvas'));
             break;
           case '1':
-            // ga('send', {
-            //   hitType: 'event',
-            //   eventCategory: 'ATNA Form Progress',
-            //   eventAction: 'Question 2-3'
-            // });
             break;
           case '2':
-            // ga('send', {
-            //   hitType: 'event',
-            //   eventCategory: 'ATNA Form Progress',
-            //   eventAction: 'Question 4'
-            // });
             break;
           case '3':
-            // ga('send', {
-            //   hitType: 'event',
-            //   eventCategory: 'ATNA Form Progress',
-            //   eventAction: 'Question 5'
-            // });
             break;
           case '4':
-            // ga('send', {
-            //   hitType: 'event',
-            //   eventCategory: 'ATNA Form Progress',
-            //   eventAction: 'Question 6'
-            // });
             break;
           case '5':
-            // ga('send', {
-            //   hitType: 'event',
-            //   eventCategory: 'ATNA Form Progress',
-            //   eventAction: 'Question 7'
-            // });
             break;
           case '6':
-            // ga('send', {
-            //   hitType: 'event',
-            //   eventCategory: 'ATNA Form Progress',
-            //   eventAction: 'Question 8'
-            // });
             break;
           case '7':
-            // ga('send', {
-            //   hitType: 'event',
-            //   eventCategory: 'ATNA Form Progress',
-            //   eventAction: 'Question 9'
-            // });
             break;
           case '8':
-            // ga('send', {
-            //   hitType: 'event',
-            //   eventCategory: 'ATNA Form Progress',
-            //   eventAction: 'Questions 10-13'
-            // });
             break;
           default:
             $('.third-person').removeClass('survey-in-progress');
@@ -354,6 +317,7 @@
         });
 
         formResults();
+        renderTheTool(document.getElementById('appriss_canvas'));
       }//end formCompleted
 
       $('#appriss_canvas').on('click', '#find-treatment', function(e){
@@ -433,7 +397,6 @@
       //Callback when survey is restarted
       function formReset() {
         console.log("formreset");
-        renderTheTool(document.getElementById('appriss_canvas'));
 
         $('#triage-u6s51o-back-btn, #triage-u6s51o-next-btn').on('click', function() {
           $([document.documentElement, document.body]).animate({
@@ -462,22 +425,6 @@
         $postassessmentTitle.hide();
         $postassessmentList.hide();
         $postassessmentWYSIWYG.hide();
-
-        // function check_ga() {
-        //   if (typeof ga === 'function') {
-        //     console.log('Loaded :'+ ga);
-        //     ga('create', 'UA-37548047-3', 'auto');
-        //     ga('send', {
-        //       hitType: 'event',
-        //       eventCategory: 'ATNA Form Progress',
-        //       eventAction: 'Question 1'
-        //     });
-        //   } else {
-        //     console.log('Not loaded');
-        //     //setTimeout(check_ga,500);
-        //   }
-        // }
-        // check_ga();
 
         var formContainer = document.getElementById('triage-u6s51o-form');
         var nextBtn = document.getElementById('triage-u6s51o-next-btn');
@@ -540,6 +487,7 @@
             method: "POST",
             data: { html: response.data }
           }).done(function (data) {
+            console.log(data);
             $(siteOnPageForTheTool).html(data);
             ChunkTool.init();
           });
