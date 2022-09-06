@@ -631,15 +631,12 @@ i.fa.fa-info-circle {
 }
 
 #facility-location-search-form-home .form-item.form-item-location,
-#facility-location-search-form-home .form-item.form-item-name {
+#facility-location-search-form-home .form-item.form-item-name,
+.gt-es #facility-location-search-form-home .form-item.form-item-location,
+#facility-location-search-form-home .insurance {
   flex: 1 1 auto;
   min-width: 100px;
-  width: 250px;
-}
-
-.gt-es #facility-location-search-form-home .form-item.form-item-location {
-  flex: 0 1 auto;
-  width: 230px;
+  width: 220px;
 }
 
 #facility-location-search-form-home .form-item.form-item-insurance .input-group {
@@ -649,7 +646,7 @@ i.fa.fa-info-circle {
 #facility-location-search-form-home .distance {
   align-items: center;
   display: flex;
-  flex: 0 1 auto;
+  flex: 0 0 auto;
   flex-direction: row;
   flex-wrap: wrap;
   justify-content: flex-start;
@@ -658,11 +655,6 @@ i.fa.fa-info-circle {
 #facility-location-search-form-home .or {
   flex: 0 0 auto;
   margin: 10px 0 0;
-}
-
-#facility-location-search-form-home .insurance {
-  flex: 1 1 auto;
-  width: 250px;
 }
 
 #facility-location-search-form-home .distance .text-left {
@@ -674,7 +666,7 @@ i.fa.fa-info-circle {
 }
 
 #facility-location-search-form-home .button.form-submit {
-  flex: 0 1 auto;
+  flex: 0 0 auto;
   padding: 10px 18px;
   width: auto;
 }
