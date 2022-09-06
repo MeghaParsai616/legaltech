@@ -630,6 +630,12 @@ i.fa.fa-info-circle {
   color: #0C867D;
 }
 
+#facility-location-search-form-home .facility-location-search-form-home-nowrap-container {
+  display: flex;
+  flex: 1 1 auto;
+  gap: 20px;
+}
+
 #facility-location-search-form-home .form-item.form-item-location,
 #facility-location-search-form-home .form-item.form-item-name,
 .gt-es #facility-location-search-form-home .form-item.form-item-location,
