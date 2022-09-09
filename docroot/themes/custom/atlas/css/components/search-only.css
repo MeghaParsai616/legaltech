@@ -982,6 +982,9 @@ a.linkclass:not([href]):not([tabindex]):hover, a.linkclass:not([href]):not([tabi
 		height: 48px;
 		text-indent: -9999px;
 	}
+  gt-es.massachusetts.path-facility-search a.helplinema {
+    background: url('/themes/custom/atlas/mahelpline-es.png');
+  }
 }
 
 @media screen and (max-width: 991px) {
@@ -1005,6 +1008,9 @@ a.linkclass:not([href]):not([tabindex]):hover, a.linkclass:not([href]):not([tabi
 		height: 137px;
 		text-indent: -9999px;
 	}
+  gt-es.massachusetts.path-facility-search a.helplinema {
+    background: url('/themes/custom/atlas/mahelpline-mobile-es.png');
+  }
 }
 
 
