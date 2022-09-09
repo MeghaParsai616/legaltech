@@ -238,6 +238,7 @@ class GTranslateLanguageBlock extends BlockBase {
    * @return string $block_content
    */
   protected function getGtranslateWidget($gtranslate_method) {
+    $block_content = '';
     $gtranslate_main_lang = $this->settings->get('gtranslate_main_lang');
     if ($gtranslate_method == 'onfly') {
       $block_content = <<<EOT
