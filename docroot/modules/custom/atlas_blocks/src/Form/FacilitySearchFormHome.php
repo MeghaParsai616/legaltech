@@ -47,8 +47,17 @@ class FacilitySearchFormHome extends FacilitySearchForm {
     ];
 
     // Add the remaining fields.
-    $home_form['name'] = $form['name'];
-    $home_form['submit'] = $form['submit'];
+    $home_form['container'] = array(
+      '#type' => 'container',
+      '#attributes' => array(
+        'class' => array(
+          'facility-location-search-form-home-nowrap-container',
+        ),
+      ),
+    );
+
+    $home_form['container']['name'] = $form['name'];
+    $home_form['container']['submit'] = $form['submit'];
     return $home_form;
   }
 

@@ -589,41 +589,25 @@ i.fa.fa-info-circle {
 }
 
 #facility-location-search-form-home {
-  display: -webkit-box;
-  display: -moz-box;
-  display: -ms-flexbox;
-  display: -webkit-flex;
-  display: flex;
-  -webkit-justify-content: flex-start;
-  -moz-justify-content: flex-start;
-  -ms-justify-content: flex-start;
-  justify-content: flex-start;
-  -ms-flex-pack: flex-start;
-  -webkit-align-items: flex-start;
-  -moz-align-items: flex-start;
-  -ms-align-items: flex-start;
-  -ms-flex-align: flex-start;
   align-items: flex-start;
-  flex-direction: row;
-  -webkit-flex-direction: row;
-  -moz-flex-direction: row;
-  -ms-flex-direction: row;
-  flex-direction: row;
-  -webkit-flex-wrap: wrap;
-  -moz-flex-wrap: wrap;
-  -ms-flex-wrap: wrap;
+  display: flex;
   flex-wrap: wrap;
-
+  gap: 20px 10px;
   padding: 0 15px;
   margin: 0 auto;
+  width: 100%;
 }
-#facility-location-search-form-home .form-item, #facility-location-search-form-home .form-item input {
+
+#facility-location-search-form-home .form-item,
+#facility-location-search-form-home .form-item input {
   margin-top: 0;
 }
+
 #facility-location-search-form-home .form-item input {
   font-size: 1rem;
   padding: 10px 15px;
 }
+
 #facility-location-search-form-home .form-item select {
   padding: 10px 15px;
   -webkit-appearance: none;
@@ -636,117 +620,63 @@ i.fa.fa-info-circle {
   background-size: 12px 10px;
   border-radius: 0;
   font-size: 1rem;
-  min-width: 82px;
+  min-width: 64px;
 }
+
 #facility-location-search-form-home #distanceastext .form-item select {
   padding: 10px 15px 12px;
   border: 0;
   background-image: url("data:image/svg+xml;charset=utf8,%3C?xml version='1.0' encoding='utf-8'?%3E%3C!-- Generator: Adobe Illustrator 25.2.3, SVG Export Plug-In . SVG Version: 6.00 Build 0) --%3E%3Csvg version='1.1' id='Capa_1' xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' x='0px' y='0px' viewBox='0 0 256 158.2' style='enable-background:new 0 0 256 158.2;' xml:space='preserve'%3E%3Cstyle type='text/css'%3E .st0{fill:%230C867D;} %3C/style%3E%3Cg%3E%3Cg%3E%3Cpolygon class='st0' points='225.8,0 128,97.8 30.2,0 0,30.2 128,158.2 256,30.2 '/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
   color: #0C867D;
 }
-#facility-location-search-form-home .form-item.form-item-location {
-  margin-top: 20px;
-  width: 250px;
+
+#facility-location-search-form-home .facility-location-search-form-home-nowrap-container {
+  display: flex;
+  flex: 1 1 auto;
+  gap: 20px;
 }
-.gt-es #facility-location-search-form-home .form-item.form-item-location {
-  width: 230px;
-}
-#facility-location-search-form-home .form-item.form-item-name {
-  margin: 20px 10px 0 0;
-  width: 250px;
-}
-.gt-es #facility-location-search-form-home .form-item.form-item-name {
+
+#facility-location-search-form-home .form-item.form-item-location,
+#facility-location-search-form-home .form-item.form-item-name,
+.gt-es #facility-location-search-form-home .form-item.form-item-location,
+#facility-location-search-form-home .insurance {
+  flex: 1 1 auto;
+  min-width: 100px;
   width: 220px;
 }
-#facility-location-search-form-home .form-item.form-item-insurance input {
-  width: 211px;
+
+#facility-location-search-form-home .form-item.form-item-insurance .input-group {
+  flex-wrap: nowrap;
 }
+
 #facility-location-search-form-home .distance {
-  display: -webkit-box;
-  display: -moz-box;
-  display: -ms-flexbox;
-  display: -webkit-flex;
-  display: flex;
-  -webkit-justify-content: flex-start;
-  -moz-justify-content: flex-start;
-  -ms-justify-content: flex-start;
-  justify-content: flex-start;
-  -ms-flex-pack: flex-start;
-  -webkit-align-items: center;
-  -moz-align-items: center;
-  -ms-align-items: center;
-  -ms-flex-align: center;
   align-items: center;
+  display: flex;
+  flex: 0 0 auto;
   flex-direction: row;
-  -webkit-flex-direction: row;
-  -moz-flex-direction: row;
-  -ms-flex-direction: row;
-  flex-direction: row;
-  -webkit-flex-wrap: wrap;
-  -moz-flex-wrap: wrap;
-  -ms-flex-wrap: wrap;
   flex-wrap: wrap;
-  margin: 20px 10px 0;
-  /* width: 185px; SPATLAS-105, translations break with fixed width; */
+  justify-content: flex-start;
 }
 
 #facility-location-search-form-home .or {
-  margin: 30px 10px 0;
+  flex: 0 0 auto;
+  margin: 10px 0 0;
 }
 
-#facility-location-search-form-home .insurance {
-  margin-top: 20px;
-  width: 250px;
-}
-/* #facility-location-search-form-home .distance .within {
-  margin-left: auto;
-} */
 #facility-location-search-form-home .distance .text-left {
   margin: 0 auto 0 10px;
 }
+
 #facility-location-search-form-home .distance #distanceastext {
   margin: 0 5px;
 }
+
 #facility-location-search-form-home .button.form-submit {
-  width: auto;
-  margin: 20px 0 0;
+  flex: 0 0 auto;
   padding: 10px 18px;
-}
-.path-frontpage .ui-widget.ui-widget-content {
-  width: 250px !important;
+  width: auto;
 }
 
-@media (max-width: 767px) {
-  #facility-location-search-form-home .form-item.form-item-location {
-    width: 100%;
-  }
-  #facility-location-search-form-home .distance {
-    margin: 10px 0 0;
-    width: 100%;
-  }
-  #facility-location-search-form-home .distance .within {
-    margin-left: auto;
-  }
-  #facility-location-search-form-home .distance .miles {
-    margin-right: auto;
-  }
-  #facility-location-search-form-home .insurance {
-    margin-top: 10px;
-    width: 100%;
-  }
-  #facility-location-search-form-home .form-item.form-item-insurance input {
-    width: calc(100% - 40px);
-  }
-  #facility-location-search-form-home .or {
-    margin: 0;
-    width: 100%;
-    text-align: center;
-  }
-  #facility-location-search-form-home .form-item.form-item-name {
-    margin: 10px 0 0;
-    width: 100%;
-  }
-  #facility-location-search-form-home .button.form-submit {
-    margin: 10px auto 0;
-  }
+.path-frontpage .ui-widget.ui-widget-content {
+  width: 250px !important;
 }
