@@ -964,7 +964,8 @@ a.linkclass:not([href]):not([tabindex]):hover, a.linkclass:not([href]):not([tabi
 	font-family: "museo-sans" !important;
 }
 
-.path-facility-search a.helplinema {
+.path-facility-search a.helplinema,
+.path-facility-search div.reachnj {
 	display: none;
 }
 
@@ -973,7 +974,7 @@ a.linkclass:not([href]):not([tabindex]):hover, a.linkclass:not([href]):not([tabi
 		display: block !important;
 	}
 	.massachusetts.path-facility-search a.helplinema {
-		background: url('/themes/custom/atlas/mahelpline.png');
+		background: url('/themes/custom/atlas/img/mahelpline.png');
 		display: block;
 		position: absolute;
 		top: 0;
@@ -983,8 +984,23 @@ a.linkclass:not([href]):not([tabindex]):hover, a.linkclass:not([href]):not([tabi
 		text-indent: -9999px;
 	}
   .gt-es.massachusetts.path-facility-search a.helplinema {
-    background: url('/themes/custom/atlas/mahelpline-es.png');
+    background: url('/themes/custom/atlas/mimg/ahelpline-es.png');
   }
+}
+
+.new-jersey.path-facility-search div.reachnj {
+  background: url('/themes/custom/atlas/img/Reach-NJ-Button.png');
+  display: block;
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 300px;
+  height: 125px;
+  text-indent: -9999px;
+}
+
+.new-jersey.path-facility-search #block-facilitysearchfacetsummary {
+  margin-top: 60px;
 }
 
 @media screen and (max-width: 991px) {
