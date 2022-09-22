@@ -40,8 +40,14 @@ function atlas_preprocess_html(&$variables) {
     if (!is_null($addressCollection)) {
       $state = $addressCollection->first()->getAdminLevels()->get(1)->getCode();
       //\Drupal::logger('atlas_theme')->notice(print_r($state, 1));
+      if (!empty($state)) {
+        $variables['attributes']['class'][] = Html::cleanCssIdentifier('state-' . $state);
+      }
       if (!empty($state) && ($state == 'MA')) {
         $variables['attributes']['class'][] = 'massachusetts';
+      }
+      if (!empty($state) && ($state == 'NJ')) {
+        $variables['attributes']['class'][] = 'new-jersey';
       }
     }
   }
