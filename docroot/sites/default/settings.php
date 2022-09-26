@@ -775,7 +775,7 @@ $settings['entity_update_backup'] = TRUE;
 if (file_exists('/var/www/site-php')) {
   global $conf, $databases;
   $conf['acquia_hosting_settings_autoconnect'] = FALSE;
-  require('/var/www/site-php/atlas/atlas-settings.inc');
+  require('/var/www/site-php/treatmentatlas/treatmentatlas-settings.inc');
 
   /**
    * Increase MYSQL wait timeout for Drush.
