@@ -12,7 +12,7 @@ const config = {
     filename: '[name].min.js'
   },
   resolve: {
-    extensions: ['.js', '.jsx'],
+    extensions: ['.js', '.jsx', '.css', '.scss'],
   },
   module: {
     rules: [
@@ -21,7 +21,11 @@ const config = {
         loader: 'babel-loader',
         exclude: /node_modules/,
         include: path.join(__dirname, 'js/src'),
-      }
+      },
+      {
+        test: [/.css$|.scss$/],
+        use: ['style-loader', 'css-loader','sass-loader'],
+      },
     ],
   },
 };

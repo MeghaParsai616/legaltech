@@ -772,23 +772,23 @@ $settings['entity_update_backup'] = TRUE;
 // database in each site environment (Dev, Stage, or Prod). To use this
 // settings.php for development on your local workstation, set $db_url
 // (Drupal 5 or 6) or $databases (Drupal 7 or 8) as described in comments above.
-if (file_exists('/var/www/site-php')) {
-  global $conf, $databases;
-  $conf['acquia_hosting_settings_autoconnect'] = FALSE;
-  require('/var/www/site-php/treatmentatlas/treatmentatlas-settings.inc');
+// if (file_exists('/var/www/site-php')) {
+//   global $conf, $databases;
+//   $conf['acquia_hosting_settings_autoconnect'] = FALSE;
+//   require('/var/www/site-php/treatmentatlas/treatmentatlas-settings.inc');
 
-  /**
-   * Increase MYSQL wait timeout for Drush.
-   */
-  //if (PHP_SAPI === 'cli') {
-    $databases['default']['default']['init_commands'] = [
-      'wait_timeout' => 'SET wait_timeout = 1200',
-    ];
-  //}
-  if (function_exists('acquia_hosting_db_choose_active')) {
-    acquia_hosting_db_choose_active();
-  }
-}
+//   /**
+//    * Increase MYSQL wait timeout for Drush.
+//    */
+//   //if (PHP_SAPI === 'cli') {
+//     $databases['default']['default']['init_commands'] = [
+//       'wait_timeout' => 'SET wait_timeout = 1200',
+//     ];
+//   //}
+//   if (function_exists('acquia_hosting_db_choose_active')) {
+//     acquia_hosting_db_choose_active();
+//   }
+// }
 
 ini_set('newrelic.loglevel', 'error');
 
@@ -818,3 +818,5 @@ switch ($environment) {
     $config['salesforce.settings']['salesforce_auth_provider'] = 'atlas_salesforce_sandbox';
     break;
 }
+
+$settings['hash_salt'] = 'N63lXOu_tJYy7bQhqQrkLIWo00kiOFC5088yLe-4p7hcWr4_ML-PBRbZQbJ-Q4jBweipxMHeBw';
