@@ -3,7 +3,7 @@ import ReactDOM from 'react-dom'
 import { hot } from 'react-hot-loader/root';
 import './about.css';
 import './about1.scss';
-
+import 'bootstrap/dist/css/bootstrap.min.css';
 const About = hot(() => (
   <>
 <h1>teef</h1>
