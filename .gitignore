@@ -15,4 +15,5 @@ docroot/sites/*/private
 # local dev settings
 settings.local.php
 
-
+# dependencies
+node_modules
