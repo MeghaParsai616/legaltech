@@ -12,12 +12,12 @@ const config = {
     filename: '[name].min.js'
   },
   resolve: {
-    extensions: ['.js', '.jsx', '.css', '.scss'],
+    extensions: ['.js', '.jsx', '.css', '.scss', '.png','.svg'],
   },
   module: {
     rules: [
       {
-        test: /\.jsx?$/,
+        test: /\.js$|jsx/,
         loader: 'babel-loader',
         exclude: /node_modules/,
         include: path.join(__dirname, 'js/src'),
@@ -26,6 +26,14 @@ const config = {
         test: [/.css$|.scss$/],
         use: ['style-loader', 'css-loader','sass-loader'],
       },
+      {
+        test: /\.(jpe?g|png|gif|woff|woff2|eot|ttf)(\?[a-z0-9=.]+)?$/,
+        loader: 'url-loader?limit=100000' 
+      },
+      {
+        test: /\.svg$/,
+        use: [ '@svgr/webpack' ]
+      }
     ],
   },
 };

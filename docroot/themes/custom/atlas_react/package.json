@@ -16,18 +16,23 @@
     "@babel/preset-env": "^7.8.4",
     "@babel/preset-react": "^7.8.3",
     "babel-loader": "^8.0.6",
-    "css-loader": "^5.2.7",
+    "css-loader": "5.2.7",
+    "file-loader": "6.2.0",
+    "image-webpack-loader": "8.1.0",
     "style-loader": "^2.0.0",
     "webpack": "^4.41.6",
     "webpack-cli": "^3.3.11"
   },
   "dependencies": {
+    "@svgr/webpack": "^5.4.0",
     "bootstrap": "^5.2.2",
     "react": "^16.12.0",
     "react-bootstrap": "^2.5.0",
     "react-dom": "^16.12.0",
     "react-hot-loader": "^4.12.19",
     "sass": "^1.55.0",
-    "sass-loader": "^10.1.1"
+    "sass-loader": "10.1.1",
+    "svg-loader": "^0.0.2",
+    "url-loader": "4.1.1"
   }
 }
