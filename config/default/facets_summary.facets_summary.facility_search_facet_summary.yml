@@ -1,0 +1,102 @@
+uuid: 8b2dde28-ade8-4522-8393-17cea6a4c7c8
+langcode: en
+status: true
+dependencies:
+  config:
+    - search_api.index.acquia_search_index
+    - views.view.facility_search_view
+  module:
+    - search_api
+id: facility_search_facet_summary
+name: 'facility search facet summary'
+facet_source_id: 'search_api:views_page__facility_search_view__page_1'
+processor_configs:
+  hide_when_not_rendered:
+    processor_id: hide_when_not_rendered
+    weights:
+      build: '45'
+    settings: {  }
+  show_count:
+    processor_id: show_count
+    weights:
+      build: '5'
+    settings: {  }
+facets:
+  age_specific_programming:
+    checked: true
+    label: 'Age-Specific Programming'
+    separator: ', '
+    show_count: false
+    weight: 0
+  attested:
+    checked: true
+    label: Attested
+    separator: ', '
+    show_count: false
+    weight: 0
+  coordinated_care_for_mental_and_physical_health:
+    checked: true
+    label: 'Coordinated Care for Mental and Physical Health'
+    separator: ', '
+    show_count: false
+    weight: 0
+  facility_features:
+    checked: true
+    label: 'Facility Features'
+    separator: ', '
+    show_count: false
+    weight: 0
+  lgbtq_welcoming:
+    checked: true
+    label: 'LGBTQ+ Welcoming'
+    separator: ', '
+    show_count: false
+    weight: 0
+  medications_for_alcohol_use_disorder:
+    checked: true
+    label: 'Medications for Alcohol Use Disorder (AUD)'
+    separator: ', '
+    show_count: false
+    weight: 0
+  medications_for_opioid_use_disorder:
+    checked: true
+    label: 'Medications for Opioid Use Disorder (OUD)'
+    separator: ', '
+    show_count: false
+    weight: 0
+  other_languages_spoken:
+    checked: true
+    label: 'Other Languages Spoken'
+    separator: ', '
+    show_count: false
+    weight: 0
+  payment_options:
+    checked: true
+    label: 'Payment Options'
+    separator: ', '
+    show_count: false
+    weight: 0
+  private_insurance_accepted:
+    checked: true
+    label: 'Private Insurance Accepted'
+    separator: ', '
+    show_count: false
+    weight: 0
+  special_groups_served:
+    checked: true
+    label: 'Special Groups Served'
+    separator: ', '
+    show_count: false
+    weight: 0
+  substance_focus:
+    checked: true
+    label: 'Substance Focus'
+    separator: ', '
+    show_count: false
+    weight: 0
+  treatment_type:
+    checked: true
+    label: 'Treatment Type'
+    separator: ', '
+    show_count: false
+    weight: 0

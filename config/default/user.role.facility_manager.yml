@@ -1,0 +1,9 @@
+uuid: 739790c5-a424-466e-8df5-4d742eb42eb9
+langcode: en
+status: true
+dependencies: {  }
+id: facility_manager
+label: 'Facility Manager'
+weight: 4
+is_admin: null
+permissions: {  }

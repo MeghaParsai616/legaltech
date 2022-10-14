@@ -1,0 +1,13 @@
+uuid: 230fd5de-1a8b-447e-afeb-34b6c282862a
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+_core:
+  default_config_hash: 1Hwsn7Sitl_sgGWrohp27Aqa1iefyPyiylAg03it-pU
+name: 'MH staffing_RES'
+vid: mh_staffing_res
+description: 'MH staffing_RES vocabulary'
+weight: 0

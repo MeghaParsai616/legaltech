@@ -1,0 +1,19 @@
+uuid: ef90a4ca-598c-4af3-9a28-b7f38a7fd5f0
+langcode: en
+status: true
+dependencies:
+  module:
+    - atlas_endpoints
+    - basic_auth
+    - hal
+id: pes_resource
+plugin_id: pes_resource
+granularity: resource
+configuration:
+  methods:
+    - POST
+  formats:
+    - form
+    - hal_json
+  authentication:
+    - basic_auth

@@ -1,0 +1,31 @@
+uuid: 93d70654-297a-4ce6-bf1d-4928f6e2d048
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.collapsible.field_collapse_body
+    - field.field.paragraph.collapsible.field_collapse_heading
+    - paragraphs.paragraphs_type.collapsible
+  module:
+    - text
+id: paragraph.collapsible.default
+targetEntityType: paragraph
+bundle: collapsible
+mode: default
+content:
+  field_collapse_body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_collapse_heading:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  search_api_excerpt: true

@@ -1,0 +1,85 @@
+entity_types:
+  facility_entity: facility_entity
+  pes: pes
+  file: file
+  node: node
+  taxonomy_term: taxonomy_term
+  block_content: 0
+  comment: 0
+  contact_message: 0
+  path_alias: 0
+  search_api_task: 0
+  shortcut: 0
+  user: 0
+  menu_link_content: 0
+  paragraph: 0
+node_bundles:
+  accordion_page: 0
+  article: 0
+  page: 0
+0_bundles: null
+file_bundles:
+  file: 0
+comment_bundles:
+  comment: 0
+contact_message_bundles:
+  feedback: 0
+  personal: 0
+block_content_bundles:
+  basic: 0
+menu_link_content_bundles:
+  menu_link_content: 0
+shortcut_bundles:
+  default: 0
+taxonomy_term_bundles:
+  accreditation_fac: 0
+  accreditation_ip: 0
+  accreditation_op: 0
+  accreditation_res: 0
+  age_specific_programming: 0
+  behavioral_therapies_fac: 0
+  behavioral_therapies_ip: 0
+  behavioral_therapies_op: 0
+  behavioral_therapies_res: 0
+  coordinated_care_for_mental_and: 0
+  facility_features: 0
+  intake_asam_measures: 0
+  lgbtq_welcoming: 0
+  medications_for_alcohol_use_diso: 0
+  medications_for_opioid_use_disor: 0
+  mh_staffing_fac: 0
+  mh_staffing_ip: 0
+  mh_staffing_op: 0
+  mh_staffing_res: 0
+  naloxone_training_offered: 0
+  no_beds_interim_services: 0
+  offers_testing_fac: 0
+  offers_testing_ip: 0
+  offers_testing_op: 0
+  offers_testing_res: 0
+  other_languages_spoken: 0
+  parent_organization: 0
+  payment_options: 0
+  payment_options_full: 0
+  ph_staffing_fac: 0
+  ph_staffing_ip: 0
+  ph_staffing_op: 0
+  ph_staffing_res: 0
+  private_insurance_accepted: 0
+  special_groups_served: 0
+  state: 0
+  substance_focus: 0
+  support_services: 0
+  tags: 0
+  track_asam_measures_fac: 0
+  track_asam_measures_ip: 0
+  track_asam_measures_op: 0
+  track_asam_measures_res: 0
+  treatment_type: 0
+user_bundles:
+  user: 0
+_core:
+  default_config_hash: H3Vu3xgbyMXr8upGTdVNfvuEr5pb7YhFkhe38BwwvME
+facility_entity_bundles: null
+pes_bundles:
+  pes: 0

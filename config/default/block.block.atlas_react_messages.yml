@@ -1,0 +1,22 @@
+uuid: b39ac1be-ec3f-4aab-86e1-32f89a809f1c
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - atlas_react
+_core:
+  default_config_hash: KHQIJ7Vfl25lTjzIc7qIvnuistt-Mw2O0kG4jCofmkI
+id: atlas_react_messages
+theme: atlas_react
+region: highlighted
+weight: -7
+provider: null
+plugin: system_messages_block
+settings:
+  id: system_messages_block
+  label: 'Status messages'
+  label_display: '0'
+  provider: system
+visibility: {  }

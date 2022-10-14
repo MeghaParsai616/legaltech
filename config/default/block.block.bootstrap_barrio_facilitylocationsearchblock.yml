@@ -1,0 +1,26 @@
+uuid: 8d0f942e-a2cc-4662-9b52-0bf683c377ca
+langcode: en
+status: true
+dependencies:
+  module:
+    - atlas_blocks
+    - system
+  theme:
+    - bootstrap_barrio
+id: bootstrap_barrio_facilitylocationsearchblock
+theme: bootstrap_barrio
+region: sidebar_first
+weight: -21
+provider: null
+plugin: facility_location_search_block
+settings:
+  id: facility_location_search_block
+  label: 'Facility Location Search block'
+  label_display: '0'
+  provider: atlas_blocks
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    context_mapping: {  }
+    pages: /facility-search

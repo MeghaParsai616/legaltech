@@ -1,0 +1,14 @@
+uuid: 57197471-aa1b-443d-80bf-f1973ba874f5
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.rest
+  module:
+    - user
+id: user_add_role_action.rest
+label: 'Add the REST role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: rest

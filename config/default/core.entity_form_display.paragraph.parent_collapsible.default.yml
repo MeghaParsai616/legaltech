@@ -1,0 +1,48 @@
+uuid: cc2d4d35-80a4-4e7b-8a91-940bab69e518
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.parent_collapsible.field_child_collapsible
+    - field.field.paragraph.parent_collapsible.field_collapse_body
+    - field.field.paragraph.parent_collapsible.field_collapse_heading
+    - paragraphs.paragraphs_type.parent_collapsible
+  module:
+    - paragraphs
+    - text
+id: paragraph.parent_collapsible.default
+targetEntityType: paragraph
+bundle: parent_collapsible
+mode: default
+content:
+  field_child_collapsible:
+    type: entity_reference_paragraphs
+    weight: 2
+    region: content
+    settings:
+      title: Paragraph
+      title_plural: Paragraphs
+      edit_mode: open
+      add_mode: dropdown
+      form_display_mode: default
+      default_paragraph_type: ''
+    third_party_settings: {  }
+  field_collapse_body:
+    type: text_textarea
+    weight: 1
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  field_collapse_heading:
+    type: text_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

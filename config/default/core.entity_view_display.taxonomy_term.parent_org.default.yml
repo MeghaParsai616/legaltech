@@ -1,0 +1,31 @@
+uuid: 48efbba9-e4db-4d28-9a4e-cfafe2d3351e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.taxonomy_term.parent_org.field_salesforce_id
+    - taxonomy.vocabulary.parent_org
+  module:
+    - text
+id: taxonomy_term.parent_org.default
+targetEntityType: taxonomy_term
+bundle: parent_org
+mode: default
+content:
+  description:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_salesforce_id:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 3
+    region: content
+hidden:
+  search_api_excerpt: true

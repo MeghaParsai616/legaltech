@@ -1,0 +1,379 @@
+uuid: 6d8b7c74-8391-4655-9bef-e2319b0b2814
+langcode: en
+status: open
+dependencies: {  }
+weight: 0
+open: null
+close: null
+uid: 1
+template: false
+archive: false
+id: facility_descriptive_edit_form
+title: 'Facility descriptive edit form'
+description: 'Submit changes to facility descriptive information'
+category: Facility
+elements: |-
+  facility_edit_form_header:
+    '#type': webform_markup
+    '#markup': '<p>Please only fill in fields that have changed for your facility</p>'
+  facility_name:
+    '#type': textfield
+    '#title': 'Facility Name'
+  address:
+    '#type': webform_address
+    '#title': Address
+  website_url:
+    '#type': url
+    '#title': 'Website URL'
+    '#placeholder': 'https://'
+  phone_number:
+    '#type': tel
+    '#title': 'Phone number'
+  hours_notice:
+    '#type': webform_markup
+    '#markup': '<p>Please add the hours that you are open each day using the following format: 9:00AM-5:00PM. If you are closed that day, type: Closed. If you are open 24 hours that day, type: All Day.</p>'
+  monday_hours:
+    '#type': textfield
+    '#title': 'Monday Hours'
+  tuesday_hours:
+    '#type': textfield
+    '#title': 'Tuesday Hours'
+  wednesday_hours:
+    '#type': textfield
+    '#title': 'Wednesday Hours'
+  thursday_hours:
+    '#type': textfield
+    '#title': 'Thursday Hours'
+  friday_hours:
+    '#type': textfield
+    '#title': 'Friday Hours'
+  saturday_hours:
+    '#type': textfield
+    '#title': 'Saturday Hours'
+  sunday_hours:
+    '#type': textfield
+    '#title': 'Sunday Hours'
+  mission_statement:
+    '#type': textarea
+    '#title': 'Mission Statement'
+  parent_organization:
+    '#type': textfield
+    '#title': 'Parent Organization'
+  sliding_fee_scale_available:
+    '#type': radios
+    '#title': 'Sliding Fee scale available'
+    '#options': yes_no
+  insurance_plans_instructions:
+    '#type': webform_markup
+    '#markup': '<p>If this has&nbsp;changed, check all insurance plans that your facility accepts.</p>'
+  insurance_plans_accepted:
+    '#type': webform_term_checkboxes
+    '#title': 'Insurance plans accepted'
+    '#vocabulary': private_insurance_accepted
+    '#breadcrumb_delimiter': ''
+    '#scroll': false
+  facility_id:
+    '#type': hidden
+    '#title': 'Facility ID'
+    '#prepopulate': true
+css: ''
+javascript: ''
+settings:
+  ajax: false
+  ajax_scroll_top: form
+  ajax_progress_type: ''
+  ajax_effect: ''
+  ajax_speed: null
+  page: true
+  page_submit_path: /facility-edits
+  page_confirm_path: /facility-edits/confirmation
+  page_theme_name: atlas
+  form_title: both
+  form_submit_once: false
+  form_open_message: ''
+  form_close_message: ''
+  form_exception_message: ''
+  form_previous_submissions: true
+  form_confidential: false
+  form_confidential_message: ''
+  form_disable_remote_addr: false
+  form_convert_anonymous: false
+  form_prepopulate: false
+  form_prepopulate_source_entity: false
+  form_prepopulate_source_entity_required: false
+  form_prepopulate_source_entity_type: ''
+  form_unsaved: false
+  form_disable_back: false
+  form_submit_back: false
+  form_disable_autocomplete: false
+  form_novalidate: false
+  form_disable_inline_errors: false
+  form_required: false
+  form_autofocus: false
+  form_details_toggle: false
+  form_reset: false
+  form_access_denied: default
+  form_access_denied_title: ''
+  form_access_denied_message: ''
+  form_access_denied_attributes: {  }
+  form_file_limit: ''
+  form_attributes: {  }
+  form_method: ''
+  form_action: ''
+  share: false
+  share_node: false
+  share_theme_name: ''
+  share_title: true
+  share_page_body_attributes: {  }
+  submission_label: ''
+  submission_exception_message: ''
+  submission_locked_message: ''
+  submission_log: false
+  submission_excluded_elements: {  }
+  submission_exclude_empty: false
+  submission_exclude_empty_checkbox: false
+  submission_views: {  }
+  submission_views_replace: {  }
+  submission_user_columns: {  }
+  submission_user_duplicate: false
+  submission_access_denied: default
+  submission_access_denied_title: ''
+  submission_access_denied_message: ''
+  submission_access_denied_attributes: {  }
+  previous_submission_message: ''
+  previous_submissions_message: ''
+  autofill: false
+  autofill_message: ''
+  autofill_excluded_elements: {  }
+  wizard_progress_bar: true
+  wizard_progress_pages: false
+  wizard_progress_percentage: false
+  wizard_progress_link: false
+  wizard_progress_states: false
+  wizard_start_label: ''
+  wizard_preview_link: false
+  wizard_confirmation: true
+  wizard_confirmation_label: ''
+  wizard_auto_forward: true
+  wizard_auto_forward_hide_next_button: false
+  wizard_keyboard: true
+  wizard_track: ''
+  wizard_prev_button_label: ''
+  wizard_next_button_label: ''
+  wizard_toggle: false
+  wizard_toggle_show_label: ''
+  wizard_toggle_hide_label: ''
+  preview: 0
+  preview_label: ''
+  preview_title: ''
+  preview_message: ''
+  preview_attributes: {  }
+  preview_excluded_elements: {  }
+  preview_exclude_empty: true
+  preview_exclude_empty_checkbox: false
+  draft: none
+  draft_multiple: false
+  draft_auto_save: false
+  draft_saved_message: ''
+  draft_loaded_message: ''
+  draft_pending_single_message: ''
+  draft_pending_multiple_message: ''
+  confirmation_type: page
+  confirmation_url: ''
+  confirmation_title: 'Facility edit submitted'
+  confirmation_message: |
+    <p>Edits to your facility have been submitted</p>
+
+    <p>
+      <div>Facility Name</div>
+      <div>[webform_submission:values:facility_name]</div>
+    </p>
+
+    <p>
+      <div>Address:</div>
+      <div>[webform_submission:values:address]</div>
+    </p>
+
+    <p>
+      <div>Website URL:</div>
+      <div>[webform_submission:values:website_url]</div>
+    </p>
+
+    <p>
+      <div>Phone Number:</div>
+      <div>[webform_submission:values:phone_number]</div>
+    </p>
+
+
+    <p>
+      <div>Hours:</div>
+      <div>Monday: [webform_submission:values:monday_hours]</div>
+      <div>Tuesday: [webform_submission:values:tuesday_hours]</div>
+      <div>Wednesday: [webform_submission:values:wednesday_hours]</div>
+      <div>Thursday: [webform_submission:values:thursday_hours]</div>
+      <div>Friday: [webform_submission:values:friday_hours]</div>
+      <div>Saturday: [webform_submission:values:saturday_hours]</div>
+      <div>Sunday: [webform_submission:values:sunday_hours]</div>
+    </p>
+
+    <p>
+      <div>Mission Statement:</div>
+      <div>[webform_submission:values:mission_statement]</div>
+    </p>
+
+    <p>
+      <div>Parent Organization:</div>
+      <div>[webform_submission:values:parent_organization]</div>
+    </p>
+
+    <p>
+      <div>Sliding Fee Scale Available:</div>
+      <div>[webform_submission:values:sliding_fee_scale_available]</div>
+    </p>
+
+    <p>
+      <div>Insurance Plans Accepted:</div>
+      <div>[webform_submission:values:insurance_plans_accepted:value]</div>
+    </p>
+  confirmation_attributes: {  }
+  confirmation_back: true
+  confirmation_back_label: ''
+  confirmation_back_attributes: {  }
+  confirmation_exclude_query: true
+  confirmation_exclude_token: false
+  confirmation_update: false
+  limit_total: null
+  limit_total_interval: null
+  limit_total_message: ''
+  limit_total_unique: false
+  limit_user: null
+  limit_user_interval: null
+  limit_user_message: ''
+  limit_user_unique: false
+  entity_limit_total: null
+  entity_limit_total_interval: null
+  entity_limit_user: null
+  entity_limit_user_interval: null
+  purge: none
+  purge_days: null
+  results_disabled: false
+  results_disabled_ignore: false
+  results_customize: false
+  token_view: false
+  token_update: false
+  token_delete: false
+  serial_disabled: false
+access:
+  create:
+    roles:
+      - administrator
+      - content
+      - facility_manager
+      - facility_designee
+    users: {  }
+    permissions: {  }
+  view_any:
+    roles:
+      - administrator
+      - content
+    users: {  }
+    permissions: {  }
+  update_any:
+    roles:
+      - administrator
+      - content
+    users: {  }
+    permissions: {  }
+  delete_any:
+    roles:
+      - administrator
+      - content
+    users: {  }
+    permissions: {  }
+  purge_any:
+    roles:
+      - administrator
+      - content
+    users: {  }
+    permissions: {  }
+  view_own:
+    roles:
+      - administrator
+      - content
+      - facility_manager
+      - facility_designee
+    users: {  }
+    permissions: {  }
+  update_own:
+    roles:
+      - administrator
+      - content
+      - facility_manager
+      - facility_designee
+    users: {  }
+    permissions: {  }
+  delete_own:
+    roles:
+      - administrator
+      - content
+      - facility_manager
+      - facility_designee
+    users: {  }
+    permissions: {  }
+  administer:
+    roles:
+      - administrator
+      - content
+    users: {  }
+    permissions: {  }
+  test:
+    roles:
+      - administrator
+      - content
+    users: {  }
+    permissions: {  }
+  configuration:
+    roles:
+      - administrator
+      - content
+    users: {  }
+    permissions: {  }
+handlers:
+  email:
+    id: email
+    handler_id: email
+    label: 'webform_submissionwebform_submissionwebform_submissionSP Facility Edit Notification'
+    notes: ''
+    status: true
+    conditions: {  }
+    weight: 0
+    settings:
+      states:
+        - completed
+      to_mail: atlas@shatterproof.org
+      to_options: {  }
+      bcc_mail: ''
+      bcc_options: {  }
+      cc_mail: ''
+      cc_options: {  }
+      from_mail: _default
+      from_options: {  }
+      from_name: _default
+      reply_to: ''
+      return_path: ''
+      sender_mail: ''
+      sender_name: ''
+      subject: 'Atlas Facility edit notification'
+      body: "<p>Edits for an Atlas facility have been submitted</p>\r\n\r\n<p>&nbsp;</p>\r\n\r\n<div>Facility Name</div>\r\n\r\n<div>[webform_submission:values:facility_name]</div>\r\n\r\n<p>&nbsp;</p>\r\n\r\n<p>&nbsp;</p>\r\n\r\n<div>Address:</div>\r\n\r\n<div>[webform_submission:values:address]</div>\r\n\r\n<p>&nbsp;</p>\r\n\r\n<p>&nbsp;</p>\r\n\r\n<div>Website URL:</div>\r\n\r\n<div>[webform_submission:values:website_url]</div>\r\n\r\n<p>&nbsp;</p>\r\n\r\n<p>&nbsp;</p>\r\n\r\n<div>Phone Number:</div>\r\n\r\n<div>[webform_submission:values:phone_number]</div>\r\n\r\n<p>&nbsp;</p>\r\n\r\n<p>&nbsp;</p>\r\n\r\n<div>Hours:</div>\r\n\r\n<div>Monday: [webform_submission:values:monday_hours]</div>\r\n\r\n<div>Tuesday: [webform_submission:values:tuesday_hours]</div>\r\n\r\n<div>Wednesday: [webform_submission:values:wednesday_hours]</div>\r\n\r\n<div>Thursday: [webform_submission:values:thursday_hours]</div>\r\n\r\n<div>Friday: [webform_submission:values:friday_hours]</div>\r\n\r\n<div>Saturday: [webform_submission:values:saturday_hours]</div>\r\n\r\n<div>Sunday: [webform_submission:values:sunday_hours]</div>\r\n\r\n<p>&nbsp;</p>\r\n\r\n<p>&nbsp;</p>\r\n\r\n<div>Mission Statement:</div>\r\n\r\n<div>[webform_submission:values:mission_statement]</div>\r\n\r\n<p>&nbsp;</p>\r\n\r\n<p>&nbsp;</p>\r\n\r\n<div>Parent Organization:</div>\r\n\r\n<div>[webform_submission:values:parent_organization]</div>\r\n\r\n<p>&nbsp;</p>\r\n\r\n<p>&nbsp;</p>\r\n\r\n<div>Sliding Fee Scale Available:</div>\r\n\r\n<div>[webform_submission:values:sliding_fee_scale_available]</div>\r\n\r\n<p>&nbsp;</p>\r\n\r\n<p>&nbsp;</p>\r\n\r\n<div>Insurance Plans Accepted:</div>\r\n\r\n<div>[webform_submission:values:insurance_plans_accepted:value]</div>\r\n\r\n<p>&nbsp;</p>\r\n\r\n<p><a href=\"/facility-edits-review/[webform_submission:sid]\">Review the facility edits submission</a></p>\r\n\r\n<p>Submitted on [webform_submission:created]</p>\r\n\r\n<p>Submitted by: [webform_submission:user]</p>"
+      excluded_elements: {  }
+      ignore_access: false
+      exclude_empty: true
+      exclude_empty_checkbox: false
+      exclude_attachments: false
+      html: true
+      attachments: false
+      twig: false
+      theme_name: ''
+      parameters: {  }
+      debug: false
+variants: {  }

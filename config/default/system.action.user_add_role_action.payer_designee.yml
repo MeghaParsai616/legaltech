@@ -1,0 +1,14 @@
+uuid: 462c19b8-59c8-4a78-aeeb-0ba81b8e1e30
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.payer_designee
+  module:
+    - user
+id: user_add_role_action.payer_designee
+label: 'Add the Payer Designee role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: payer_designee

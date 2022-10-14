@@ -1,0 +1,33 @@
+uuid: 2eafee9b-3137-4441-9e25-29b7599a4d5f
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.taxonomy_term.parent_organization.field_parent_organization_name
+    - taxonomy.vocabulary.parent_organization
+  module:
+    - text
+_core:
+  default_config_hash: 8Lw4qI3ZC4L8DT-mcEZsWCYWcAIERC5kyBbFsqgyYnQ
+id: taxonomy_term.parent_organization.default
+targetEntityType: taxonomy_term
+bundle: parent_organization
+mode: default
+content:
+  description:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_parent_organization_name:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden:
+  search_api_excerpt: true

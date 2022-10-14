@@ -1,0 +1,42 @@
+uuid: 281ea6f1-817c-47e0-9c62-2f81db3b1384
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.parent_collapsible.field_child_collapsible
+    - field.field.paragraph.parent_collapsible.field_collapse_body
+    - field.field.paragraph.parent_collapsible.field_collapse_heading
+    - paragraphs.paragraphs_type.parent_collapsible
+  module:
+    - entity_reference_revisions
+    - text
+id: paragraph.parent_collapsible.default
+targetEntityType: paragraph
+bundle: parent_collapsible
+mode: default
+content:
+  field_child_collapsible:
+    type: entity_reference_revisions_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_collapse_body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_collapse_heading:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  search_api_excerpt: true

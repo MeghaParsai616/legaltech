@@ -1,0 +1,39 @@
+uuid: 203e4560-99ca-4b54-9a30-fbc49a1c11db
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.facility_entity.field_facility_geofield
+  module:
+    - create_facility_entity
+    - geocoder_field
+    - geofield
+third_party_settings:
+  geocoder_field:
+    method: geocode
+    weight: 0
+    field: facility_address
+    skip_not_empty_value: false
+    disabled: false
+    hidden: false
+    providers:
+      - googlemaps
+    dumper: wkt
+    delta_handling: default
+    failure:
+      handling: preserve
+      status_message: true
+      log: true
+id: facility_entity.facility_entity.field_facility_geofield
+field_name: field_facility_geofield
+entity_type: facility_entity
+bundle: facility_entity
+label: facility_geofield
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  backend: geofield_backend_default
+field_type: geofield

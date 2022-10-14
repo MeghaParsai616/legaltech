@@ -1,0 +1,22 @@
+uuid: a542b56b-a403-4474-b8d7-143d1c4568d4
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - atlas_react
+_core:
+  default_config_hash: 9EoWV2Lot6FVSr50t4hoKgiz1LIXYWNG-IIPYsWxBqo
+id: atlas_react_content
+theme: atlas_react
+region: content
+weight: -14
+provider: null
+plugin: system_main_block
+settings:
+  id: system_main_block
+  label: 'Main page content'
+  label_display: '0'
+  provider: system
+visibility: {  }

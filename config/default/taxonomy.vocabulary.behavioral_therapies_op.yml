@@ -1,0 +1,13 @@
+uuid: b560f22c-aba1-44bc-80d7-38438d92724b
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+_core:
+  default_config_hash: DnYarYbipZaQp5LArrX-f9bAQ5hLbk6L9esKsxqXkJc
+name: 'Behavioral therapies_OP'
+vid: behavioral_therapies_op
+description: 'Behavioral therapies_OP vocabulary'
+weight: 0

@@ -1,0 +1,20 @@
+uuid: 229c46d5-18ff-434d-bf83-8fa4cdba20cd
+langcode: en
+status: true
+dependencies:
+  theme:
+    - atlas_react
+_core:
+  default_config_hash: 13GQpeITIJsp1kyPniXtWZfyFH87vb1xxJCHifL4UeE
+id: atlas_react_local_actions
+theme: atlas_react
+region: content
+weight: -16
+provider: null
+plugin: local_actions_block
+settings:
+  id: local_actions_block
+  label: 'Primary admin actions'
+  label_display: '0'
+  provider: core
+visibility: {  }

@@ -1,0 +1,7 @@
+_core:
+  default_config_hash: L1NLZHorv0hiCyXT83hfpLptiTWHi9nsKNYnDMcMVDg
+queue_mail_keys: "user_*\r\nswiftmailer_*"
+queue_mail_queue_time: 60
+queue_mail_queue_wait_time: 6
+threshold: 5
+requeue_interval: 10800

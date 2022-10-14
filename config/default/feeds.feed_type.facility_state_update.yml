@@ -1,0 +1,58 @@
+uuid: 4bcb8100-04b9-4b37-99a7-771acd34626a
+langcode: en
+status: true
+dependencies:
+  module:
+    - create_facility_entity
+id: facility_state_update
+label: 'Facility State Update'
+description: 'Update the facility state field'
+help: ''
+import_period: -1
+fetcher: upload
+fetcher_configuration:
+  allowed_extensions: 'txt csv tsv xml opml'
+  directory: 'private://feeds'
+parser: csv
+parser_configuration:
+  delimiter: ','
+  no_headers: false
+  line_limit: 100
+processor: 'entity:facility_entity'
+processor_configuration:
+  values: {  }
+  langcode: en
+  insert_new: 0
+  update_existing: 2
+  update_non_existent: _keep
+  skip_hash_check: true
+  authorize: true
+  expire: -1
+  owner_feed_author: false
+  owner_id: 0
+custom_sources:
+  sf_id:
+    value: 'SF ID'
+    label: 'SF ID'
+    machine_name: sf_id
+    type: csv
+  state:
+    value: State
+    label: State
+    machine_name: state
+    type: csv
+mappings:
+  -
+    target: salesforce_id
+    map:
+      value: sf_id
+    settings: {  }
+    unique:
+      value: '1'
+  -
+    target: facility_state
+    map:
+      target_id: state
+    settings:
+      reference_by: name
+      autocreate: '1'

@@ -1,0 +1,13 @@
+uuid: 2038312c-9e5c-4294-9c0a-9441b344ec12
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+_core:
+  default_config_hash: 4k-feJzIM93N-QUeGcJtxVgB-Z3CVna-iw4EXadAoZw
+name: 'MH staffing_fac'
+vid: mh_staffing_fac
+description: 'MH staffing_fac vocabulary'
+weight: 0

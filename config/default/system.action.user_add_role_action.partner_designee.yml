@@ -1,0 +1,14 @@
+uuid: b49b3317-6aa4-4bc9-a62f-a8914214c0e5
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.partner_designee
+  module:
+    - user
+id: user_add_role_action.partner_designee
+label: 'Add the Partner Designee role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: partner_designee

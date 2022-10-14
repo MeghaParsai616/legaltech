@@ -1,0 +1,23 @@
+uuid: ff8d440b-b937-4caf-bf0b-eb74b99a7b5d
+langcode: en
+status: true
+dependencies:
+  module:
+    - taxonomy
+_core:
+  default_config_hash: YWIOE37kp16fqZ_nsrLVjAgiqVy2zXW8UlX1DvDhy-k
+id: taxonomy_term.field_parent_organization_name
+field_name: field_parent_organization_name
+entity_type: taxonomy_term
+type: string
+settings:
+  max_length: 255
+  case_sensitive: false
+  is_ascii: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

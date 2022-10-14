@@ -1,0 +1,23 @@
+uuid: 40b7589a-e578-473b-804f-37192caf2db2
+langcode: en
+status: true
+dependencies:
+  config:
+    - facets.facet.facility_features
+  module:
+    - facets
+  theme:
+    - atlas_react
+id: atlas_react_facilityfeatures
+theme: atlas_react
+region: sidebar_first
+weight: -15
+provider: null
+plugin: 'facet_block:facility_features'
+settings:
+  id: 'facet_block:facility_features'
+  label: 'Facility Features'
+  label_display: visible
+  provider: facets
+  block_id: facilityfeatures
+visibility: {  }

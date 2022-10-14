@@ -1,0 +1,13 @@
+uuid: 302ba221-1c15-4557-90cd-891781563532
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+_core:
+  default_config_hash: 2CuzRQFz4Z9o3W2Hrl-xJ0BJrOg1n6Wveo8mT-oEA1U
+name: 'No beds interim services'
+vid: no_beds_interim_services
+description: 'No beds interim services vocabulary'
+weight: 0

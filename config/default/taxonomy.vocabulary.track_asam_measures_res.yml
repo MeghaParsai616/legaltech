@@ -1,0 +1,13 @@
+uuid: a5ade766-9817-4b25-8811-ac0a271b575f
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+_core:
+  default_config_hash: EVxhjMf7FRh-DyzlDdnZrGsu0QY1MZThosALMnh_KiM
+name: 'Track ASAM measures_RES'
+vid: track_asam_measures_res
+description: 'Track ASAM measures_RES vocabulary'
+weight: 0

@@ -1,0 +1,22 @@
+uuid: 98fbb0b0-e104-4813-b138-6e22f3e6263a
+langcode: en
+status: true
+dependencies:
+  theme:
+    - atlas_react
+_core:
+  default_config_hash: X9I1OB0W3WlWtrK-CNcg6hNWwa8wficanpH8pYnDZDE
+id: atlas_react_local_tasks
+theme: atlas_react
+region: content
+weight: -18
+provider: null
+plugin: local_tasks_block
+settings:
+  id: local_tasks_block
+  label: Tabs
+  label_display: '0'
+  provider: core
+  primary: true
+  secondary: true
+visibility: {  }

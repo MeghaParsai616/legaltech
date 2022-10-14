@@ -1,0 +1,57 @@
+uuid: 21c9791f-8a6c-4e44-818d-f9c2899fe493
+langcode: en
+status: true
+dependencies:
+  config:
+    - filter.format.full_html
+    - filter.format.restricted_html
+    - node.type.accordion_page
+    - node.type.article
+    - node.type.page
+  module:
+    - create_facility_entity
+    - create_pes_entity
+    - field_ui
+    - file
+    - filter
+    - node
+    - paragraphs
+    - system
+    - toolbar
+id: content
+label: 'Content editor'
+weight: 3
+is_admin: null
+permissions:
+  - 'access content overview'
+  - 'access files overview'
+  - 'access toolbar'
+  - 'add facility entity entities'
+  - 'administer facility_entity display'
+  - 'create accordion_page content'
+  - 'create article content'
+  - 'create page content'
+  - 'delete facility entity entities'
+  - 'delete own accordion_page content'
+  - 'delete own article content'
+  - 'delete own page content'
+  - 'edit any accordion_page content'
+  - 'edit any article content'
+  - 'edit any page content'
+  - 'edit facility entity entities'
+  - 'edit pes entity entities'
+  - 'revert all facility entity revisions'
+  - 'revert all pes entity revisions'
+  - 'use text format full_html'
+  - 'use text format restricted_html'
+  - 'view accordion_page revisions'
+  - 'view all facility entity revisions'
+  - 'view all pes entity revisions'
+  - 'view article revisions'
+  - 'view own unpublished content'
+  - 'view page revisions'
+  - 'view published pes entity entities'
+  - 'view the administration theme'
+  - 'view unpublished facility entity entities'
+  - 'view unpublished paragraphs'
+  - 'view unpublished pes entity entities'

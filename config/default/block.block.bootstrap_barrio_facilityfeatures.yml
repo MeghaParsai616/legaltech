@@ -1,0 +1,23 @@
+uuid: b14fd293-6779-4660-99cd-688ef4fb6597
+langcode: en
+status: true
+dependencies:
+  config:
+    - facets.facet.facility_features
+  module:
+    - facets
+  theme:
+    - bootstrap_barrio
+id: bootstrap_barrio_facilityfeatures
+theme: bootstrap_barrio
+region: sidebar_first
+weight: -15
+provider: null
+plugin: 'facet_block:facility_features'
+settings:
+  id: 'facet_block:facility_features'
+  label: 'Facility Features'
+  label_display: visible
+  provider: facets
+  block_id: facilityfeatures
+visibility: {  }

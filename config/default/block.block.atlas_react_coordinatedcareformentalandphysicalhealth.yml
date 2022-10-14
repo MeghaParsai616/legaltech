@@ -1,0 +1,23 @@
+uuid: 95d2ed3a-3e65-4efa-821d-f2916c9bdd1b
+langcode: en
+status: true
+dependencies:
+  config:
+    - facets.facet.coordinated_care_for_mental_and_physical_health
+  module:
+    - facets
+  theme:
+    - atlas_react
+id: atlas_react_coordinatedcareformentalandphysicalhealth
+theme: atlas_react
+region: sidebar_first
+weight: -14
+provider: null
+plugin: 'facet_block:coordinated_care_for_mental_and_physical_health'
+settings:
+  id: 'facet_block:coordinated_care_for_mental_and_physical_health'
+  label: 'Coordinated Care for Mental and Physical Health'
+  label_display: visible
+  provider: facets
+  block_id: coordinatedcareformentalandphysicalhealth
+visibility: {  }

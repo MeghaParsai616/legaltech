@@ -1,0 +1,55 @@
+uuid: 6ca15d53-661d-4ced-84aa-9b7491870074
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.taxonomy_term.parent_organization.field_parent_organization_name
+    - taxonomy.vocabulary.parent_organization
+  module:
+    - path
+    - text
+_core:
+  default_config_hash: '-wHsy1w0wzhsw0-SdkhNKGd18IbBSl2UGRSv9ysrnoI'
+id: taxonomy_term.parent_organization.default
+targetEntityType: taxonomy_term
+bundle: parent_organization
+mode: default
+content:
+  description:
+    type: text_textarea
+    weight: 2
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  field_parent_organization_name:
+    type: string_textfield
+    weight: 1
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  name:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  path:
+    type: path
+    weight: 4
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  status:
+    type: boolean_checkbox
+    weight: 5
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+hidden: {  }

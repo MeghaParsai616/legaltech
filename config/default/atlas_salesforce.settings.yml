@@ -1,0 +1,10 @@
+sync:
+  type: pull
+  push:
+    enabled: true
+  pull:
+    enabled: true
+cron:
+  enabled: true
+_core:
+  default_config_hash: JdSoEZS8S67KxMsqp8JkydGoxbw6I75yLuCDzwac-5k

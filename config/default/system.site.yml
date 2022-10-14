@@ -1,0 +1,15 @@
+_core:
+  default_config_hash: yTxtFqBHnEWxQswuWvkjE8mKw2t8oKuCL1q8KnfHuGE
+langcode: en
+uuid: 91e6ccee-af6a-472f-9de5-ff521053dbdf
+name: ATLAS
+mail: atlas@shatterproof.org
+slogan: ''
+page:
+  403: /node/66
+  404: /node/61
+  front: /node/1
+admin_compact_mode: false
+weight_select_max: 100
+default_langcode: en
+mail_notification: atlas@shatterproof.org

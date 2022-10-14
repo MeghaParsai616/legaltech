@@ -1,0 +1,13 @@
+uuid: a7c82fbd-3cb2-49c2-8ec6-15f5b5ee02ea
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+_core:
+  default_config_hash: MlzKC2EZLcHoDNXprymbSiTbzbLlLGoR1iLYMutBhgA
+name: 'Offers testing_fac'
+vid: offers_testing_fac
+description: 'Offers testing_fac vocabulary'
+weight: 0

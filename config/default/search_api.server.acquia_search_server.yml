@@ -1,0 +1,79 @@
+uuid: ec8a03ff-87b5-493a-9bdb-8e0ca5be1e06
+langcode: en
+status: true
+dependencies:
+  config:
+    - search_api_solr.solr_cache.cache_document_default_7_0_0
+    - search_api_solr.solr_cache.cache_fieldvalue_default_7_0_0
+    - search_api_solr.solr_cache.cache_filter_default_7_0_0
+    - search_api_solr.solr_cache.cache_persegfilter_default_7_0_0
+    - search_api_solr.solr_cache.cache_queryresult_default_7_0_0
+    - search_api_solr.solr_field_type.text_edge_und_7_0_0
+    - search_api_solr.solr_field_type.text_edgestring_und_6_0_0
+    - search_api_solr.solr_field_type.text_ngram_und_7_0_0
+    - search_api_solr.solr_field_type.text_ngramstring_und_6_0_0
+    - search_api_solr.solr_field_type.text_phonetic_und_7_0_0
+    - search_api_solr.solr_field_type.text_string_und_6_0_0
+    - search_api_solr.solr_field_type.text_und_7_0_0
+    - search_api_solr.solr_request_dispatcher.request_dispatcher_httpcachingnever_default_7_0_0
+    - search_api_solr.solr_request_handler.request_handler_autocomplete_default_7_0_0
+    - search_api_solr.solr_request_handler.request_handler_extract_default_7_0_0
+    - search_api_solr.solr_request_handler.request_handler_mlt_default_7_0_0
+    - search_api_solr.solr_request_handler.request_handler_select_default_7_0_0
+    - search_api_solr.solr_request_handler.request_handler_spell_default_7_0_0
+    - search_api_solr.solr_request_handler.request_handler_suggest_default_7_0_0
+    - search_api_solr.solr_request_handler.request_handler_tvrh_default_7_0_0
+  module:
+    - acquia_search
+    - search_api_solr
+_core:
+  default_config_hash: vAg7gjLiDUAbeZyfPfKEy0oxgHeO6lxGofgdDOiqiaU
+id: acquia_search_server
+name: 'Acquia Search API Solr server'
+description: ''
+backend: search_api_solr
+backend_config:
+  retrieve_data: true
+  highlight_data: true
+  site_hash: true
+  server_prefix: ''
+  domain: generic
+  environment: default
+  connector: solr_acquia_connector
+  connector_config:
+    identifier: DGQZ-197797
+    api_key: fd97d5b232df1172702f09669ca3f6e4
+    uuid: 0fb560a4-4851-46e9-835c-d56f1167cef8
+    api_host: 'https://api.sr-prod02.acquia.com'
+    skip_schema_check: true
+    scheme: http
+    host: s7015-us-east-1.sr-prod02.acquia.com
+    port: 8983
+    path: /solr/DGQZ-197797.dev.atlas
+    core: DGQZ-197797.dev.atlas
+    timeout: 5
+    index_timeout: 5
+    optimize_timeout: 10
+    finalize_timeout: 30
+    solr_version: ''
+    http_method: AUTO
+    commit_within: 1000
+    jmx: false
+    jts: false
+    solr_install_dir: ''
+    key: search_api_solr
+    overridden_by_acquia_search: 1
+  optimize: false
+  fallback_multiple: false
+  disabled_field_types: {  }
+  disabled_caches: {  }
+  disabled_request_handlers:
+    - request_handler_elevate_default_7_0_0
+    - request_handler_replicationmaster_default_7_0_0
+    - request_handler_replicationslave_default_7_0_0
+  disabled_request_dispatchers:
+    - request_dispatcher_httpcaching_default_7_0_0
+  rows: 10
+  index_single_documents_fallback_count: 10
+  index_empty_text_fields: false
+  suppress_missing_languages: false

@@ -1,0 +1,13 @@
+uuid: 660643b5-8709-48de-88d5-909107bba867
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - create_taxonomies
+_core:
+  default_config_hash: X4UIUaZ9GiZeJUgOdmmwNl25qFRiiPsIuePcjlmmDKg
+name: 'Private Insurance Accepted'
+vid: private_insurance_accepted
+description: 'Private Insurance Accepted vocabulary'
+weight: 0

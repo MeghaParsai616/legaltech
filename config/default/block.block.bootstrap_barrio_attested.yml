@@ -1,0 +1,23 @@
+uuid: 7c503edc-741e-498c-854a-7f8eb6c75b47
+langcode: en
+status: true
+dependencies:
+  config:
+    - facets.facet.attested
+  module:
+    - facets
+  theme:
+    - bootstrap_barrio
+id: bootstrap_barrio_attested
+theme: bootstrap_barrio
+region: sidebar_first
+weight: -20
+provider: null
+plugin: 'facet_block:attested'
+settings:
+  id: 'facet_block:attested'
+  label: Attested
+  label_display: visible
+  provider: facets
+  block_id: attested
+visibility: {  }

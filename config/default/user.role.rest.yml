@@ -1,0 +1,14 @@
+uuid: 59ac5634-7097-435e-9935-0b944c3ec3da
+langcode: en
+status: true
+dependencies:
+  config:
+    - rest.resource.pes_resource
+  module:
+    - rest
+id: rest
+label: REST
+weight: 10
+is_admin: null
+permissions:
+  - 'restful post pes_resource'

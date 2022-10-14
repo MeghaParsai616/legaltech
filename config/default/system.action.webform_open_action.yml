@@ -1,0 +1,11 @@
+uuid: 991dd447-52c8-4211-9795-0f57d487783c
+langcode: en
+status: true
+dependencies:
+  module:
+    - webform
+id: webform_open_action
+label: 'Open webform'
+type: webform
+plugin: webform_open_action
+configuration: {  }

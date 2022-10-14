@@ -1,0 +1,25 @@
+uuid: bf2ce546-2db6-4199-a5c8-5b7abc2691cc
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - atlas_react
+_core:
+  default_config_hash: NDwadleLD3YVSbDUaakxyYZyINYtkFtOVGShfq4kWy8
+id: atlas_react_branding
+theme: atlas_react
+region: header
+weight: 0
+provider: null
+plugin: system_branding_block
+settings:
+  id: system_branding_block
+  label: 'Site branding'
+  label_display: '0'
+  provider: system
+  use_site_logo: true
+  use_site_name: false
+  use_site_slogan: false
+visibility: {  }

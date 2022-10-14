@@ -1,0 +1,21 @@
+uuid: 96844484-b6db-4241-ac46-4e573bcee97c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_hero_image_text
+    - node.type.accordion_page
+  module:
+    - text
+id: node.accordion_page.field_hero_image_text
+field_name: field_hero_image_text
+entity_type: node
+bundle: accordion_page
+label: 'Hero Image Text'
+description: 'The text that will appear over the hero image.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text

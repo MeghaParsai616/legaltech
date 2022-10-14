@@ -1,0 +1,23 @@
+uuid: 2461f51b-d075-4807-9f45-39e140d21172
+langcode: en
+status: true
+dependencies:
+  config:
+    - facets.facet.age_specific_programming
+  module:
+    - facets
+  theme:
+    - atlas_react
+id: atlas_react_agespecificprogramming
+theme: atlas_react
+region: sidebar_first
+weight: -10
+provider: null
+plugin: 'facet_block:age_specific_programming'
+settings:
+  id: 'facet_block:age_specific_programming'
+  label: 'Age-Specific Programming'
+  label_display: visible
+  provider: facets
+  block_id: agespecificprogramming
+visibility: {  }

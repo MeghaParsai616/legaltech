@@ -1,0 +1,57 @@
+uuid: 3a953a03-7656-47ab-aba8-29a2611c7f0c
+langcode: en
+status: true
+dependencies:
+  module:
+    - create_facility_entity
+id: facility_publish_unpublish
+label: 'Facility Publish Unpublish'
+description: 'Publish or unpublish facilities'
+help: 'This feed type will be used primarily to manipulate the publish field on facilities allowing for bulk publishing or unpublishing of facilities. '
+import_period: -1
+fetcher: upload
+fetcher_configuration:
+  allowed_extensions: 'txt csv tsv xml opml'
+  directory: 'private://feeds'
+parser: csv
+parser_configuration:
+  delimiter: ','
+  no_headers: false
+  line_limit: 100
+processor: 'entity:facility_entity'
+processor_configuration:
+  values: {  }
+  langcode: en
+  insert_new: 0
+  update_existing: 2
+  update_non_existent: _keep
+  skip_hash_check: true
+  authorize: true
+  expire: -1
+  owner_feed_author: false
+  owner_id: 0
+custom_sources:
+  sf_id:
+    value: 'SF ID'
+    label: 'SF ID'
+    machine_name: sf_id
+    type: csv
+  publish:
+    value: Publish
+    label: Publish
+    machine_name: publish
+    type: csv
+mappings:
+  -
+    target: salesforce_id
+    map:
+      value: sf_id
+    settings: {  }
+    unique:
+      value: '1'
+  -
+    target: status
+    map:
+      value: publish
+    settings:
+      language: null

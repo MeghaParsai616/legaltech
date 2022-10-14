@@ -1,0 +1,13 @@
+uuid: 3e3436f0-204c-40f7-844c-cbef53192920
+langcode: en
+status: true
+dependencies: {  }
+id: googlemaps
+label: GoogleMaps
+plugin: googlemaps
+configuration:
+  throttle:
+    period: null
+    limit: null
+  apiKey: AIzaSyD9enzRmxsNlltpZmLtDjlod_vU6TxMNQo
+  region: US

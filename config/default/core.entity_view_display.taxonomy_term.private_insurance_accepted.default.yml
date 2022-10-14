@@ -1,0 +1,31 @@
+uuid: 4bb4d806-d82c-4ef4-a686-9f3231922f49
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.taxonomy_term.private_insurance_accepted.field_payer_state
+    - taxonomy.vocabulary.private_insurance_accepted
+  module:
+    - text
+id: taxonomy_term.private_insurance_accepted.default
+targetEntityType: taxonomy_term
+bundle: private_insurance_accepted
+mode: default
+content:
+  description:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_payer_state:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden:
+  search_api_excerpt: true

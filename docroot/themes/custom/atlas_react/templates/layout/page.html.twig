@@ -126,6 +126,7 @@
       <div class="highlighted">
         <aside class="{{ container }} section clearfix" role="complementary">
           {{ page.highlighted }}
+              <div id="react-app" class="block">React app will load here.</div>
         </aside>
       </div>
     {% endif %}
@@ -150,7 +151,6 @@
               <main{{ content_attributes }}>
                 <section class="section">
                   <a id="main-content" tabindex="-1"></a>
-                  
                   {{ page.content }}
                 </section>
               </main>
@@ -158,7 +158,6 @@
               <div{{ sidebar_first_attributes }}>
                 <aside class="section" role="complementary">
                   {{ page.sidebar_first }}
-                  <div id="react-app" class="block">React app will load here.</div>
                 </aside>
               </div>
             {% endif %}

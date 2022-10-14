@@ -1,0 +1,14 @@
+uuid: 48a1c57c-9734-4050-87c1-ff3803e384b4
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.rest
+  module:
+    - user
+id: user_remove_role_action.rest
+label: 'Remove the REST role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: rest

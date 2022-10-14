@@ -1,0 +1,21 @@
+uuid: 4d6e737d-dcf8-456d-9bed-78a683898fe4
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_collapse_body
+    - paragraphs.paragraphs_type.parent_collapsible
+  module:
+    - text
+id: paragraph.parent_collapsible.field_collapse_body
+field_name: field_collapse_body
+entity_type: paragraph
+bundle: parent_collapsible
+label: 'Collapse Body'
+description: 'The body text of the Collapsible. It will be hidden until its Heading is clicked.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

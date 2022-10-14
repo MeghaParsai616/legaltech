@@ -1,0 +1,26 @@
+uuid: 52531b12-ba7a-4504-9255-05dd7d136a6b
+langcode: en
+status: true
+dependencies:
+  module:
+    - atlas_blocks
+    - system
+  theme:
+    - atlas_react
+id: atlas_react_facilitylocationsearchblock
+theme: atlas_react
+region: sidebar_first
+weight: -21
+provider: null
+plugin: facility_location_search_block
+settings:
+  id: facility_location_search_block
+  label: 'Facility Location Search block'
+  label_display: '0'
+  provider: atlas_blocks
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    context_mapping: {  }
+    pages: /facility-search

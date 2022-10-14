@@ -1,0 +1,13 @@
+uuid: f7da2651-9672-4786-81a7-c3ed0738f240
+langcode: en
+status: true
+dependencies:
+  module:
+    - atlas_salesforce
+id: atlas_salesforce_sandbox
+label: 'ATLAS Salesforce Sandbox'
+provider: atlas_salesforce_oauth
+provider_settings:
+  consumer_key: 3MVG9GiqKapCZBwGSTPX2Wf.wQq8bYawUPeTBizTjEIiv4Z95Qc7fW2togwZHPWiGXc9Q7Dulmqd3IZlb5ZfT
+  consumer_secret: 8ABD1A9048B57C56AB1C05971F61C735712415BF2E034A75CDA2286CA7ED5126
+  login_url: 'https://test.salesforce.com'

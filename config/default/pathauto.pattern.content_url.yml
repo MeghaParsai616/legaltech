@@ -1,0 +1,24 @@
+uuid: f4835ebd-3044-4771-b490-0748132f184a
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: content_url
+label: 'Content URL'
+type: 'canonical_entities:node'
+pattern: '[node:title]'
+selection_criteria:
+  f002a76f-798c-4fed-96f7-5815b0e68957:
+    id: 'entity_bundle:node'
+    negate: false
+    uuid: f002a76f-798c-4fed-96f7-5815b0e68957
+    context_mapping:
+      node: node
+    bundles:
+      accordion_page: accordion_page
+      article: article
+      page: page
+selection_logic: and
+weight: -5
+relationships: {  }

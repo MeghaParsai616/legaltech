@@ -1,0 +1,14 @@
+uuid: 255c84bc-bc78-487c-ad34-1a68ff0c2995
+langcode: en
+status: true
+dependencies:
+  module:
+    - create_facility_entity
+id: facility_link
+label: 'Facility Link'
+type: 'canonical_entities:facility_entity'
+pattern: 'facility/[facility_entity:name]'
+selection_criteria: {  }
+selection_logic: and
+weight: 0
+relationships: {  }
