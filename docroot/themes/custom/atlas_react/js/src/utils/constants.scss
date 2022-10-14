@@ -7,5 +7,12 @@ $primary_label_color: #717171;
 
 
 $primary_color_dark: #222222;
+$primary_color:#0C867D;
 
 
+
+@media screen and (min-width: 1600px) { 
+    .container {
+        max-width: 1440px;
+    }
+}

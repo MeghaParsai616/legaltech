@@ -1,7 +1,102 @@
 @import "../../utils/constants.scss";
 
 .find_treatment_container {
-  
+  margin-bottom: 50px;
+  display: flex;
+  margin-top: 50px;
+  .left_container {
+    width: 50%;
+    .title {
+      font-style: normal;
+      font-weight: 500;
+      font-size: 65px;
+      line-height: 72px;
+    }
+    .sub_title {
+      font-style: normal;
+      font-weight: 300;
+      font-size: 24px;
+      line-height: 28px;
+      margin-bottom: 32px;
+      margin-top: 16px;
+    }
+    .dropdown {
+      & .textbox {
+        input {
+          font-size: 16px;
+          padding: 28px 16px;
+          width: 632px;
+          height: 80px;
+          @media screen and (max-width: 1024px) {
+            width: 430px;
+          }
+          @media screen and (max-width: 552px) {
+            width: 388px;
+          }
+        }
+      }
+    }
+  }
+  .right_container {
+    margin-top: 30px;
+    .image_container {
+      position: relative;
+      min-height: 380px;
+      img {
+        margin-top: -30px;
+        margin-right: -20px;
+        border-radius: 8px;
+      }
+      .play_button{
+        position: absolute;
+        background-color: white;
+        border-radius: 80px;
+        padding-right: 12px;
+        height: 50px;
+        top: 105px;
+        left: 222px;
+        cursor: pointer;
+        span{
+          font-size: 15px;
+          font-weight: 400;
+          color: $primary_color_dark;
+        }
+        svg{
+          margin-right: 8px;
+        }
+      }
+    }
+    .video_image {
+      position: absolute;
+      background-color: rgba(250, 227, 197, 0.5);
+      padding-left: 15px;
+      padding-bottom: 15px;
+      border-radius: 8px;
+      top: 48px;
+      left: 61px;
+    }
+    .not_alone {
+      background: #edf7f5;
+      border-radius: 8px;
+      display: flex;
+      padding: 10px 16px;
+      font-size: 16px;
+      font-weight: 300;
+      margin-left: 60px;
+      strong {
+        font-size: 18px;
+        font-weight: 500;
+      }
+      ul {
+        margin: 0px;
+        padding-left: 25px;
+        li {
+          color: $primary_color;
+          span {
+            color: $primary_color_dark;
+          }
+        }
+      }
+    }
+  }
 }
-
-

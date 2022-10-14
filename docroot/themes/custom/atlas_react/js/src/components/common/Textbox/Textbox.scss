@@ -1,0 +1,37 @@
+@import "../../../utils/constants.scss";
+
+.textbox {
+  position: relative;
+  label {
+    position: absolute;
+    top: 15px;
+    left: 16px;
+    color: $primary_label_color;
+    font-size: 12px;
+  }
+  input {
+    border: 1px solid $primary_border_color;
+    border-radius: 8px;
+    color: $primary_color_dark;
+    box-sizing: border-box;
+    font-weight: 500;
+    &:focus {
+      border-color: $border_color_focus;
+      outline: unset;
+    }
+    &::-webkit-input-placeholder { /* Edge */
+      color: $primary_label_color;
+      font-weight: 300;
+    }
+    
+    &:-ms-input-placeholder { /* Internet Explorer 10-11 */
+      color: $primary_label_color;
+      font-weight: 300;
+    }
+    
+    &::placeholder {
+      color: $primary_label_color;
+      font-weight: 300;
+    }
+  }
+}
