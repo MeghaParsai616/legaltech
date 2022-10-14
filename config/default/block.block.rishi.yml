@@ -1,0 +1,30 @@
+uuid: 884aae25-addc-4050-8ac6-4dfd4aba1ece
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:066a9d31-be53-4de9-bf9a-aa8a1093a031'
+  module:
+    - block_content
+    - system
+  theme:
+    - atlas_react
+id: rishi
+theme: atlas_react
+region: top_header
+weight: 0
+provider: null
+plugin: 'block_content:066a9d31-be53-4de9-bf9a-aa8a1093a031'
+settings:
+  id: 'block_content:066a9d31-be53-4de9-bf9a-aa8a1093a031'
+  label: Rishiraj
+  label_display: '0'
+  provider: block_content
+  status: true
+  info: ''
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: '<front>'
