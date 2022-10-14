@@ -4,25 +4,18 @@ config:
   acli_version: latest
   ah_application_uuid: 0fb560a4-4851-46e9-835c-d56f1167cef8
   ah_site_group: atlas
-  php: '8.1'
+  php: "8.1"
   webroot: docroot
-  composer_version: '2'
-  xdebug: true
+  composer_version: "2"
+  xdebug: false
   build:
     run_scripts: false
 services:
-  appserver:
-    xdebug: "debug,develop"
-    overrides:
-      environment:
-        # Support debugging Drush with XDEBUG.
-        PHP_IDE_CONFIG: "serverName=appserver"
-        XDEBUG_SESSION_START: lando
   inbox:
     labels:
-      traefik.enable: 'true'
+      traefik.enable: "true"
   solr:
-    type: 'solr:8'
+    type: "solr:8"
     core: atlas
     config:
       dir: solr
@@ -32,7 +25,7 @@ services:
       # Note that you will want to use the script for the major version of node you want to install
       # See: https://github.com/nodesource/distributions/blob/master/README.md#installation-instructions
       - curl -sL https://deb.nodesource.com/setup_12.x | bash -
-      - apt-get install -y nodejs    
+      - apt-get install -y nodejs
 tooling:
   # PHP Codesniffer
   phpcs:
