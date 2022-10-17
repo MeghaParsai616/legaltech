@@ -1,4 +1,4 @@
-uuid: 2ffc6745-3117-4b62-9143-ac2ad7e8c77c
+uuid: a761746d-732c-4bfb-a95e-9076bef55ac9
 langcode: en
 status: true
 dependencies:
@@ -9,7 +9,7 @@ dependencies:
     - bootstrap_barrio
 id: bootstrap_barrio_facilitylocationsearchblockhome
 theme: bootstrap_barrio
-region: sidebar_first
+region: top_header
 weight: -19
 provider: null
 plugin: facility_location_search_block_home

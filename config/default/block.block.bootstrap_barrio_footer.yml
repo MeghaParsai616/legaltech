@@ -1,4 +1,4 @@
-uuid: 1a51caf9-b2dd-4055-96e5-4bb21b9d1730
+uuid: a8fe44d1-9232-4aea-832a-f7ee9f296ede
 langcode: en
 status: false
 dependencies:
@@ -12,7 +12,7 @@ _core:
   default_config_hash: 8zRjTNbfNAJ94lQpZDu6MkyD87GYJ2zpH9VQPVmRbcM
 id: bootstrap_barrio_footer
 theme: bootstrap_barrio
-region: sidebar_first
+region: footer_second
 weight: -16
 provider: null
 plugin: 'system_menu_block:footer'

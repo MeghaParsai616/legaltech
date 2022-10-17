@@ -1,4 +1,4 @@
-uuid: 122eef7d-f7c0-4fd0-b645-6c60aba2a2e5
+uuid: c34126f9-5c96-4b8b-a905-ab83ef9d012e
 langcode: en
 status: true
 dependencies:
@@ -6,9 +6,9 @@ dependencies:
     - atlas_blocks
     - system
   theme:
-    - react_example_theme
-id: react_example_theme_facilitylocationsearchblockhome
-theme: react_example_theme
+    - atlas_react
+id: atlas_react_facilitylocationsearchblockhome
+theme: atlas_react
 region: sidebar_first
 weight: -19
 provider: null

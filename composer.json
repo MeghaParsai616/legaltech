@@ -67,6 +67,7 @@
     "drupal/search_api_location": "^1.0@alpha",
     "drupal/search_api_solr": "^4",
     "drupal/simple_oauth": "^5.0",
+    "drupal/structure_sync": "^2.0",
     "drupal/swiftmailer": "^2.0@beta",
     "drupal/typed_data": "^1.0@alpha",
     "drupal/views_data_export": "^1.0",

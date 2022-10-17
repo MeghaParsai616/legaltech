@@ -3,7 +3,7 @@
         'name' => 'centretek/atlas',
         'pretty_version' => 'dev-master',
         'version' => 'dev-master',
-        'reference' => '19689f7a5dfee1be3b874a69521f201723d33630',
+        'reference' => '69cb3bc0f7fbf2924d74d54e57dd379b9e96046d',
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -31,7 +31,7 @@
         'centretek/atlas' => array(
             'pretty_version' => 'dev-master',
             'version' => 'dev-master',
-            'reference' => '19689f7a5dfee1be3b874a69521f201723d33630',
+            'reference' => '69cb3bc0f7fbf2924d74d54e57dd379b9e96046d',
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
@@ -996,6 +996,15 @@
             'install_path' => __DIR__ . '/../../docroot/modules/contrib/stage_file_proxy',
             'aliases' => array(),
             'dev_requirement' => true,
+        ),
+        'drupal/structure_sync' => array(
+            'pretty_version' => '2.0.3',
+            'version' => '2.0.3.0',
+            'reference' => '2.0.3',
+            'type' => 'drupal-module',
+            'install_path' => __DIR__ . '/../../docroot/modules/contrib/structure_sync',
+            'aliases' => array(),
+            'dev_requirement' => false,
         ),
         'drupal/swiftmailer' => array(
             'pretty_version' => '2.2.0',

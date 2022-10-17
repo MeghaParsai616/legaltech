@@ -1,4 +1,4 @@
-uuid: 2f656273-78cd-43d6-8a52-fb2c3eee6f62
+uuid: fad566cf-7ae3-46c4-9bfb-a6a4adb7c7c7
 langcode: en
 status: true
 dependencies:
@@ -10,7 +10,7 @@ dependencies:
     - bootstrap_barrio
 id: bootstrap_barrio_coordinatedcareformentalandphysicalhealth
 theme: bootstrap_barrio
-region: sidebar_first
+region: top_header
 weight: -14
 provider: null
 plugin: 'facet_block:coordinated_care_for_mental_and_physical_health'

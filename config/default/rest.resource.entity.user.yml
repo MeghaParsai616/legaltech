@@ -1,0 +1,22 @@
+uuid: 331a25b9-dabf-4911-84f1-3283d8b3cdce
+langcode: en
+status: false
+dependencies:
+  module:
+    - basic_auth
+    - serialization
+    - user
+id: entity.user
+plugin_id: 'entity:user'
+granularity: resource
+configuration:
+  methods:
+    - GET
+    - POST
+    - DELETE
+    - PATCH
+  formats:
+    - json
+  authentication:
+    - basic_auth
+    - cookie
