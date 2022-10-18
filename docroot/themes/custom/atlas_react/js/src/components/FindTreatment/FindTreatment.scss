@@ -1,67 +1,98 @@
 @import "../../utils/constants.scss";
 
+$grid-breakpoints: (
+  xs: 0,
+  sm: 576px,
+  md: 768px,
+  lg: 992px,
+  xl: 1200px,
+  xxl: 1400px,
+);
 .find_treatment_container {
-  margin-bottom: 50px;
-  display: flex;
-  margin-top: 50px;
+  margin: 50px 0px;
+  font-family: 'Roboto';
   .left_container {
-    width: 50%;
     .title {
       font-style: normal;
       font-weight: 500;
       font-size: 65px;
       line-height: 72px;
+      @include media-breakpoint-down(xl) {
+        font-size: 48px;
+        line-height: 52px;
+      }
+      @include media-breakpoint-down(md) {
+        font-size: 38px;
+        line-height: 45px;
+      }
     }
     .sub_title {
       font-style: normal;
       font-weight: 300;
       font-size: 24px;
       line-height: 28px;
-      margin-bottom: 32px;
-      margin-top: 16px;
+      margin: 16px 0px 32px 0px;
+      @include media-breakpoint-down(md) {
+        font-size: 20px;
+      }
     }
     .dropdown {
       & .textbox {
         input {
           font-size: 16px;
           padding: 28px 16px;
-          width: 632px;
+          width: 100%;
           height: 80px;
-          @media screen and (max-width: 1024px) {
-            width: 430px;
-          }
-          @media screen and (max-width: 552px) {
-            width: 388px;
-          }
         }
       }
     }
   }
   .right_container {
     margin-top: 30px;
+    @include media-breakpoint-down(xl) {
+      padding-left: 20px;
+    }
+    @include media-breakpoint-down(md) {
+      padding: 32px 0 0;
+    }
     .image_container {
       position: relative;
-      min-height: 380px;
-      img {
-        margin-top: -30px;
-        margin-right: -20px;
-        border-radius: 8px;
+      min-height: 360px;
+      @include media-breakpoint-down(xl) {
+        min-height: 300px;
       }
-      .play_button{
+      img {
+        margin: -30px -20px 0px 0px;
+        border-radius: 8px;
+        @include media-breakpoint-down(xl) {
+          width: 80px;
+        }
+      }
+      .back_image {
+        width: calc(100% - -15px);
+        height: 310px;
+        @include media-breakpoint-down(xl) {
+          height: 260px;
+        }
+      }
+      .play_button {
         position: absolute;
         background-color: white;
         border-radius: 80px;
         padding-right: 12px;
         height: 50px;
         top: 105px;
-        left: 222px;
+        left: calc(50% - 55px);
         cursor: pointer;
-        span{
+        @include media-breakpoint-down(xl) {
+          top: 80px;
+        }
+        span {
           font-size: 15px;
           font-weight: 400;
           color: $primary_color_dark;
         }
-        svg{
+        svg {
           margin-right: 8px;
         }
       }
@@ -74,28 +105,48 @@
       border-radius: 8px;
       top: 48px;
       left: 61px;
+      width: calc(100% - 60px);
+      @include media-breakpoint-down(xl) {
+        top: 36px;
+        left: 25px;
+      }
     }
     .not_alone {
       background: #edf7f5;
       border-radius: 8px;
       display: flex;
-      padding: 10px 16px;
       font-size: 16px;
       font-weight: 300;
       margin-left: 60px;
+      align-items: center;
       strong {
         font-size: 18px;
         font-weight: 500;
       }
-      ul {
-        margin: 0px;
-        padding-left: 25px;
-        li {
-          color: $primary_color;
-          span {
-            color: $primary_color_dark;
-          }
+      svg {
+        margin: 0 10px;
+      }
+      @include media-breakpoint-down(xxl) {
+        font-size: 14px;
+        padding: 10px 16px;
+        strong {
+          font-size: 16px;
         }
+        svg {
+          margin: 0 4px;
+        }
+      }
+      @include media-breakpoint-down(xl) {
+        margin-left: 22px;
+        font-size: 12px;
+        padding: 10px; 
+        strong {
+          font-size: 14px;
+        }
+      }
+      @include media-breakpoint-down(md) {
+        padding: 8px;
+        margin: 0px -5px;
       }
     }
   }
