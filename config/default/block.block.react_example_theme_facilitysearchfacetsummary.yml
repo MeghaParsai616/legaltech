@@ -1,0 +1,28 @@
+uuid: c8035f03-09b6-4d81-bf66-8cb00e87b31b
+langcode: en
+status: true
+dependencies:
+  config:
+    - facets_summary.facets_summary.facility_search_facet_summary
+  module:
+    - facets_summary
+    - system
+  theme:
+    - react_example_theme
+id: react_example_theme_facilitysearchfacetsummary
+theme: react_example_theme
+region: content
+weight: -15
+provider: null
+plugin: 'facets_summary_block:facility_search_facet_summary'
+settings:
+  id: 'facets_summary_block:facility_search_facet_summary'
+  label: 'Applied filters:'
+  label_display: visible
+  provider: facets_summary
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    context_mapping: {  }
+    pages: /facility-search

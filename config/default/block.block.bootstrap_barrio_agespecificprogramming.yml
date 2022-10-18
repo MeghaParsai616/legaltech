@@ -1,4 +1,4 @@
-uuid: 8a5b8839-7f19-4931-bbf0-eca34906764c
+uuid: aaa284f4-be25-46e7-9ab9-c14d7c814bd7
 langcode: en
 status: true
 dependencies:
@@ -10,7 +10,7 @@ dependencies:
     - bootstrap_barrio
 id: bootstrap_barrio_agespecificprogramming
 theme: bootstrap_barrio
-region: top_header
+region: sidebar_first
 weight: -10
 provider: null
 plugin: 'facet_block:age_specific_programming'

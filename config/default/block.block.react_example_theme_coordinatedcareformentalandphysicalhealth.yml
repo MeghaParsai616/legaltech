@@ -1,0 +1,23 @@
+uuid: 3f6c3f6f-d015-4eba-bc42-ab4e79086e76
+langcode: en
+status: true
+dependencies:
+  config:
+    - facets.facet.coordinated_care_for_mental_and_physical_health
+  module:
+    - facets
+  theme:
+    - react_example_theme
+id: react_example_theme_coordinatedcareformentalandphysicalhealth
+theme: react_example_theme
+region: sidebar_first
+weight: -14
+provider: null
+plugin: 'facet_block:coordinated_care_for_mental_and_physical_health'
+settings:
+  id: 'facet_block:coordinated_care_for_mental_and_physical_health'
+  label: 'Coordinated Care for Mental and Physical Health'
+  label_display: visible
+  provider: facets
+  block_id: coordinatedcareformentalandphysicalhealth
+visibility: {  }

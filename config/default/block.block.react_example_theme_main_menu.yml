@@ -1,4 +1,4 @@
-uuid: e1c4749b-ef7e-478c-98d9-53e8a61ad3da
+uuid: 3b876708-13e2-49f5-a751-1e215de349f7
 langcode: en
 status: true
 dependencies:
@@ -7,11 +7,11 @@ dependencies:
   module:
     - system
   theme:
-    - atlas_react
+    - react_example_theme
 _core:
   default_config_hash: ChCx7DYNUrPTt5uiRdQAPDKJQMc-_SyAQTrZh8H0o-c
-id: atlas_react_main_menu
-theme: atlas_react
+id: react_example_theme_main_menu
+theme: react_example_theme
 region: primary_menu
 weight: 0
 provider: null

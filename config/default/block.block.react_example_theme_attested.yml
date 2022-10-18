@@ -1,0 +1,23 @@
+uuid: b64b11c1-72c3-45ed-a43d-bad44866509d
+langcode: en
+status: true
+dependencies:
+  config:
+    - facets.facet.attested
+  module:
+    - facets
+  theme:
+    - react_example_theme
+id: react_example_theme_attested
+theme: react_example_theme
+region: sidebar_first
+weight: -20
+provider: null
+plugin: 'facet_block:attested'
+settings:
+  id: 'facet_block:attested'
+  label: Attested
+  label_display: visible
+  provider: facets
+  block_id: attested
+visibility: {  }

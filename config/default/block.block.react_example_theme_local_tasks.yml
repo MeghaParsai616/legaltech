@@ -1,0 +1,22 @@
+uuid: 8ee21901-4c27-4b4b-8f92-dbced594dc90
+langcode: en
+status: true
+dependencies:
+  theme:
+    - react_example_theme
+_core:
+  default_config_hash: X9I1OB0W3WlWtrK-CNcg6hNWwa8wficanpH8pYnDZDE
+id: react_example_theme_local_tasks
+theme: react_example_theme
+region: content
+weight: -18
+provider: null
+plugin: local_tasks_block
+settings:
+  id: local_tasks_block
+  label: Tabs
+  label_display: '0'
+  provider: core
+  primary: true
+  secondary: true
+visibility: {  }

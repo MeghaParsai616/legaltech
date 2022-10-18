@@ -1,4 +1,4 @@
-uuid: ae0a9d78-783a-4e04-8013-c75624aca09a
+uuid: 1ad4176c-9c6c-429e-ae4e-2daa4f736779
 langcode: en
 status: false
 dependencies:
@@ -11,7 +11,7 @@ _core:
 id: atlas_react_powered
 theme: atlas_react
 region: header
-weight: 10
+weight: -7
 provider: null
 plugin: system_powered_by_block
 settings:

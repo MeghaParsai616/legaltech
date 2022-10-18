@@ -1,0 +1,22 @@
+uuid: 3ed89e81-79ac-443c-b63b-e5c8f724cc5a
+langcode: en
+status: true
+dependencies:
+  module:
+    - help
+  theme:
+    - react_example_theme
+_core:
+  default_config_hash: 8I8iACSa0sKO3k3jlvUG1ge52rfcKX7USJAQYnzuBgg
+id: react_example_theme_help
+theme: react_example_theme
+region: content
+weight: -17
+provider: null
+plugin: help_block
+settings:
+  id: help_block
+  label: Help
+  label_display: '0'
+  provider: help
+visibility: {  }

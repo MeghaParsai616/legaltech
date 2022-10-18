@@ -1,0 +1,20 @@
+uuid: 89f9638f-0319-4212-a897-cb6a05dce344
+langcode: en
+status: true
+dependencies:
+  theme:
+    - react_example_theme
+_core:
+  default_config_hash: 13GQpeITIJsp1kyPniXtWZfyFH87vb1xxJCHifL4UeE
+id: react_example_theme_local_actions
+theme: react_example_theme
+region: content
+weight: -16
+provider: null
+plugin: local_actions_block
+settings:
+  id: local_actions_block
+  label: 'Primary admin actions'
+  label_display: '0'
+  provider: core
+visibility: {  }
