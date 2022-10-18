@@ -123,9 +123,16 @@ p.rounded {
         height: 44px;
         width: 90.57px;
         padding: 8px 1px;
+        padding-left: 35px!important;
         margin-right: 70px;
         border-radius: 8px;
         margin-top: 23px;
+    }
+    .world-icon{
+        position: absolute;
+        left: 7.34%;
+        top: 27.33%;
+        bottom: 8.33%;
     }
 }
 
