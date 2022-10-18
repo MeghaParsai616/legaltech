@@ -1,16 +1,8 @@
 @import "../../utils/constants.scss";
 
-$grid-breakpoints: (
-  xs: 0,
-  sm: 576px,
-  md: 768px,
-  lg: 992px,
-  xl: 1200px,
-  xxl: 1400px,
-);
+
 .find_treatment_container {
   margin: 50px 0px;
-  font-family: 'Roboto';
   .left_container {
     .title {
       font-style: normal;
@@ -119,6 +111,7 @@ $grid-breakpoints: (
       font-weight: 300;
       margin-left: 60px;
       align-items: center;
+      padding: 10px 16px;
       strong {
         font-size: 18px;
         font-weight: 500;
