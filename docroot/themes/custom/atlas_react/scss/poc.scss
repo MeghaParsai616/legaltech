@@ -109,11 +109,23 @@ p.rounded {
     }
 }
 
+#navbar-main{
+    justify-content: space-between !important;
+}
+
 .navbar{
     .image-brand{
         width: 116px;
         height: 67px;
         margin-left: 70px;
+    }
+    .lang-select{
+        height: 44px;
+        width: 90.57px;
+        padding: 8px 1px;
+        margin-right: 70px;
+        border-radius: 8px;
+        margin-top: 23px;
     }
 }
 
