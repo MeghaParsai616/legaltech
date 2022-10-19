@@ -1,0 +1,13 @@
+{
+    "name": "atlas_poc",
+    "type": "drupal-module",
+    "description": "POC Custom Module",
+    "keywords": [
+    ],
+    "homepage": "https://www.drupal.org/project/atlas_poc",
+    "minimum-stability": "dev",
+    "support": {
+        "issues": "https://www.drupal.org/project/issues/atlas_poc",
+        "source": "http://cgit.drupalcode.org/atlas_poc",
+    },
+}

@@ -1,0 +1,41 @@
+<?php
+
+/**
+ * @file
+ * Contains atlas_poc.module.
+ */
+
+use Drupal\Core\Routing\RouteMatchInterface;
+
+/**
+ * Implements hook_help().
+ */
+function atlas_poc_help($route_name, RouteMatchInterface $route_match) {
+  switch ($route_name) {
+    // Main module help for the atlas_poc module.
+    case 'help.page.atlas_poc':
+      $output = '';
+      $output .= '<h3>' . t('About') . '</h3>';
+      $output .= '<p>' . t('POC Custom Module') . '</p>';
+      return $output;
+
+    default:
+  }
+}
+
+/**
+ * Implements hook_theme().
+ */
+function atlas_poc_theme() {
+  return [
+    'atlas_poc' => [
+      'render element' => 'children',
+    ],
+    'atlas_poc_block' => [
+      'variables' => [
+        'content' => NULL
+      ],
+      'render element' => 'children',
+    ],
+  ];
+}
