@@ -115,9 +115,21 @@ p.rounded {
 
 .navbar{
     .image-brand{
-        width: 116px;
-        height: 67px;
+        width: 76px;
+        height: 44px;
         margin-left: 10px;
+    }
+    .navbar-brand { 
+        display: flex;
+    }
+    .logo-text {
+        text-transform: uppercase;
+        color: #0C867D;
+        font-weight: 300;
+        font-size: 10px;
+        line-height: 10px;
+        letter-spacing: 0.01em;
+        padding-top: 8px;
     }
     .lang-select{
         height: 44px;
@@ -126,12 +138,12 @@ p.rounded {
         padding-left: 30px;
         margin-right: 10px;
         border-radius: 8px;
-        margin-top: 27px;
+        margin-top: 10px;
     }
     .world-icon{
         position: absolute;
         left: 5.34%;
-        top: 30.33%;
+        top: 21px;
         bottom: 8.33%;
     }
     .header-helpline{
