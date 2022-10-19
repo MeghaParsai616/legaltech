@@ -1,0 +1,29 @@
+{#
+/**
+* @file
+* Default theme implementation to display a block.
+*
+* @see template_preprocess_block()
+*
+* @ingroup themeable
+*/
+#}
+{% set classes = [
+    'clear-both',
+    'atlas-poc-block',
+] %}
+<div{{ attributes.addClass(classes) }}>
+    <h3>POC Block Plugin</h3>
+    <h4>Looping through all content values</h4>
+    {% for value in content %}
+        <p>{{ value }}</p>
+    {% endfor %}
+
+    <h4>Accessing Individual Fields</h4>
+    <p>Content: {{ content.content }}</p>
+    <p>URL (content): {{content.url}}</p>
+    <p>File: {{content.file_upload}}</p>
+
+    <h4>For Debugging</h4>
+    <p>Dump: {{ dump(content) }}</p>
+</div>

@@ -1,0 +1,23 @@
+uuid: a6066cfc-7699-4c43-bef2-d961ec6cc002
+langcode: en
+status: true
+dependencies:
+  module:
+    - atlas_poc
+  theme:
+    - atlas_react
+id: pocblock
+theme: atlas_react
+region: featured_top_four
+weight: 0
+provider: null
+plugin: pocblock
+settings:
+  id: pocblock
+  label: 'POC Block'
+  label_display: visible
+  provider: atlas_poc
+  content: 'This is my placeholder content'
+  url: 'http://www.google.com'
+  file_upload: {  }
+visibility: {  }

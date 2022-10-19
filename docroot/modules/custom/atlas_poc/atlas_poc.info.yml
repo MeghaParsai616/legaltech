@@ -1,0 +1,5 @@
+name: 'Atlas POC'
+type: module
+description: 'POC Custom Module'
+core_version_requirement: ^8.8 || ^9
+package: 'Atlas'
