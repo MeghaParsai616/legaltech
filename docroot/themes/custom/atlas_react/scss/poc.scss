@@ -47,10 +47,6 @@ h2 {
     }
 }
 
-.navbar {
-    margin-bottom: 2em;
-}
-
 span.bullet {
     display: inline-block;
     height: 7px;
@@ -112,27 +108,40 @@ p.rounded {
 #navbar-main{
     justify-content: space-between !important;
 }
+#navbar-top{
+    background: #EDF7F5;
+    padding-bottom: 0;
+}
 
 .navbar{
     .image-brand{
         width: 116px;
         height: 67px;
-        margin-left: 70px;
+        margin-left: 10px;
     }
     .lang-select{
         height: 44px;
         width: 90.57px;
         padding: 8px 1px;
-        padding-left: 35px!important;
-        margin-right: 70px;
+        padding-left: 30px;
+        margin-right: 10px;
         border-radius: 8px;
-        margin-top: 23px;
+        margin-top: 27px;
     }
     .world-icon{
         position: absolute;
-        left: 7.34%;
-        top: 27.33%;
+        left: 5.34%;
+        top: 30.33%;
         bottom: 8.33%;
+    }
+    .header-helpline{
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        padding: 16px 22px;
+        gap: 8px;
+        background: #EDF7F5;
+        width: 100%;
     }
 }
 

@@ -181,7 +181,7 @@ function bootstrap_barrio_preprocess_page(&$variables) {
     'id' => ['navbar-top'],
   ];
   $variables['navbar_attributes'] = [
-    'class' => ['navbar'],
+    'class' => ['navbar','container'],
     'id' => ['navbar-main'],
   ];
   $variables['content_attributes'] = [
