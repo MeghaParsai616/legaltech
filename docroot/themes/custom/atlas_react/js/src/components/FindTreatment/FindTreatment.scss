@@ -30,6 +30,35 @@
       }
     }
     .dropdown {
+      //display: inline-block;
+      &_content {
+        min-width: 230px;
+        overflow: auto;
+        z-index: 1;
+      }
+      &_option_content {
+        margin-top: 6px;
+        border-radius: 8px;
+        border: 1px solid $primary_border_color;
+        padding: 31px 0 0 0;
+      }
+      &_option {
+        margin-top: 16px;
+        &_location {
+          padding-bottom: 38px;
+          &:last-child {
+            padding-bottom: 23px;
+          }
+          span {
+            padding-left: 7px;
+            font-size: 16px;
+            line-height: 24px;
+          }
+          svg{
+            margin: 0 8px 0 23px;
+          }
+        }
+      }
       & .textbox {
         input {
           font-size: 16px;

@@ -7,6 +7,7 @@ import Img from "../../assets/images/Ellipse.jpg";
 import RoundImg from "../../assets/images/Ellipse2.jpg";
 import PlayIcon from "../../assets/icons/play.svg";
 import DotIcon from "../../assets/icons/dot.svg";
+import LocationIcon from "../../assets/icons/location.svg";
 
 const FindTreatment = () => {
   const [searchValue, setSearchValue] = useState("");
@@ -29,6 +30,18 @@ const FindTreatment = () => {
               value={searchValue}
               onChange={handleSearchChange}
             />
+            <div className="dropdown_option_content">
+              <div className="dropdown_option_location">
+                <div>
+                  <LocationIcon />
+                  <span>Philadelphia, MI 39350</span>
+                </div>
+              </div>
+              <div className="dropdown_option_location">
+                <LocationIcon />
+                <span>Philadelphia, MI 39350</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
