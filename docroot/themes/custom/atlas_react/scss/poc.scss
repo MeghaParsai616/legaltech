@@ -225,6 +225,15 @@ p.rounded {
     width: 100%;
 }
 
+ .header-helpline {
+     display: flex;
+     flex-direction: row;
+     padding: 16px 22px 16px 156px;
+     gap: 8px;
+     background: #EDF7F5;
+     width: 100%;
+ }
+
 .region-featured-top-two {
     background-color: $brand-light-gray;
     .block {
