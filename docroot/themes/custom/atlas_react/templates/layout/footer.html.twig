@@ -19,6 +19,8 @@
  */
 #}
 
+{% set base_path = url('<front>') %}
+
 {% block footer %}
         <div class="{{ container }}">
          <div class="footer-main">
@@ -39,7 +41,7 @@
             </div>
 
             <div class="footer-main-logo">
-              <div><img alt="Atlas" data-align="center" data-entity-type="file" data-entity-uuid="3989066e-6056-4dae-af9b-de0c26f6b539" src="/sites/default/files/inline-images/ATLAS_logo_footer.svg" /></div>
+              <div><img alt="Atlas" data-align="center" data-entity-type="file" data-entity-uuid="3989066e-6056-4dae-af9b-de0c26f6b539" src="{{base_path}}themes/custom/atlas_react/images/ATLAS_logo_footer.svg" /></div>
               <span class="time-stamp">10/19/22</span>
             </div>
             
