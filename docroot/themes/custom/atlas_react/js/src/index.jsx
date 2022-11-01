@@ -1,8 +1,7 @@
 import React from 'react'
 import ReactDOM from 'react-dom'
 import { hot } from 'react-hot-loader/root';
-import About from './components/aboutus';
-
+import FindTreatment from './components/FindTreatment/FindTreatment';
 /* Import Components */
 import DrupalProjectStats from './components/DrupalProjectStats';
 import NodeListOnly from "./components/NodeListOnly";
@@ -12,10 +11,11 @@ const Main = hot(() => (
   <>
     
     {
-      <About />
+      <></>
     }
     
   </>
 ));
 
 ReactDOM.render(<Main/>, document.getElementById('react-app'));
+ReactDOM.render(<FindTreatment/>, document.getElementById('find-treatment'));
