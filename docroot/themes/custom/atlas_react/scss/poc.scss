@@ -198,20 +198,20 @@ p.rounded {
         margin-top: 10px;
     }
     .world-icon{
-        position: absolute;
-        left: 5.34%;
-        top: 21px;
-        bottom: 8.33%;
-    }
-    .header-helpline{
-        display: flex;
-        flex-direction: row;
-        padding: 16px 22px 16px 0px;
-        gap: 8px;
-        background: #EDF7F5;
-        width: 100%;
+        position: relative;
+        right: 76.34%;
+        bottom: 8%;
     }
 }
+
+ .header-helpline {
+     display: flex;
+     flex-direction: row;
+     padding: 16px 22px 16px 156px;
+     gap: 8px;
+     background: #EDF7F5;
+     width: 100%;
+ }
 
 .region-featured-top-two {
     background-color: $brand-light-gray;
