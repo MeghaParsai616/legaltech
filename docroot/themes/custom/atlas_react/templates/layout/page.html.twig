@@ -124,6 +124,9 @@
         </nav>
       {% endblock %}
     </header>
+    <div class='container'>
+     {% include '@atlas_react/layout/find-treatment.html.twig' %}
+    </div>
     {% if page.highlighted %}
       <div class="highlighted">
         <aside class="{{ container }} section clearfix" role="complementary">

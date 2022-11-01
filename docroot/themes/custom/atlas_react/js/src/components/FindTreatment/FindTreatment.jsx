@@ -18,14 +18,14 @@ const FindTreatment = () => {
     setSearchValue(e.target.value);
   };
   return (
-    <div className="find_treatment_container row">
-      <div className="left_container col-md-6">
-        <h1 className="title">Let's find treatment that's right for you.</h1>
-        <p className="sub_title">Where should we search?</p>
+    // <div className="find_treatment_container row">
+    //   <div className="left_container col-md-6">
+    //     <h1 className="title">Let's find treatment that's right for you.</h1>
+    //     <p className="sub_title">Where should we search?</p>
         <div className="dropdown">
           <div className="dropdown_content">
             <Textbox
-              label="Enter City, State, ZIP or Facility Name"
+              label="Enter location or facility name"
               icon=""
               value={searchValue}
               onChange={handleSearchChange}
@@ -44,37 +44,37 @@ const FindTreatment = () => {
             </div>
           </div>
         </div>
-      </div>
-      <div className="right_container col-md-6">
-        <div className="image_container">
-          <img src={RoundImg} alt=",," />
-          <div className="video_image">
-            <div className="play_button">
-              <span>
-                <PlayIcon />
-                Play Video
-              </span>
-            </div>
-            <img src={Img} alt=",," className="back_image" />
-          </div>
-        </div>
+      // </div>
+      // <div className="right_container col-md-6">
+      //   <div className="image_container">
+      //     <img src={RoundImg} alt=",," />
+      //     <div className="video_image">
+      //       <div className="play_button">
+      //         <span>
+      //           <PlayIcon />
+      //           Play Video
+      //         </span>
+      //       </div>
+      //       <img src={Img} alt=",," className="back_image" />
+      //     </div>
+      //   </div>
 
-        <div className="not_alone">
-          <strong>You're not alone. </strong>
-          <span>
-            <DotIcon />
-            Hear from others who have been where you are.
-          </span>
-        </div>
-      </div>
+      //   <div className="not_alone">
+      //     <strong>You're not alone. </strong>
+      //     <span>
+      //       <DotIcon />
+      //       Hear from others who have been where you are.
+      //     </span>
+      //   </div>
+      // </div>
 
-      {/* Info Modal 
-      <Button variant="primary" onClick={handleShow}>
-        open modal
-      </Button>
-      <InfoModal show={show} handleClose={handleModalClose} />
-      */}
-    </div>
+    //  Info Modal 
+    //   <Button variant="primary" onClick={handleShow}>
+    //     open modal
+    //   </Button>
+    //   <InfoModal show={show} handleClose={handleModalClose} />
+    //   */}
+    // </div>
   );
 };
 

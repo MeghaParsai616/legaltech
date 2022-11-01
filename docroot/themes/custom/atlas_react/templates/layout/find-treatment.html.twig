@@ -1,0 +1,53 @@
+{#
+/**
+ * @file
+ * Theme override to display a menu.
+ *
+ * Available variables:
+ * - menu_name: The machine name of the menu.
+ * - items: A nested list of menu items. Each menu item contains:
+ *   - attributes: HTML attributes for the menu item.
+ *   - below: The menu item child items.
+ *   - title: The menu link title.
+ *   - url: The menu link url, instance of \Drupal\Core\Url
+ *   - localized_options: Menu link localized options.
+ *   - is_expanded: TRUE if the link has visible children within the current
+ *     menu tree.
+ *   - is_collapsed: TRUE if the link has children within the current menu tree
+ *     that are not currently visible.
+ *   - in_active_trail: TRUE if the link is in the active trail.
+ */
+#}
+
+{% block featured_top_one %}
+        <div class="find_treatment_container row">
+      <div class="left_container col-md-6">
+        <h1 class="title">Let's find treatment that's right for you.</h1>
+        <p class="sub_title">Where should we search?</p>
+        <div id="react-app" class="block">React app will load here.</div>
+      </div>
+      <div class="right_container col-md-6">
+        <div class="image_container">
+           <img src='/sites/default/files/images/Ellipse2.jpg' alt=",,"/>
+           <div class="video_image">
+             <div class="play_button">
+               <span>
+                <img src='/sites/default/files/images/play.svg' alt=",," class='play_image'/>
+                 Play Video
+               </span>
+             </div>
+             <img src='/sites/default/files/images/Ellipse.jpg' alt=",," class="back_image" />
+           </div>
+         </div>
+
+        <div class="not_alone">
+            <img src='/sites/default/files/images/dot.svg' alt=",,"/>
+            <strong>You're not alone. </strong>
+            <span>
+                Hear from others who have been where you are.
+            </span>
+        </div>
+      </div>
+
+    </div>
+      {% endblock %}

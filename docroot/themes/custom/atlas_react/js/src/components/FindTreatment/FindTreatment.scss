@@ -90,6 +90,10 @@
           width: 80px;
         }
       }
+      .play_image {
+        margin: 0px;
+        width: auto;
+      }
       .back_image {
         width: calc(100% - -15px);
         height: 310px;
@@ -146,7 +150,7 @@
         font-size: 18px;
         font-weight: 500;
       }
-      svg {
+      svg,img {
         margin: 0 10px;
       }
       @include media-breakpoint-down(xxl) {
