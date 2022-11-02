@@ -251,3 +251,203 @@ p.rounded {
         align-items: center;
     }
 }
+
+.featured-top {
+    .region {
+        flex-direction: column;
+
+    }
+}
+
+.featured_block {
+    background: #F8F8F8;
+}
+
+.featured_block_one {
+
+    background-color: #EDF7F5;
+}
+
+
+@mixin atlas-search-para {
+    font-weight: 300;
+    font-size: 18px;
+    line-height: 28px;
+}
+
+@mixin heading-h3 {
+    font-weight: 500;
+    font-size: 32px;
+    line-height: 36px;
+}
+
+.search_atlas {
+    padding: 32px 0px;
+    font-family: 'Roboto';
+
+    @include media-breakpoint-down(md) {
+        padding: 32px 20px;
+    }
+
+    .left_container {
+        margin: auto;
+        padding: 0px 137px 0px 12px;
+
+        @include media-breakpoint-down(xl) {
+            padding: 0px 0px 0px 12px;
+        }
+
+        @include media-breakpoint-down(md) {
+            padding: 0px;
+        }
+
+        .search_atlas-heading {
+            font-style: normal;
+            @include heading-h3;
+
+            @include media-breakpoint-down(lg) {
+                padding-right: 0px;
+            }
+
+            @include media-breakpoint-down(md) {
+                padding-right: 0px;
+                font-size: 24px;
+                line-height: 28px;
+                text-align: left;
+            }
+
+        }
+
+        .search_atlas-para1 {
+            @include atlas-search-para;
+
+        }
+
+        .search_atlas-para2 {
+            a {
+                text-decoration: none !important;
+                color: #0C5186 !important;
+            }
+
+            @include atlas-search-para;
+        }
+    }
+
+    .right_container {
+
+        @include media-breakpoint-down(md) {
+            padding: 0px;
+        }
+    }
+}
+
+.understanding_treatment {
+    font-family: 'Roboto';
+    font-style: normal;
+    padding: 24px 0px;
+
+    .left_container {
+        position: relative;
+
+        .img {
+            //height :490
+            width: 380px;
+            background-color: rgba(250, 227, 197, 0.5);
+            border-radius: 100%;
+
+            // width: 382px;
+            // background-color: rgba(250, 227, 197, 0.5);
+            // border-radius: 63%;
+            .first-txt {
+                font-family: 'Roboto';
+                font-style: normal;
+                font-weight: 400;
+                font-size: 22px;
+                line-height: 20px;
+                position: absolute;
+                top: 134px;
+                padding: 14px;
+                left: 293px;
+                background-color: white;
+                border-radius: 60px;
+            }
+
+            .second-txt {
+                font-family: 'Roboto';
+                font-style: normal;
+                font-weight: 400;
+                font-size: 22px;
+                line-height: 20px;
+                position: absolute;
+                top: 257px;
+                padding: 0.875rem;
+                right: 114px;
+                background-color: white;
+                border-radius: 60px;
+            }
+
+            .third-txt {
+                font-family: 'Roboto';
+                font-style: normal;
+                font-weight: 400;
+                font-size: 22px;
+                line-height: 20px;
+                position: absolute;
+                bottom: 62px;
+                padding: 0.875rem;
+                left: 100px;
+                background-color: white;
+                border-radius: 60px;
+            }
+        }
+    }
+
+    .right_container {
+        text-align: center;
+        margin: auto;
+
+        @include media-breakpoint-down(md) {
+            padding-top: 27px;
+        }
+
+        .understanding_treatment_heading {
+            @include heading-h3;
+
+            @include media-breakpoint-down(md) {
+                font-weight: 500;
+                font-size: 24px;
+                line-height: 28px;
+            }
+
+            .understanding_treatment--textcolor {
+                color: #0C867D;
+            }
+        }
+
+        .understanding_treatment_para {
+            font-weight: 300;
+            font-size: 32px;
+            line-height: 36px;
+
+            @include media-breakpoint-down(md) {
+                font-size: 24px;
+                line-height: 28px;
+            }
+        }
+
+        .find_type {
+            font-weight: 300;
+            font-size: 18px;
+            line-height: 28px;
+            margin: 40px;
+            padding: 24px;
+            color: #4E446D;
+
+            @include media-breakpoint-down(md) {
+                font-size: 14px;
+                line-height: 20px;
+            }
+
+        }
+    }
+}
