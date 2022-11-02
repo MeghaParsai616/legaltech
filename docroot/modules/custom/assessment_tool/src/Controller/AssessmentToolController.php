@@ -21,38 +21,8 @@ class AssessmentToolController extends ControllerBase {
    * @return array
    */
   public function assessmentTool() {
-
-    $key = "6tIKfw6MVrPKl5ob";
-    $t_now = time();
-    $t_exp = $t_now + 60 * 60;
-    $jti = base64_encode(random_bytes(32));
-
-    $payload = [
-      "iss" => "atlas",
-      "iat" => $t_now,
-      "exp" => $t_exp,
-      "jti" => "id123456",
-    ];
-
-    // $jwt = JWT::encode($payload, base64_decode(strtr($key, '-_', '+/')), 'HS256');
-    $jwt = JWT::encode($payload, $key);
-    $gtranslate_pro_envs = ['prod', 'test'];
-    $gtranslate_pro = isset($_ENV['AH_SITE_ENVIRONMENT']) &&
-      in_array($_ENV['AH_SITE_ENVIRONMENT'], $gtranslate_pro_envs);
-
-
     return [
       '#theme' => 'assessment_template',
-      '#attached' => [
-        'library' => [
-          'assessment_tool/assessment-tool',
-          'assessment_tool/openbeds-assessment-tool',
-        ],
-        'drupalSettings' => [
-          'jwt' => $this->t($jwt),
-          'gtranslate_pro' => $gtranslate_pro,
-        ],
-      ],
     ];
   }
 
