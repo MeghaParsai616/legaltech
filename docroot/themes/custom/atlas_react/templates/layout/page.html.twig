@@ -125,12 +125,19 @@
         </nav>
       {% endblock %}
     </header>
+       <div class='container'>
+     {% include '@atlas_react/layout/find-treatment.html.twig' %}
+    </div>
+    {% if page.highlighted %}
       <div class="highlighted">
         <aside class="{{ container }} section clearfix" role="complementary">
           {{ page.highlighted }}
               <div id="react-app" class="block">React app will load here.</div>
         </aside>
       </div>
+    {% endif %}
+       {% include '@atlas_react/layout/facility.html.twig' %}
+       {% include '@atlas_react/layout/map.html.twig' %}
     {% if page.featured_top_one or page.featured_top_two or page.featured_top_three or page.featured_top_four or page.featured_top_five %}
       {% block featured %}
         <div class="featured-top">
