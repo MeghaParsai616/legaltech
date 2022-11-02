@@ -3,10 +3,11 @@ import { Textbox } from "../common";
 //import { Button } from "react-bootstrap";
 //import InfoModal from "./Modal/InfoModal";
 import "./FindTreatment.scss";
-import Img from "../../assets/images/Ellipse.jpg";
-import RoundImg from "../../assets/images/Ellipse2.jpg";
-import PlayIcon from "../../assets/icons/play.svg";
-import DotIcon from "../../assets/icons/dot.svg";
+// import Img from "../../assets/images/Ellipse.jpg";
+// import RoundImg from "../../assets/images/Ellipse2.jpg";
+// import PlayIcon from "../../assets/icons/play.svg";
+// import DotIcon from "../../assets/icons/dot.svg";
+import CloseIcon from "../../assets/icons/close.svg"
 import LocationIcon from "../../assets/icons/location.svg";
 
 const FindTreatment = () => {
@@ -16,6 +17,9 @@ const FindTreatment = () => {
   //const handleShow = () => setShow(tru  e);
   const handleSearchChange = (e) => {
     setSearchValue(e.target.value);
+  };
+  const handleCloseClick = (e) => {
+    setSearchValue('');
   };
   return (
     // <div className="find_treatment_container row">
@@ -30,6 +34,7 @@ const FindTreatment = () => {
               value={searchValue}
               onChange={handleSearchChange}
             />
+            {searchValue && <CloseIcon className="close_icon" onClick={handleCloseClick}/>}
             <div className="dropdown_option_content">
               <div className="dropdown_option_location">
                 <div>

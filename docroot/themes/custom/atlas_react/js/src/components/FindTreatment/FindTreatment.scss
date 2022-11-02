@@ -67,6 +67,12 @@
           height: 80px;
         }
       }
+      .close_icon {
+        position: absolute;
+        right: 20px;
+        top: 33px;
+        cursor: pointer;
+      }
     }
   }
   .right_container {
