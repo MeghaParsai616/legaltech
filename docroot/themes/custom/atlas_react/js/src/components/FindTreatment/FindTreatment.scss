@@ -49,10 +49,15 @@
           &:last-child {
             padding-bottom: 23px;
           }
-          span {
+          .text {
             padding-left: 7px;
             font-size: 16px;
             line-height: 24px;
+            color: $primary_color_dark;
+            font-weight: 300;
+          }
+          .highlight {
+            font-weight: 500;
           }
           svg{
             margin: 0 8px 0 23px;
@@ -82,11 +87,12 @@
         strong{
           color: $primary_color_dark;
         }
+        span{
+          cursor: pointer;
+        }
       }
     }
-    .highlight{
-      color:red;
-    }
+
   }
   .right_container {
     margin-top: 30px;
