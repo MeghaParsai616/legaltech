@@ -5,11 +5,14 @@
   margin: 50px 0px;
   .left_container {
     padding-left: 0px;
+    padding-right: 0px;
     .title {
       font-style: normal;
       font-weight: 500;
       font-size: 65px;
       line-height: 72px;
+      padding-bottom: 24px;
+      color: $primary_color_dark;
       @include media-breakpoint-down(xl) {
         font-size: 48px;
         line-height: 52px;
@@ -36,6 +39,7 @@
           padding: 28px 16px;
           width: 100%;
           height: 80px;
+          max-width: 632px;
         }
       }
     }
@@ -76,8 +80,8 @@
         position: absolute;
         background-color: white;
         border-radius: 80px;
-        padding-right: 12px;
-        height: 50px;
+        padding-right: 13px;
+        height: 47px;
         top: 105px;
         left: calc(50% - 55px);
         cursor: pointer;
@@ -85,12 +89,18 @@
           top: 80px;
         }
         span {
-          font-size: 15px;
-          font-weight: 400;
+          font-size: 16px;
+          font-weight: 700;
           color: $primary_color_dark;
+          @include media-breakpoint-down(md) {
+            font-weight: 400;
+          }
         }
         svg {
           margin-right: 8px;
+        }
+        img {
+          padding: 0 6px;
         }
       }
     }
@@ -103,6 +113,7 @@
       top: 48px;
       left: 61px;
       width: calc(100% - 60px);
+      max-width: 560px;
       @include media-breakpoint-down(xl) {
         top: 36px;
         left: 25px;
@@ -117,10 +128,14 @@
       margin-left: 60px;
       align-items: center;
       padding: 10px 16px;
+      color:$primary_color_dark;
+      width: fit-content;
+      padding-right: 10px;
       strong {
         font-size: 18px;
         font-weight: 500;
         padding-right: 5px;
+        color:$primary_color_dark;
       }
       svg,img {
         margin: 0 10px;
