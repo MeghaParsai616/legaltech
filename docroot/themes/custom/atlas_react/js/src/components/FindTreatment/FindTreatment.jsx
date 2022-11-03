@@ -12,7 +12,7 @@ import LocationIcon from "../../assets/icons/location.svg";
 
 const FindTreatment = () => {
   const [searchValue, setSearchValue] = useState("");
-  const list = [
+  const [list,setList] = useState([
     {
       name:'Philadelphia,',
       zipCode:'MI 39350'
@@ -25,17 +25,35 @@ const FindTreatment = () => {
       name:'Philadelphia,',
       zipCode:'MI 23232'
     }
-  ]
+  ])
   
   //const [show, setShow] = useState(false);
   //const handleModalClose = () => setShow(false);
   //const handleShow = () => setShow(tru  e);
   const handleSearchChange = (e) => {
     setSearchValue(e.target.value);
+    highlight(e.target.value)
   };
   const handleCloseClick = (e) => {
     setSearchValue('');
   };
+  function highlight(text) {
+    let array = []
+    
+    list.forEach((data)=>{
+      let index = data.name.indexOf(text);
+      if (index >= 0) { 
+        console.log(data.name,index)
+        let innerHTML = data.name
+        innerHTML = data.name.substring(0,index) + "<span class='highlight'>" + innerHTML.substring(index,index+text.length) + "</span>" + innerHTML.substring(index + text.length);
+        console.log(innerHTML,"innerHTML===")
+        data.name = innerHTML;
+      }
+      array.push(data)
+    })
+    
+    setList(array)
+  }
   return (
     // <div className="find_treatment_container row">
     //   <div className="left_container col-md-6">
@@ -51,18 +69,18 @@ const FindTreatment = () => {
             />
             {searchValue && <CloseIcon className="close_icon" onClick={handleCloseClick}/>}
             <div className="dropdown_option_content">
-              <div className="dropdown_option_location">
-                <div>
-                  <LocationIcon />
-                  <span>Philadelphia, MI 39350</span>
-                </div>
-              </div>
-              <div className="dropdown_option_location">
-                <LocationIcon />
-                <span>Philadelphia, MI 39350</span>
-              </div>
+              
+                {list.map((data,index)=>(
+                  <div className="dropdown_option_location">
+                    <div key={index}>
+                      <LocationIcon />
+                      <span>{data.name} {data.zipCode}</span>
+                    </div>
+                  </div>
+                ))}  
+              
               <div className="search_text">
-                Find facility name with: <strong>“philadelphia” </strong>
+                Find facility name with: <strong>“philadelphiadf” </strong>
               </div>
             </div>
           </div>
