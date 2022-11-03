@@ -12,6 +12,21 @@ import LocationIcon from "../../assets/icons/location.svg";
 
 const FindTreatment = () => {
   const [searchValue, setSearchValue] = useState("");
+  const list = [
+    {
+      name:'Philadelphia,',
+      zipCode:'MI 39350'
+    },
+    {
+      name:'India,',
+      zipCode:'MI 233'
+    },
+    {
+      name:'Philadelphia,',
+      zipCode:'MI 23232'
+    }
+  ]
+  
   //const [show, setShow] = useState(false);
   //const handleModalClose = () => setShow(false);
   //const handleShow = () => setShow(tru  e);
@@ -45,6 +60,9 @@ const FindTreatment = () => {
               <div className="dropdown_option_location">
                 <LocationIcon />
                 <span>Philadelphia, MI 39350</span>
+              </div>
+              <div className="search_text">
+                Find facility name with: <strong>“philadelphia” </strong>
               </div>
             </div>
           </div>

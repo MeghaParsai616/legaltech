@@ -73,6 +73,16 @@
         top: 33px;
         cursor: pointer;
       }
+      .search_text{
+        border-image: url('../../assets/images/border-hr.png') 6;
+        border-top: 1px solid;
+        padding: 12px 0 20px 48px;
+        font-weight: 300;
+        color: $primary_label_color;
+        strong{
+          color: $primary_color_dark;
+        }
+      }
     }
   }
   .right_container {
