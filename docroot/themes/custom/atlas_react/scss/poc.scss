@@ -275,6 +275,13 @@ p.rounded {
     line-height: 28px;
 }
 
+@mixin atlas-search-para-Mob{
+    @include media-breakpoint-down(md) {
+        font-size: 16px;
+        line-height: 24px;
+       }
+}
+
 @mixin heading-h3 {
     font-weight: 500;
     font-size: 32px;
@@ -323,6 +330,7 @@ p.rounded {
         .search_atlas-para1 {
             @include atlas-search-para;
             margin-bottom: 8px ;
+            @include atlas-search-para-Mob;
         }
 
         .search_atlas-para2 {
@@ -332,6 +340,7 @@ p.rounded {
             }
 
             @include atlas-search-para;
+            @include atlas-search-para-Mob;
         }
     }
 
