@@ -162,6 +162,21 @@
         padding: 8px;
         margin: 0px -5px;
       }
+      @include media-breakpoint-down(sm) {
+        font-size: 12px;
+        strong{
+          padding-right: 0px;
+        }
+        img{
+          margin: 0 5px;
+        }
+      }
+      @media (max-width: 401px) { 
+        font-size: 10px;
+        strong{
+          font-size: 11px;
+        }
+      }
     }
   }
 }
