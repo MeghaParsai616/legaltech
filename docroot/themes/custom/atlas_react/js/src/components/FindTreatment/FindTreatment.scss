@@ -113,7 +113,6 @@
       top: 48px;
       left: 61px;
       width: calc(100% - 60px);
-      max-width: 560px;
       @include media-breakpoint-down(xl) {
         top: 36px;
         left: 25px;
