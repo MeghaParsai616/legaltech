@@ -6,7 +6,7 @@ import FindTreatment from './components/FindTreatment/FindTreatment';
 import DrupalProjectStats from './components/DrupalProjectStats';
 import NodeListOnly from "./components/NodeListOnly";
 import NodeReadWrite from "./components/NodeReadWrite";
-import RandomImg from './components/FindTreatment/RandomImg';
+import RandomImg from './components/Facility/RandomImg';
 
 const Main = hot(() => (
   <>
