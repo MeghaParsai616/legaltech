@@ -188,7 +188,7 @@ p.rounded {
 }
 
 #navbar-top {
-    background: #EDF7F5;
+    background: $brand-light-teal;
     padding-bottom: 0;
 }
 
@@ -203,7 +203,7 @@ p.rounded {
     }
     .logo-text {
         text-transform: uppercase;
-        color: #0C867D;
+        color: $primary_color;
         font-weight: 300;
         font-size: 10px;
         line-height: 10px;
@@ -220,6 +220,7 @@ p.rounded {
         border-radius: 8px;
         margin-top: 10px;
         margin-right: -20px;
+        color: $primary_color_dark;
     }
 }
 
@@ -231,9 +232,49 @@ p.rounded {
 .header-helpline {
     display: flex;
     flex-direction: row;
-    padding: 16px 0px 16px 0px;
-    background: #EDF7F5;
+    padding: 13px 0px 13px 0px;
+    background: $brand-light-teal;
     width: 100%;
+    color: $black;
+    &-text-up {
+        font-weight: 300;
+        font-size: 14px;
+        margin-right: 3px;
+        @include media-breakpoint-down(sm) {
+            margin-right: 0;
+        }
+        & strong {
+            font-weight: 500;
+            font-size: 16px;
+            margin-left: 3px;
+        }
+    }
+    & .container {
+        align-items: center;
+        display: inline-flex;
+        @include media-breakpoint-down(sm) {
+            display: inline-block;
+        }
+    }
+    &-text-down {
+        font-weight: 300;
+        font-size: 14px;
+        & strong {
+            font-weight: 500;
+            font-size: 14px;
+            margin-left: 3px;
+        }
+    }
+    &-text-up,
+    &-text-down {
+        display: inline-flex;
+        align-items: center;
+        @include media-breakpoint-down(sm) {
+            text-align: center;
+            width: 100%;
+            justify-content: center;
+        }
+    }
 }
 
 .region-featured-top-two {
@@ -273,7 +314,7 @@ p.rounded {
 }
 
 .featured_block_one {
-    background-color: #EDF7F5;
+    background-color: $brand-light-teal;
 }
 
 @mixin atlas-search-para {
@@ -286,8 +327,8 @@ p.rounded {
     @include media-breakpoint-down(md) {
         font-size: 16px;
         line-height: 24px;
-       }
     }
+}
 
 @mixin heading-h3 {
     font-weight: 500;
