@@ -30,9 +30,9 @@ h2 {
 
 #page footer.site-footer {
     background-color: $brand-dark-blue;
-    padding: 5.25rem 0 9.25rem 0;
+    padding: 2.5rem 0 9.25rem 0;
     @include media-breakpoint-down(sm) {
-        padding: 2.25rem 0.5rem 6.75rem 0.5rem;
+        padding: 3rem 0.5rem 6.75rem 0.5rem;
     }
     p {
         text-align: center;
@@ -45,6 +45,17 @@ h2 {
     }
     .footer-main {
         font-size: 14px;
+        &-sign-up-text {
+            margin-bottom: 8px;
+            @include media-breakpoint-down(sm) {
+                margin-bottom: 32px;
+            }
+        }
+        a {
+            color: $brand-white;
+            text-decoration: none;
+            font-weight: 700;
+        }
         &-logo {
             text-align: center;
             position: relative;
@@ -177,7 +188,7 @@ p.rounded {
 }
 
 #navbar-top {
-    background: #EDF7F5;
+    background: $brand-light-teal;
     padding-bottom: 0;
 }
 
@@ -192,7 +203,7 @@ p.rounded {
     }
     .logo-text {
         text-transform: uppercase;
-        color: #0C867D;
+        color: $primary_color;
         font-weight: 300;
         font-size: 10px;
         line-height: 10px;
@@ -209,20 +220,61 @@ p.rounded {
         border-radius: 8px;
         margin-top: 10px;
         margin-right: -20px;
+        color: $primary_color_dark;
     }
 }
 
-  .world-icon {
-      position: relative;
-      right:68px;
-  }
+.world-icon {
+    position: relative;
+    right: 68px;
+}
 
 .header-helpline {
     display: flex;
     flex-direction: row;
-    padding: 16px 0px 16px 0px;
-    background: #EDF7F5;
+    padding: 13px 0px 13px 0px;
+    background: $brand-light-teal;
     width: 100%;
+    color: $black;
+    &-text-up {
+        font-weight: 300;
+        font-size: 14px;
+        margin-right: 3px;
+        @include media-breakpoint-down(sm) {
+            margin-right: 0;
+        }
+        & strong {
+            font-weight: 500;
+            font-size: 16px;
+            margin-left: 3px;
+        }
+    }
+    & .container {
+        align-items: center;
+        display: inline-flex;
+        @include media-breakpoint-down(sm) {
+            display: inline-block;
+        }
+    }
+    &-text-down {
+        font-weight: 300;
+        font-size: 14px;
+        & strong {
+            font-weight: 500;
+            font-size: 14px;
+            margin-left: 3px;
+        }
+    }
+    &-text-up,
+    &-text-down {
+        display: inline-flex;
+        align-items: center;
+        @include media-breakpoint-down(sm) {
+            text-align: center;
+            width: 100%;
+            justify-content: center;
+        }
+    }
 }
 
 .display-none{
@@ -259,7 +311,6 @@ p.rounded {
 .featured-top {
     .region {
         flex-direction: column;
-
     }
 }
 
@@ -268,15 +319,20 @@ p.rounded {
 }
 
 .featured_block_one {
-
-    background-color: #EDF7F5;
+    background-color: $brand-light-teal;
 }
-
 
 @mixin atlas-search-para {
     font-weight: 300;
     font-size: 18px;
     line-height: 28px;
+}
+
+@mixin atlas-search-para-Mob {
+    @include media-breakpoint-down(md) {
+        font-size: 16px;
+        line-height: 24px;
+    }
 }
 
 @mixin heading-h3 {
@@ -289,58 +345,48 @@ p.rounded {
     padding: 32px 0px;
     font-family: 'Roboto';
     color: #000000;
-
     @include media-breakpoint-down(md) {
         padding: 32px 20px;
     }
-
     .left_container {
         margin: auto;
         padding: 0px 137px 0px 12px;
-
         @include media-breakpoint-down(xl) {
             padding: 0px 0px 0px 12px;
         }
-
         @include media-breakpoint-down(md) {
             padding: 0px;
         }
-
         .search_atlas-heading {
             font-style: normal;
             @include heading-h3;
             padding-bottom: 8px;
-
             @include media-breakpoint-down(lg) {
                 padding-right: 0px;
             }
-
             @include media-breakpoint-down(md) {
                 padding-right: 0px;
                 font-size: 24px;
                 line-height: 28px;
                 text-align: left;
             }
-
         }
-
         .search_atlas-para1 {
             @include atlas-search-para;
-            margin-bottom: 8px ;
+            margin-bottom: 8px;
+            @include atlas-search-para-Mob;
         }
-
         .search_atlas-para2 {
             a {
                 text-decoration: none !important;
                 color: #0C5186 !important;
+                font-weight: 500 !important;
             }
-
             @include atlas-search-para;
+            @include atlas-search-para-Mob;
         }
     }
-
     .right_container {
-
         @include media-breakpoint-down(md) {
             padding: 0px;
         }
@@ -351,109 +397,90 @@ p.rounded {
     font-family: 'Roboto';
     font-style: normal;
     padding: 24px 0px;
-
-    .left_container {
-        position: relative;
-
-        .img {
-            //height :490
-            width: 380px;
-            background-color: rgba(250, 227, 197, 0.5);
-            border-radius: 100%;
-
-            // width: 382px;
-            // background-color: rgba(250, 227, 197, 0.5);
-            // border-radius: 63%;
-            .first-txt {
-                font-family: 'Roboto';
-                font-style: normal;
-                font-weight: 400;
-                font-size: 22px;
-                line-height: 20px;
-                position: absolute;
-                top: 134px;
-                padding: 14px;
-                left: 293px;
-                background-color: white;
-                border-radius: 60px;
-            }
-
-            .second-txt {
-                font-family: 'Roboto';
-                font-style: normal;
-                font-weight: 400;
-                font-size: 22px;
-                line-height: 20px;
-                position: absolute;
-                top: 257px;
-                padding: 0.875rem;
-                right: 114px;
-                background-color: white;
-                border-radius: 60px;
-            }
-
-            .third-txt {
-                font-family: 'Roboto';
-                font-style: normal;
-                font-weight: 400;
-                font-size: 22px;
-                line-height: 20px;
-                position: absolute;
-                bottom: 62px;
-                padding: 0.875rem;
-                left: 100px;
-                background-color: white;
-                border-radius: 60px;
-            }
-        }
+    @include media-breakpoint-down(sm) {
+        padding-bottom: 0;
     }
-
     .right_container {
         text-align: center;
         margin: auto;
-
+        @include media-breakpoint-between(lg,
+        xxl) {
+            padding: 0px 37px 0px 0px;
+        }
+        @include media-breakpoint-between(md,
+        lg) {
+            padding-right: 35px;
+        }
         @include media-breakpoint-down(md) {
             padding-top: 27px;
         }
-
+        @include media-breakpoint-down(sm) {
+            padding-left: 24px;
+        }
         .understanding_treatment_heading {
             @include heading-h3;
-
+            @include media-breakpoint-down(sm) {
+                padding: 0 24px;
+            }
             @include media-breakpoint-down(md) {
                 font-weight: 500;
                 font-size: 24px;
                 line-height: 28px;
             }
-
             .understanding_treatment--textcolor {
                 color: #0C867D;
             }
         }
-
         .understanding_treatment_para {
             font-weight: 300;
             font-size: 32px;
             line-height: 36px;
-
             @include media-breakpoint-down(md) {
                 font-size: 24px;
                 line-height: 28px;
             }
+            @include media-breakpoint-down(sm) {
+                padding: 0 24px;
+            }
         }
-
         .find_type {
             font-weight: 300;
             font-size: 18px;
             line-height: 28px;
             margin: 40px;
-            padding: 24px;
+            padding: 24px 96px;
             color: #4E446D;
-
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
             @include media-breakpoint-down(md) {
                 font-size: 14px;
                 line-height: 20px;
             }
-
+            @include media-breakpoint-down(sm) {
+                padding: 24px 0 0 0;
+                margin: 0;
+            }
+            .item1,
+            .item2,
+            .item3 {
+                flex: 0 0 20%;
+            }
+            .item4 {
+                flex: 0 0 25%;
+            }
+            @include media-breakpoint-down(sm) {
+                .item1,
+                .item2,
+                .item3,
+                .item4 {
+                    flex: 0 0 43%;
+                    padding-bottom: 64px;
+                    padding-right: 24px;
+                }
+            }
         }
     }
 }
