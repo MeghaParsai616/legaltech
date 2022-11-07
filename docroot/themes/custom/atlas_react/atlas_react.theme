@@ -46,10 +46,9 @@ function atlas_react_form_system_theme_settings_alter(&$form, FormStateInterface
 }
 
 function atlas_react_theme_suggestions_page_alter(array &$suggestions, array $variables) {
-  $param = \Drupal::routeMatch()->getRouteName();
-  if ($param == 'assessment_tool.assessment') {
+  $current_path = \Drupal::service('path.current')->getPath();
+  if (in_array($current_path,['/location-details','/assessment'])) {
     $suggestions[] = 'page' . '__' . 'react';
   }
-
   return $suggestions;
 }

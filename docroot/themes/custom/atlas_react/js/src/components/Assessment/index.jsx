@@ -1,11 +1,16 @@
 import React from "react";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import Header from "./header";
+import LocationDetails from "./LocationDetailPage";
 
 const Assesment = () => {
   return (
-    <>
-      <div>Assessment page</div>
-      <div>asfadsf</div>
-    </>
+    <Router>
+      <Routes>
+        <Route path="/assessment" element={<Header />} />
+        <Route path="/location-details" element={<LocationDetails />} />
+      </Routes>
+    </Router>
   );
 };
 

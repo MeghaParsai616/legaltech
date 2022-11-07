@@ -26,14 +26,6 @@
   "dependencies": {
     "@svgr/webpack": "^5.4.0",
     "bootstrap": "^5.2.2",
-    "react": "^16.12.0",
-    "react-bootstrap": "^2.5.0",
-    "react-dom": "^16.12.0",
-    "react-hot-loader": "^4.12.19",
-    "sass": "^1.55.0",
-    "sass-loader": "10.1.1",
-    "svg-loader": "^0.0.2",
-    "url-loader": "4.1.1",
     "browser-sync": "^2.24.7",
     "del": "^3.0.0",
     "gulp": "^4.0.0",
@@ -50,6 +42,15 @@
     "gulp-uglify": "^3.0.0",
     "merge-stream": "^1.0.1",
     "postcss-inline-svg": "^4.1.0",
-    "postcss-pxtorem": "^5.1.1"
+    "postcss-pxtorem": "^5.1.1",
+    "react": "^16.12.0",
+    "react-bootstrap": "^2.5.0",
+    "react-dom": "^16.12.0",
+    "react-hot-loader": "^4.12.19",
+    "react-router-dom": "^6.4.3",
+    "sass": "^1.55.0",
+    "sass-loader": "10.1.1",
+    "svg-loader": "^0.0.2",
+    "url-loader": "4.1.1"
   }
 }
