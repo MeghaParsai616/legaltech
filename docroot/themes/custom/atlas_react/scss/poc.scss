@@ -286,13 +286,23 @@ p.rounded {
     @include media-breakpoint-down(md) {
         font-size: 16px;
         line-height: 24px;
+       }
     }
+@mixin understanding-treatment-img-text {
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 20px;
 }
 
 @mixin heading-h3 {
     font-weight: 500;
     font-size: 32px;
     line-height: 36px;
+}
+
+@mixin understanding-treatment-tab-text {
+    font-size: 16px;
+    line-height: 18px;
 }
 
 .search_atlas {
@@ -334,6 +344,7 @@ p.rounded {
             a {
                 text-decoration: none !important;
                 color: #0C5186 !important;
+                font-weight: 500 !important;
             }
             @include atlas-search-para;
             @include atlas-search-para-Mob;
@@ -350,6 +361,9 @@ p.rounded {
     font-family: 'Roboto';
     font-style: normal;
     padding: 24px 0px;
+    @include media-breakpoint-down(sm) {
+        padding-bottom: 0;
+    }
     .left_container {
         position: relative;
         .img {
@@ -360,6 +374,10 @@ p.rounded {
             // width: 382px;
             // background-color: rgba(250, 227, 197, 0.5);
             // border-radius: 63%;
+            img {
+                width: 97%;
+                height: auto;
+            }
             .first-txt {
                 font-family: 'Roboto';
                 font-style: normal;
@@ -369,9 +387,17 @@ p.rounded {
                 position: absolute;
                 top: 134px;
                 padding: 14px;
-                left: 293px;
-                background-color: white;
+                left: 52%;
+                background-color: $brand-white;
                 border-radius: 60px;
+                box-shadow: 5px 5px #e7eef3;
+                @include media-breakpoint-between(md,
+                lg) {
+                    @include understanding-treatment-tab-text;
+                }
+                @include media-breakpoint-down(md) {
+                    @include understanding-treatment-img-text;
+                }
             }
             .second-txt {
                 font-family: 'Roboto';
@@ -382,9 +408,17 @@ p.rounded {
                 position: absolute;
                 top: 257px;
                 padding: 0.875rem;
-                right: 114px;
-                background-color: white;
+                right: 7%;
+                background-color: $brand-white;
                 border-radius: 60px;
+                box-shadow: 5px 5px #edecf0;
+                @include media-breakpoint-between(md,
+                lg) {
+                    @include understanding-treatment-tab-text;
+                }
+                @include media-breakpoint-down(md) {
+                    @include understanding-treatment-img-text;
+                }
             }
             .third-txt {
                 font-family: 'Roboto';
@@ -395,20 +429,44 @@ p.rounded {
                 position: absolute;
                 bottom: 62px;
                 padding: 0.875rem;
-                left: 100px;
-                background-color: white;
+                left: 17%;
+                background-color: $brand-white;
                 border-radius: 60px;
+                box-shadow: 5px 5px #edf7f6;
+                @include media-breakpoint-between(md,
+                lg) {
+                    @include understanding-treatment-tab-text;
+                    bottom: 11%;
+                    left: 17%;
+                }
+                @include media-breakpoint-down(md) {
+                    @include understanding-treatment-img-text;
+                }
             }
         }
     }
     .right_container {
         text-align: center;
         margin: auto;
+        @include media-breakpoint-between(lg,
+        xxl) {
+            padding: 0px 37px 0px 0px;
+        }
+        @include media-breakpoint-between(md,
+        lg) {
+            padding-right: 35px;
+        }
         @include media-breakpoint-down(md) {
             padding-top: 27px;
         }
+        @include media-breakpoint-down(sm) {
+            padding-left: 24px;
+        }
         .understanding_treatment_heading {
             @include heading-h3;
+            @include media-breakpoint-down(sm) {
+                padding: 0 24px;
+            }
             @include media-breakpoint-down(md) {
                 font-weight: 500;
                 font-size: 24px;
@@ -426,17 +484,47 @@ p.rounded {
                 font-size: 24px;
                 line-height: 28px;
             }
+            @include media-breakpoint-down(sm) {
+                padding: 0 24px;
+            }
         }
         .find_type {
             font-weight: 300;
             font-size: 18px;
             line-height: 28px;
             margin: 40px;
-            padding: 24px;
+            padding: 24px 96px;
             color: #4E446D;
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
             @include media-breakpoint-down(md) {
                 font-size: 14px;
                 line-height: 20px;
+            }
+            @include media-breakpoint-down(sm) {
+                padding: 24px 0 0 0;
+                margin: 0;
+            }
+            .item1,
+            .item2,
+            .item3 {
+                flex: 0 0 20%;
+            }
+            .item4 {
+                flex: 0 0 25%;
+            }
+            @include media-breakpoint-down(sm) {
+                .item1,
+                .item2,
+                .item3,
+                .item4 {
+                    flex: 0 0 43%;
+                    padding-bottom: 64px;
+                    padding-right: 24px;
+                }
             }
         }
     }
