@@ -1,7 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Textbox } from "../common";
-//import { Button } from "react-bootstrap";
-//import InfoModal from "./Modal/InfoModal";
+import { Textbox, Modal } from "../common";
 import CloseIcon from "../../assets/icons/close.svg";
 import LocationIcon from "../../assets/icons/location.svg";
 import TreatmentIcon from "../../assets/icons/treatment.svg";
@@ -10,9 +8,9 @@ import "./FindTreatment.scss";
 
 const FindTreatment = () => {
   const [searchValue, setSearchValue] = useState("");
-  //const [show, setShow] = useState(false);
-  //const handleModalClose = () => setShow(false);
-  //const handleShow = () => setShow(tru  e);
+  const [show, setShow] = useState(false);
+  const handleModalClose = () => setShow(false);
+  const handleShow = () => setShow(true);
   const [list, setList] = useState([]);
   const [originalList, setOriginalList] = useState([]);
   const [searchType, setSearchType] = useState("location");
@@ -60,9 +58,9 @@ const FindTreatment = () => {
   };
 
   const searchTypeChangeHandler = (type) => {
-    setSearchType(type)
-    setLocationHandler(type)
-  }
+    setSearchType(type);
+    setLocationHandler(type);
+  };
 
   const handleSearchChange = (e) => {
     setSearchValue(e.target.value);
@@ -132,11 +130,11 @@ const FindTreatment = () => {
           {searchValue.length > 2 && (
             <div className="search_text">
               {searchType === "location" ? (
-                <span onClick={()=>searchTypeChangeHandler('treatment')}>
+                <span onClick={() => searchTypeChangeHandler("treatment")}>
                   Find facility name with: <strong>“{searchValue}” </strong>
                 </span>
               ) : (
-                <span onClick={()=>searchTypeChangeHandler('location')}>
+                <span onClick={() => searchTypeChangeHandler("location")}>
                   Find location name with: <strong>“{searchValue}” </strong>
                 </span>
               )}
@@ -144,14 +142,25 @@ const FindTreatment = () => {
           )}
         </div>
       </div>
+      {show && (
+        <Modal show={show} handleClose={handleModalClose}>
+          <div className="info_modal_body">
+            <h2 className="modal_title">Let's try something else.</h2>
+            <p className="modal_description">
+              We weren't able to match you to a facility within ATLAS. Please
+              check{" "}
+              <a href="https://findtreatment.gov/" target="_blank">
+                this resource
+              </a>{" "}
+              to find the help you need.
+            </p>
+          </div>
+        </Modal>
+      )}
+      <button variant="primary" onClick={handleShow}>
+        open modal
+      </button>
     </div>
-    //  Info Modal
-    //   <Button variant="primary" onClick={handleShow}>
-    //     open modal
-    //   </Button>
-    //   <InfoModal show={show} handleClose={handleModalClose} />
-    //   */}
-    // </div>
   );
 };
 

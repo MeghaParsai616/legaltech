@@ -34,6 +34,7 @@
     }
     .dropdown {
       //display: inline-block;
+      max-width: 632px;
       &_content {
         min-width: 230px;
         overflow: auto;
@@ -240,4 +241,31 @@
       }
     }
   }
+  .info_modal_body{
+    .modal_title{
+      font-size: 32px;
+      text-align: center;
+      color:$black;
+      margin: 8px 0 14px;
+      line-height: 36px;
+    }
+    .modal_description{
+      padding: 0 102px;
+      text-align: center;
+      color:$black;
+      line-height: 24px;
+      font-size: 16px;
+      font-weight: 300;
+      margin-bottom: 10px;
+      a{
+        font-weight: 500;
+        color: $blue;
+        text-decoration: none;
+      }
+      @include media-breakpoint-down(md) {
+        padding: 0px;
+      }
+    }
+  }
 }
+
