@@ -335,6 +335,7 @@ p.rounded {
             a {
                 text-decoration: none !important;
                 color: #0C5186 !important;
+                font-weight: 500 !important;
             }
             @include atlas-search-para;
             @include atlas-search-para-Mob;

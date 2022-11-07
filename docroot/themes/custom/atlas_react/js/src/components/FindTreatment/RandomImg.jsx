@@ -11,7 +11,7 @@ const RandomImg = () => {
   const image = [RandomImg_0, RandomImg_1, RandomImg_2,RandomImg_3];
   const random = Math.floor(Math.random() * image.length);
   setimageUrl(image[random]);
-  });
+  }, []);
  
   return (
   <div>
