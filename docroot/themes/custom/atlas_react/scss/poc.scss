@@ -275,6 +275,13 @@ p.rounded {
     line-height: 28px;
 }
 
+@mixin atlas-search-para-Mob{
+    @include media-breakpoint-down(md) {
+        font-size: 16px;
+        line-height: 24px;
+       }
+}
+
 @mixin heading-h3 {
     font-weight: 500;
     font-size: 32px;
@@ -284,6 +291,7 @@ p.rounded {
 .search_atlas {
     padding: 32px 0px;
     font-family: 'Roboto';
+    color: #000000;
 
     @include media-breakpoint-down(md) {
         padding: 32px 20px;
@@ -304,6 +312,7 @@ p.rounded {
         .search_atlas-heading {
             font-style: normal;
             @include heading-h3;
+            padding-bottom: 8px;
 
             @include media-breakpoint-down(lg) {
                 padding-right: 0px;
@@ -320,7 +329,8 @@ p.rounded {
 
         .search_atlas-para1 {
             @include atlas-search-para;
-
+            margin-bottom: 8px ;
+            @include atlas-search-para-Mob;
         }
 
         .search_atlas-para2 {
@@ -330,6 +340,7 @@ p.rounded {
             }
 
             @include atlas-search-para;
+            @include atlas-search-para-Mob;
         }
     }
 
