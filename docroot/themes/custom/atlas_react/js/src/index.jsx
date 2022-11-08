@@ -6,11 +6,11 @@ import FindTreatment from "./components/FindTreatment/FindTreatment";
 import DrupalProjectStats from "./components/DrupalProjectStats";
 import NodeListOnly from "./components/NodeListOnly";
 import NodeReadWrite from "./components/NodeReadWrite";
-import Assesment from "./components/Assessment";
+import Assessment from "./components/Assessment/index";
 import RandomImg from "./components/Facility/RandomImg";
 
 const Main = hot(() => <>{<></>}</>);
 
 ReactDOM.render(<FindTreatment />, document.getElementById("find-treatment"));
-ReactDOM.render(<Assesment />, document.getElementById("assessment"));
+ReactDOM.render(<Assessment />, document.getElementById("assessment"));
 ReactDOM.render(<RandomImg />, document.getElementById("random-images"));
