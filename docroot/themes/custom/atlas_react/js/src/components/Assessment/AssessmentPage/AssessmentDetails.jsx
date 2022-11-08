@@ -1,12 +1,14 @@
 import React from "react";
 import { Textbox } from "../../common";
 import AssementHeader from "./AssesmentHeader";
-import AssessmentResult from "./AssesmentHeaderResult";
+import AssessmentResult from "./AssesmentResult";
+import AssessmentQuestionaire from "./AssessmentQuestionaire";
 
 const AssessmentDetails = () => {
   return (
     <>
       <AssementHeader />
+      <AssessmentQuestionaire />
       <AssessmentResult />
     </>
   );
