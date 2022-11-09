@@ -455,14 +455,6 @@ p.rounded {
             flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
-            @include media-breakpoint-down(md) {
-                font-size: 14px;
-                line-height: 20px;
-            }
-            @include media-breakpoint-down(sm) {
-                padding: 24px 0 0 0;
-                margin: 0;
-            }
             .item1,
             .item2,
             .item3 {
@@ -470,6 +462,58 @@ p.rounded {
             }
             .item4 {
                 flex: 0 0 25%;
+            }
+            @include media-breakpoint-between(xl, xxl) {
+                margin: 40px 16px;
+                padding: 24px 0px;
+                
+                .item1{
+                    flex: 0 0 20%;
+                }
+                .item2{
+                    flex: 0 0 35%;
+                }
+                .item3 {
+                    flex: 0 0 16%;
+                }
+                .item4 {
+                    flex: 0 0 25%;
+                }
+              
+            }
+            @include media-breakpoint-between(lg, xl) {
+                margin: 8px 10px;
+                padding: 24px 0px;
+              
+            }
+            @include media-breakpoint-between(md, lg) {
+                margin: 8px 16px;
+                padding: 24px 0px;
+                
+                .item1{
+                    flex: 0 0 41%;
+                    padding-bottom: 20px;
+                }
+                .item2{
+                    flex: 0 0 53%;
+                    padding-bottom: 20px;
+                }
+                .item3 {
+                    flex: 0 0 45%;
+                }
+                .item4 {
+                    flex: 0 0 50%;
+                }
+              
+            }
+           
+            @include media-breakpoint-down(md) {
+                font-size: 14px;
+                line-height: 20px;
+            }
+            @include media-breakpoint-down(sm) {
+                padding: 24px 0 0 0;
+                margin: 0;
             }
             @include media-breakpoint-down(sm) {
                 .item1,
