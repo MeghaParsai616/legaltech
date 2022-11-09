@@ -1,6 +1,7 @@
 global-styling:
   version: VERSION
-  js: 
+  js:
+    js/popper.min.js: { weight: -50 }
     js/bootstrap.min.js: { weight: -48 }
     js/barrio.js: {}
     js/custom.js: {}
@@ -10,13 +11,12 @@ global-styling:
   dependencies:
     - core/jquery
     - core/drupal
-    - core/popperjs
-    
+
 # Include React app assets compiled by a JavaScript toolchain.
 react_app:
   version: VERSION
   js:
-    js/dist/main.min.js: {minified: true}
+    js/dist/main.min.js: { minified: true }
 
 # Include development mode React app assets compiled by a JavaScript toolchain.
 # @see react_example_theme_page_attachments_alter() in
@@ -24,7 +24,7 @@ react_app:
 react_app_dev:
   version: VERSION
   js:
-    js/dist_dev/main.min.js: {minified: true}
+    js/dist_dev/main.min.js: { minified: true }
 
 # ------------------------------------------------------------------------------
 # Alternative method; Include React via CDN
@@ -37,9 +37,12 @@ react_external:
   version: 16.x
   header: true
   js:
-    https://unpkg.com/react@16/umd/react.production.min.js: { external: true, minified: true }
-    https://unpkg.com/react-dom@16/umd/react-dom.production.min.js: { external: true, minified: true }
-    https://unpkg.com/babel-standalone@6/babel.min.js: { external: true, minified: true }
+    https://unpkg.com/react@16/umd/react.production.min.js:
+      { external: true, minified: true }
+    https://unpkg.com/react-dom@16/umd/react-dom.production.min.js:
+      { external: true, minified: true }
+    https://unpkg.com/babel-standalone@6/babel.min.js:
+      { external: true, minified: true }
 
 # Include a React/JavaScript application without using a JavaScript toolchain.
 react_app_simple:
