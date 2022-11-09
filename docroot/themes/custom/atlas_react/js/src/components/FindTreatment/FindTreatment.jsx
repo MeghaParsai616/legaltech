@@ -3,9 +3,11 @@ import { Textbox, Modal } from "../common";
 import CloseIcon from "../../assets/icons/close.svg";
 import LocationIcon from "../../assets/icons/location.svg";
 import TreatmentIcon from "../../assets/icons/treatment.svg";
-
+import API from "../../utils/API";
+import { LOCATION_LIST_API } from "../../utils/APIRouter";
 import "./FindTreatment.scss";
 
+let api = new API();
 const FindTreatment = () => {
   const [searchValue, setSearchValue] = useState("");
   const [show, setShow] = useState(false);
@@ -22,6 +24,7 @@ const FindTreatment = () => {
   const setLocationHandler = (searchType) => {
     let list = [];
     if (searchType === "location") {
+      
       list = [
         {
           name: "Philadelphia,",
@@ -65,6 +68,15 @@ const FindTreatment = () => {
   const handleSearchChange = (e) => {
     setSearchValue(e.target.value);
     highlight(e.target.value);
+    if(e.target.value.length > 3)
+      api.post(LOCATION_LIST_API, { name: searchValue }).then((result) => {
+        if(result && result.length){
+          console.log(result[0], "result");
+          list.forEach((data) => {
+            data.value = data.name + " " + data.zipCode;
+          });
+        }
+      });
   };
 
   const handleCloseClick = (e) => {
