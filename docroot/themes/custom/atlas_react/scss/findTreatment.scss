@@ -1,4 +1,4 @@
-@import "../../utils/constants.scss";
+@import "./variables.scss";
 
 
 .find_treatment_container {
@@ -33,6 +33,48 @@
       }
     }
     .dropdown {
+      //display: inline-block;
+      max-width: 632px;
+      &_content {
+        min-width: 230px;
+        overflow: auto;
+        z-index: 1;
+      }
+      &_option_content {
+        position: absolute;
+        background: $white;
+        width: 100%;
+        margin-top: 6px;
+        border-radius: 8px;
+        border: 1px solid $primary_border_color;
+        padding: 31px 0 0 0;
+      }
+      &_option_list {
+        max-height: 315px;
+        overflow: auto;
+      }
+      &_option {
+        margin-top: 16px;
+        &_location {
+          padding-bottom: 38px;
+          &:last-child {
+            padding-bottom: 23px;
+          }
+          .text {
+            padding-left: 7px;
+            font-size: 16px;
+            line-height: 24px;
+            color: $primary_color_dark;
+            font-weight: 300;
+          }
+          .highlight {
+            font-weight: 500;
+          }
+          svg{
+            margin: 0 8px 0 23px;
+          }
+        }
+      }
       & .textbox {
         input {
           font-size: 16px;
@@ -42,7 +84,27 @@
           max-width: 632px;
         }
       }
+      .close_icon {
+        position: absolute;
+        right: 20px;
+        top: 33px;
+        cursor: pointer;
+      }
+      .search_text{
+        border-image: url('../js/src/assets/images/border-hr.png') 6;
+        border-top: 1px solid;
+        padding: 12px 0 20px 48px;
+        font-weight: 300;
+        color: $primary_label_color;
+        strong{
+          color: $primary_color_dark;
+        }
+        span{
+          cursor: pointer;
+        }
+      }
     }
+
   }
   .right_container {
     margin-top: 30px;
@@ -132,6 +194,7 @@
       font-size: 16px;
       font-weight: 300;
       margin-left: 60px;
+      margin-bottom: 50px;
       align-items: center;
       padding: 10px 16px;
       color:$primary_color_dark;
@@ -186,4 +249,31 @@
       }
     }
   }
+  .info_modal_body{
+    .modal_title{
+      font-size: 32px;
+      text-align: center;
+      color:$black;
+      margin: 8px 0 14px;
+      line-height: 36px;
+    }
+    .modal_description{
+      padding: 0 102px;
+      text-align: center;
+      color:$black;
+      line-height: 24px;
+      font-size: 16px;
+      font-weight: 300;
+      margin-bottom: 10px;
+      a{
+        font-weight: 500;
+        color: $blue;
+        text-decoration: none;
+      }
+      @include media-breakpoint-down(md) {
+        padding: 0px;
+      }
+    }
+  }
 }
+
