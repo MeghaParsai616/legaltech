@@ -1,7 +1,5 @@
 import React from "react";
 import CloseIcon from "../../../assets/icons/close.svg";
-import "../../../../../scss/modal.scss";
-
 
 export const Modal = (props) => {
   const handleClose = () => props.handleClose();

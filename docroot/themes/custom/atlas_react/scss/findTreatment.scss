@@ -12,7 +12,7 @@
       font-size: 65px;
       line-height: 72px;
       padding-bottom: 24px;
-      color: #000000;
+      color: $black;
       @include media-breakpoint-down(xl) {
         font-size: 48px;
         line-height: 52px;
