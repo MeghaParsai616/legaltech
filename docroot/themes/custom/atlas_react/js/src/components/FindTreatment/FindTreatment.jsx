@@ -5,7 +5,6 @@ import LocationIcon from "../../assets/icons/location.svg";
 import TreatmentIcon from "../../assets/icons/treatment.svg";
 import API from "../../utils/API";
 import { LOCATION_LIST_API, FACILITIES_LIST_API } from "../../utils/APIRouter";
-import "../../../../scss/findTreatment.scss";
 
 let api = new API();
 const FindTreatment = () => {
