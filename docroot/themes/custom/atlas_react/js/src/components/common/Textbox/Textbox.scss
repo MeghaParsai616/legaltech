@@ -1,4 +1,5 @@
-@import "../../../utils/constants.scss";
+@import "../../../../../scss/variables.scss";
+
 
 .textbox {
   position: relative;
@@ -15,6 +16,10 @@
     color: $primary_color_dark;
     box-sizing: border-box;
     font-weight: 500;
+    font-size: 16px;
+    padding: 28px 16px;
+    width: 100%;
+    height: 80px;      
     &:focus {
       border-color: $border_color_focus;
       outline: unset;
