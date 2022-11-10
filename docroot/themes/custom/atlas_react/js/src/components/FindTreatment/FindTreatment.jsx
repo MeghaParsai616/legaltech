@@ -254,19 +254,21 @@ const FindTreatment = () => {
         </div>
       </div>
       {showIframe && (
-        <Modal show={showIframe} handleClose={handleIframeModalClose}>
-          <div className="info_modal_body">
-            <div className="iframe-div align-items-center justify-content-cente">
-              <iframe
-                src={iframSrc}
-                className="iframe-auto"
-                webkitallowfullscreen="true"
-                mozallowfullscreen="true"
-                allowFullScreen={true}
-              ></iframe>
+        <div className="i-frame-modal">
+          <Modal show={showIframe} handleClose={handleIframeModalClose}>
+            <div className="info_modal_body">
+              <div className="iframe-div align-items-center justify-content-cente">
+                <iframe
+                  src={iframSrc}
+                  className="iframe-auto"
+                  webkitallowfullscreen="true"
+                  mozallowfullscreen="true"
+                  allowFullScreen={true}
+                ></iframe>
+              </div>
             </div>
-          </div>
-        </Modal>
+          </Modal>
+        </div>
       )}
     </>
   );
