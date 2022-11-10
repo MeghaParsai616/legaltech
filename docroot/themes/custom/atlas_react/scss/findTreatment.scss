@@ -1,4 +1,4 @@
-@import "../../../../scss/variables.scss";
+@import "./variables.scss";
 
 
 .find_treatment_container {
@@ -91,7 +91,7 @@
         cursor: pointer;
       }
       .search_text{
-        border-image: url('../../assets/images/border-hr.png') 6;
+        border-image: url('../js/src/assets/images/border-hr.png') 6;
         border-top: 1px solid;
         padding: 12px 0 20px 48px;
         font-weight: 300;

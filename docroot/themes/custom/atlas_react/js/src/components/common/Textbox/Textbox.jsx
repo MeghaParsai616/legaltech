@@ -1,5 +1,5 @@
 import React from "react";
-import "./Textbox.scss";
+import "../../../../../scss/textbox.scss";
 
 export const Textbox = ({ label, onChange, value }) => {
   return (
