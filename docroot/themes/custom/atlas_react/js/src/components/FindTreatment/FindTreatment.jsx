@@ -4,7 +4,7 @@ import CloseIcon from "../../assets/icons/close.svg";
 import LocationIcon from "../../assets/icons/location.svg";
 import TreatmentIcon from "../../assets/icons/treatment.svg";
 import API from "../../utils/API";
-import { LOCATION_LIST_API } from "../../utils/APIRouter";
+import { LOCATION_LIST_API, FACILITIES_LIST_API } from "../../utils/APIRouter";
 import "./FindTreatment.scss";
 
 let api = new API();
@@ -16,91 +16,107 @@ const FindTreatment = () => {
   const [list, setList] = useState([]);
   const [originalList, setOriginalList] = useState([]);
   const [searchType, setSearchType] = useState("location");
-
   useEffect(() => {
-    setLocationHandler(searchType);
-  }, []);
+    const getData = setTimeout(() => {
+      setLocationHandler(searchType, searchValue);
+    }, 300);
+    return () => clearTimeout(getData);
+  }, [searchValue]);
 
-  const setLocationHandler = (searchType) => {
-    let list = [];
-    if (searchType === "location") {
-      
-      list = [
-        {
-          name: "Philadelphia,",
-          zipCode: "MI 39350",
-        },
-        {
-          name: "India,",
-          zipCode: "MI 233",
-        },
-        {
-          name: "Philadelphia,",
-          zipCode: "MI 23232",
-        },
-      ];
-      list.forEach((data) => {
-        data.value = data.name + " " + data.zipCode;
+    const searchWithLocationHandler = () => {
+    api.post(LOCATION_LIST_API, { name: searchValue }).then((result) => {
+      if (result && result.length) {
+        result.forEach((data) => {
+          data.value = highlight(searchValue, data[0]);
+          data.zipCode = data[1];
+        });
+
+        setList([...result]);
+        setOriginalList([...result]);
+      } else {
+        setList([]);
+        setOriginalList([]);
+      }
+    });
+  };
+  const searchWithFacilityHandler = () => {
+    api
+      .get(`${FACILITIES_LIST_API}&name=${searchValue}`, {
+        name: searchValue,
+      })
+      .then((result) => {
+        if (result && result.length) {
+          result.forEach((data) => {
+            data.value = highlight(searchValue, data.name);
+          });
+
+          setList([...result]);
+          setOriginalList([...result]);
+        } else {
+          setList([]);
+          setOriginalList([]);
+        }
       });
+  };
+  const setLocationHandler = (searchType, searchValue) => {
+    if (searchValue.length > 3) {
+      if (searchType === "location") {
+        searchWithLocationHandler();
+      } else {
+        searchWithFacilityHandler();
+      }
     } else {
-      list = [
-        {
-          value: "Philadelphia,",
-        },
-        {
-          value: "India,",
-        },
-        {
-          value: "Philadelphia,",
-        },
-      ];
+      setList([]);
+      setOriginalList([]);
     }
-
-    setList([...list]);
-    setOriginalList([...list]);
   };
 
   const searchTypeChangeHandler = (type) => {
     setSearchType(type);
-    setLocationHandler(type);
+    setLocationHandler(type, searchValue);
   };
 
   const handleSearchChange = (e) => {
     setSearchValue(e.target.value);
-    highlight(e.target.value);
-    if(e.target.value.length > 3)
-      api.post(LOCATION_LIST_API, { name: searchValue }).then((result) => {
-        if(result && result.length){
-          console.log(result[0], "result");
-          list.forEach((data) => {
-            data.value = data.name + " " + data.zipCode;
-          });
-        }
-      });
+    //setLocationHandler(searchType, e.target.value);
   };
 
   const handleCloseClick = (e) => {
     setSearchValue("");
+    setList([]);
+    setOriginalList([]);
   };
 
-  const highlight = (text) => {
-    let array = [];
-    let arrayList = JSON.parse(JSON.stringify(originalList));
-    arrayList.forEach((data) => {
-      let index = data.value.toLowerCase().indexOf(text.toLowerCase());
-      if (index >= 0) {
-        let innerHTML = data.value;
-        innerHTML =
-          data.value.substring(0, index) +
-          "<span class='highlight'>" +
-          innerHTML.substring(index, index + text.length) +
-          "</span>" +
-          innerHTML.substring(index + text.length);
-        data.value = innerHTML;
-      }
-      array.push(data);
-    });
-    setList([...array]);
+  const highlight = (text, value) => {
+    let index = value.toLowerCase().indexOf(text.toLowerCase());
+    if (index >= 0) {
+      let innerHTML =
+        value.substring(0, index) +
+        "<span class='highlight'>" +
+        value.substring(index, index + text.length) +
+        "</span>" +
+        value.substring(index + text.length);
+      return innerHTML;
+    }
+    return value;
+    // let array = [];
+    // let arrayList = JSON.parse(JSON.stringify(List));
+    // arrayList.forEach((data) => {
+    //   console.log(data.value)
+    //   let index = data.value.toLowerCase().indexOf(text.toLowerCase());
+    //   if (index >= 0) {
+    //     let innerHTML = data.value;
+    //     innerHTML =
+    //       data.value.substring(0, index) +
+    //       "<span class='highlight'>" +
+    //       innerHTML.substring(index, index + text.length) +
+    //       "</span>" +
+    //       innerHTML.substring(index + text.length);
+    //     data.name = innerHTML;
+    //   }
+    //   array.push(data);
+    // });
+    // setList([...array]);
   };
 
   return (
@@ -115,31 +131,35 @@ const FindTreatment = () => {
         {searchValue && (
           <CloseIcon className="close_icon" onClick={handleCloseClick} />
         )}
-        <div className="dropdown_option_content">
-          {list.map((data, index) => (
-            <div className="dropdown_option_location" key={index}>
-              {searchType === "location" ? (
-                <div>
-                  <LocationIcon />
-                  <span
-                    dangerouslySetInnerHTML={{ __html: `${data.value}` }}
-                    className="text"
-                  ></span>
-                </div>
-              ) : (
-                <div>
-                  <TreatmentIcon />
-                  <span
-                    dangerouslySetInnerHTML={{ __html: `${data.value}` }}
-                    className="text"
-                  ></span>
-                  Treatment
-                </div>
-              )}
+        {searchValue.length > 2 && (
+          <div className="dropdown_option_content">
+            <div className="dropdown_option_list">
+              {list.map((data, index) => (
+                index < 5 &&
+                <div className="dropdown_option_location" key={index}>
+                  {searchType === "location" ? (
+                    <div>
+                      <LocationIcon />
+                      <span
+                        dangerouslySetInnerHTML={{ __html: `${data.value}` }}
+                        className="text"
+                      ></span>
+                      <span className="text">{data.zipCode}</span>
+                    </div>
+                  ) : (
+                    <div>
+                      <TreatmentIcon />
+                      <span
+                        dangerouslySetInnerHTML={{ __html: `${data.value}` }}
+                        className="text"
+                      ></span>
+                      <span className="text">Treatment</span>
+                    </div>
+                  )}
+                </div> 
+              ))}
             </div>
-          ))}
 
-          {searchValue.length > 2 && (
             <div className="search_text">
               {searchType === "location" ? (
                 <span onClick={() => searchTypeChangeHandler("treatment")}>
@@ -151,9 +171,10 @@ const FindTreatment = () => {
                 </span>
               )}
             </div>
-          )}
-        </div>
+          </div>
+        )}
       </div>
+
       {show && (
         <Modal show={show} handleClose={handleModalClose}>
           <div className="info_modal_body">
@@ -169,9 +190,9 @@ const FindTreatment = () => {
           </div>
         </Modal>
       )}
-      <button variant="primary" onClick={handleShow}>
+      {/* <button variant="primary" onClick={handleShow}>
         open modal
-      </button>
+      </button> */}
     </div>
   );
 };

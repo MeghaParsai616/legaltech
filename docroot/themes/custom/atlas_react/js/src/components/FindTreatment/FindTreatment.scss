@@ -41,10 +41,17 @@
         z-index: 1;
       }
       &_option_content {
+        position: absolute;
+        background: $white;
+        width: 100%;
         margin-top: 6px;
         border-radius: 8px;
         border: 1px solid $primary_border_color;
         padding: 31px 0 0 0;
+      }
+      &_option_list {
+        max-height: 315px;
+        overflow: auto;
       }
       &_option {
         margin-top: 16px;
@@ -187,6 +194,7 @@
       font-size: 16px;
       font-weight: 300;
       margin-left: 60px;
+      margin-bottom: 50px;
       align-items: center;
       padding: 10px 16px;
       color:$primary_color_dark;
