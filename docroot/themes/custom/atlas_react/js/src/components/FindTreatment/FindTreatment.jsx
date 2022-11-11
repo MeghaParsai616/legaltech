@@ -15,7 +15,9 @@ const FindTreatment = () => {
   const [searchValue, setSearchValue] = useState("");
   const [show, setShow] = useState(false);
   const [showIframe, setIframeShow] = useState(false);
-  const handleModalClose = () => setShow(false);
+  const handleInfoModalClose = () => setShow(false);
+  const handleInfoModalOpen = () => setShow(true);
+
   const handleIframeModalClose = () => setIframeShow(false);
   const handleIframeShow = () => setIframeShow(true);
   const [list, setList] = useState([]);
@@ -41,7 +43,7 @@ const FindTreatment = () => {
 
   const searchWithLocationHandler = () => {
     api.post(LOCATION_LIST_API, { name: searchValue }).then((result) => {
-      setSearchType('location')
+      setSearchType("location");
       if (result && result.length) {
         result.forEach((data) => {
           data.value = highlight(searchValue, data[0]);
@@ -62,7 +64,7 @@ const FindTreatment = () => {
         name: searchValue,
       })
       .then((result) => {
-        setSearchType('facility')
+        setSearchType("facility");
         if (result && result.length) {
           result.forEach((data) => {
             data.value = highlight(searchValue, data.name);
@@ -134,6 +136,9 @@ const FindTreatment = () => {
     // });
     // setList([...array]);
   };
+  const checkLocationRangeHandler = () => {
+    handleInfoModalOpen();
+  };
 
   return (
     <>
@@ -159,7 +164,10 @@ const FindTreatment = () => {
                         index < 5 && (
                           <div className="dropdown_option_location" key={index}>
                             {searchType === "location" ? (
-                              <div>
+                              <div
+                                onClick={checkLocationRangeHandler}
+                                className="option"
+                              >
                                 <LocationIcon />
                                 <span
                                   dangerouslySetInnerHTML={{
@@ -170,7 +178,7 @@ const FindTreatment = () => {
                                 <span className="text">{data.zipCode}</span>
                               </div>
                             ) : (
-                              <div>
+                              <div className="option">
                                 <TreatmentIcon />
                                 <span
                                   dangerouslySetInnerHTML={{
@@ -203,7 +211,7 @@ const FindTreatment = () => {
                   </div>
                 </div>
               )}
-            </div> 
+            </div>
           </div>
         </div>
         <div className="right_container col-md-6">
@@ -233,22 +241,23 @@ const FindTreatment = () => {
             </span>
           </div>
         </div>
+        {show && (
+          <Modal show={show} handleClose={handleInfoModalClose}>
+            <div className="info_modal_body">
+              <h2 className="modal_title">Let's try something else.</h2>
+              <p className="modal_description">
+                We weren't able to match you to a facility within ATLAS. Please
+                check{" "}
+                <a href="https://findtreatment.gov/" target="_blank">
+                  this resource
+                </a>{" "}
+                to find the help you need.
+              </p>
+            </div>
+          </Modal>
+        )}
       </div>
-      {show && (
-        <Modal show={show} handleClose={handleModalClose}>
-          <div className="info_modal_body">
-            <h2 className="modal_title">Let's try something else.</h2>
-            <p className="modal_description">
-              We weren't able to match you to a facility within ATLAS. Please
-              check{" "}
-              <a href="https://findtreatment.gov/" target="_blank">
-                this resource
-              </a>{" "}
-              to find the help you need.
-            </p>
-          </div>
-        </Modal>
-      )}
+
       {showIframe && (
         <div className="i-frame-modal">
           <Modal show={showIframe} handleClose={handleIframeModalClose}>
