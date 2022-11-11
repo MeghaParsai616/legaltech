@@ -22,8 +22,9 @@ const FindTreatment = () => {
     return () => clearTimeout(getData);
   }, [searchValue]);
 
-    const searchWithLocationHandler = () => {
+  const searchWithLocationHandler = () => {
     api.post(LOCATION_LIST_API, { name: searchValue }).then((result) => {
+      setSearchType('location')
       if (result && result.length) {
         result.forEach((data) => {
           data.value = highlight(searchValue, data[0]);
@@ -44,11 +45,11 @@ const FindTreatment = () => {
         name: searchValue,
       })
       .then((result) => {
+        setSearchType('facility')
         if (result && result.length) {
           result.forEach((data) => {
             data.value = highlight(searchValue, data.name);
           });
-
           setList([...result]);
           setOriginalList([...result]);
         } else {
@@ -71,7 +72,6 @@ const FindTreatment = () => {
   };
 
   const searchTypeChangeHandler = (type) => {
-    setSearchType(type);
     setLocationHandler(type, searchValue);
   };
 
@@ -189,7 +189,7 @@ const FindTreatment = () => {
           </div>
         </Modal>
       )}
-      {/* <button variant="primary" onClick={handleShow}>
+     {/* <button variant="primary" onClick={handleShow}>
         open modal
       </button> */}
     </div>
