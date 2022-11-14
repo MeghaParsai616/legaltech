@@ -1,7 +1,46 @@
 
+<div class="carousel_testimonials">
+  <div class="testimonial-top">
+     <h3 class="testimonial-heading">Millions of Americans are thriving in recovery while others continue to struggle.</h3>
+     <p class="testimonial-para">See what they have to say about their journey.</p>
+  </div>  
+<div id="carouselExampleIndicators" class="carousel slide" data-bs-ride="true">
+  <div class="carousel-indicators">
+    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active dot" aria-current="true" aria-label="Slide 1"></button>
+    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" class="dot"  aria-label="Slide 2"></button>
+    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2" class="dot"  aria-label="Slide 3"></button>
+  </div>
+  <div class="carousel-inner testimonial-block">
+    <div class="carousel-item active alltestimonials ">
+     <div class="row testimonialcard" >
+    <div class="col-lg-4 img">
+    <div class="play_button"> <img src="{{base_path}}themes/custom/atlas_react/images/icons/play.svg" /> Watch {{content.field_name}} </div>
+    {{content.field_image}}</div>
+    <div class="col-lg-8 testimonialContent">
+    <h4>{{content.field_name}}</h4>
+    <p class="testimonial_para">{{content.field_description}}</p>
+    </div>
+   </div>
+    </div>
+    <div class="carousel-item alltestimonials ">
+    <div class="row testimonialcard" >
+    <div class="col-lg-4 img">{{content.field_image}}</div>
+    <div class="col-lg-8 testimonialContent">
+    <h4>{{content.field_name}}</h4>
+    <p class="testimonial_para">{{content.field_description}}</p>
+    </div>
+   </div>
+    </div>
+    <div class="carousel-item alltestimonials ">
+    <div class="row testimonialcard" >
+    <div class="col-lg-4 img">{{content.field_image}}</div>
+    <div class="col-lg-8 testimonialContent">
+    <h4>{{content.field_name}}</h4>
+    <p class="testimonial_para">{{content.field_description}}</p>
+    </div>
+   </div>
+    </div>
+  </div>
+</div>
+</div>
 
-
-{{content.field_description}}
-{{content.field_name}}
-{{content.field_image}}
-{{content.field_url}}

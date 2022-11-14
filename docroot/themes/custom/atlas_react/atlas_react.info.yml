@@ -21,6 +21,7 @@ regions:
   page_top: "Page top"
   page_bottom: "Page bottom"
   highlighted: Highlighted
+  featured_block_three : "featured block three"
   featured_top_one: "Featured top one"
   featured_top_two: "Featured top two"
   featured_top_three: "Featured top three"

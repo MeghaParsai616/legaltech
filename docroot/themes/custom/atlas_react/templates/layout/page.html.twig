@@ -142,7 +142,10 @@
      </div>
        {% include '@atlas_react/layout/facility.html.twig' %}
        {% include '@atlas_react/layout/map.html.twig' %}
-    {% if page.featured_top_one or page.featured_top_two or page.featured_top_three or page.featured_top_four or page.featured_top_five %}
+        <div class="featured_block_three">
+         {{ page.featured_block_three}}
+     </div>
+  {% if page.featured_top_one or page.featured_top_two or page.featured_top_three or page.featured_top_four or page.featured_top_five %}
       {% block featured %}
         <div class="featured-top">
           <aside class="featured-top__inner section {{ container }} clearfix" role="complementary">
