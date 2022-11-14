@@ -23,6 +23,8 @@ const FindTreatment = () => {
   const [list, setList] = useState([]);
   const [originalList, setOriginalList] = useState([]);
   const [searchType, setSearchType] = useState("location");
+  const [locationError, setLocationError] = useState("");
+  const [facilityError, setFacilityError] = useState("");
   const iFrameUrl =
     "https://player.vimeo.com/video/461421756?autoplay=1&loop=1&autopause=0&api=1&controls=1&muted=1?playsinline=0";
   const [iframSrc, setIframeUrl] = useState("");
@@ -42,6 +44,7 @@ const FindTreatment = () => {
   }, [searchValue]);
 
   const searchWithLocationHandler = () => {
+    setLocationError("");
     api.post(LOCATION_LIST_API, { name: searchValue }).then((result) => {
       setSearchType("location");
       if (result && result.length) {
@@ -55,10 +58,12 @@ const FindTreatment = () => {
       } else {
         setList([]);
         setOriginalList([]);
+        setLocationError("No location found with name: ");
       }
     });
   };
   const searchWithFacilityHandler = () => {
+    setFacilityError("");
     api
       .get(`${FACILITIES_LIST_API}&name=${searchValue}`, {
         name: searchValue,
@@ -74,11 +79,12 @@ const FindTreatment = () => {
         } else {
           setList([]);
           setOriginalList([]);
+          setFacilityError("No facility found with name: ");
         }
       });
   };
   const setLocationHandler = (searchType, searchValue) => {
-    if (searchValue.length > 3) {
+    if (searchValue.length > 2) {
       if (searchType === "location") {
         searchWithLocationHandler();
       } else {
@@ -152,11 +158,12 @@ const FindTreatment = () => {
                 icon=""
                 value={searchValue}
                 onChange={handleSearchChange}
+                maxLength={256}
               />
               {searchValue && (
                 <CloseIcon className="close_icon" onClick={handleCloseClick} />
               )}
-              {searchValue.length > 3 && (
+              {searchValue.length > 2 && (
                 <div className="dropdown_option_content">
                   <div className="dropdown_option_list">
                     {list.map(
@@ -169,29 +176,44 @@ const FindTreatment = () => {
                                 className="option"
                               >
                                 <LocationIcon />
-                                <span
-                                  dangerouslySetInnerHTML={{
-                                    __html: `${data.value}`,
-                                  }}
-                                  className="text"
-                                ></span>
-                                <span className="text">{data.zipCode}</span>
+                                  <span
+                                    dangerouslySetInnerHTML={{
+                                      __html: `${data.value} ${data.zipCode}`,
+                                    }}
+                                    className="text"
+                                  ></span>
                               </div>
                             ) : (
                               <div className="option">
                                 <TreatmentIcon />
-                                <span
-                                  dangerouslySetInnerHTML={{
-                                    __html: `${data.value}`,
-                                  }}
-                                  className="text"
-                                ></span>
-                                <span className="text">Treatment</span>
+                                  <span
+                                    dangerouslySetInnerHTML={{
+                                      __html: `${data.value} Treatment`,
+                                    }}
+                                    className="text"
+                                  ></span>
                               </div>
                             )}
                           </div>
                         )
                     )}
+                    {searchType === "location"
+                      ? locationError && (
+                          <div className="dropdown_option_location no_location">
+                            <LocationIcon />
+                            <span className="text">
+                              {locationError} <strong>"{searchValue}" </strong>
+                            </span>
+                          </div>
+                        )
+                      : facilityError && (
+                          <div className="dropdown_option_location no_location">
+                            <TreatmentIcon />
+                            <span className="text">
+                              {facilityError} <strong>"{searchValue}" </strong>
+                            </span>
+                          </div>
+                        )}
                   </div>
 
                   <div className="search_text">
@@ -204,8 +226,7 @@ const FindTreatment = () => {
                       </span>
                     ) : (
                       <span onClick={() => searchTypeChangeHandler("location")}>
-                        Find location name with:{" "}
-                        <strong>"{searchValue}" </strong>
+                        Find location with: <strong>"{searchValue}" </strong>
                       </span>
                     )}
                   </div>

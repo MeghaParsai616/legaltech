@@ -1,6 +1,6 @@
 import React from "react";
 
-export const Textbox = ({ label, onChange, value }) => {
+export const Textbox = ({ label, onChange, value, maxLength }) => {
   return (
     <div className="textbox">
       {value ? <label>{label}</label> : null}
@@ -9,8 +9,8 @@ export const Textbox = ({ label, onChange, value }) => {
         placeholder={label}
         value={value}
         onChange={onChange}
+        maxLength={maxLength}
       />
     </div>
   );
 };
-
