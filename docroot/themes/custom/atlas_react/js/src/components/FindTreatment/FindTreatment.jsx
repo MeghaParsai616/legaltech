@@ -240,14 +240,15 @@ const FindTreatment = () => {
             <img src={RoundImg} alt=",," />
             <div className="video_image">
               <div className="play_button">
-                <span onClick={handleIframeShow}>
-                  <PlayIcon
-                    onClick={() => {
-                      setIframeUrl(iFrameUrl);
-                      setIframeShow(true);
-                    }}
-                  />
-                  Play Video
+                <span
+                  onClick={() => {
+                    handleIframeShow();
+                    setIframeUrl(iFrameUrl);
+                    setIframeShow(true);
+                  }}
+                >
+                  <PlayIcon />
+                  Play video
                 </span>
               </div>
               <img src={Img} alt=",," className="back_image" />
