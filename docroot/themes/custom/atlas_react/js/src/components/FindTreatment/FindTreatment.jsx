@@ -176,22 +176,22 @@ const FindTreatment = () => {
                                 className="option"
                               >
                                 <LocationIcon />
-                                  <span
-                                    dangerouslySetInnerHTML={{
-                                      __html: `${data.value} ${data.zipCode}`,
-                                    }}
-                                    className="text"
-                                  ></span>
+                                <span
+                                  dangerouslySetInnerHTML={{
+                                    __html: `${data.value} ${data.zipCode}`,
+                                  }}
+                                  className="text"
+                                ></span>
                               </div>
                             ) : (
                               <div className="option">
                                 <TreatmentIcon />
-                                  <span
-                                    dangerouslySetInnerHTML={{
-                                      __html: `${data.value} Treatment`,
-                                    }}
-                                    className="text"
-                                  ></span>
+                                <span
+                                  dangerouslySetInnerHTML={{
+                                    __html: `${data.value} Treatment`,
+                                  }}
+                                  className="text"
+                                ></span>
                               </div>
                             )}
                           </div>
@@ -239,14 +239,14 @@ const FindTreatment = () => {
           <div className="image_container">
             <img src={RoundImg} alt=",," />
             <div className="video_image">
-              <div className="play_button">
-                <span
-                  onClick={() => {
-                    handleIframeShow();
-                    setIframeUrl(iFrameUrl);
-                    setIframeShow(true);
-                  }}
-                >
+              <div
+                className="play_button"
+                onClick={() => {
+                  setIframeUrl(iFrameUrl);
+                  setIframeShow(true);
+                }}
+              >
+                <span>
                   <PlayIcon />
                   Play video
                 </span>
