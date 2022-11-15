@@ -605,7 +605,9 @@ p.rounded {
             }
         }
     }
-
+    .carousel {
+        margin: 0 auto;
+      }
     #carouselExampleIndicators {
         color: #000000;
         font-family: 'Roboto';
@@ -624,11 +626,31 @@ p.rounded {
             border-radius: 50%;
 
         }
-
+        .carousel {
+            
+        }
+      .carousel-inner{
+        margin: auto;
+       //   display:flex;
+        //  padding: 20px;
+       // justify-content: center;
+        // margin-left: auto;
+        // margin-right: auto;
+        .carousel-item{
+       // display: block;
+            // margin-right: 0;
+            // padding: 0px 40px;
+            // flex: 0 0 calc(100%/3);
+            // transform: translateX(-53%);
+            // transition: opacity 0.6s ease-out !important;
+            width: calc(60%);
+            text-align: center;
+        }
+        
+      }
         .testimonial-block {
             .alltestimonials {
-                width: 60%;
-
+               
                 @include media-breakpoint-down(md) {
                     width: 100%;
                     padding: 0px 30px;
@@ -646,7 +668,7 @@ p.rounded {
                     }
 
                     .img {
-
+                        object-fit: cover;
                         .play_button {
                             position: absolute;
                             background-color: white;
@@ -656,14 +678,15 @@ p.rounded {
                             font-size: 12px;
                             line-height: 20px;
                             height: 46px;
-                            bottom: 35px;
-                            left: 60px;
+                            bottom: 54px;
+                            left: 35px;
                             cursor: pointer;
                             .field__item{
                                 display: inline-block;
                             }
-                            @include media-breakpoint-down(xl) {
-                             
+                            @include media-breakpoint-down(md) {
+                                bottom: 77px;
+                                left: calc(50% - 92px);
                             }
                             span {
                               font-size: 16px;
@@ -691,7 +714,7 @@ p.rounded {
                     }
 
                     .testimonialContent {
-
+                        margin: auto;
                         h4 {
                             font-weight: 500 !important;
                             font-size: 24px !important;
