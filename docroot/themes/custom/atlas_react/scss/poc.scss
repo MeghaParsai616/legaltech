@@ -5,6 +5,8 @@ $brand-white: #ffffff;
 $brand-light-gray: #F8F8F8;
 $brand-dark-blue: #0C5186;
 $primary_border_color: #717171;
+$primary_text_color : #000000;
+
 .bg-light-teal {
     background-color: $brand-light-teal;
 }
@@ -377,7 +379,7 @@ p.rounded {
 .search_atlas {
     padding: 32px 0px;
     font-family: 'Roboto';
-    color: #000000;
+    color: $primary_text_color;
     @include media-breakpoint-down(md) {
         padding: 32px 20px;
     }
@@ -430,8 +432,13 @@ p.rounded {
     font-family: 'Roboto';
     font-style: normal;
     padding: 24px 0px;
+    color: $primary_text_color;
+   
     @include media-breakpoint-down(sm) {
         padding-bottom: 0;
+    }
+    @include media-breakpoint-up(lg) {
+        margin-right: 2px;
     }
     .right_container {
         text-align: center;
@@ -481,15 +488,19 @@ p.rounded {
             font-size: 18px;
             line-height: 28px;
             margin: 40px;
-            padding: 24px 96px;
+            padding: 0px 60px 0px 100px;
             color: #4E446D;
             display: flex;
             flex-direction: row;
             flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
-            .item1,
-            .item2,
+            .item1{
+                flex: 0 0 19%;
+            }
+            .item2{
+                flex: 0 0 29%;
+            }
             .item3 {
                 flex: 0 0 20%;
             }
@@ -507,7 +518,7 @@ p.rounded {
                     flex: 0 0 35%;
                 }
                 .item3 {
-                    flex: 0 0 16%;
+                    flex: 0 0 19%;
                 }
                 .item4 {
                     flex: 0 0 25%;
