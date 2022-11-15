@@ -44,7 +44,7 @@ const FindTreatment = () => {
   }, [searchValue]);
 
   const searchWithLocationHandler = () => {
-    setLocationError("");
+    //setLocationError("");
     api.post(LOCATION_LIST_API, { name: searchValue }).then((result) => {
       setSearchType("location");
       if (result && result.length) {
@@ -52,9 +52,11 @@ const FindTreatment = () => {
           data.value = highlight(searchValue, data[0]);
           data.zipCode = data[1];
         });
-
+        setLocationError("");
         setList([...result]);
         setOriginalList([...result]);
+        let myDiv = document.getElementById("containerDiv");
+        myDiv.scrollTop = 0;
       } else {
         setList([]);
         setOriginalList([]);
@@ -63,7 +65,7 @@ const FindTreatment = () => {
     });
   };
   const searchWithFacilityHandler = () => {
-    setFacilityError("");
+    //setFacilityError("");
     api
       .get(`${FACILITIES_LIST_API}&name=${searchValue}`, {
         name: searchValue,
@@ -74,8 +76,11 @@ const FindTreatment = () => {
           result.forEach((data) => {
             data.value = highlight(searchValue, data.name);
           });
+          setFacilityError("");
           setList([...result]);
           setOriginalList([...result]);
+          let myDiv = document.getElementById("containerDiv");
+          myDiv.scrollTop = 0;
         } else {
           setList([]);
           setOriginalList([]);
@@ -165,38 +170,35 @@ const FindTreatment = () => {
               )}
               {searchValue.length > 2 && (
                 <div className="dropdown_option_content">
-                  <div className="dropdown_option_list">
-                    {list.map(
-                      (data, index) =>
-                        index < 5 && (
-                          <div className="dropdown_option_location" key={index}>
-                            {searchType === "location" ? (
-                              <div
-                                onClick={checkLocationRangeHandler}
-                                className="option"
-                              >
-                                <LocationIcon />
-                                <span
-                                  dangerouslySetInnerHTML={{
-                                    __html: `${data.value} ${data.zipCode}`,
-                                  }}
-                                  className="text"
-                                ></span>
-                              </div>
-                            ) : (
-                              <div className="option">
-                                <TreatmentIcon />
-                                <span
-                                  dangerouslySetInnerHTML={{
-                                    __html: `${data.value} Treatment`,
-                                  }}
-                                  className="text"
-                                ></span>
-                              </div>
-                            )}
+                  <div className="dropdown_option_list" id="containerDiv">
+                    {list.map((data, index) => (
+                      <div className="dropdown_option_location" key={index}>
+                        {searchType === "location" ? (
+                          <div
+                            onClick={checkLocationRangeHandler}
+                            className="option"
+                          >
+                            <LocationIcon />
+                            <span
+                              dangerouslySetInnerHTML={{
+                                __html: `${data.value} ${data.zipCode}`,
+                              }}
+                              className="text"
+                            ></span>
                           </div>
-                        )
-                    )}
+                        ) : (
+                          <div className="option">
+                            <TreatmentIcon />
+                            <span
+                              dangerouslySetInnerHTML={{
+                                __html: `${data.value} `,
+                              }}
+                              className="text"
+                            ></span>
+                          </div>
+                        )}
+                      </div>
+                    ))}
                     {searchType === "location"
                       ? locationError && (
                           <div className="dropdown_option_location no_location">
