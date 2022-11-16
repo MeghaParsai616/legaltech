@@ -75,7 +75,7 @@ const FindTreatment = () => {
       })
       .then((result) => {
         setSearchType("facility");
-        if (result && result.rows) {
+        if (result && result.rows && result.rows.length) {
           result.rows.forEach((data) => {
             data.value = highlight(searchValue, data.name);
           });

@@ -124,14 +124,20 @@
       }
       .no_location {
         background-color: transparent !important;
+        margin-left: 23px;
+        word-break: break-all;
+        display: flex;
         strong {
           font-weight: 500 !important;
+        }
+        svg {
+          margin: 0;
         }
       }
       & .textbox {
         input {
           font-size: 16px;
-          padding: 28px 16px;
+          padding: 28px 45px 28px 16px;
           width: 100%;
           height: 80px;
           max-width: 632px;
@@ -146,9 +152,10 @@
       .search_text {
         border-image: url("../js/src/assets/images/border-hr.png") 6;
         border-top: 1px solid;
-        padding: 23px 0 23px 48px;
+        padding: 23px 48px 23px 48px;
         font-weight: 300;
         color: $primary_color_dark;
+        word-break: break-all;
         strong {
           color: $primary_color_dark;
           font-weight: 500 !important;
