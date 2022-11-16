@@ -10,6 +10,7 @@ export const Textbox = ({ label, onChange, value, maxLength }) => {
         value={value}
         onChange={onChange}
         maxLength={maxLength}
+        className={value && "input_with_label"}
       />
     </div>
   );

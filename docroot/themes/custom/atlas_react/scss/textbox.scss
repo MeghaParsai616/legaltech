@@ -5,10 +5,11 @@
   position: relative;
   label {
     position: absolute;
-    top: 15px;
+    top: 21px;
     left: 16px;
     color: $primary_label_color;
     font-size: 12px;
+    line-height: 14px;
   }
   input {
     border: 1px solid $primary_border_color;
@@ -38,5 +39,8 @@
       color: $primary_label_color;
       font-weight: 300;
     }
+  }
+  .input_with_label{
+    padding: 35px 45px 21px 16px !important;
   }
 }
