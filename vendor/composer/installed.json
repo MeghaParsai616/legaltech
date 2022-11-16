@@ -131,6 +131,68 @@
             "install-path": "../asm89/stack-cors"
         },
         {
+            "name": "biscolab/google-maps-php-sdk",
+            "version": "0.9.0",
+            "version_normalized": "0.9.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/biscolab/google-maps-php-sdk.git",
+                "reference": "35ac500726abefdab409207c3a952cef58a4f072"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/biscolab/google-maps-php-sdk/zipball/35ac500726abefdab409207c3a952cef58a4f072",
+                "reference": "35ac500726abefdab409207c3a952cef58a4f072",
+                "shasum": ""
+            },
+            "require": {
+                "guzzlehttp/guzzle": "5.*|6.*|7.*",
+                "php": "^8.0"
+            },
+            "require-dev": {
+                "ext-curl": "*",
+                "phpdocumentor/reflection-docblock": "~2.0",
+                "phpunit/phpunit": "7.*|8.*|^9.0",
+                "psr/log": "^1.0",
+                "sami/sami": "^4.1"
+            },
+            "time": "2021-12-01T22:00:45+00:00",
+            "type": "library",
+            "installation-source": "dist",
+            "autoload": {
+                "files": [
+                    "src/helpers.php"
+                ],
+                "psr-4": {
+                    "Biscolab\\GoogleMaps\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Roberto Belotti",
+                    "email": "roby.belotti@gmail.com"
+                }
+            ],
+            "description": "Google Maps PHP SDK.",
+            "keywords": [
+                "elevation",
+                "geocoding",
+                "google",
+                "maps",
+                "places",
+                "roads"
+            ],
+            "support": {
+                "issues": "https://github.com/biscolab/google-maps-php-sdk/issues",
+                "source": "https://github.com/biscolab/google-maps-php-sdk/tree/v0.9.0"
+            },
+            "install-path": "../biscolab/google-maps-php-sdk"
+        },
+        {
             "name": "chi-teck/drupal-code-generator",
             "version": "1.33.1",
             "version_normalized": "1.33.1.0",
@@ -5893,6 +5955,57 @@
             "install-path": "../../docroot/modules/contrib/office_hours"
         },
         {
+            "name": "drupal/pager_serializer",
+            "version": "1.2.0",
+            "version_normalized": "1.2.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://git.drupalcode.org/project/pager_serializer.git",
+                "reference": "8.x-1.2"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://ftp.drupal.org/files/projects/pager_serializer-8.x-1.2.zip",
+                "reference": "8.x-1.2",
+                "shasum": "71b2b785889a30bc2dc7b130bf53a686d849785f"
+            },
+            "require": {
+                "drupal/core": "^8.7.7 || ^9 || ^10"
+            },
+            "type": "drupal-module",
+            "extra": {
+                "drupal": {
+                    "version": "8.x-1.2",
+                    "datestamp": "1656444579",
+                    "security-coverage": {
+                        "status": "covered",
+                        "message": "Covered by Drupal's security advisory policy"
+                    }
+                }
+            },
+            "installation-source": "dist",
+            "notification-url": "https://packages.drupal.org/8/downloads",
+            "license": [
+                "GPL-2.0+"
+            ],
+            "authors": [
+                {
+                    "name": "bluegeek9",
+                    "homepage": "https://www.drupal.org/user/1286304"
+                }
+            ],
+            "description": "This module is intended to be used with rest and the Rest export View with a decoupled UI.",
+            "homepage": "https://www.drupal.org/project/pager_serializer",
+            "keywords": [
+                "Drupal"
+            ],
+            "support": {
+                "source": "https://git.drupalcode.org/project/pager_serializer",
+                "issues": "https://www.drupal.org/project/issues/pager_serializer"
+            },
+            "install-path": "../../docroot/modules/contrib/pager_serializer"
+        },
+        {
             "name": "drupal/paragraphs",
             "version": "1.14.0",
             "version_normalized": "1.14.0.0",
@@ -7842,68 +7955,6 @@
                 "source": "https://github.com/geocoder-php/php-common-http/tree/4.5.0"
             },
             "install-path": "../geocoder-php/common-http"
-        },
-        {
-            "name": "geocoder-php/google-maps-provider",
-            "version": "4.7.0",
-            "version_normalized": "4.7.0.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/geocoder-php/google-maps-provider.git",
-                "reference": "378cd4dd26cba5a004f2a4738e8988e646af3274"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/geocoder-php/google-maps-provider/zipball/378cd4dd26cba5a004f2a4738e8988e646af3274",
-                "reference": "378cd4dd26cba5a004f2a4738e8988e646af3274",
-                "shasum": ""
-            },
-            "require": {
-                "geocoder-php/common-http": "^4.0",
-                "php": "^7.4 || ^8.0",
-                "willdurand/geocoder": "^4.0"
-            },
-            "provide": {
-                "geocoder-php/provider-implementation": "1.0"
-            },
-            "require-dev": {
-                "geocoder-php/provider-integration-tests": "^1.0",
-                "php-http/curl-client": "^2.2",
-                "php-http/message": "^1.0",
-                "phpunit/phpunit": "^9.5"
-            },
-            "time": "2022-07-30T12:09:30+00:00",
-            "type": "library",
-            "extra": {
-                "branch-alias": {
-                    "dev-master": "4.0-dev"
-                }
-            },
-            "installation-source": "dist",
-            "autoload": {
-                "psr-4": {
-                    "Geocoder\\Provider\\GoogleMaps\\": ""
-                },
-                "exclude-from-classmap": [
-                    "/Tests/"
-                ]
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "William Durand",
-                    "email": "william.durand1@gmail.com"
-                }
-            ],
-            "description": "Geocoder GoogleMaps adapter",
-            "homepage": "http://geocoder-php.org/Geocoder/",
-            "support": {
-                "source": "https://github.com/geocoder-php/google-maps-provider/tree/4.7.0"
-            },
-            "install-path": "../geocoder-php/google-maps-provider"
         },
         {
             "name": "geocoder-php/mapbox-provider",
