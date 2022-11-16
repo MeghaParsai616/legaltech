@@ -25,6 +25,7 @@ const FindTreatment = () => {
   const [searchType, setSearchType] = useState("location");
   const [locationError, setLocationError] = useState("");
   const [facilityError, setFacilityError] = useState("");
+  const [totalCount, setTotalCount] = useState(0);
   const iFrameUrl =
     "https://player.vimeo.com/video/461421756?autoplay=1&loop=1&autopause=0&api=1&controls=1&muted=1?playsinline=0";
   const [iframSrc, setIframeUrl] = useState("");
@@ -55,12 +56,14 @@ const FindTreatment = () => {
         setLocationError("");
         setList([...result]);
         setOriginalList([...result]);
+        setTotalCount(result.length);
         let myDiv = document.getElementById("containerDiv");
         myDiv.scrollTop = 0;
       } else {
         setList([]);
         setOriginalList([]);
         setLocationError("No location found with name: ");
+        setTotalCount(0);
       }
     });
   };
@@ -72,19 +75,21 @@ const FindTreatment = () => {
       })
       .then((result) => {
         setSearchType("facility");
-        if (result && result.length) {
-          result.forEach((data) => {
+        if (result && result.rows) {
+          result.rows.forEach((data) => {
             data.value = highlight(searchValue, data.name);
           });
           setFacilityError("");
-          setList([...result]);
-          setOriginalList([...result]);
+          setList([...result.rows]);
+          setOriginalList([...result.rows]);
+          setTotalCount(result.pager.total_items);
           let myDiv = document.getElementById("containerDiv");
           myDiv.scrollTop = 0;
         } else {
           setList([]);
           setOriginalList([]);
           setFacilityError("No facility found with name: ");
+          setTotalCount(0);
         }
       });
   };
@@ -114,6 +119,9 @@ const FindTreatment = () => {
     setSearchValue("");
     setList([]);
     setOriginalList([]);
+    setFacilityError("");
+    setLocationError("");
+    setTotalCount(0);
   };
 
   const highlight = (text, value) => {
@@ -171,6 +179,18 @@ const FindTreatment = () => {
               {searchValue.length > 2 && (
                 <div className="dropdown_option_content">
                   <div className="dropdown_option_list" id="containerDiv">
+                    {list.length >= 1 && (
+                      <div className="total_count">
+                        <span>
+                          Displaying <strong>{list.length}</strong> of{" "}
+                          {totalCount}{" "}
+                          {searchType === "location"
+                            ? "Locations"
+                            : "facilities"}
+                        </span>
+                      </div>
+                    )}
+
                     {list.map((data, index) => (
                       <div className="dropdown_option_location" key={index}>
                         {searchType === "location" ? (
