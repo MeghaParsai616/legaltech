@@ -163,7 +163,7 @@ const FindTreatment = () => {
     <>
       <div className="find_treatment_container row">
         <div className="left_container col-md-6">
-          <h1 className="title">Let's find treatment that's right for you. test</h1>
+          <h1 className="title">Let's find treatment that's right for you.</h1>
           <div className="dropdown">
             <div className="dropdown_content">
               <Textbox
