@@ -160,7 +160,7 @@ const FindTreatment = () => {
   const checkLocationRangeHandler = (lat, lon) => {
     api
       .get(
-        `${FACILITIES_LIST_API}&field_facility_geofield_proximity[source_configuration][origin][lat]=${lat}&field_facility_geofield_proximity[source_configuration][origin][lon]=${lon}`
+        `${FACILITIES_LIST_API}&field_facility_geofield_proximity[value]=250&field_facility_geofield_proximity[source_configuration][origin][lat]=${lat}&field_facility_geofield_proximity[source_configuration][origin][lon]=${lon}`
       )
       .then((result) => {
         if (result && result.rows && result.rows.length) {
