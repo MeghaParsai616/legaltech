@@ -55,7 +55,7 @@ $grid-breakpoints: (
             font-weight: 300;
             font-size: 18px;
             line-height: 28px;
-            margin-bottom: 0px;
+            margin-bottom: 24px;
             @include media-breakpoint-down(md) {
                 font-size: 16px;
                 line-height: 24px;
@@ -78,6 +78,7 @@ $grid-breakpoints: (
                                 display: flex !important;
                                 position: relative;
                                 background: #F8F8F8;
+                                outline: none !important;
                                 @include media-breakpoint-down(md) {
                                     // display: flex;
                                     flex-direction: column-reverse;
@@ -93,8 +94,10 @@ $grid-breakpoints: (
                                     padding-right: 13px;
                                     height: 47px;
                                     color: #222222;
-                                    top: 178px;
-                                    left: 79px;
+                                    top: 191px;
+                                    left: 62px;
+                                    font-weight: 700;
+                                    font-size: 12px;
                                     cursor: pointer;
     
                                     @include media-breakpoint-down(xl) {
@@ -142,7 +145,7 @@ $grid-breakpoints: (
                 }
             }
             .button__bar {
-                display: inline-block;
+               
                 vertical-align: middle;
                 margin: auto;
                 padding: 0;
@@ -151,14 +154,16 @@ $grid-breakpoints: (
                 width: 70px;
                 text-align: center;
               }
-              
+              .button__bar ul{
+                display: flex;
+              }
               .button__bar li {
                 list-style: none;
                 cursor: pointer;
-                display: inline;
-               // display: inline-block;
+                display: inline-block;
                 margin: 0 3px;
                 padding: 0;
+                padding-right: 16px;
               }
               
               .button__bar li button {
