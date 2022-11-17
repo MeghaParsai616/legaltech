@@ -46,26 +46,28 @@ const FindTreatment = () => {
 
   const searchWithLocationHandler = () => {
     //setLocationError("");
-    api.post(LOCATION_LIST_API, { name: searchValue }).then((result) => {
-      setSearchType("location");
-      if (result && result.length) {
-        result.forEach((data) => {
-          data.value = highlight(searchValue, data[0]);
-          data.zipCode = data[1];
-        });
-        setLocationError("");
-        setList([...result]);
-        setOriginalList([...result]);
-        setTotalCount(result.length);
-        let myDiv = document.getElementById("containerDiv");
-        myDiv.scrollTop = 0;
-      } else {
-        setList([]);
-        setOriginalList([]);
-        setLocationError("No location found with name: ");
-        setTotalCount(0);
-      }
-    });
+    api
+      .post(LOCATION_LIST_API, { name: searchValue })
+      .then((result, status) => {
+        setSearchType("location");
+        if (result && result.length) {
+          result.forEach((data) => {
+            data.value = highlight(searchValue, data.address);
+          });
+          setTotalCount(result.length);
+          setLocationError("");
+          const slicedArray = result.slice(0, 15);
+          setList([...slicedArray]);
+          setOriginalList([...slicedArray]);
+          let myDiv = document.getElementById("containerDiv");
+          myDiv.scrollTop = 0;
+        } else {
+          setList([]);
+          setOriginalList([]);
+          setLocationError("No location found with name: ");
+          setTotalCount(0);
+        }
+      });
   };
   const searchWithFacilityHandler = () => {
     //setFacilityError("");
@@ -125,6 +127,7 @@ const FindTreatment = () => {
   };
 
   const highlight = (text, value) => {
+    value = value.replace("&#039;", "'");
     let index = value.toLowerCase().indexOf(text.toLowerCase());
     if (index >= 0) {
       let innerHTML =
@@ -139,7 +142,6 @@ const FindTreatment = () => {
     // let array = [];
     // let arrayList = JSON.parse(JSON.stringify(List));
     // arrayList.forEach((data) => {
-    //   console.log(data.value)
     //   let index = data.value.toLowerCase().indexOf(text.toLowerCase());
     //   if (index >= 0) {
     //     let innerHTML = data.value;
@@ -155,8 +157,17 @@ const FindTreatment = () => {
     // });
     // setList([...array]);
   };
-  const checkLocationRangeHandler = () => {
-    handleInfoModalOpen();
+  const checkLocationRangeHandler = (lat, lon) => {
+    api
+      .get(
+        `${FACILITIES_LIST_API}&field_facility_geofield_proximity[source_configuration][origin][lat]=${lat}&field_facility_geofield_proximity[source_configuration][origin][lon]=${lon}`
+      )
+      .then((result) => {
+        if (result && result.rows && result.rows.length) {
+        } else {
+          handleInfoModalOpen();
+        }
+      });
   };
 
   return (
@@ -195,13 +206,15 @@ const FindTreatment = () => {
                       <div className="dropdown_option_location" key={index}>
                         {searchType === "location" ? (
                           <div
-                            onClick={checkLocationRangeHandler}
+                            onClick={() =>
+                              checkLocationRangeHandler(data.lat, data.lng)
+                            }
                             className="option"
                           >
                             <LocationIcon />
                             <span
                               dangerouslySetInnerHTML={{
-                                __html: `${data.value} ${data.zipCode}`,
+                                __html: `${data.value}`,
                               }}
                               className="text"
                             ></span>
