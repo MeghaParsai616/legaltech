@@ -1,0 +1,176 @@
+.assessments-header {
+    background-color: $dark-purple;
+    padding: 30px 0;
+    & .container {
+        display: flex;
+        justify-content: space-between;
+    }
+    &_logo {
+        display: flex;
+        align-items: center;
+        .navbar-brand {
+            display: flex;
+        }
+        .logo-text {
+            text-transform: uppercase;
+            color: $white;
+            font-weight: 300;
+            font-size: 10px;
+            line-height: 10px;
+            letter-spacing: 0.01em;
+            padding-left: 5px;
+        }
+    }
+    &_language {
+        .lang-select {
+            margin-right: -20px;
+            color: $primary_color_dark;
+            & .btn {
+                width: 90px;
+                padding: 10px 5px 10px 30px;
+                border: 1px solid $primary_border_color;
+                border-radius: 8px;
+                font-size: 16px;
+                font-weight: 400;
+                background-color: $white;
+                &.active {
+                    background-color: $brand-white;
+                }
+            }
+            & .world-icon {
+                position: relative;
+                right: 84px;
+            }
+            & .dropdown-menu {
+                border-top: 0;
+                border-bottom: 1px solid $primary_border_color;
+                border-left: 1px solid $primary_border_color;
+                border-right: 1px solid $primary_border_color;
+                border-top-left-radius: 0;
+                border-top-right-radius: 0;
+                border-bottom-left-radius: 8px;
+                border-bottom-right-radius: 8px;
+                padding-top: 0;
+                position: absolute;
+                z-index: 10;
+                top: -9px!important;
+                min-width: 90px;
+                & .dropdown-item {
+                    font-size: 18px;
+                    color: $primary_color_dark;
+                    padding: 10px 7px;
+                    margin-bottom: 16px;
+                    &:hover {
+                        font-weight: 700;
+                        color: $brand-dark-blue;
+                    }
+                    &:last-child {
+                        margin-bottom: 0;
+                    }
+                }
+            }
+        }
+    }
+}
+
+.assessments-questions {
+    background-color: $dark-purple;
+    padding: 95px 0;
+    border-bottom-left-radius: 50%;
+    border-bottom-right-radius: 50%;
+    border-radius: 100% / 0 0 100% 100%;
+    // background-image: url("/themes/custom/atlas_react/images/assessment-background.svg");
+    // width: 100%;
+    // background-attachment: fixed;
+    // background-position: top;
+    // background-repeat: no-repeat;
+    min-height: 431px;
+    &_block {
+        border: 1px solid $gray-200;
+        box-shadow: 0px 4px 13px rgba(12, 81, 134, 0.1);
+        border-radius: 8px;
+        padding: 40px 56px;
+        max-width: 862px;
+        background-color: $white;
+        margin: 0 auto;
+        position: relative;
+        &-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            &-heading {
+                font-weight: 500;
+                font-size: 48px;
+                line-height: 52px;
+                text-align: center;
+                padding-left: 100px;
+                padding-right: 100px;
+                @include media-breakpoint-down(sm) {
+                    padding: 0;
+                }
+            }
+            &-text {
+                font-style: normal;
+                font-weight: 300;
+                font-size: 14px;
+                line-height: 20px;
+                text-align: center;
+                margin-bottom: 32px;
+            }
+            &-tabs {
+                & .btn {
+                    border: 1px solid $primary_border_color;
+                    background-color: $white;
+                    padding: 8px;
+                    color: $primary_color_dark;
+                    font-weight: 400;
+                    font-size: 12px;
+                    line-height: 14px;
+                    border-radius: 6px;
+                    min-width: 125px;
+                    min-height: 70px;
+                    &:hover {
+                        background-color: $brand-light-gray;
+                        border: 1px solid $brand-dark-blue;
+                        color: $brand-dark-blue;
+                    }
+                    &:focus {
+                        color: $brand-dark-blue;
+                        border: 3px solid $brand-dark-blue;
+                        font-weight: 700;
+                    }
+                }
+            }
+            &-button {
+                padding-bottom: 32px;
+            }
+        }
+    }
+    & .progress {
+        background-color: $white;
+        height: 8px;
+        position: absolute;
+        bottom: -1px;
+        width: 100%;
+        left: 0px;
+        border-top-left-radius: 0;
+        border-top-right-radius: 0;
+        &-bar {
+            width: 10%;
+            margin-right: 8px;
+            &:last-child {
+                margin-right: 0;
+            }
+        }
+        & .bg-orange {
+            background-color: $orange;
+        }
+        & .bg-gray {
+            background-color: $gray-300;
+        }
+    }
+}
+
+.assessments-results {
+    padding-top: 142px;
+}
