@@ -3,7 +3,7 @@ import Slider from "react-slick";
 import "../../../../../../../libraries/slick-carousel/slick/slick.css"
 import "../../../../../../../libraries/slick-carousel/slick/slick-theme.css"
 import EllipseTom from "../../../../images/EllipseTom.png";
-import palybutton from "../../../../images/icons/play.svg";
+import Playbutton from "../../../../images/icons/play.svg";
 
  const  TestimonialCarousel = ()=>  {
     const [currentSlide, setcurrentSlide] = useState(0);
@@ -22,7 +22,7 @@ import palybutton from "../../../../images/icons/play.svg";
         },
         {
           imageSrc: EllipseTom,
-          title: 'Sanskriti Story',
+          title: 'Watch Story',
           description: 'Amet minim mollit non deserunt ullamco est sit aliqua dolor do amet sint. Velit officia consequat duis enim velit mollit. Exercitation veniam consequat sunt nostrud amet.',
           url: 'USD 150/Day',
          
@@ -82,14 +82,13 @@ import palybutton from "../../../../images/icons/play.svg";
       <div className="testimonial-top">
        <h3 className="testimonial-heading">Millions of Americans are thriving in recovery while others continue to struggle.</h3>
        <p className="testimonial-para">See what they have to say about their journey.</p>
-       <img src={palybutton} />
       </div> 
         <Slider {...settings}>
         {Testimonials.map((slide, index) => {
         return (
             <div key={index} className="row testimonialcard" >
             <div className="col-md-4 img">
-            <div className="play_button"> <img src={palybutton} /> Watch {slide.title} </div>
+            <div className="play_button"> <Playbutton /> Watch {slide.title} </div>
             <img className="img-fluid"  src={slide.imageSrc} /></div>
             <div className="col-md-8 testimonialContent">
             <h4>{slide.title}</h4>
