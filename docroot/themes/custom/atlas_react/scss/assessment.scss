@@ -75,7 +75,7 @@
 
 .assessments-questions {
     background-color: $dark-purple;
-    padding: 95px 0;
+    // padding: 95px 0;
     border-bottom-left-radius: 50%;
     border-bottom-right-radius: 50%;
     border-radius: 100% / 0 0 100% 100%;
@@ -85,6 +85,16 @@
     // background-position: top;
     // background-repeat: no-repeat;
     min-height: 431px;
+    position: relative;
+    & .container {
+        position: absolute;
+        top: 95px;
+        left: 0;
+        right: 0;
+        @include media-breakpoint-down(sm) {
+            top: 35px;
+        }
+    }
     &_block {
         border: 1px solid $gray-200;
         box-shadow: 0px 4px 13px rgba(12, 81, 134, 0.1);
@@ -94,6 +104,9 @@
         background-color: $white;
         margin: 0 auto;
         position: relative;
+        @include media-breakpoint-down(sm) {
+            padding: 40px 20px;
+        }
         &-content {
             display: flex;
             flex-direction: column;
@@ -107,6 +120,8 @@
                 padding-right: 100px;
                 @include media-breakpoint-down(sm) {
                     padding: 0;
+                    font-size: 38px;
+                    line-height: 45px;
                 }
             }
             &-text {
@@ -118,6 +133,11 @@
                 margin-bottom: 32px;
             }
             &-tabs {
+                display: flex;
+                align-items: center;
+                flex-wrap: wrap;
+                justify-content: center;
+                margin-bottom: 16px;
                 & .btn {
                     border: 1px solid $primary_border_color;
                     background-color: $white;
@@ -129,20 +149,29 @@
                     border-radius: 6px;
                     min-width: 125px;
                     min-height: 70px;
+                    margin-right: 8px;
+                    margin-bottom: 8px;
+                    @include media-breakpoint-down(sm) {
+                        min-width: 154px;
+                    }
                     &:hover {
                         background-color: $brand-light-gray;
                         border: 1px solid $brand-dark-blue;
                         color: $brand-dark-blue;
                     }
-                    &:focus {
+                    &:focus,
+                    &.active {
                         color: $brand-dark-blue;
                         border: 3px solid $brand-dark-blue;
                         font-weight: 700;
                     }
                 }
             }
-            &-button {
-                padding-bottom: 32px;
+            & .questions-1 {
+                padding: 0 100px;
+                @include media-breakpoint-down(sm) {
+                    padding: 0;
+                }
             }
         }
     }
@@ -172,5 +201,5 @@
 }
 
 .assessments-results {
-    padding-top: 142px;
+    margin-top: 252px;
 }

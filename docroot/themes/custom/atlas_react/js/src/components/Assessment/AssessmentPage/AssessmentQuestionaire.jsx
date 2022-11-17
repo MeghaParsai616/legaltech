@@ -19,7 +19,7 @@ const AssessmentQuestionaire = () => {
           <div className="assessments-questions_block-content">
             <h1 className="assessments-questions_block-content-heading">Which of these are causing problems?</h1>
             <p className="assessments-questions_block-content-text">Many people use more than one. Knowing which ones helps us find the right treatment.</p>
-            <div className="assessments-questions_block-content-tabs">
+            <div className="assessments-questions_block-content-tabs questions-1">
               <button type="button" class="btn">Alcohol</button>
               <button type="button" class="btn">Heroin/Fentanyl</button>
               <button type="button" class="btn">Pain Meds (e.g., Oxy)</button>
