@@ -1,30 +1,11 @@
-$grid-breakpoints: (
-  xs: 0,
-  sm: 576px,
-  md: 768px,
-  lg: 992px,
-  xl: 1200px,
-  xxl: 1400px
-);
-@media (min-width: 576px) {  }
-
-// Medium devices (tablets, 768px and up)
-@media (min-width: 768px) {  }
-
-// Large devices (desktops, 992px and up)
-@media (min-width: 992px) {  }
-
-// X-Large devices (large desktops, 1200px and up)
-@media (min-width: 1200px) {  }
-
-// XX-Large devices (larger desktops, 1400px and up)
-@media (min-width: 1400px) {  }
+@import "./variables.scss";
 
 .testimonial-Carousel{
     font-family: 'Roboto';
     font-style: normal;
-    color: #000000;
-    margin: 24px 0px;
+    color: $black;
+    ;
+    margin: 32px 0px;
     .testimonial-top {
         text-align: center;
 
@@ -65,14 +46,29 @@ $grid-breakpoints: (
 
         .slick-slider {
          .slick-list {
-                height: 337px;
+                height: 332px;
+                @include media-breakpoint-down(xxl) {
+                    height: 308px;
+              }
+                @include media-breakpoint-down(lg) {
+                    height: 254px;
+              }
+                @include media-breakpoint-down(md) {
+                    height: 455px;
+              }
+            
                 .slick-track {
                     .slick-slide:not(.slick-active) {
                         opacity: 0.4;
                      }
                     .slick-slide {
-                      
+                        
                         margin: 0px 24px;
+                        @include media-breakpoint-down(md) {
+                            margin: 0px 0px 0px 4px;
+                            padding: 0px 16px;
+    
+                        }
                         div {
                             .testimonialcard {
                                 display: flex !important;
@@ -80,9 +76,7 @@ $grid-breakpoints: (
                                 background: #F8F8F8;
                                 outline: none !important;
                                 @include media-breakpoint-down(md) {
-                                    // display: flex;
-                                    flex-direction: column-reverse;
-                                    padding: 20px 32px;
+                                    padding: 0px 32px;
             
                                 }
                                 .img{
@@ -93,15 +87,26 @@ $grid-breakpoints: (
                                     border-radius: 80px;
                                     padding-right: 13px;
                                     height: 47px;
-                                    color: #222222;
+                                    color: $primary_color_dark;
                                     top: 191px;
                                     left: 62px;
                                     font-weight: 700;
                                     font-size: 12px;
                                     cursor: pointer;
-    
                                     @include media-breakpoint-down(xl) {
-                                        top: 80px;
+                                        left: 56px;
+                                        top: 179px;
+                                    }
+                                    @include media-breakpoint-down(xl) {
+                                        left: 30px;
+                                        top: 140px;
+                                    }
+                                    @include media-breakpoint-down(md) {
+                                        top: 202px;
+                                        left: 98px;
+                                        font-weight: 400;
+                                        font-size: 14px;
+                                        line-height: 18px;
                                     }
     
                                     span {
@@ -122,20 +127,44 @@ $grid-breakpoints: (
                                         padding: 0 6px;
                                     }
                                 }
+                                @include media-breakpoint-down(md) {
+                                    padding-left: 0px;
+                                   
+                                }
+                                img{ 
+                                    @include media-breakpoint-down(md) {
+                                       margin: auto;
+                                    }
+                                }
                             }
 
                                 .testimonialContent{
                                     margin: auto;
                                     padding-left: 0px;
+                                    @include media-breakpoint-between(md, xxl) {
+                                        padding: 0 20px 0px 32px;
+                                    }
+                                   
                                    h4{
                                     font-weight: 500;
                                     font-size: 24px;
                                     line-height: 28px;
+                                    @include media-breakpoint-down(md) {
+                                        font-size: 16px;
+                                        line-height: 20px;
+                                    }
+
                                    } 
                                    .testimonial_para{
                                     font-weight: 300;
                                     font-size: 16px;
                                     line-height: 24px;
+                                    @include media-breakpoint-down(md) {
+                                        font-size: 14px;
+                                        line-height: 18px;
+                                        padding-bottom: 10px;
+                                    }    
+
                                    }
                                 }
                             }
@@ -153,6 +182,11 @@ $grid-breakpoints: (
                 border-radius: 40px;
                 width: 70px;
                 text-align: center;
+
+                @include media-breakpoint-down(md) {
+                    width: 152px;
+                }  
+               
               }
               .button__bar ul{
                 display: flex;
@@ -168,7 +202,7 @@ $grid-breakpoints: (
               
               .button__bar li button {
                 border: none;
-                background: #BEDED8;;
+                background: $secondary_color;
                 color: transparent;
                 cursor: pointer;
                 display: block;
@@ -178,12 +212,12 @@ $grid-breakpoints: (
               }
               
               .button__bar li.slick-active button {
-                background-color: #0C867D;;
+                background-color: $primary_color;
               }
               
               .button__bar li button:hover,
               .button__bar li button:focus {
-                background:#BEDED8;
+                background:$secondary_color;
                 outline: 0;
               }
               
