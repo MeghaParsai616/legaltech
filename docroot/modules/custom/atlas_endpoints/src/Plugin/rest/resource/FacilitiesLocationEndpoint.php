@@ -8,7 +8,11 @@ use Drupal\rest\Plugin\ResourceBase;
 use Drupal\rest\ResourceResponse as RestResourceResponse;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
-
+use GuzzleHttp\ClientInterface;
+use GuzzleHttp\Client;
+use Biscolab\GoogleMaps\Api\Geocoding;
+use Biscolab\GoogleMaps\Enum\GoogleMapsApiConfigFields;
+use Biscolab\GoogleMaps\Api\Elevation;
 /**
  * Provides a resource to work with PES entities.
  *
@@ -39,10 +43,12 @@ class FacilitiesLocationEndpoint extends ResourceBase {
     $plugin_definition,
     array $serializer_formats,
     LoggerInterface $logger,
-    connection $database
+    connection $database,
+    ClientInterface $client
   ) {
     parent::__construct($configuration, $plugin_id, $plugin_definition, $serializer_formats, $logger);
     $this->database = $database;
+    $this->client = $client;
   }
 
   /**
@@ -55,22 +61,33 @@ class FacilitiesLocationEndpoint extends ResourceBase {
       $plugin_definition,
       $container->getParameter('serializer.formats'),
       $container->get('logger.factory')->get('atlas_endpoints'),
-      $container->get('database')
+      $container->get('database'),
+      $container->get('http_client')
     );
   }
 
   public function post($data) {
-
     $location = $data['name'];
-    $query = $this->database->select('facility_entity', 'fe');
-    $query->fields('fe', ['facility_address__locality', 'facility_address__postal_code']);
-    $query->condition('facility_address__locality', '%' . $location . '%', 'LIKE');
-    $result = $query->execute()->fetchAll();
-    foreach ($result as $key => $locations) {
-      $output[$key] = [ $locations->facility_address__locality, $locations->facility_address__postal_code ];
+    $places = new \Biscolab\GoogleMaps\Api\Places([
+      GoogleMapsApiConfigFields::KEY => 'AIzaSyAaKfNvWs3YqtBlUl8HxZr-gB4RHKy6NZ4'
+    ]);
+
+    $query = 'facility center in '. $location;
+    $params = [];
+    $results_by_name = $places->textSearch($query, $params);
+    
+    foreach ($results_by_name as $candidate) {
+      $lat = $candidate->getGeometry()->getLocation()->toArray()['lat'];
+      $lng = $candidate->getGeometry()->getLocation()->toArray()['lng'];
+      $formattedAddress = $candidate->toArray()['formatted_address'];
+      $code = array_reverse(explode(',',$formattedAddress));
+      $postalCode = trim($code[1]);
+
+      $coordinates[] = ['lat' => $lat, 'lng' => $lng, 'address' => $formattedAddress, 'postalCode' => $postalCode];
+      
     }
 
-    return new RestResourceResponse($output);
+    return new RestResourceResponse($coordinates);
   }
 
 }
