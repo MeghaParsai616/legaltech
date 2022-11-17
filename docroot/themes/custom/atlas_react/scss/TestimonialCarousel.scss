@@ -1,0 +1,189 @@
+$grid-breakpoints: (
+  xs: 0,
+  sm: 576px,
+  md: 768px,
+  lg: 992px,
+  xl: 1200px,
+  xxl: 1400px
+);
+@media (min-width: 576px) {  }
+
+// Medium devices (tablets, 768px and up)
+@media (min-width: 768px) {  }
+
+// Large devices (desktops, 992px and up)
+@media (min-width: 992px) {  }
+
+// X-Large devices (large desktops, 1200px and up)
+@media (min-width: 1200px) {  }
+
+// XX-Large devices (larger desktops, 1400px and up)
+@media (min-width: 1400px) {  }
+
+.testimonial-Carousel{
+    font-family: 'Roboto';
+    font-style: normal;
+    color: #000000;
+    margin: 24px 0px;
+    .testimonial-top {
+        text-align: center;
+
+        .testimonial-heading {
+            font-weight: 500;
+            font-size: 32px;
+            line-height: 36px;
+            padding: 0px 29%;
+
+            @include media-breakpoint-between(lg,
+                xl) {
+                padding: 0px 18%;
+            }
+
+            @include media-breakpoint-between(xl,
+                xxl) {
+                padding: 0px 24%;
+            }
+
+            @include media-breakpoint-down(md) {
+                font-size: 24px;
+                line-height: 28px;
+                padding: 0px 16px;
+            }
+        }
+
+        .testimonial-para {
+            font-weight: 300;
+            font-size: 18px;
+            line-height: 28px;
+            margin-bottom: 0px;
+            @include media-breakpoint-down(md) {
+                font-size: 16px;
+                line-height: 24px;
+            }
+        }
+    }
+
+        .slick-slider {
+         .slick-list {
+                height: 337px;
+                .slick-track {
+                    .slick-slide:not(.slick-active) {
+                        opacity: 0.4;
+                     }
+                    .slick-slide {
+                      
+                        margin: 0px 24px;
+                        div {
+                            .testimonialcard {
+                                display: flex !important;
+                                position: relative;
+                                background: #F8F8F8;
+                                @include media-breakpoint-down(md) {
+                                    // display: flex;
+                                    flex-direction: column-reverse;
+                                    padding: 20px 32px;
+            
+                                }
+                                .img{
+                                    padding: 24px 0px 20px 20px;
+                                .play_button {
+                                    position: absolute;
+                                    background-color: white;
+                                    border-radius: 80px;
+                                    padding-right: 13px;
+                                    height: 47px;
+                                    color: #222222;
+                                    top: 178px;
+                                    left: 79px;
+                                    cursor: pointer;
+    
+                                    @include media-breakpoint-down(xl) {
+                                        top: 80px;
+                                    }
+    
+                                    span {
+                                        font-size: 16px;
+                                        font-weight: 700;
+                                        color: $primary_color_dark;
+    
+                                        @include media-breakpoint-down(md) {
+                                            font-weight: 400;
+                                        }
+                                    }
+    
+                                    svg {
+                                        margin-right: 8px;
+                                    }
+    
+                                    img {
+                                        padding: 0 6px;
+                                    }
+                                }
+                            }
+
+                                .testimonialContent{
+                                    margin: auto;
+                                    padding-left: 0px;
+                                   h4{
+                                    font-weight: 500;
+                                    font-size: 24px;
+                                    line-height: 28px;
+                                   } 
+                                   .testimonial_para{
+                                    font-weight: 300;
+                                    font-size: 16px;
+                                    line-height: 24px;
+                                   }
+                                }
+                            }
+                        }
+    
+                    }
+                }
+            }
+            .button__bar {
+                display: inline-block;
+                vertical-align: middle;
+                margin: auto;
+                padding: 0;
+                background: rgba(255, 255, 255, 0.3);
+                border-radius: 40px;
+                width: 70px;
+                text-align: center;
+              }
+              
+              .button__bar li {
+                list-style: none;
+                cursor: pointer;
+                display: inline;
+               // display: inline-block;
+                margin: 0 3px;
+                padding: 0;
+              }
+              
+              .button__bar li button {
+                border: none;
+                background: #BEDED8;;
+                color: transparent;
+                cursor: pointer;
+                display: block;
+                height: 10px;
+                width: 10px;
+                border-radius: 50%;
+              }
+              
+              .button__bar li.slick-active button {
+                background-color: #0C867D;;
+              }
+              
+              .button__bar li button:hover,
+              .button__bar li button:focus {
+                background:#BEDED8;
+                outline: 0;
+              }
+              
+    }
+
+
+ 
+}
