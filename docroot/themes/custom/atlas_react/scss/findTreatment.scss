@@ -133,6 +133,9 @@
         svg {
           margin: 0;
         }
+        @include media-breakpoint-down(md) {
+          padding-right: 27px;
+        }
       }
       & .textbox {
         input {
