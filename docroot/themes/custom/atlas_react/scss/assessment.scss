@@ -152,7 +152,7 @@
                     margin-right: 8px;
                     margin-bottom: 8px;
                     @include media-breakpoint-down(sm) {
-                        min-width: 154px;
+                        min-width: 145px;
                     }
                     &:hover {
                         background-color: $brand-light-gray;
