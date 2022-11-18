@@ -4,6 +4,9 @@
     & .container {
         display: flex;
         justify-content: space-between;
+        @include media-breakpoint-down(sm) {
+            padding: 0 20px;
+        }
     }
     &_logo {
         display: flex;
@@ -23,73 +26,66 @@
     }
     &_language {
         .lang-select {
-                margin-right: -20px;
-                color: $primary_color_dark;
-        
-                & .btn {
-                    width: 90px;
-                    padding: 10px 5px 10px 30px;
-                    border: 1px solid $primary_border_color;
-                    border-radius: 8px;
-                    font-size: 16px;
-                    font-weight: 400;
-                    background-color: white;
+            margin-right: -20px;
+            color: $primary_color_dark;
+            & .btn {
+                width: 90px;
+                padding: 10px 5px 10px 30px;
+                border: 1px solid $primary_border_color;
+                border-radius: 8px;
+                font-size: 16px;
+                font-weight: 400;
+                background-color: white;
+                &::after {
+                    background-image: url(/themes/custom/atlas_react/images/arrow-down-ic.svg);
+                    width: 14px;
+                    height: 8px;
+                    border: 0;
+                    vertical-align: 2px;
+                }
+                &.active {
+                    background-color: $brand-white;
+                }
+                &.show {
                     &::after {
-                        background-image: url(/themes/custom/atlas_react/images/arrow-down-ic.svg);
-                        width: 14px;
-                        height: 8px;
-                        border: 0;
-                        vertical-align: 2px;
-                    }
-        
-                    &.active {
-                        background-color: $brand-white;
-                    }
-        
-                    &.show {
-                        &::after {
-                            transform: rotate(180deg);
-                        }
-                    }
-                }
-        
-                & .world-icon {
-                    position: relative;
-                    right: 88px;
-                }
-        
-                & .dropdown-menu {
-                    border-top: 0;
-                    border-bottom: 1px solid $primary_border_color;
-                    border-left: 1px solid $primary_border_color;
-                    border-right: 1px solid $primary_border_color;
-                    border-top-left-radius: 0;
-                    border-top-right-radius: 0;
-                    border-bottom-left-radius: 8px;
-                    border-bottom-right-radius: 8px;
-                    padding-top: 0;
-                    position: absolute;
-                    z-index: 10;
-                    top: 38px;
-                    min-width: 90px;
-        
-                    & .dropdown-item {
-                        font-size: 18px;
-                        color: $primary_color_dark;
-                        padding: 10px 7px;
-                        margin-bottom: 16px;
-                        cursor: pointer;
-                        &:hover {
-                            font-weight: 700;
-                            color: $brand-dark-blue;
-                        }
-        
-                        &:last-child {
-                            margin-bottom: 0;
-                        }
+                        transform: rotate(180deg);
                     }
                 }
             }
+            & .world-icon {
+                position: relative;
+                right: 84px;
+            }
+            & .dropdown-menu {
+                border-top: 0;
+                border-bottom: 1px solid $primary_border_color;
+                border-left: 1px solid $primary_border_color;
+                border-right: 1px solid $primary_border_color;
+                border-top-left-radius: 0;
+                border-top-right-radius: 0;
+                border-bottom-left-radius: 8px;
+                border-bottom-right-radius: 8px;
+                padding-top: 0;
+                position: absolute;
+                z-index: 10;
+                top: -10px!important;
+                min-width: 90px;
+                & .dropdown-item {
+                    font-size: 18px;
+                    color: $primary_color_dark;
+                    padding: 10px 7px;
+                    margin-bottom: 16px;
+                    cursor: pointer;
+                    &:hover {
+                        font-weight: 700;
+                        color: $brand-dark-blue;
+                    }
+                    &:last-child {
+                        margin-bottom: 0;
+                    }
+                }
+            }
+        }
     }
 }
 
@@ -113,6 +109,7 @@
         right: 0;
         @include media-breakpoint-down(sm) {
             top: 35px;
+            padding: 0 20px;
         }
     }
     &_block {
@@ -221,5 +218,5 @@
 }
 
 .assessments-results {
-    margin-top: 252px;
+    margin-top: 300px;
 }
