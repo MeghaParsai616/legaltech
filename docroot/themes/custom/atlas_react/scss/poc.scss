@@ -5,6 +5,7 @@ $brand-white: #ffffff;
 $brand-light-gray: #F8F8F8;
 $brand-dark-blue: #0C5186;
 $primary_border_color: #717171;
+$primary_text_color: #000000;
 .bg-light-teal {
     background-color: $brand-light-teal;
 }
@@ -223,8 +224,20 @@ p.rounded {
             border-radius: 8px;
             font-size: 16px;
             font-weight: 400;
+            &::after {
+                background-image: url(/themes/custom/atlas_react/images/arrow-down-ic.svg);
+                width: 14px;
+                height: 8px;
+                border: 0;
+                vertical-align: 2px;
+            }
             &.active {
                 background-color: $brand-white;
+            }
+            &.show {
+                &::after {
+                    transform: rotate(180deg);
+                }
             }
         }
         & .world-icon {
@@ -310,10 +323,9 @@ p.rounded {
     }
 }
 
-.display-none{
+.display-none {
     display: none;
 }
-
 
 .region-featured-top-two {
     background-color: $brand-light-gray;
@@ -377,7 +389,7 @@ p.rounded {
 .search_atlas {
     padding: 32px 0px;
     font-family: 'Roboto';
-    color: #000000;
+    color: $primary_text_color;
     @include media-breakpoint-down(md) {
         padding: 32px 20px;
     }
@@ -430,8 +442,12 @@ p.rounded {
     font-family: 'Roboto';
     font-style: normal;
     padding: 24px 0px;
+    color: $primary_text_color;
     @include media-breakpoint-down(sm) {
         padding-bottom: 0;
+    }
+    @include media-breakpoint-up(lg) {
+        margin-right: 2px;
     }
     .right_container {
         text-align: center;
@@ -481,53 +497,56 @@ p.rounded {
             font-size: 18px;
             line-height: 28px;
             margin: 40px;
-            padding: 24px 96px;
+            padding: 0px 60px 0px 100px;
             color: #4E446D;
             display: flex;
             flex-direction: row;
             flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
-            .item1,
-            .item2,
+            .item1 {
+                flex: 0 0 19%;
+            }
+            .item2 {
+                flex: 0 0 29%;
+            }
             .item3 {
                 flex: 0 0 20%;
             }
             .item4 {
                 flex: 0 0 25%;
             }
-            @include media-breakpoint-between(xl, xxl) {
+            @include media-breakpoint-between(xl,
+            xxl) {
                 margin: 40px 16px;
                 padding: 24px 0px;
-                
-                .item1{
+                .item1 {
                     flex: 0 0 20%;
                 }
-                .item2{
+                .item2 {
                     flex: 0 0 35%;
                 }
                 .item3 {
-                    flex: 0 0 16%;
+                    flex: 0 0 19%;
                 }
                 .item4 {
                     flex: 0 0 25%;
                 }
-              
             }
-            @include media-breakpoint-between(lg, xl) {
+            @include media-breakpoint-between(lg,
+            xl) {
                 margin: 8px 10px;
                 padding: 24px 0px;
-              
             }
-            @include media-breakpoint-between(md, lg) {
+            @include media-breakpoint-between(md,
+            lg) {
                 margin: 8px 16px;
                 padding: 24px 0px;
-                
-                .item1{
+                .item1 {
                     flex: 0 0 41%;
                     padding-bottom: 20px;
                 }
-                .item2{
+                .item2 {
                     flex: 0 0 53%;
                     padding-bottom: 20px;
                 }
@@ -537,9 +556,7 @@ p.rounded {
                 .item4 {
                     flex: 0 0 50%;
                 }
-              
             }
-           
             @include media-breakpoint-down(md) {
                 font-size: 14px;
                 line-height: 20px;

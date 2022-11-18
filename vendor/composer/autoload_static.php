@@ -52,6 +52,7 @@ class ComposerStaticInit0b58283d65ca4621fb12515c7bd07d76
         'e9b046393eb3376a21bcc1a30bd2fe64' => __DIR__ . '/..' . '/querypath/querypath/src/qp_functions.php',
         '38143a9afc50997d55e4815db8489d1c' => __DIR__ . '/..' . '/rector/rector/bootstrap.php',
         '2c102faa651ef8ea5874edb585946bce' => __DIR__ . '/..' . '/swiftmailer/swiftmailer/lib/swift_required.php',
+        '936475ecbbe81cc9407376287dc33a49' => __DIR__ . '/..' . '/biscolab/google-maps-php-sdk/src/helpers.php',
     );
 
     public static $prefixLengthsPsr4 = array (
@@ -189,7 +190,6 @@ class ComposerStaticInit0b58283d65ca4621fb12515c7bd07d76
             'Grasmash\\Expander\\' => 18,
             'Geocoder\\Provider\\Nominatim\\' => 28,
             'Geocoder\\Provider\\Mapbox\\' => 25,
-            'Geocoder\\Provider\\GoogleMaps\\' => 29,
             'Geocoder\\Http\\' => 14,
             'Geocoder\\' => 9,
         ),
@@ -245,6 +245,10 @@ class ComposerStaticInit0b58283d65ca4621fb12515c7bd07d76
             'Complex\\' => 8,
             'CommerceGuys\\Addressing\\' => 24,
             'Clue\\StreamFilter\\' => 18,
+        ),
+        'B' => 
+        array (
+            'Biscolab\\GoogleMaps\\' => 20,
         ),
         'A' => 
         array (
@@ -630,10 +634,6 @@ class ComposerStaticInit0b58283d65ca4621fb12515c7bd07d76
         array (
             0 => __DIR__ . '/..' . '/geocoder-php/mapbox-provider',
         ),
-        'Geocoder\\Provider\\GoogleMaps\\' => 
-        array (
-            0 => __DIR__ . '/..' . '/geocoder-php/google-maps-provider',
-        ),
         'Geocoder\\Http\\' => 
         array (
             0 => __DIR__ . '/..' . '/geocoder-php/common-http',
@@ -808,6 +808,10 @@ class ComposerStaticInit0b58283d65ca4621fb12515c7bd07d76
         'Clue\\StreamFilter\\' => 
         array (
             0 => __DIR__ . '/..' . '/clue/stream-filter/src',
+        ),
+        'Biscolab\\GoogleMaps\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/biscolab/google-maps-php-sdk/src',
         ),
         'Asm89\\Stack\\' => 
         array (

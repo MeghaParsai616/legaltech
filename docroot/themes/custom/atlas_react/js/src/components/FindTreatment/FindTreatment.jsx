@@ -23,6 +23,9 @@ const FindTreatment = () => {
   const [list, setList] = useState([]);
   const [originalList, setOriginalList] = useState([]);
   const [searchType, setSearchType] = useState("location");
+  const [locationError, setLocationError] = useState("");
+  const [facilityError, setFacilityError] = useState("");
+  const [totalCount, setTotalCount] = useState(0);
   const iFrameUrl =
     "https://player.vimeo.com/video/461421756?autoplay=1&loop=1&autopause=0&api=1&controls=1&muted=1?playsinline=0";
   const [iframSrc, setIframeUrl] = useState("");
@@ -42,43 +45,58 @@ const FindTreatment = () => {
   }, [searchValue]);
 
   const searchWithLocationHandler = () => {
-    api.post(LOCATION_LIST_API, { name: searchValue }).then((result) => {
-      setSearchType("location");
-      if (result && result.length) {
-        result.forEach((data) => {
-          data.value = highlight(searchValue, data[0]);
-          data.zipCode = data[1];
-        });
-
-        setList([...result]);
-        setOriginalList([...result]);
-      } else {
-        setList([]);
-        setOriginalList([]);
-      }
-    });
+    //setLocationError("");
+    api
+      .post(LOCATION_LIST_API, { name: searchValue })
+      .then((result, status) => {
+        setSearchType("location");
+        if (result && result.length) {
+          result.forEach((data) => {
+            data.value = highlight(searchValue, data.address);
+          });
+          setTotalCount(result.length);
+          setLocationError("");
+          const slicedArray = result.slice(0, 15);
+          setList([...slicedArray]);
+          setOriginalList([...slicedArray]);
+          let myDiv = document.getElementById("containerDiv");
+          myDiv.scrollTop = 0;
+        } else {
+          setList([]);
+          setOriginalList([]);
+          setLocationError("No location found with name: ");
+          setTotalCount(0);
+        }
+      });
   };
   const searchWithFacilityHandler = () => {
+    //setFacilityError("");
     api
       .get(`${FACILITIES_LIST_API}&name=${searchValue}`, {
         name: searchValue,
       })
       .then((result) => {
         setSearchType("facility");
-        if (result && result.length) {
-          result.forEach((data) => {
+        if (result && result.rows && result.rows.length) {
+          result.rows.forEach((data) => {
             data.value = highlight(searchValue, data.name);
           });
-          setList([...result]);
-          setOriginalList([...result]);
+          setFacilityError("");
+          setList([...result.rows]);
+          setOriginalList([...result.rows]);
+          setTotalCount(result.pager.total_items);
+          let myDiv = document.getElementById("containerDiv");
+          myDiv.scrollTop = 0;
         } else {
           setList([]);
           setOriginalList([]);
+          setFacilityError("No facility found with name: ");
+          setTotalCount(0);
         }
       });
   };
   const setLocationHandler = (searchType, searchValue) => {
-    if (searchValue.length > 3) {
+    if (searchValue.length > 2) {
       if (searchType === "location") {
         searchWithLocationHandler();
       } else {
@@ -103,9 +121,13 @@ const FindTreatment = () => {
     setSearchValue("");
     setList([]);
     setOriginalList([]);
+    setFacilityError("");
+    setLocationError("");
+    setTotalCount(0);
   };
 
   const highlight = (text, value) => {
+    value = value.replace("&#039;", "'");
     let index = value.toLowerCase().indexOf(text.toLowerCase());
     if (index >= 0) {
       let innerHTML =
@@ -120,7 +142,6 @@ const FindTreatment = () => {
     // let array = [];
     // let arrayList = JSON.parse(JSON.stringify(List));
     // arrayList.forEach((data) => {
-    //   console.log(data.value)
     //   let index = data.value.toLowerCase().indexOf(text.toLowerCase());
     //   if (index >= 0) {
     //     let innerHTML = data.value;
@@ -136,8 +157,17 @@ const FindTreatment = () => {
     // });
     // setList([...array]);
   };
-  const checkLocationRangeHandler = () => {
-    handleInfoModalOpen();
+  const checkLocationRangeHandler = (lat, lon) => {
+    api
+      .get(
+        `${FACILITIES_LIST_API}&field_facility_geofield_proximity[value]=250&field_facility_geofield_proximity[source_configuration][origin][lat]=${lat}&field_facility_geofield_proximity[source_configuration][origin][lon]=${lon}`
+      )
+      .then((result) => {
+        if (result && result.rows && result.rows.length) {
+        } else {
+          handleInfoModalOpen();
+        }
+      });
   };
 
   return (
@@ -152,46 +182,73 @@ const FindTreatment = () => {
                 icon=""
                 value={searchValue}
                 onChange={handleSearchChange}
+                maxLength={256}
               />
               {searchValue && (
                 <CloseIcon className="close_icon" onClick={handleCloseClick} />
               )}
-              {searchValue.length > 3 && (
+              {searchValue.length > 2 && (
                 <div className="dropdown_option_content">
-                  <div className="dropdown_option_list">
-                    {list.map(
-                      (data, index) =>
-                        index < 5 && (
-                          <div className="dropdown_option_location" key={index}>
-                            {searchType === "location" ? (
-                              <div
-                                onClick={checkLocationRangeHandler}
-                                className="option"
-                              >
-                                <LocationIcon />
-                                <span
-                                  dangerouslySetInnerHTML={{
-                                    __html: `${data.value}`,
-                                  }}
-                                  className="text"
-                                ></span>
-                                <span className="text">{data.zipCode}</span>
-                              </div>
-                            ) : (
-                              <div className="option">
-                                <TreatmentIcon />
-                                <span
-                                  dangerouslySetInnerHTML={{
-                                    __html: `${data.value}`,
-                                  }}
-                                  className="text"
-                                ></span>
-                                <span className="text">Treatment</span>
-                              </div>
-                            )}
+                  <div className="dropdown_option_list" id="containerDiv">
+                    {list.length >= 1 && (
+                      <div className="total_count">
+                        <span>
+                          Displaying <strong>{list.length}</strong> of{" "}
+                          {totalCount}{" "}
+                          {searchType === "location"
+                            ? "Locations"
+                            : "facilities"}
+                        </span>
+                      </div>
+                    )}
+
+                    {list.map((data, index) => (
+                      <div className="dropdown_option_location" key={index}>
+                        {searchType === "location" ? (
+                          <div
+                            onClick={() =>
+                              checkLocationRangeHandler(data.lat, data.lng)
+                            }
+                            className="option"
+                          >
+                            <LocationIcon />
+                            <span
+                              dangerouslySetInnerHTML={{
+                                __html: `${data.value}`,
+                              }}
+                              className="text"
+                            ></span>
+                          </div>
+                        ) : (
+                          <div className="option">
+                            <TreatmentIcon />
+                            <span
+                              dangerouslySetInnerHTML={{
+                                __html: `${data.value} `,
+                              }}
+                              className="text"
+                            ></span>
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                    {searchType === "location"
+                      ? locationError && (
+                          <div className="dropdown_option_location no_location">
+                            <LocationIcon />
+                            <span className="text">
+                              {locationError} <strong>"{searchValue}" </strong>
+                            </span>
                           </div>
                         )
-                    )}
+                      : facilityError && (
+                          <div className="dropdown_option_location no_location">
+                            <TreatmentIcon />
+                            <span className="text">
+                              {facilityError} <strong>"{searchValue}" </strong>
+                            </span>
+                          </div>
+                        )}
                   </div>
 
                   <div className="search_text">
@@ -204,8 +261,7 @@ const FindTreatment = () => {
                       </span>
                     ) : (
                       <span onClick={() => searchTypeChangeHandler("location")}>
-                        Find location name with:{" "}
-                        <strong>"{searchValue}" </strong>
+                        Find location with: <strong>"{searchValue}" </strong>
                       </span>
                     )}
                   </div>
@@ -218,15 +274,16 @@ const FindTreatment = () => {
           <div className="image_container">
             <img src={RoundImg} alt=",," />
             <div className="video_image">
-              <div className="play_button">
-                <span onClick={handleIframeShow}>
-                  <PlayIcon
-                    onClick={() => {
-                      setIframeUrl(iFrameUrl);
-                      setIframeShow(true);
-                    }}
-                  />
-                  Play Video
+              <div
+                className="play_button"
+                onClick={() => {
+                  setIframeUrl(iFrameUrl);
+                  setIframeShow(true);
+                }}
+              >
+                <span>
+                  <PlayIcon />
+                  Play video
                 </span>
               </div>
               <img src={Img} alt=",," className="back_image" />

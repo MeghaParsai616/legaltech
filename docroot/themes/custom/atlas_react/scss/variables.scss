@@ -17,11 +17,17 @@ $green: #28a745;
 $cyan: #17a2b8;
 $white: #fff;
 $gray-100: #f8f9fa;
+$gray-200: #D5D6D8;
+$gray-300: #EDECF0;
 $gray-800: #343a40;
 $primary_color_dark: #222222;
 $primary_color:#0C867D;
 $theme-colors: ( primary: $white, secondary: $primary-shade, success: $green, info: $cyan, warning: $yellow, danger: $red, light: $gray-100, dark: $gray-800);
 $brand-primary: $accent-shade;
+$dark-purple: #4E446D;
+$btn-primary-border: #15AA9F;
+$btn-primary-focus-background: #056D66;
+$orange: #EFA03C;
 //$brand-success: $green;
 //$brand-info: $teal;
 //$brand-warning: $orange;
@@ -50,8 +56,6 @@ $enable-shadows: false;
 $enable-gradients: false;
 // Breadcrumbs (Works only on Bootstrap 5+)
 // $breadcrumb-divider: quote(">");
-
-
 //React varibales
 $primary_border_color: #717171;
 $border_color_focus: #0c5186;
@@ -60,8 +64,6 @@ $primary_label_color: #717171;
 $black: #000000;
 $blue:#0a5186;
 $light_blue:#e9ecef;
-
-
 $primary_color_dark: #222222;
 $primary_color:#0C867D;
 $secondary_color:#BEDED8;
@@ -79,7 +81,8 @@ body {
     font-family: 'Roboto' !important;
     overflow: auto;
 }
-@media screen and (min-width: 1600px) { 
+
+@media screen and (min-width: 1600px) {
     .container {
         max-width: 1440px;
     }

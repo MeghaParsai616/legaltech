@@ -69,6 +69,7 @@ class API {
           resolve(response.data);
         })
         .catch((error) => {
+          resolve(null)
           // alert('Please enter valid detail');
           //DEFAULT ERROR HANDLING
         });
