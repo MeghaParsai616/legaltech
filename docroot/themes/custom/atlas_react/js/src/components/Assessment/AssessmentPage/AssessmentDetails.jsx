@@ -8,8 +8,13 @@ const AssessmentDetails = () => {
   return (
     <>
       <AssementHeader />
-      <AssessmentQuestionaire />
-      <AssessmentResult />
+      <div className="assessments-questions">
+        <AssessmentQuestionaire />
+      </div>
+      <div className="assessments-results">
+        <AssessmentResult />
+      </div>
+
     </>
   );
 };
