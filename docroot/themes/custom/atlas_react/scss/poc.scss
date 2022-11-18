@@ -49,6 +49,7 @@ h2 {
         font-size: 14px;
         &-sign-up-text {
             margin-bottom: 8px;
+            font-weight: 300;
             @include media-breakpoint-down(sm) {
                 margin-bottom: 32px;
             }
@@ -200,6 +201,9 @@ p.rounded {
         width: 76px;
         height: 44px;
         margin-left: 10px;
+        @include media-breakpoint-down(sm) {
+            margin-left: 20px;
+        }
     }
     .navbar-brand {
         display: flex;
@@ -217,6 +221,9 @@ p.rounded {
     .lang-select {
         margin-right: -20px;
         color: $primary_color_dark;
+        @include media-breakpoint-down(sm) {
+            margin-right: -8px;
+        }
         & .btn {
             width: 90px;
             padding: 10px 5px 10px 30px;
@@ -574,6 +581,10 @@ p.rounded {
                     padding-bottom: 64px;
                     padding-right: 24px;
                 }
+                .item2,
+                .item4 {
+                    padding-right: 20px;
+                }
             }
         }
     }
@@ -584,38 +595,31 @@ p.rounded {
     font-style: normal;
     color: #000000;
     margin-top: 20px;
-
     .testimonial-top {
         text-align: center;
-
         .testimonial-heading {
             font-weight: 500;
             font-size: 32px;
             line-height: 36px;
             padding: 0px 29%;
-
             @include media-breakpoint-between(lg,
-                xl) {
+            xl) {
                 padding: 0px 18%;
             }
-
             @include media-breakpoint-between(xl,
-                xxl) {
+            xxl) {
                 padding: 0px 24%;
             }
-
             @include media-breakpoint-down(md) {
                 font-size: 24px;
                 line-height: 28px;
                 padding: 0px 16px;
             }
         }
-
         .testimonial-para {
             font-weight: 300;
             font-size: 18px;
             line-height: 28px;
-
             @include media-breakpoint-down(md) {
                 font-size: 16px;
                 line-height: 24px;
@@ -624,66 +628,53 @@ p.rounded {
     }
     .carousel {
         margin: 0 auto;
-      }
+    }
     #carouselExampleIndicators {
         color: #000000;
         font-family: 'Roboto';
         font-style: normal;
         margin: 25px 0px 65px;
-
         .carousel-indicators {
             bottom: -60px !important;
         }
-
         .dot {
             height: 10px;
             width: 10px;
             background-color: #0C867D;
             ;
             border-radius: 50%;
-
         }
-        .carousel {
-            
+        .carousel-inner {
+            margin: auto;
+            //   display:flex;
+            //  padding: 20px;
+            // justify-content: center;
+            // margin-left: auto;
+            // margin-right: auto;
+            .carousel-item {
+                // display: block;
+                // margin-right: 0;
+                // padding: 0px 40px;
+                // flex: 0 0 calc(100%/3);
+                // transform: translateX(-53%);
+                // transition: opacity 0.6s ease-out !important;
+                width: calc(60%);
+                text-align: center;
+            }
         }
-      .carousel-inner{
-        margin: auto;
-       //   display:flex;
-        //  padding: 20px;
-       // justify-content: center;
-        // margin-left: auto;
-        // margin-right: auto;
-        .carousel-item{
-       // display: block;
-            // margin-right: 0;
-            // padding: 0px 40px;
-            // flex: 0 0 calc(100%/3);
-            // transform: translateX(-53%);
-            // transition: opacity 0.6s ease-out !important;
-            width: calc(60%);
-            text-align: center;
-        }
-        
-      }
         .testimonial-block {
             .alltestimonials {
-               
                 @include media-breakpoint-down(md) {
                     width: 100%;
                     padding: 0px 30px;
-
                 }
-
                 .testimonialcard {
                     background-color: #F8F8F8;
-
                     @include media-breakpoint-down(md) {
                         // display: flex;
                         flex-direction: column-reverse;
                         padding: 20px 32px;
-
                     }
-
                     .img {
                         object-fit: cover;
                         .play_button {
@@ -698,7 +689,7 @@ p.rounded {
                             bottom: 54px;
                             left: 35px;
                             cursor: pointer;
-                            .field__item{
+                            .field__item {
                                 display: inline-block;
                             }
                             @include media-breakpoint-down(md) {
@@ -706,64 +697,51 @@ p.rounded {
                                 left: calc(50% - 92px);
                             }
                             span {
-                              font-size: 16px;
-                              font-weight: 700;
-                              color: $primary_color_dark;
-                              @include media-breakpoint-down(md) {
-                                font-weight: 400;
-                                bottom: 78px;
-                                left: 117px;
-                              }
+                                font-size: 16px;
+                                font-weight: 700;
+                                color: $primary_color_dark;
+                                @include media-breakpoint-down(md) {
+                                    font-weight: 400;
+                                    bottom: 78px;
+                                    left: 117px;
+                                }
                             }
                             svg {
-                              margin-right: 8px;
+                                margin-right: 8px;
                             }
                             img {
-                              padding: 0 6px;
+                                padding: 0 6px;
                             }
-                          }
+                        }
                         // border-radius: 50%;
                         @include media-breakpoint-down(md) {
                             text-align: center;
                             margin-top: 28px;
-                          
                         }
                     }
-
                     .testimonialContent {
                         margin: auto;
                         h4 {
                             font-weight: 500 !important;
                             font-size: 24px !important;
                             line-height: 28px !important;
-
                             @include media-breakpoint-down(md) {
                                 font-size: 16px !important;
                                 line-height: 20px !important;
                             }
-
                         }
-
                         .field--name-field-description {
-
                             font-weight: 300 !important;
                             font-size: 16px !important;
                             line-height: 24px !important;
-
                             @include media-breakpoint-down(md) {
                                 font-size: 14px !important;
                                 line-height: 18px !important;
                             }
-
-
                         }
-
-
                     }
                 }
             }
         }
-
     }
-
 }
