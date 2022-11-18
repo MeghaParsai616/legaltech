@@ -4,6 +4,7 @@ import "../../../../../../../libraries/slick-carousel/slick/slick.css"
 import "../../../../../../../libraries/slick-carousel/slick/slick-theme.css"
 import EllipseTom from "../../../../images/EllipseTom.png";
 import Playbutton from "../../../../images/icons/play.svg";
+import { Modal } from "../common";
 
  const  TestimonialCarousel = ()=>  {
     const [currentSlide, setcurrentSlide] = useState(0);
@@ -12,19 +13,19 @@ import Playbutton from "../../../../images/icons/play.svg";
           imageSrc: EllipseTom,
           title: 'Toms Story',
           description: 'Amet minim mollit non deserunt ullamco est sit aliqua dolor do amet sint. Velit officia consequat duis enim velit mollit. Exercitation veniam consequat sunt nostrud amet.',
-          url: 'USD 50/Day',
+          url:  "https://player.vimeo.com/video/461421756?autoplay=1&loop=1&autopause=0&api=1&controls=1&muted=1?playsinline=0",
         },
         {
           imageSrc: EllipseTom,
           title: 'Ammys Story',
           description: 'Amet minim mollit non deserunt ullamco est sit aliqua dolor do amet sint. Velit officia consequat duis enim velit mollit. Exercitation veniam consequat sunt nostrud amet.',
-          url: 'USD 80/Day',
+          url:  "https://player.vimeo.com/video/461421756?autoplay=1&loop=1&autopause=0&api=1&controls=1&muted=1?playsinline=0",
         },
         {
           imageSrc: EllipseTom,
           title: 'Watch Story',
           description: 'Amet minim mollit non deserunt ullamco est sit aliqua dolor do amet sint. Velit officia consequat duis enim velit mollit. Exercitation veniam consequat sunt nostrud amet.',
-          url: 'USD 150/Day',
+          url:  "https://player.vimeo.com/video/461421756?autoplay=1&loop=1&autopause=0&api=1&controls=1&muted=1?playsinline=0",
          
         },
       ]
@@ -33,12 +34,18 @@ import Playbutton from "../../../../images/icons/play.svg";
         backgroundColor: "#0C867D",
          outline: '0'
     }
+    const handleIframeModalClose = () => setIframeShow(false);
+    const iFrameUrl =
+    "https://player.vimeo.com/video/461421756?autoplay=1&loop=1&autopause=0&api=1&controls=1&muted=1?playsinline=0";
+    const [showIframe, setIframeShow] = useState(false);
+    const [iframSrc, setIframeUrl] = useState("");
+
     const settings = {
       className: "center",
       dots: true,
       centerMode: true,
       centerPadding: '20%',
-    lazyLoad: 'progressive',
+      lazyLoad: 'progressive',
       arrows: false,
       dots: true,
       autoplay: false,
@@ -78,6 +85,7 @@ import Playbutton from "../../../../images/icons/play.svg";
         }]
     };
     return (
+      <>
       <div className="testimonial-Carousel">
       <div className="testimonial-top">
        <h3 className="testimonial-heading">Millions of Americans are thriving in recovery while others continue to struggle.</h3>
@@ -88,7 +96,21 @@ import Playbutton from "../../../../images/icons/play.svg";
         return (
             <div key={index} className="row testimonialcard" >
             <div className="col-md-4 img">
-            <div className="play_button"> <Playbutton /> Watch {slide.title} </div>
+            <div className="video_image">
+              <div
+                className="play_button"
+                onClick={() => {
+                  setIframeUrl(slide.url);
+                  setIframeShow(true);
+                }}
+              >
+                <span>
+                  <Playbutton />
+                  Watch {slide.title} 
+                </span>
+              </div>
+             
+            </div>
             <img className="img-fluid"  src={slide.imageSrc} /></div>
             <div className="col-md-8 testimonialContent">
             <h4>{slide.title}</h4>
@@ -99,6 +121,24 @@ import Playbutton from "../../../../images/icons/play.svg";
       })}  
         </Slider>
       </div>
+      {showIframe && (
+        <div className="i-frame-modal">
+          <Modal show={showIframe} handleClose={handleIframeModalClose}>
+            <div className="info_modal_body">
+              <div className="iframe-div align-items-center justify-content-cente">
+                <iframe
+                  src={iframSrc}
+                  className="iframe-auto"
+                  webkitallowfullscreen="true"
+                  mozallowfullscreen="true"
+                  allowFullScreen={true}
+                ></iframe>
+              </div>
+            </div>
+          </Modal>
+        </div>
+      )}
+      </>
     );
   
 }
