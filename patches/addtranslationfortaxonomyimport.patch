@@ -1,0 +1,44 @@
+diff --git a/src/Form/ImportForm.php b/src/Form/ImportForm.php
+index 6f33b02..299ecc9 100644
+--- a/src/Form/ImportForm.php
++++ b/src/Form/ImportForm.php
+@@ -189,7 +189,9 @@ function create_taxonomy($voc_name) {
+             'name' => $data[0],
+             'description' => '',
+             'vid' => $vid,
+-          ])->save();
++          ]);
++          $term->save();
++
+           if ($term == 1) {
+             if (!empty($data[0])) {
+               $properties['name'] = $data[0];
+@@ -210,17 +212,18 @@ function create_taxonomy($voc_name) {
+           $target_term = $term;
+         }
+         if (count($data1) > 2 && !empty($target_term)) {
+-          $i = 2;
+-          $update = FALSE;
+-          while ($i < count($data1)) {
+-            if (!empty($data[$i]) && !empty($data1[$i])) {
+-              $target_term->set($data1[$i], $data[$i]);
+-              $update = TRUE;
+-            }
+-            $i++;
+-          }
++          $target_term->set($data1[2], $data[2]);
++          $update = TRUE;
++      
+           if ($update) {
+-            $target_term->save();
++            if ($target_term->hasTranslation('es')) {
++              $term_es = $target_term->getTranslation('es');
++            }
++            else {
++              $term_es = $target_term->addTranslation('es');
++            }
++          $term_es->set($data1[3], $data[3]);
++          $target_term->save();
+           }
+         }
+       }

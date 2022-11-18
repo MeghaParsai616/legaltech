@@ -71,6 +71,7 @@
     "drupal/simple_oauth": "^5.0",
     "drupal/structure_sync": "^2.0",
     "drupal/swiftmailer": "^2.0@beta",
+    "drupal/taxonomy_import": "^2.0",
     "drupal/typed_data": "^1.0@alpha",
     "drupal/views_data_export": "^1.0",
     "drupal/webform": "^6.1.3",
@@ -106,6 +107,9 @@
     "patches": {
       "drupal/core": {
         "Re-add gtranslate stuff to .htaccess": "patches/gtranslate-htaccess.patch"
+      },
+      "drupal/taxonomy_import": {
+        "Added traslation for taxonomy import": "patches/addtranslationfortaxonomyimport.patch"
       }
     },
     "drupal-scaffold": {
