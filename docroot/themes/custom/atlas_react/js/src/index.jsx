@@ -1,18 +1,30 @@
-import React from "react";
+import React, { Suspense } from "react";
 import ReactDOM from "react-dom";
 import { hot } from "react-hot-loader/root";
-import FindTreatment from "./components/FindTreatment/FindTreatment";
+import Loader from "./components/common/Loader";
+
 /* Import Components */
-import DrupalProjectStats from "./components/DrupalProjectStats";
-import NodeListOnly from "./components/NodeListOnly";
-import NodeReadWrite from "./components/NodeReadWrite";
-import Assessment from "./components/Assessment/index";
-import RandomImg from "./components/Facility/RandomImg";
-import TestimonialCarousel from "./components/TestimonialCarousel/TestimonialCarousel"
+
+import App from "./App";
+
+const pageLoader = (
+  <div
+  // style={{
+  //   alignItems: "center",
+  //   justifyContent: "center",
+  // }}
+  >
+    <Loader />
+  </div>
+);
 
 const Main = hot(() => <>{<></>}</>);
 
-ReactDOM.render(<FindTreatment />, document.getElementById("find-treatment"));
-ReactDOM.render(<Assessment />, document.getElementById("assessment"));
-ReactDOM.render(<RandomImg />, document.getElementById("random-images"));
-ReactDOM.render(<TestimonialCarousel />, document.getElementById("carousel-testimonial"));
+ReactDOM.render(
+  <React.StrictMode>
+    <Suspense fallback={<div>{pageLoader}</div>}>
+      <App />
+    </Suspense>
+  </React.StrictMode>,
+  document.getElementById("app")
+);
