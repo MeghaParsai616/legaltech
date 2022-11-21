@@ -11,19 +11,19 @@ import { Modal } from "../common";
     const Testimonials = [
         {
           imageSrc: EllipseTom,
-          title: 'Toms Story',
+          title: "Tom's Story",
           description: 'Amet minim mollit non deserunt ullamco est sit aliqua dolor do amet sint. Velit officia consequat duis enim velit mollit. Exercitation veniam consequat sunt nostrud amet.',
           url:  "https://player.vimeo.com/video/461421756?autoplay=1&loop=1&autopause=0&api=1&controls=1&muted=1?playsinline=0",
         },
         {
           imageSrc: EllipseTom,
-          title: 'Ammys Story',
+          title: "Ammy's Story",
           description: 'Amet minim mollit non deserunt ullamco est sit aliqua dolor do amet sint. Velit officia consequat duis enim velit mollit. Exercitation veniam consequat sunt nostrud amet.',
           url:  "https://player.vimeo.com/video/461421756?autoplay=1&loop=1&autopause=0&api=1&controls=1&muted=1?playsinline=0",
         },
         {
           imageSrc: EllipseTom,
-          title: 'Watch Story',
+          title: "Ammy's Story",
           description: 'Amet minim mollit non deserunt ullamco est sit aliqua dolor do amet sint. Velit officia consequat duis enim velit mollit. Exercitation veniam consequat sunt nostrud amet.',
           url:  "https://player.vimeo.com/video/461421756?autoplay=1&loop=1&autopause=0&api=1&controls=1&muted=1?playsinline=0",
          
@@ -44,13 +44,14 @@ import { Modal } from "../common";
       className: "center",
       dots: true,
       centerMode: true,
-      centerPadding: '20%',
+      centerPadding: '20.91%',
       lazyLoad: 'progressive',
       arrows: false,
       dots: true,
       autoplay: false,
       speed: 1100,
-      slidesToShow: 1,
+      slidesToShow: 1.06,
+      slidesToScroll: 1,
       dotsClass: "button__bar",
       beforeChange: (prev, next) => {
         setcurrentSlide(next);

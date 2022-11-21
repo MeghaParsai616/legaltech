@@ -48,7 +48,7 @@
          .slick-list {
                 height: 332px;
                 @include media-breakpoint-down(xxl) {
-                    height: 308px;
+                    height: 242px;
               }
                 @include media-breakpoint-down(lg) {
                     height: 254px;
@@ -62,8 +62,8 @@
                         opacity: 0.4;
                      }
                     .slick-slide {
-                        
-                        margin: 0px 24px;
+                        width: 54%;
+                        margin: 0px 12px;
                         @include media-breakpoint-down(md) {
                             margin: 0px 0px 0px 4px;
                             padding: 0px 16px;
@@ -89,33 +89,33 @@
                                     height: 47px;
                                     color: $primary_color_dark;
                                     top: 190px;
-                                    left: 52px;
+                                    left: 49px;
                                     font-weight: 700;
                                     font-size: 12px;
                                     cursor: pointer;
                                     @include media-breakpoint-down(xl) {
-                                        left: 56px;
-                                        top: 179px;
+                                        left: 28px;
+                                        top: 131px;
                                     }
-                                    @include media-breakpoint-down(xl) {
-                                        left: 30px;
-                                        top: 140px;
+                                    @include media-breakpoint-between(xl, xxl) {
+                                        top: 164px;
+                                        left: 46px;
                                     }
                                     @include media-breakpoint-down(md) {
                                         top: 202px;
                                         left: 98px;
-                                        font-weight: 400;
-                                        font-size: 14px;
-                                        line-height: 18px;
                                     }
     
                                     span {
-                                        font-size: 16px;
                                         font-weight: 700;
+                                        font-size: 12px;
+                                        line-height: 20px;
                                         color: $primary_color_dark;
     
                                         @include media-breakpoint-down(md) {
                                             font-weight: 400;
+                                            font-size: 14px;
+                                            line-height: 18px;
                                         }
                                     }
     
@@ -195,7 +195,6 @@
                 list-style: none;
                 cursor: pointer;
                 display: inline-block;
-                margin: 0 3px;
                 padding: 0;
                 padding-right: 16px;
               }
