@@ -8,7 +8,13 @@ import Img from "../../assets/images/Ellipse.jpg";
 import RoundImg from "../../assets/images/Ellipse2.jpg";
 import PlayIcon from "../../assets/icons/play.svg";
 import DotIcon from "../../assets/icons/dot.svg";
-import { LOCATION_LIST_API, FACILITIES_LIST_API } from "../../utils/APIRouter";
+import Geocode from "react-geocode";
+
+import {
+  FACILITIES_LIST_API,
+  GOOGLE_AUTO_COMPLATE_API,
+  GOOGLE_API_KEY,
+} from "../../utils/APIRouter";
 
 let api = new API();
 const FindTreatment = () => {
@@ -47,13 +53,19 @@ const FindTreatment = () => {
   const searchWithLocationHandler = () => {
     //setLocationError("");
     api
-      .post(LOCATION_LIST_API, { name: searchValue })
+      .get(
+        `${GOOGLE_AUTO_COMPLATE_API}?input=${searchValue}&types=geocode&key=${GOOGLE_API_KEY}&components=country:us`
+      )
       .then((result, status) => {
         setSearchType("location");
-        if (result && result.length) {
+        if (result && result.status === "OK") {
+          result = [...result.predictions];
           result.forEach((data) => {
-            data.value = highlight(searchValue, data.address);
+            let res = highlight(searchValue, data.description);
+            data.value = res.value;
+            data.order = res.order;
           });
+          result.sort((a, b) => (a.order > b.order ? -1 : 1));
           setTotalCount(result.length);
           setLocationError("");
           const slicedArray = result.slice(0, 15);
@@ -79,7 +91,8 @@ const FindTreatment = () => {
         setSearchType("facility");
         if (result && result.rows && result.rows.length) {
           result.rows.forEach((data) => {
-            data.value = highlight(searchValue, data.name);
+            let res = highlight(searchValue, data.name);
+            data.value = res.value;
           });
           setFacilityError("");
           setList([...result.rows]);
@@ -136,9 +149,9 @@ const FindTreatment = () => {
         value.substring(index, index + text.length) +
         "</span>" +
         value.substring(index + text.length);
-      return innerHTML;
+      return { value: innerHTML, order: 1 };
     }
-    return value;
+    return { value: value, order: 0 };
     // let array = [];
     // let arrayList = JSON.parse(JSON.stringify(List));
     // arrayList.forEach((data) => {
@@ -157,17 +170,30 @@ const FindTreatment = () => {
     // });
     // setList([...array]);
   };
-  const checkLocationRangeHandler = (lat, lon) => {
-    api
-      .get(
-        `${FACILITIES_LIST_API}&field_facility_geofield_proximity[value]=250&field_facility_geofield_proximity[source_configuration][origin][lat]=${lat}&field_facility_geofield_proximity[source_configuration][origin][lon]=${lon}`
-      )
-      .then((result) => {
-        if (result && result.rows && result.rows.length) {
-        } else {
-          handleInfoModalOpen();
+  const checkLocationRangeHandler = (description) => {
+    Geocode.setApiKey(GOOGLE_API_KEY);
+    Geocode.enableDebug();
+
+    Geocode.fromAddress(description).then(
+      (response) => {
+        if (response.status === "OK") {
+          let { lat, lng } = response.results[0].geometry.location;
+          api
+            .get(
+              `${FACILITIES_LIST_API}&field_facility_geofield_proximity[value]=250&field_facility_geofield_proximity[source_configuration][origin][lat]=${lat}&field_facility_geofield_proximity[source_configuration][origin][lon]=${lng}`
+            )
+            .then((result) => {
+              if (result && result.rows && result.rows.length) {
+              } else {
+                handleInfoModalOpen();
+              }
+            });
         }
-      });
+      },
+      (error) => {
+        console.error(error);
+      }
+    );
   };
 
   return (
@@ -207,7 +233,7 @@ const FindTreatment = () => {
                         {searchType === "location" ? (
                           <div
                             onClick={() =>
-                              checkLocationRangeHandler(data.lat, data.lng)
+                              checkLocationRangeHandler(data.description)
                             }
                             className="option"
                           >
