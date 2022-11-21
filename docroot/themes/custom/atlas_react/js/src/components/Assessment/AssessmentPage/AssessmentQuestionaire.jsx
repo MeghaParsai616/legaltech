@@ -48,7 +48,11 @@ const AssessmentQuestionaire = () => {
               </button>
             </div>
             <div className="assessments-questions_block-content-dropdown">
-              <input type="text" class="form-control" placeholder="Type substances here or choose from above"/>
+              <input
+                type="text"
+                className="form-control"
+                placeholder="Type substances here or choose from above"
+              />
             </div>
             <div className="assessments-questions_block-content-button">
               <button
