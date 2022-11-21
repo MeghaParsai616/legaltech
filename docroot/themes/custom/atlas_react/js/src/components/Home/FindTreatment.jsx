@@ -203,166 +203,177 @@ const FindTreatment = () => {
 
   return (
     <>
-      <div className="find_treatment_container row">
-        <div className="left_container col-md-6">
-          <h1 className="title">Let's find treatment that's right for you.</h1>
-          <div className="dropdown">
-            <div className="dropdown_content">
-              <Textbox
-                label="Enter location or facility name"
-                icon=""
-                value={searchValue}
-                onChange={handleSearchChange}
-                maxLength={256}
-              />
-              {searchValue && (
-                <CloseIcon className="close_icon" onClick={handleCloseClick} />
-              )}
-              {searchValue.length > 2 && (
-                <div className="dropdown_option_content">
-                  <div className="dropdown_option_list" id="containerDiv">
-                    {list.length >= 1 && (
-                      <div className="total_count">
-                        <span>
-                          Displaying <strong>{list.length}</strong> of{" "}
-                          {totalCount}{" "}
-                          {searchType === "location"
-                            ? "Locations"
-                            : "facilities"}
+      <div className="container">
+        <div className="find_treatment_container row">
+          <div className="left_container col-md-6">
+            <h1 className="title">
+              Let's find treatment that's right for you.
+            </h1>
+            <div className="dropdown">
+              <div className="dropdown_content">
+                <Textbox
+                  label="Enter location or facility name"
+                  icon=""
+                  value={searchValue}
+                  onChange={handleSearchChange}
+                  maxLength={256}
+                />
+                {searchValue && (
+                  <CloseIcon
+                    className="close_icon"
+                    onClick={handleCloseClick}
+                  />
+                )}
+                {searchValue.length > 2 && (
+                  <div className="dropdown_option_content">
+                    <div className="dropdown_option_list" id="containerDiv">
+                      {list.length >= 1 && (
+                        <div className="total_count">
+                          <span>
+                            Displaying <strong>{list.length}</strong> of{" "}
+                            {totalCount}{" "}
+                            {searchType === "location"
+                              ? "Locations"
+                              : "facilities"}
+                          </span>
+                        </div>
+                      )}
+
+                      {list.map((data, index) => (
+                        <div className="dropdown_option_location" key={index}>
+                          {searchType === "location" ? (
+                            <div
+                              onClick={() =>
+                                checkLocationRangeHandler(data.description)
+                              }
+                              className="option"
+                            >
+                              <LocationIcon />
+                              <span
+                                dangerouslySetInnerHTML={{
+                                  __html: `${data.value}`,
+                                }}
+                                className="text"
+                              ></span>
+                            </div>
+                          ) : (
+                            <div className="option">
+                              <TreatmentIcon />
+                              <span
+                                dangerouslySetInnerHTML={{
+                                  __html: `${data.value} `,
+                                }}
+                                className="text"
+                              ></span>
+                            </div>
+                          )}
+                        </div>
+                      ))}
+                      {searchType === "location"
+                        ? locationError && (
+                            <div className="dropdown_option_location no_location">
+                              <LocationIcon />
+                              <span className="text">
+                                {locationError}{" "}
+                                <strong>"{searchValue}" </strong>
+                              </span>
+                            </div>
+                          )
+                        : facilityError && (
+                            <div className="dropdown_option_location no_location">
+                              <TreatmentIcon />
+                              <span className="text">
+                                {facilityError}{" "}
+                                <strong>"{searchValue}" </strong>
+                              </span>
+                            </div>
+                          )}
+                    </div>
+
+                    <div className="search_text">
+                      {searchType === "location" ? (
+                        <span
+                          onClick={() => searchTypeChangeHandler("treatment")}
+                        >
+                          Find facility name with:{" "}
+                          <strong>"{searchValue}" </strong>
                         </span>
-                      </div>
-                    )}
-
-                    {list.map((data, index) => (
-                      <div className="dropdown_option_location" key={index}>
-                        {searchType === "location" ? (
-                          <div
-                            onClick={() =>
-                              checkLocationRangeHandler(data.description)
-                            }
-                            className="option"
-                          >
-                            <LocationIcon />
-                            <span
-                              dangerouslySetInnerHTML={{
-                                __html: `${data.value}`,
-                              }}
-                              className="text"
-                            ></span>
-                          </div>
-                        ) : (
-                          <div className="option">
-                            <TreatmentIcon />
-                            <span
-                              dangerouslySetInnerHTML={{
-                                __html: `${data.value} `,
-                              }}
-                              className="text"
-                            ></span>
-                          </div>
-                        )}
-                      </div>
-                    ))}
-                    {searchType === "location"
-                      ? locationError && (
-                          <div className="dropdown_option_location no_location">
-                            <LocationIcon />
-                            <span className="text">
-                              {locationError} <strong>"{searchValue}" </strong>
-                            </span>
-                          </div>
-                        )
-                      : facilityError && (
-                          <div className="dropdown_option_location no_location">
-                            <TreatmentIcon />
-                            <span className="text">
-                              {facilityError} <strong>"{searchValue}" </strong>
-                            </span>
-                          </div>
-                        )}
+                      ) : (
+                        <span
+                          onClick={() => searchTypeChangeHandler("location")}
+                        >
+                          Find location with: <strong>"{searchValue}" </strong>
+                        </span>
+                      )}
+                    </div>
                   </div>
-
-                  <div className="search_text">
-                    {searchType === "location" ? (
-                      <span
-                        onClick={() => searchTypeChangeHandler("treatment")}
-                      >
-                        Find facility name with:{" "}
-                        <strong>"{searchValue}" </strong>
-                      </span>
-                    ) : (
-                      <span onClick={() => searchTypeChangeHandler("location")}>
-                        Find location with: <strong>"{searchValue}" </strong>
-                      </span>
-                    )}
-                  </div>
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-        <div className="right_container col-md-6">
-          <div className="image_container">
-            <img src={RoundImg} alt=",," />
-            <div className="video_image">
-              <div
-                className="play_button"
-                onClick={() => {
-                  setIframeUrl(iFrameUrl);
-                  setIframeShow(true);
-                }}
-              >
-                <span>
-                  <PlayIcon />
-                  Play video
-                </span>
+                )}
               </div>
-              <img src={Img} alt=",," className="back_image" />
             </div>
           </div>
+          <div className="right_container col-md-6">
+            <div className="image_container">
+              <img src={RoundImg} alt=",," />
+              <div className="video_image">
+                <div
+                  className="play_button"
+                  onClick={() => {
+                    setIframeUrl(iFrameUrl);
+                    setIframeShow(true);
+                  }}
+                >
+                  <span>
+                    <PlayIcon />
+                    Play video
+                  </span>
+                </div>
+                <img src={Img} alt=",," className="back_image" />
+              </div>
+            </div>
 
-          <div className="not_alone">
-            <strong>You're not alone. </strong>
-            <span>
-              <DotIcon />
-              Hear from others who have been where you are.
-            </span>
-          </div>
-        </div>
-        {show && (
-          <Modal show={show} handleClose={handleInfoModalClose}>
-            <div className="info_modal_body">
-              <h2 className="modal_title">Let's try something else.</h2>
-              <p className="modal_description">
-                We weren't able to match you to a facility within ATLAS. Please
-                check{" "}
-                <a href="https://findtreatment.gov/" target="_blank">
-                  this resource
-                </a>{" "}
-                to find the help you need.
-              </p>
+            <div className="not_alone">
+              <strong>You're not alone. </strong>
+              <span>
+                <DotIcon />
+                Hear from others who have been where you are.
+              </span>
             </div>
-          </Modal>
+          </div>
+          {show && (
+            <Modal show={show} handleClose={handleInfoModalClose}>
+              <div className="info_modal_body">
+                <h2 className="modal_title">Let's try something else.</h2>
+                <p className="modal_description">
+                  We weren't able to match you to a facility within ATLAS.
+                  Please check{" "}
+                  <a href="https://findtreatment.gov/" target="_blank">
+                    this resource
+                  </a>{" "}
+                  to find the help you need.
+                </p>
+              </div>
+            </Modal>
+          )}
+        </div>
+
+        {showIframe && (
+          <div className="i-frame-modal">
+            <Modal show={showIframe} handleClose={handleIframeModalClose}>
+              <div className="info_modal_body">
+                <div className="iframe-div align-items-center justify-content-cente">
+                  <iframe
+                    src={iframSrc}
+                    className="iframe-auto"
+                    webkitallowfullscreen="true"
+                    mozallowfullscreen="true"
+                    allowFullScreen={true}
+                  ></iframe>
+                </div>
+              </div>
+            </Modal>
+          </div>
         )}
       </div>
-
-      {showIframe && (
-        <div className="i-frame-modal">
-          <Modal show={showIframe} handleClose={handleIframeModalClose}>
-            <div className="info_modal_body">
-              <div className="iframe-div align-items-center justify-content-cente">
-                <iframe
-                  src={iframSrc}
-                  className="iframe-auto"
-                  webkitallowfullscreen="true"
-                  mozallowfullscreen="true"
-                  allowFullScreen={true}
-                ></iframe>
-              </div>
-            </div>
-          </Modal>
-        </div>
-      )}
     </>
   );
 };

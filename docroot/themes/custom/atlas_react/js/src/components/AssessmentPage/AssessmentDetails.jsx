@@ -1,5 +1,4 @@
 import React from "react";
-import { Textbox } from "../../common";
 import AssementHeader from "./AssesmentHeader";
 import AssessmentResult from "./AssesmentResult";
 import AssessmentQuestionaire from "./AssessmentQuestionaire";
@@ -14,7 +13,6 @@ const AssessmentDetails = () => {
       <div className="assessments-results">
         <AssessmentResult />
       </div>
-
     </>
   );
 };

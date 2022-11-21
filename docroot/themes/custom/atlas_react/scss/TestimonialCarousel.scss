@@ -5,6 +5,7 @@
     color: $black;
     ;
     margin: 32px 0px;
+
     .testimonial-top {
         text-align: center;
         .testimonial-heading {
@@ -29,31 +30,39 @@
             font-size: 18px;
             line-height: 28px;
             margin-bottom: 24px;
+
             @include media-breakpoint-down(md) {
                 font-size: 16px;
                 line-height: 24px;
             }
         }
     }
+
     .slick-slider {
         .slick-list {
             height: 332px;
+
             @include media-breakpoint-down(xxl) {
                 height: 292px;
             }
+
             @include media-breakpoint-down(lg) {
                 height: 254px;
             }
+
             @include media-breakpoint-down(md) {
                 height: 455px;
             }
+
             .slick-track {
                 .slick-slide:not(.slick-active) {
                     opacity: 0.4;
                 }
+
                 .slick-slide {
                     width: 54%;
                     margin: 0px 12px;
+
                     @include media-breakpoint-down(md) {
                         margin: 0px 0px 0px 4px;
                         padding: 0px 16px;
@@ -64,11 +73,14 @@
                             position: relative;
                             background: #F8F8F8;
                             outline: none !important;
+
                             @include media-breakpoint-down(md) {
                                 padding: 0px 32px;
                             }
+
                             .img {
                                 padding: 24px 0px 20px 20px;
+
                                 .play_button {
                                     position: absolute;
                                     background-color: white;
@@ -81,6 +93,7 @@
                                     font-weight: 700;
                                     font-size: 12px;
                                     cursor: pointer;
+
                                     @include media-breakpoint-down(xl) {
                                         left: 28px;
                                         top: 131px;
@@ -89,6 +102,7 @@
                                         top: 164px;
                                         left: 46px;
                                     }
+
                                     @include media-breakpoint-down(md) {
                                         top: 202px;
                                         left: 98px;
@@ -104,13 +118,16 @@
                                             line-height: 18px;
                                         }
                                     }
+
                                     svg {
                                         margin-right: 8px;
                                     }
+
                                     img {
                                         padding: 0 6px;
                                     }
                                 }
+
                                 @include media-breakpoint-down(md) {
                                     padding-left: 0px;
                                 }
@@ -120,16 +137,20 @@
                                     }
                                 }
                             }
+
                             .testimonialContent {
                                 margin: auto;
                                 padding-left: 0px;
+
                                 @include media-breakpoint-between(md, xxl) {
                                     padding: 0 20px 0px 32px;
                                 }
+
                                 h4 {
                                     font-weight: 500;
                                     font-size: 24px;
                                     line-height: 28px;
+
                                     @include media-breakpoint-down(md) {
                                         font-size: 16px;
                                         line-height: 20px;
@@ -139,6 +160,7 @@
                                     font-weight: 300;
                                     font-size: 16px;
                                     line-height: 24px;
+
                                     @include media-breakpoint-down(md) {
                                         font-size: 14px;
                                         line-height: 18px;
@@ -175,9 +197,11 @@
             border-radius: 100%;
             padding: 0;
         }
+
         .button__bar li.slick-active button {
             background-color: $primary_color;
         }
+
         .button__bar li button:hover,
         .button__bar li button:focus {
             background: $secondary_color;
