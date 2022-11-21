@@ -52,14 +52,18 @@ const FindTreatment = () => {
 
   const searchWithLocationHandler = () => {
     //setLocationError("");
-    api
-      .get(
-        `${GOOGLE_AUTO_COMPLATE_API}?input=${searchValue}&types=geocode&key=${GOOGLE_API_KEY}&components=country:us`
-      )
-      .then((result, status) => {
+    var service = new google.maps.places.AutocompleteService();
+    service.getPlacePredictions(
+      {
+        input: searchValue,
+        types: ["geocode"],
+        componentRestrictions: { country: "us" },
+      },
+      function (predictions, status) {
         setSearchType("location");
-        if (result && result.status === "OK") {
-          result = [...result.predictions];
+        if (status == google.maps.places.PlacesServiceStatus.OK) {
+          let result = [...predictions];
+          console.log(result, "result");
           result.forEach((data) => {
             let res = highlight(searchValue, data.description);
             data.value = res.value;
@@ -79,7 +83,8 @@ const FindTreatment = () => {
           setLocationError("No location found with name: ");
           setTotalCount(0);
         }
-      });
+      }
+    );
   };
   const searchWithFacilityHandler = () => {
     //setFacilityError("");
