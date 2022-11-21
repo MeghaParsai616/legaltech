@@ -65,12 +65,15 @@ a {
     color: $white;
     padding: 13px 32px;
     border: 3px solid $primary_color;
+
     &:hover {
         border: 3px solid $btn-primary-border;
         background-color: $btn-primary-border;
         color: $white;
     }
-    &:focus {
+
+    &:focus,
+    &:active {
         border: 3px solid $btn-primary-focus-background;
         background-color: $btn-primary-focus-background;
         color: $white;

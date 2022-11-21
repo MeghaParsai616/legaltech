@@ -1,11 +1,12 @@
 @import "./variables.scss";
 
-.testimonial-Carousel{
+.testimonial-Carousel {
     font-family: 'Roboto';
     font-style: normal;
     color: $black;
     ;
     margin: 32px 0px;
+
     .testimonial-top {
         text-align: center;
 
@@ -15,13 +16,11 @@
             line-height: 36px;
             padding: 0px 29%;
 
-            @include media-breakpoint-between(lg,
-                xl) {
+            @include media-breakpoint-between(lg, xl) {
                 padding: 0px 18%;
             }
 
-            @include media-breakpoint-between(xl,
-                xxl) {
+            @include media-breakpoint-between(xl, xxl) {
                 padding: 0px 24%;
             }
 
@@ -37,6 +36,7 @@
             font-size: 18px;
             line-height: 28px;
             margin-bottom: 24px;
+
             @include media-breakpoint-down(md) {
                 font-size: 16px;
                 line-height: 24px;
@@ -44,43 +44,50 @@
         }
     }
 
-        .slick-slider {
-         .slick-list {
-                height: 332px;
-                @include media-breakpoint-down(xxl) {
-                    height: 308px;
-              }
-                @include media-breakpoint-down(lg) {
-                    height: 254px;
-              }
-                @include media-breakpoint-down(md) {
-                    height: 455px;
-              }
-            
-                .slick-track {
-                    .slick-slide:not(.slick-active) {
-                        opacity: 0.4;
-                     }
-                    .slick-slide {
-                        
-                        margin: 0px 24px;
-                        @include media-breakpoint-down(md) {
-                            margin: 0px 0px 0px 4px;
-                            padding: 0px 16px;
-    
-                        }
-                        div {
-                            .testimonialcard {
-                                display: flex !important;
-                                position: relative;
-                                background: #F8F8F8;
-                                outline: none !important;
-                                @include media-breakpoint-down(md) {
-                                    padding: 0px 32px;
-            
-                                }
-                                .img{
-                                    padding: 24px 0px 20px 20px;
+    .slick-slider {
+        .slick-list {
+            height: 332px;
+
+            @include media-breakpoint-down(xxl) {
+                height: 292px;
+            }
+
+            @include media-breakpoint-down(lg) {
+                height: 254px;
+            }
+
+            @include media-breakpoint-down(md) {
+                height: 455px;
+            }
+
+            .slick-track {
+                .slick-slide:not(.slick-active) {
+                    opacity: 0.4;
+                }
+
+                .slick-slide {
+                    width: 54%;
+                    margin: 0px 12px;
+
+                    @include media-breakpoint-down(md) {
+                        margin: 0px 0px 0px 4px;
+                        padding: 0px 16px;
+                    }
+
+                    div {
+                        .testimonialcard {
+                            display: flex !important;
+                            position: relative;
+                            background: #F8F8F8;
+                            outline: none !important;
+
+                            @include media-breakpoint-down(md) {
+                                padding: 0px 32px;
+                            }
+
+                            .img {
+                                padding: 24px 0px 20px 20px;
+
                                 .play_button {
                                     position: absolute;
                                     background-color: white;
@@ -89,140 +96,132 @@
                                     height: 47px;
                                     color: $primary_color_dark;
                                     top: 190px;
-                                    left: 52px;
+                                    left: 70px;
                                     font-weight: 700;
                                     font-size: 12px;
                                     cursor: pointer;
+
                                     @include media-breakpoint-down(xl) {
-                                        left: 56px;
-                                        top: 179px;
+                                        left: 28px;
+                                        top: 131px;
                                     }
-                                    @include media-breakpoint-down(xl) {
-                                        left: 30px;
-                                        top: 140px;
+
+                                    @include media-breakpoint-between(xl, xxl) {
+                                        top: 164px;
+                                        left: 46px;
                                     }
+
                                     @include media-breakpoint-down(md) {
                                         top: 202px;
                                         left: 98px;
-                                        font-weight: 400;
-                                        font-size: 14px;
-                                        line-height: 18px;
                                     }
-    
+
                                     span {
-                                        font-size: 16px;
                                         font-weight: 700;
+                                        font-size: 12px;
+                                        line-height: 20px;
                                         color: $primary_color_dark;
-    
+
                                         @include media-breakpoint-down(md) {
                                             font-weight: 400;
+                                            font-size: 14px;
+                                            line-height: 18px;
                                         }
                                     }
-    
+
                                     svg {
                                         margin-right: 8px;
                                     }
-    
+
                                     img {
                                         padding: 0 6px;
                                     }
                                 }
+
                                 @include media-breakpoint-down(md) {
                                     padding-left: 0px;
-                                   
                                 }
-                                img{ 
+
+                                img {
                                     @include media-breakpoint-down(md) {
-                                       margin: auto;
+                                        margin: auto;
                                     }
                                 }
                             }
 
-                                .testimonialContent{
-                                    margin: auto;
-                                    padding-left: 0px;
-                                    @include media-breakpoint-between(md, xxl) {
-                                        padding: 0 20px 0px 32px;
-                                    }
-                                   
-                                   h4{
+                            .testimonialContent {
+                                margin: auto;
+                                padding-left: 0px;
+
+                                @include media-breakpoint-between(md, xxl) {
+                                    padding: 0 20px 0px 32px;
+                                }
+
+                                h4 {
                                     font-weight: 500;
                                     font-size: 24px;
                                     line-height: 28px;
+
                                     @include media-breakpoint-down(md) {
                                         font-size: 16px;
                                         line-height: 20px;
                                     }
+                                }
 
-                                   } 
-                                   .testimonial_para{
+                                .testimonial_para {
                                     font-weight: 300;
                                     font-size: 16px;
                                     line-height: 24px;
+
                                     @include media-breakpoint-down(md) {
                                         font-size: 14px;
                                         line-height: 18px;
                                         padding-bottom: 10px;
-                                    }    
-
-                                   }
+                                    }
                                 }
                             }
                         }
-    
                     }
                 }
             }
-            .button__bar {
-               
-                vertical-align: middle;
-                margin: auto;
-                padding: 0;
-                background: rgba(255, 255, 255, 0.3);
-                border-radius: 40px;
-                width: 70px;
-                text-align: center;
+        }
 
-                @include media-breakpoint-down(md) {
-                    width: 152px;
-                }  
-               
-              }
-              .button__bar ul{
-                display: flex;
-              }
-              .button__bar li {
-                list-style: none;
-                cursor: pointer;
-                display: inline-block;
-                margin: 0 3px;
-                padding: 0;
-                padding-right: 16px;
-              }
-              
-              .button__bar li button {
-                border: none;
-                background: $secondary_color;
-                color: transparent;
-                cursor: pointer;
-                display: block;
-                height: 10px;
-                width: 10px;
-                border-radius: 50%;
-              }
-              
-              .button__bar li.slick-active button {
-                background-color: $primary_color;
-              }
-              
-              .button__bar li button:hover,
-              .button__bar li button:focus {
-                background:$secondary_color;
-                outline: 0;
-              }
-              
+        .button__bar ul {
+            display: flex;
+            justify-content: center;
+            padding: 0;
+        }
+
+        .button__bar li {
+            list-style: none;
+            cursor: pointer;
+            padding-right: 16px;
+
+            &:last-child {
+                padding-right: 0;
+            }
+        }
+
+        .button__bar li button {
+            border: none;
+            background-color: $secondary_color;
+            color: transparent;
+            cursor: pointer;
+            display: block;
+            height: 10px;
+            width: 10px;
+            border-radius: 100%;
+            padding: 0;
+        }
+
+        .button__bar li.slick-active button {
+            background-color: $primary_color;
+        }
+
+        .button__bar li button:hover,
+        .button__bar li button:focus {
+            background: $secondary_color;
+            outline: 0;
+        }
     }
-
-
- 
 }

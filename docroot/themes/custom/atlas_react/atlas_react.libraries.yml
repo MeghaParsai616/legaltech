@@ -5,6 +5,8 @@ global-styling:
     js/bootstrap.min.js: { weight: -48 }
     js/barrio.js: {}
     js/custom.js: {}
+    https://maps.googleapis.com/maps/api/js?key=AIzaSyAaKfNvWs3YqtBlUl8HxZr-gB4RHKy6NZ4&libraries=places:
+      { external: true, minified: true, async: true }
   css:
     component:
       css/style.css: {}
