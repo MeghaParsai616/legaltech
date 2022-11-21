@@ -47,7 +47,9 @@ const AssessmentQuestionaire = () => {
                 Marijuana/THC
               </button>
             </div>
-            <div className="assessments-questions_block-content-dropdown"></div>
+            <div className="assessments-questions_block-content-dropdown">
+              <input type="text" class="form-control" placeholder="Type substances here or choose from above"/>
+            </div>
             <div className="assessments-questions_block-content-button">
               <button
                 type="button"
