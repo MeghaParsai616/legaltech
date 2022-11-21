@@ -70,7 +70,8 @@ a {
         background-color: $btn-primary-border;
         color: $white;
     }
-    &:focus {
+    &:focus,
+    &:active {
         border: 3px solid $btn-primary-focus-background;
         background-color: $btn-primary-focus-background;
         color: $white;
